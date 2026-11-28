@@ -181,12 +181,18 @@
     <ClInclude Include="Researcher.h" />
     <ClInclude Include="SecurityOfficer.h" />
     <ClInclude Include="Staff.h" />
+    <ClInclude Include="Subject.h" />
     <ClInclude Include="SubjectA.h" />
     <ClInclude Include="SubjectB.h" />
     <ClInclude Include="SubjectC.h" />
     <ClInclude Include="SubjectD.h" />
     <ClInclude Include="SubjectE.h" />
     <ClInclude Include="SubjectIcon.h" />
+    <ClInclude Include="SubjectIconA.h" />
+    <ClInclude Include="SubjectIconB.h" />
+    <ClInclude Include="SubjectIconC.h" />
+    <ClInclude Include="SubjectIconD.h" />
+    <ClInclude Include="SubjectIconE.h" />
     <ClInclude Include="Technician.h" />
     <ClInclude Include="Testing.h" />
   </ItemGroup>

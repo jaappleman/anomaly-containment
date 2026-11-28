@@ -1238,30 +1238,5 @@ namespace Subject
 )";
     }
 
-    // ================= Anomaly Artwork Selector ==================
-
-    inline void displaySubject(const std::string& anomalyID)
-    {
-        if (anomalyID == "AX021") AX021();
-        else if (anomalyID == "AX022") AX022();
-        else if (anomalyID == "AX023") AX023();
-        else if (anomalyID == "AX024") AX024();
-        else if (anomalyID == "AX025") AX025();
-        else if (anomalyID == "AX026") AX026();
-        else if (anomalyID == "AX027") AX027();
-        else if (anomalyID == "AX028") AX028();
-        else if (anomalyID == "AX029") AX029();
-        else if (anomalyID == "AX030") AX030();
-        else if (anomalyID == "AX031") AX031();
-        else if (anomalyID == "AX032") AX032();
-        else if (anomalyID == "AX033") AX033();
-        else if (anomalyID == "AX034") AX034();
-        else if (anomalyID == "AX035") AX035();
-        else if (anomalyID == "AX036") AX036();
-        else if (anomalyID == "AX037") AX037();
-        else if (anomalyID == "AX038") AX038();
-        else if (anomalyID == "AX039") AX039();
-        else if (anomalyID == "AX040") AX040();
-    }
 
 }
