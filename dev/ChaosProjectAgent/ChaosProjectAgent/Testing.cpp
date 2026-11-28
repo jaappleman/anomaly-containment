@@ -1,8 +1,9 @@
-#include "Testing.h"
 
+#include "Testing.h"
+#include <algorithm>
 #include <iostream>
 #include <memory>
-
+#include <sstream>
 #include "Facility.h"
 #include "Anomaly.h"
 #include "Researcher.h"
@@ -10,9 +11,36 @@
 #include "ContainmentSpecialist.h"
 #include "SecurityOfficer.h"
 #include "MedicalOfficer.h"
+#include "ArchiveTesting.h"
+#include "Game.h"
+#include "AnomalyDossierDisplay.h"
 
 namespace Testing
 {
+	// ============================================================
+	//                     TEST RESULT UTILITY
+	// ============================================================
+
+	// Records test results, updates counters, and displays the result.
+	void recordTestResult(
+		bool test_passed,
+		const std::string& test_name,
+		int& tests_passed,
+		int& tests_failed)
+	{
+		if (test_passed)
+		{
+			tests_passed++;
+		}
+		else
+		{
+			tests_failed++;
+		}
+
+		std::cout << test_name << " Test: "
+			<< (test_passed ? "PASS" : "FAIL") << '\n';
+	}
+
 	// ============================================================
 	//                  CORE FACILITY SYSTEM TESTS
 	// ============================================================
@@ -32,7 +60,7 @@ namespace Testing
 
 		Facility facility;
 
-		Anomaly* anomaly = facility.findAnomalyById(3);
+		Anomaly* anomaly = facility.findAnomalyById(2);
 
 		int credits_before = facility.getCredits();
 		int power_before = facility.getPower();
@@ -40,7 +68,7 @@ namespace Testing
 			? anomaly->getStability()
 			: -1;
 
-		bool maintenance_success = facility.performAnomalyMaintenance(3, 25);
+		bool maintenance_success = facility.performAnomalyMaintenance(2, 25);
 
 		test_passed = maintenance_success
 			&& anomaly != nullptr
@@ -87,7 +115,7 @@ namespace Testing
 		// Reduce available credits below the maintenance cost.
 		poor_facility.adjustCredits(-1470);
 
-		Anomaly* poor_anomaly = poor_facility.findAnomalyById(3);
+		Anomaly* poor_anomaly = poor_facility.findAnomalyById(2);
 
 		int poor_credits_before = poor_facility.getCredits();
 		int poor_power_before = poor_facility.getPower();
@@ -97,7 +125,7 @@ namespace Testing
 			: -1;
 
 		bool poor_maintenance_success =
-			poor_facility.performAnomalyMaintenance(3, 25);
+			poor_facility.performAnomalyMaintenance(2, 25);
 
 		test_passed = !poor_maintenance_success
 			&& poor_anomaly != nullptr
@@ -147,7 +175,7 @@ namespace Testing
 		low_power_facility.adjustPower(-95);
 
 		Anomaly* low_power_anomaly =
-			low_power_facility.findAnomalyById(3);
+			low_power_facility.findAnomalyById(2);
 
 		int low_power_credits_before = low_power_facility.getCredits();
 		int low_power_before = low_power_facility.getPower();
@@ -157,7 +185,7 @@ namespace Testing
 			: -1;
 
 		bool low_power_maintenance_success =
-			low_power_facility.performAnomalyMaintenance(3, 25);
+			low_power_facility.performAnomalyMaintenance(2, 25);
 
 		test_passed = !low_power_maintenance_success
 			&& low_power_anomaly != nullptr
@@ -203,7 +231,7 @@ namespace Testing
 		Facility invalid_facility;
 
 		// Retrieve a valid anomaly to verify that it remains unchanged.
-		Anomaly* invalid_anomaly = invalid_facility.findAnomalyById(3);
+		Anomaly* invalid_anomaly = invalid_facility.findAnomalyById(2);
 
 		int invalid_credits_before = invalid_facility.getCredits();
 		int invalid_power_before = invalid_facility.getPower();
@@ -258,7 +286,13 @@ namespace Testing
 
 		Facility cap_facility;
 
-		Anomaly* cap_anomaly = cap_facility.findAnomalyById(1);
+		Anomaly* cap_anomaly = cap_facility.findAnomalyById(2);
+
+		// Set anomaly stability to 85 before maintenance.
+		if (cap_anomaly != nullptr)
+		{
+			cap_anomaly->adjustStability(75);
+		}
 
 		int cap_credits_before = cap_facility.getCredits();
 		int cap_power_before = cap_facility.getPower();
@@ -267,8 +301,9 @@ namespace Testing
 			? cap_anomaly->getStability()
 			: -1;
 
+		// Perform maintenance, attempting to increase stability to 110.
 		bool cap_maintenance_success =
-			cap_facility.performAnomalyMaintenance(1, 25);
+			cap_facility.performAnomalyMaintenance(2, 25);
 
 		test_passed = cap_maintenance_success
 			&& cap_anomaly != nullptr
@@ -312,7 +347,7 @@ namespace Testing
 
 		Facility floor_facility;
 
-		Anomaly* floor_anomaly = floor_facility.findAnomalyById(3);
+		Anomaly* floor_anomaly = floor_facility.findAnomalyById(2);
 
 		int floor_stability_before = floor_anomaly != nullptr
 			? floor_anomaly->getStability()
@@ -343,6 +378,263 @@ namespace Testing
 
 	}
     
+
+	// ============================================================
+	//                  ANOMALY REGISTRATION TESTS
+	// ============================================================
+
+	void testAnomalyRegistration(int& tests_passed, int& tests_failed)
+	{
+		std::cout << "\n========== ANOMALY REGISTRATION TESTS ==========\n";
+
+		bool test_passed = false;
+
+		// --------------------------------------------------
+		// SUCCESSFUL ANOMALY REGISTRATION
+		// Verify that a new anomaly can be added to the Facility.
+		// --------------------------------------------------
+
+		Facility facility;
+
+		Anomaly new_anomaly(8, "Asphodel", 75);
+
+		bool registration_success = facility.addAnomaly(new_anomaly);
+
+		Anomaly* registered_anomaly = facility.findAnomalyById(8);
+
+		test_passed = registration_success
+			&& registered_anomaly != nullptr
+			&& registered_anomaly->getAnomalyName() == "Asphodel"
+			&& registered_anomaly->getStability() == 75;
+
+		recordTestResult(
+			test_passed,
+			"Successful Anomaly Registration",
+			tests_passed,
+			tests_failed
+		);
+
+		std::cout << "Registration Successful: "
+			<< registration_success << '\n';
+
+		std::cout << "Anomaly Found: "
+			<< (registered_anomaly != nullptr) << '\n';
+
+
+		// --------------------------------------------------
+		// DUPLICATE ANOMALY ID
+		// Verify that an existing anomaly ID cannot be added again.
+		// --------------------------------------------------
+
+		std::cout << "\n--- DUPLICATE ANOMALY ID TEST ---\n";
+
+		Anomaly duplicate_anomaly(8, "Duplicate Asphodel", 50);
+
+		bool duplicate_success = facility.addAnomaly(duplicate_anomaly);
+
+		registered_anomaly = facility.findAnomalyById(8);
+
+		test_passed = !duplicate_success
+			&& registered_anomaly != nullptr
+			&& registered_anomaly->getAnomalyName() == "Asphodel"
+			&& registered_anomaly->getStability() == 75;
+
+		recordTestResult(
+			test_passed,
+			"Duplicate Anomaly ID",
+			tests_passed,
+			tests_failed
+		);
+
+		std::cout << "Duplicate Registration Successful: "
+			<< duplicate_success << '\n';
+
+		std::cout << "Original Anomaly Preserved: "
+			<< (registered_anomaly != nullptr
+				&& registered_anomaly->getAnomalyName() == "Asphodel")
+			<< '\n';
+
+
+		// --------------------------------------------------
+		// SUCCESSFUL DOSSIER COLLECTION
+		// Verify that a new dossier ID can be collected.
+		// --------------------------------------------------
+
+		std::cout << "\n--- SUCCESSFUL DOSSIER COLLECTION TEST ---\n";
+
+		bool dossier_success = facility.addCollectedDossier("AX008");
+
+		const auto& collected_dossiers = facility.getCollectedDossierIDs();
+
+		bool dossier_found = std::find(
+			collected_dossiers.begin(),
+			collected_dossiers.end(),
+			"AX008") != collected_dossiers.end();
+
+		test_passed = dossier_success && dossier_found;
+
+		recordTestResult(
+			test_passed,
+			"Successful Dossier Collection",
+			tests_passed,
+			tests_failed
+		);
+
+		std::cout << "Dossier Collection Successful: "
+			<< dossier_success << '\n';
+
+		std::cout << "Dossier Found: "
+			<< dossier_found << '\n';
+
+
+		// --------------------------------------------------
+		// DUPLICATE DOSSIER COLLECTION
+		// Verify that the same dossier cannot be collected twice.
+		// --------------------------------------------------
+
+		std::cout << "\n--- DUPLICATE DOSSIER COLLECTION TEST ---\n";
+
+		bool duplicate_dossier_success =
+			facility.addCollectedDossier("AX008");
+
+		test_passed = !duplicate_dossier_success
+			&& std::count(
+				collected_dossiers.begin(),
+				collected_dossiers.end(),
+				"AX008") == 1;
+
+		recordTestResult(
+			test_passed,
+			"Duplicate Dossier Collection",
+			tests_passed,
+			tests_failed
+		);
+
+		std::cout << "Duplicate Collection Successful: "
+			<< duplicate_dossier_success << '\n';
+
+		std::cout << "AX008 Collection Count: "
+			<< std::count(
+				collected_dossiers.begin(),
+				collected_dossiers.end(),
+				"AX008") << '\n';
+
+	}
+	
+
+	// ============================================================
+	//              DISCOVERED ANOMALY REGISTRATION TESTS
+	// ============================================================
+
+	void testDiscoveredAnomalyRegistration(
+		int& tests_passed, int& tests_failed)
+	{
+		std::cout << "\n========== DISCOVERED ANOMALY REGISTRATION TESTS ==========\n";
+
+		bool test_passed = false;
+
+		// --------------------------------------------------
+		// SUCCESSFUL DISCOVERY REGISTRATION
+		// Verify that discovering an anomaly registers it
+		// and automatically collects its corresponding dossier.
+		// --------------------------------------------------
+
+		Game game;
+
+		Anomaly discovered_anomaly(8, "Asphodel", 75);
+
+		bool registration_success =
+			game.registerDiscoveredAnomaly(discovered_anomaly);
+
+		Anomaly* registered_anomaly =
+			game.facility.findAnomalyById(8);
+
+		const auto& collected_dossiers =
+			game.facility.getCollectedDossierIDs();
+
+		bool dossier_found = std::find(
+			collected_dossiers.begin(),
+			collected_dossiers.end(),
+			"AX008") != collected_dossiers.end();
+
+		test_passed = registration_success
+			&& registered_anomaly != nullptr
+			&& registered_anomaly->getAnomalyName() == "Asphodel"
+			&& registered_anomaly->getStability() == 75
+			&& dossier_found;
+
+		recordTestResult(
+			test_passed,
+			"Successful Discovery Registration",
+			tests_passed,
+			tests_failed
+		);
+
+		std::cout << "Registration Successful: "
+			<< registration_success << '\n';
+
+		std::cout << "Anomaly Found: "
+			<< (registered_anomaly != nullptr) << '\n';
+
+		std::cout << "AX008 Dossier Collected: "
+			<< dossier_found << '\n';
+
+		// --------------------------------------------------
+		// DISPLAY DISCOVERED ANOMALY DOSSIER AND ARTWORK
+		// --------------------------------------------------
+
+		if (registration_success && dossier_found)
+		{
+			// Retrieve and display the newly collected dossier.
+			const Archive::AnomalyDossier* dossier =
+				game.archiveDatabase.findDossierById("AX008");
+
+			if (dossier != nullptr)
+			{
+				std::cout << "\n========== DISCOVERED ANOMALY DOSSIER ==========\n\n";
+
+				Archive::displayDossier(*dossier);
+
+				// Display the anomaly's large artwork.
+				game.displayDossierArtwork("AX008");
+			}
+		}
+
+
+		// --------------------------------------------------
+		// DUPLICATE DISCOVERY REGISTRATION
+		// Verify that an already registered anomaly cannot
+		// be registered or collected a second time.
+		// --------------------------------------------------
+
+		std::cout << "\n--- DUPLICATE DISCOVERY REGISTRATION TEST ---\n";
+
+		bool duplicate_success =
+			game.registerDiscoveredAnomaly(discovered_anomaly);
+
+		test_passed = !duplicate_success
+			&& std::count(
+				collected_dossiers.begin(),
+				collected_dossiers.end(),
+				"AX008") == 1;
+
+		recordTestResult(
+			test_passed,
+			"Duplicate Discovery Registration",
+			tests_passed,
+			tests_failed
+		);
+
+		std::cout << "Duplicate Registration Successful: "
+			<< duplicate_success << '\n';
+
+		std::cout << "AX008 Collection Count: "
+			<< std::count(
+				collected_dossiers.begin(),
+				collected_dossiers.end(),
+				"AX008") << '\n';
+	}
+
 
 	// ============================================================
 	//                     RESEARCH SYSTEM TESTS
@@ -485,6 +777,124 @@ namespace Testing
 
 		std::cout << "Research Points After Invalid Spending: "
 			<< research_facility.getResearchPoints() << '\n';
+	}
+
+	// Test completed anomaly research reward processing.
+	void Testing::testAnomalyResearchRewards(
+		int& tests_passed, int& tests_failed)
+	{
+		std::cout << "\n========== ANOMALY RESEARCH REWARD TESTS ==========\n";
+		// Create an isolated Game instance for testing.
+		Game game;
+		// Provide research points for the test project.
+		game.facility.addResearchPoints(100);
+		// Create an anomaly for the research test.
+		Anomaly testAnomaly(8, "Asphodel", 100);
+		// Add the anomaly directly to the test Facility.
+		game.facility.addAnomaly(testAnomaly);
+		// Register the corresponding collected dossier.
+		game.facility.addCollectedDossier("AX008");
+		// Verify the test dossier exists.
+		const Archive::AnomalyDossier* dossier =
+			game.archiveDatabase.findDossierById("AX008");
+		// Confirm the dossier exists in the test archive.
+		bool dossierExists = (dossier != nullptr);
+		// Verify the AX008 dossier is available.
+		recordTestResult(
+			dossierExists,
+			"Research Reward Test Dossier Exists",
+			tests_passed,
+			tests_failed);
+		// Confirm the Description field is initially locked.
+		bool descriptionInitiallyLocked =
+			std::find(
+				dossier->revealedFields.begin(),
+				dossier->revealedFields.end(),
+				Archive::DossierFields::Description)
+			== dossier->revealedFields.end();
+		// Verify the Description field starts locked.
+		recordTestResult(
+			descriptionInitiallyLocked,
+			"Research Reward Description Initially Locked",
+			tests_passed,
+			tests_failed);
+		// Create a dossier research project.
+		AnomalyResearch research(
+			"AR000001",
+			"Asphodel Description Research",
+			1,
+			8,
+			100,
+			ResearchType::Dossier,
+			Archive::DossierFields::Description);
+		// Start the anomaly research project.
+		bool researchStarted =
+			game.facility.startAnomalyResearch(research);
+
+		// Verify the research project started successfully.
+		recordTestResult(
+			researchStarted,
+			"Research Reward Project Started",
+			tests_passed,
+			tests_failed);
+		// Advance the research project by one day.
+		game.facility.processAnomalyResearch();
+		// Process completed anomaly research rewards.
+		game.processCompletedAnomalyResearch();
+		// Retrieve the updated AX008 dossier.
+		dossier = game.archiveDatabase.findDossierById("AX008");
+
+		// Check whether the Description field was unlocked.
+		bool descriptionUnlocked =
+			dossier != nullptr &&
+			std::find(
+				dossier->revealedFields.begin(),
+				dossier->revealedFields.end(),
+				Archive::DossierFields::Description)
+			!= dossier->revealedFields.end();
+
+		// Verify the research reward unlocked Description.
+		recordTestResult(
+			descriptionUnlocked,
+			"Research Reward Description Unlocked",
+			tests_passed,
+			tests_failed);
+		// Verify the completed research project is no longer active.
+		bool researchRemoved =
+			game.facility.findResearchById("AR000001") == nullptr;
+
+		// Confirm completed research was removed.
+		recordTestResult(
+			researchRemoved,
+			"Completed Research Project Removed",
+			tests_passed,
+			tests_failed);
+		// Verify the completed research ID remains registered.
+		bool researchIDRegistered =
+			game.facility.researchIdExists("AR000001");
+
+		// Confirm the research ID remains permanently registered.
+		recordTestResult(
+			researchIDRegistered,
+			"Completed Research ID Remains Registered",
+			tests_passed,
+			tests_failed);
+		// Process completed research rewards a second time.
+		game.processCompletedAnomalyResearch();
+
+		// Count occurrences of the Description field.
+		int descriptionCount = static_cast<int>(
+			std::count(
+				dossier->revealedFields.begin(),
+				dossier->revealedFields.end(),
+				Archive::DossierFields::Description));
+
+		// Verify Description appears exactly once.
+		recordTestResult(
+			descriptionCount == 1,
+			"Research Reward Does Not Duplicate Unlocked Field",
+			tests_passed,
+			tests_failed);
 	}
 
 	// ============================================================
@@ -1088,19 +1498,30 @@ namespace Testing
 		display_facility.displayStaffRoster();
 
 		// Reduce condition to 75%.
-		display_facility.findStaffById(514)->adjustStaffCondition(-25);
+		Staff* display_staff = display_facility.findStaffById(514);
+
+		if (display_staff != nullptr)
+		{
+			display_staff->adjustStaffCondition(-25);
+		}
 
 		std::cout << "\n--- GOOD CONDITION ---\n";
 		display_facility.displayStaffRoster();
 
 		// Reduce condition to 40%.
-		display_facility.findStaffById(514)->adjustStaffCondition(-35);
+		if (display_staff != nullptr)
+		{
+			display_staff->adjustStaffCondition(-35);
+		}
 
 		std::cout << "\n--- MODERATE CONDITION ---\n";
 		display_facility.displayStaffRoster();
 
 		// Reduce condition to 15%.
-		display_facility.findStaffById(514)->adjustStaffCondition(-25);
+		if (display_staff != nullptr)
+		{
+			display_staff->adjustStaffCondition(-25);
+		}
 
 		std::cout << "\n--- LOW CONDITION ---\n";
 		display_facility.displayStaffRoster();
@@ -1196,16 +1617,19 @@ namespace Testing
 		specialist.performDuty();
 
 		// Retrieve the anomaly that will receive maintenance.
-		Anomaly* anomaly = facility.findAnomalyById(3);
+		Anomaly* anomaly = facility.findAnomalyById(2);
+		bool test_passed = false;
+		int stability_before = -1;
 
-		// Record its original stability.
-		int stability_before = anomaly->getStability();
-
-		// Apply the specialist's maintenance ability.
-		specialist.stabilizeAnomaly(facility, 3);
-
-		// Verify that stability increased by the specialist's skill level.
-		bool test_passed = anomaly->getStability() == stability_before + 8;
+		if (anomaly != nullptr)
+		{
+			// Record its original stability.
+			stability_before = anomaly->getStability();
+			// Apply the specialist's maintenance ability.
+			specialist.stabilizeAnomaly(facility, 2);
+			// Verify that stability increased by the specialist's skill level.
+			test_passed = anomaly->getStability() == stability_before + 8;
+		}
 
 		recordTestResult(
 			test_passed,
@@ -1214,9 +1638,15 @@ namespace Testing
 			tests_failed
 		);
 
-		std::cout << "Stability Before: " << stability_before << '\n';
-		std::cout << "Stability After: " << anomaly->getStability() << '\n';
-
+		if (anomaly != nullptr)
+		{
+			std::cout << "Stability Before: " << stability_before << '\n';
+			std::cout << "Stability After: " << anomaly->getStability() << '\n';
+		}
+		else
+		{
+			std::cout << "Anomaly not found. Stability test could not run.\n";
+		}
 
 		// --------------------------------------------------
 		// STABILITY CAP TEST
@@ -1229,13 +1659,18 @@ namespace Testing
 
 		ContainmentSpecialist cap_specialist(202, "Elena Cross", 200, 20);
 
-		// Find the anomaly that starts at 85% stability.
-		Anomaly* cap_anomaly = cap_facility.findAnomalyById(1);
+		Anomaly* cap_anomaly = cap_facility.findAnomalyById(2);
+
+		// Set stability to 85 before testing the specialist.
+		if (cap_anomaly != nullptr)
+		{
+			cap_anomaly->adjustStability(75);
+		}
 
 		// Apply 20 points of stabilization.
-		// The expected result is 100%, not 105%.
-		cap_specialist.stabilizeAnomaly(cap_facility, 1);
+		cap_specialist.stabilizeAnomaly(cap_facility, 2);
 
+		// Verify stability reaches the maximum of 100.
 		test_passed = cap_anomaly != nullptr
 			&& cap_anomaly->getStability() == 100;
 
@@ -1254,26 +1689,52 @@ namespace Testing
 
 
 		// --------------------------------------------------
-		// INVALID ANOMALY ID TEST
-		// Verify that stabilization safely handles missing anomalies.
+		// INVALID ANOMALY ID
+		// Verify that maintenance fails when the requested
+		// anomaly does not exist, preserving all values.
 		// --------------------------------------------------
 
 		std::cout << "\n--- INVALID ANOMALY ID TEST ---\n";
 
 		Facility invalid_facility;
 
-		ContainmentSpecialist invalid_specialist(
-			203, "Elena Cross", 200, 8
-		);
+		// Retrieve a valid anomaly to verify that it remains unchanged.
+		Anomaly* invalid_anomaly = invalid_facility.findAnomalyById(2);
 
-		// Attempt to stabilize an anomaly that does not exist.
-		invalid_specialist.stabilizeAnomaly(invalid_facility, 99);
+		int invalid_credits_before = invalid_facility.getCredits();
+		int invalid_power_before = invalid_facility.getPower();
 
-		// Verify that existing anomalies remain unchanged.
-		Anomaly* existing_anomaly = invalid_facility.findAnomalyById(3);
+		int invalid_stability_before = invalid_anomaly != nullptr
+			? invalid_anomaly->getStability()
+			: -1;
 
-		test_passed = existing_anomaly != nullptr
-			&& existing_anomaly->getStability() == 20;
+		// Attempt maintenance using a nonexistent anomaly ID.
+		bool invalid_maintenance_success =
+			invalid_facility.performAnomalyMaintenance(99, 25);
+
+		// Diagnostic output.
+		std::cout << "Maintenance Result: "
+			<< invalid_maintenance_success << '\n';
+
+		std::cout << "Valid Anomaly Found: "
+			<< (invalid_anomaly != nullptr) << '\n';
+
+		std::cout << "Credits Unchanged: "
+			<< (invalid_facility.getCredits() == invalid_credits_before) << '\n';
+
+		std::cout << "Power Unchanged: "
+			<< (invalid_facility.getPower() == invalid_power_before) << '\n';
+
+		std::cout << "Stability Unchanged: "
+			<< (invalid_anomaly != nullptr
+				&& invalid_anomaly->getStability() == invalid_stability_before) << '\n';
+
+		// Evaluate test results.
+		test_passed = !invalid_maintenance_success
+			&& invalid_anomaly != nullptr
+			&& invalid_facility.getCredits() == invalid_credits_before
+			&& invalid_facility.getPower() == invalid_power_before
+			&& invalid_anomaly->getStability() == invalid_stability_before;
 
 		recordTestResult(
 			test_passed,
@@ -1417,29 +1878,6 @@ namespace Testing
 			<< technician.getStaffCondition() << '\n';
 	}
 
-	// ============================================================
-	//                     TEST RESULT UTILITY
-	// ============================================================
-
-	// Records test results, updates counters, and displays the result.
-	void recordTestResult(
-		bool test_passed,
-		const std::string& test_name,
-		int& tests_passed,
-		int& tests_failed)
-	{
-		if (test_passed)
-		{
-			tests_passed++;
-		}
-		else
-		{
-			tests_failed++;
-		}
-
-		std::cout << test_name << " Test: "
-			<< (test_passed ? "PASS" : "FAIL") << '\n';
-	}
 
 	// ============================================================
 	//                     RUN ALL TESTS IN MAIN
@@ -1453,7 +1891,11 @@ namespace Testing
 
 		// Facility system tests
 		testAnomalyMaintenance(tests_passed, tests_failed);
+		testAnomalyRegistration(tests_passed, tests_failed);
+		testDiscoveredAnomalyRegistration(tests_passed, tests_failed);
+		testResearchDossierDisplay(tests_passed, tests_failed);
 		testResearchSystem(tests_passed, tests_failed);
+		testAnomalyResearchRewards(tests_passed, tests_failed);
 		testStaffRoster(tests_passed, tests_failed);
 
 		// Staff specialization tests
@@ -1462,6 +1904,9 @@ namespace Testing
 		testContainmentSpecialist(tests_passed, tests_failed);
 		testSecurityOfficer(tests_passed, tests_failed);
 		testMedicalOfficer(tests_passed, tests_failed);
+
+		// Archive database tests
+		testAnomalyDatabase(tests_passed, tests_failed);
 
 		// Test summary
 		int total_tests = tests_passed + tests_failed;
@@ -1478,5 +1923,96 @@ namespace Testing
 			<< '\n';
 
 		std::cout << "==================================\n";
+	}
+
+	// ========================================================
+	// RESEARCH-AWARE DOSSIER DISPLAY TEST
+	// ========================================================
+
+	void testResearchDossierDisplay(int& tests_passed, int& tests_failed)
+	{
+		std::cout << "\n========== RESEARCH DOSSIER DISPLAY TESTS ==========\n";
+
+		// Create a test dossier.
+		Archive::AnomalyDossier dossier;
+
+		dossier.id = "AX008";
+		dossier.designation = "Asphodel";
+
+		// Add identifiable information for testing.
+		dossier.physicalDescription = "TEST DESCRIPTION";
+		dossier.revealedFields.clear();
+
+		// Capture dossier output.
+		std::ostringstream output;
+		std::streambuf* originalBuffer = std::cout.rdbuf();
+
+		std::cout.rdbuf(output.rdbuf());
+		Archive::displayResearchDossier(dossier);
+		std::cout.rdbuf(originalBuffer);
+
+		const std::string hiddenOutput = output.str();
+
+		// Verify unrevealed information remains hidden.
+		bool hiddenFieldTest =
+			hiddenOutput.find("DESCRIPTION AND BEHAVIOR") == std::string::npos &&
+			hiddenOutput.find("TEST DESCRIPTION") == std::string::npos;
+
+		recordTestResult(
+			hiddenFieldTest,
+			"Unrevealed Dossier Information Hidden",
+			tests_passed,
+			tests_failed
+		);
+
+		// Verify anomaly artwork remains visible without research.
+		bool artworkDisplayTest =
+			hiddenOutput.find("@@@@@@@") != std::string::npos;
+
+		recordTestResult(
+			artworkDisplayTest,
+			"Anomaly Artwork Always Visible",
+			tests_passed,
+			tests_failed
+		);
+
+		// Reveal the description category.
+		dossier.revealedFields.push_back(
+			Archive::DossierFields::Description
+		);
+
+		// Capture the updated dossier output.
+		output.str("");
+		output.clear();
+
+		std::cout.rdbuf(output.rdbuf());
+		Archive::displayResearchDossier(dossier);
+		std::cout.rdbuf(originalBuffer);
+
+		const std::string revealedOutput = output.str();
+
+		// Verify revealed information becomes visible.
+		bool revealedFieldTest =
+			revealedOutput.find("DESCRIPTION AND BEHAVIOR") != std::string::npos &&
+			revealedOutput.find("TEST DESCRIPTION") != std::string::npos;
+
+		recordTestResult(
+			revealedFieldTest,
+			"Research-Unlocked Dossier Information Visible",
+			tests_passed,
+			tests_failed
+		);
+
+		// Verify the dossier title and footer remain visible.
+		bool persistentDisplayTest =
+			revealedOutput.find("ANOMALY DOSSIER") != std::string::npos &&
+			revealedOutput.find("END OF ANOMALY DOSSIER") != std::string::npos;
+
+		recordTestResult(
+			persistentDisplayTest,
+			"Dossier Title and Footer Always Visible",
+			tests_passed,
+			tests_failed
+		);
 	}
 }

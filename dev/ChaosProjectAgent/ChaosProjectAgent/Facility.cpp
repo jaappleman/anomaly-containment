@@ -1,6 +1,5 @@
 
 #include "Facility.h"
-
 #include <algorithm>
 #include <iostream>
 
@@ -21,9 +20,12 @@ Facility::Facility()
     currentDay(1),
     facilityUpgradeLevels(4, 0)
 {
-    anomalies.emplace_back(1, "Whispering Archive", 85);
-    anomalies.emplace_back(2, "Shifting Corridor", 55);
-    anomalies.emplace_back(3, "Forgotten Signal", 20);
+    // Initialize starter anomalies.
+    anomalies.emplace_back(1, "The Whispering Archive", 45);
+    anomalies.emplace_back(2, "The Forgotten Signal", 10);
+
+    // Initialize starter collected dossiers.
+    collectedDossierIDs = { "AX001", "AX002" };
 }
 
 // =================== Display Functions ======================
@@ -49,7 +51,7 @@ void Facility::displayStatus() const
 // Display all registered anomalies.
 void Facility::displayAnomalies() const
 {
-    std::cout << "\n========== ANOMALY REGISTRY ==========\n\n";
+    std::cout << "\n========== ANOMALY REGISTRY =====================\n\n";
 
     for (const Anomaly& anomaly : anomalies)
     {
@@ -57,7 +59,7 @@ void Facility::displayAnomalies() const
         std::cout << "Status: " << anomaly.getStatus() << "\n\n";
     }
 
-    std::cout << "======================================\n";
+    std::cout << "=================================================\n";
 }
 
 // ================= Resource Management ======================
@@ -147,6 +149,46 @@ int Facility::getResearchPoints() const
     return researchPoints;
 }
 
+// =============== Access for User Interface ===================
+
+// Return a read-only view of the staff roster.
+std::vector<const Staff*> Facility::getStaffRoster() const
+{
+    std::vector<const Staff*> roster;
+
+    for (const auto& staff : staffRoster)
+    {
+        roster.push_back(staff.get());
+    }
+
+    return roster;
+}
+
+// Return a read-only reference to registered anomalies.
+const std::vector<Anomaly>& Facility::getAnomalies() const
+{
+    return anomalies;
+}
+
+// Return a read-only view of active facility projects.
+std::vector<const FacilityProject*> Facility::getActiveProjects() const
+{
+    std::vector<const FacilityProject*> projects;
+
+    for (const auto& project : activeProjects)
+    {
+        projects.push_back(project.get());
+    }
+
+    return projects;
+}
+
+// Return the collected anomaly dossier IDs.
+const std::vector<std::string>& Facility::getCollectedDossierIDs() const
+{
+    return collectedDossierIDs;
+}
+
 // ================= Anomaly Management =======================
 
 // Find an anomaly by ID and return its address.
@@ -161,4 +203,35 @@ Anomaly* Facility::findAnomalyById(int anomaly_id)
     }
 
     return nullptr;
+}
+
+// Add a newly discovered anomaly to the live registry.
+bool Facility::addAnomaly(const Anomaly& new_anomaly)
+{
+    // Prevent duplicate anomaly IDs.
+    if (findAnomalyById(new_anomaly.getAnomalyId()) != nullptr)
+    {
+        return false;
+    }
+
+    anomalies.push_back(new_anomaly);
+
+    return true;
+}
+
+// Add a newly collected dossier ID to the Facility.
+bool Facility::addCollectedDossier(const std::string& dossier_id)
+{
+    // Prevent duplicate dossier entries.
+    if (std::find(
+        collectedDossierIDs.begin(),
+        collectedDossierIDs.end(),
+        dossier_id) != collectedDossierIDs.end())
+    {
+        return false;
+    }
+
+    collectedDossierIDs.push_back(dossier_id);
+
+    return true;
 }

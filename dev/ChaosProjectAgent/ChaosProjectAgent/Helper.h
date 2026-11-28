@@ -12,7 +12,6 @@
 #include <iostream>
 #include <string>
 #include <vector>
-
 #include <algorithm>
 #include <cmath>
 #include <climits>
@@ -20,6 +19,7 @@
 #include <cstdlib>
 #include <limits>
 #include <utility>
+
 
 // ===================== Helper Namespace =====================
 
@@ -123,6 +123,40 @@ namespace Helper
 	}
 
 	// ================= Console Display =========================
+
+	static void AnomalyMenuIcon()
+	{
+		std::cout << BRICK_RED << R"(
+@@@@@@@@@@@@@@@@@@@@@@@@@#@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@*       @@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@+   )" << BLINK << LEMON << R"(@@})" << RESET << BRICK_RED << R"(   @@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@   )" << BLINK << LEMON << R"(@@@@})" << RESET << BRICK_RED << R"(  )@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@      )" << BLINK << LEMON << R"(@@})" << RESET << BRICK_RED << R"(      @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@%     :@       @      @@@@@@@@@@@@@@@
+@@@@@@-  -@)     >@@@@@@   @@@@@@      )   ]@@@@@@@
+@@@@          [@@@@@@@@@   @@@@@@@@@-        :@@@@@
+@@@   )" << BLINK << LIME << R"(@@@@)" << RESET << BRICK_RED << R"(   @@@@@@@@@@@   @@@@@@@@@-   )" << BLINK << NEON_PURPLE << R"(@@@})" << RESET << BRICK_RED << R"(  <@@@@
+@@@   )" << BLINK << LIME << R"(@@@@)" << RESET << BRICK_RED << R"(    @@@@@@@@@@   @@@@@@@@@   )" << BLINK << NEON_PURPLE << R"({@@@})" << RESET << BRICK_RED << R"(  +@@@@
+@@@)             @@@@@@@   @@@@@@+            @@@@@
+@@@@@=    -@@@>     ]@@    +@@:     %@#     #@@@@@@
+@@@@@@}  :@@@@@@@]               @@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   ]@@@@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   [@@@@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@)               @@@@@@@@   @@@@@@@
+@@@@@@[   @@@@*     ]@@    *@@-     #          @@@@
+@@@@@            %@@@@@@   @@@@@@*              @@@
+@@@@   )" << BLINK << ELECTRIC_BLUE << R"((@@)" << RESET << BRICK_RED << R"(    @@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
+@@@+  )" << BLINK << ELECTRIC_BLUE << R"({@@@@)" << RESET << BRICK_RED << R"(   @@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
+@@@@   )" << BLINK << ELECTRIC_BLUE << R"((@@)" << RESET << BRICK_RED << R"(    [@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
+@@@@@            >@@@@@@   @@@@@@               @@@
+@@@@@@@@@@@@@@@      #       #      @*        +@@@@
+@@@@@@@@@@@@@@@@@@      )" << BLINK << PINK << R"((@)" << RESET << BRICK_RED << R"(       @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@   )" << BLINK << PINK << R"(@@@@})" << RESET << BRICK_RED << R"(  )@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@+   )" << BLINK << PINK << R"(@@})" << RESET << BRICK_RED << R"(   @@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@>       @@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+)" << RESET;
+	}
 
 	// anamoly containment title banners
 	static void AnomalyBanner()
@@ -356,6 +390,7 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	//   Example parameters : None required.
 	//   Return type : void
 
+
 	static void ClearConsoleWindow()
 	{
 		system("cls");
@@ -363,15 +398,19 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	//   Description : Clears the entire console window to provide a clean slate for the user interface.This can be used when the program needs to reset its output or prompt the user for new input without clutter.
 	//   Example parameters : None required.
 
+	// Pause execution until the user presses ENTER.
 	static void PauseConsoleWindow(bool silent = false)
 	{
-		ClearInputBuffer();
-		if (!silent) std::cout << "Press ENTER to continue..."; /// "Press ENTER to continue..."
-		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); /// ignore all input other than ENTER, completing the function and returning to main when ENTER is pressed
+		if (!silent)
+		{
+			std::cout << "\nPress " << BLINK << SCARLET << "ENTER" << RESET << " to continue..." << std::flush;
+		}
+
+		std::cin.ignore(
+			(std::numeric_limits<std::streamsize>::max)(),
+			'\n'
+		);
 	}
-	//   Description : Pauses the execution of the program, preventing it from continuing until the user presses the "Enter" key.It is commonly used to allow users to read output or messages before closing the console.
-	//   Example parameters : None required.
-	//   Return type : void
 
 	static bool isPositiveInteger(char* input)
 	{

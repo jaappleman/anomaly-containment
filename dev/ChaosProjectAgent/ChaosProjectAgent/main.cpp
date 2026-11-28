@@ -22,24 +22,36 @@
 
 int main()
 {
-	// ==========================================
-	//                TITLE BANNERS
-	// ==========================================
-	
-	Helper::AnomalyBanner();
+    // ==========================================
+    //      CONSOLE INTERFACE INITIALIZATION
+    // ==========================================
 
-	// ==========================================
-	//     UNCOMMENT TO RUN ALL SYSTEM TESTS
-	// ==========================================
+    /// future implementation
 
-	/// Testing::runAllTests();
-	
-	// ==========================================
-	//             PROGRAM EXIT
-	// ==========================================
+    // ==========================================
+    //                TITLE BANNERS
+    // ==========================================
 
-	Game game;
-	game.run();
+    Helper::AnomalyBanner();
 
-	return 0;
+    // Wait for player input before continuing.
+    Helper::PauseConsoleWindow();
+
+    // Clear the title screen.
+    Helper::ClearConsoleWindow();
+
+    // ==========================================
+    //     UNCOMMENT TO RUN ALL SYSTEM TESTS
+    // ==========================================
+
+    /// Testing::runAllTests();
+
+    // ==========================================
+    //             PROGRAM EXIT
+    // ==========================================
+
+    Game game;
+    game.run();
+
+    return 0;
 }

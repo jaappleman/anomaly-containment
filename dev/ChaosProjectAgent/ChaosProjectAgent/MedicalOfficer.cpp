@@ -1,6 +1,5 @@
 
 #include "MedicalOfficer.h"
-
 #include <iostream>
 
 // ============================================================

@@ -1,8 +1,6 @@
 
 #include "ContainmentSpecialist.h"
-
 #include <iostream>
-
 #include "Facility.h"
 
 // ============================================================

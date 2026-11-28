@@ -9,8 +9,17 @@ namespace Testing
 
     // Core facility system tests.
     void testAnomalyMaintenance(int& tests_passed, int& tests_failed);
+    void testAnomalyRegistration(int& tests_passed, int& tests_failed);
     void testResearchSystem(int& tests_passed, int& tests_failed);
     void testStaffRoster(int& tests_passed, int& tests_failed);
+    void testDiscoveredAnomalyRegistration(
+        int& tests_passed, int& tests_failed);
+    void testAnomalyResearchRewards(
+        int& tests_passed, int& tests_failed);
+    
+    // Archive dossier display tests.
+    void testResearchDossierDisplay(
+        int& tests_passed, int& tests_failed);
 
     // Staff specialization tests.
     void testResearcher(int& tests_passed, int& tests_failed);
@@ -18,12 +27,4 @@ namespace Testing
     void testContainmentSpecialist(int& tests_passed, int& tests_failed);
     void testSecurityOfficer(int& tests_passed, int& tests_failed);
     void testMedicalOfficer(int& tests_passed, int& tests_failed);
-
-    // Test result utility.
-    void recordTestResult(
-        bool test_passed,
-        const std::string& test_name,
-        int& tests_passed,
-        int& tests_failed
-    );
 }

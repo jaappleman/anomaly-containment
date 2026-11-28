@@ -24,6 +24,10 @@ protected:
     int daysRemaining;
     bool isCompleted;
 
+    // ================= Project Lifecycle ==================
+
+    void advanceProjectProgress();
+
 public:
     // ===================== Constructor ======================
 
@@ -35,7 +39,7 @@ public:
 
     // ================= Project Lifecycle ====================
 
-    virtual void advanceProject();
+    virtual void advanceProject() = 0;
 
     // ======================= Getters ========================
 

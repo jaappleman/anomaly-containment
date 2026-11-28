@@ -1,6 +1,5 @@
 
 #include "Facility.h"
-
 #include <iostream>
 
 // ============================================================
@@ -29,6 +28,7 @@ void Facility::advanceDay()
     monitorAnomalyStability();
     processStaffContributions();
     processFacilityUpgrades();
+    processAnomalyResearch();
 }
 
 // Consume power required for daily facility operations.

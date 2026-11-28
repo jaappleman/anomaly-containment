@@ -10,9 +10,22 @@
 
 // ======================== Includes ==========================
 
+#include <string>
 #include "Facility.h"
+#include "AnomalyDatabase.h"
+
+// ===================== Testing Namespace ====================
+
+namespace Testing
+{
+    void testDiscoveredAnomalyRegistration(
+        int& tests_passed, int& tests_failed);
+    void testAnomalyResearchRewards(
+        int& tests_passed, int& tests_failed);
+}
 
 // ===================== Class Declaration ====================
+
 
 class Game
 {
@@ -25,6 +38,21 @@ private:
 
     Facility facility;
 
+    // ================== Archive Database ====================
+
+    Archive::AnomalyDatabase archiveDatabase;
+
+    // ================= Discovery Management ==================
+
+    bool registerDiscoveredAnomaly(const Anomaly& anomaly);
+    
+    // ================== Discovery Testing ====================
+    
+    friend void Testing::testDiscoveredAnomalyRegistration(
+        int& tests_passed, int& tests_failed);
+    friend void Testing::testAnomalyResearchRewards(
+        int& tests_passed, int& tests_failed);
+
 public:
     // ===================== Constructor ======================
 
@@ -34,9 +62,13 @@ public:
 
     void run();
 
-    // =================== Menu Functions =====================
+    // ===================== Menu Functions =====================
 
     void displayMainMenu();
+    void displayDossierMenu();
+    void displayCollectedDossiers();
+    void displayIndividualDossier(const std::string& anomalyID);
+    void displayDossierArtwork(const std::string& anomalyID);
 
     // ================= Facility Displays ====================
 
@@ -48,7 +80,11 @@ public:
 
     void performAnomalyMaintenance();
     void manageFacilityUpgrades();
+    void manageAnomalyResearch();
+    void processCompletedAnomalyResearch();
     void advanceDay();
     void hireStaff();
     void dismissStaff();
+
+    
 };

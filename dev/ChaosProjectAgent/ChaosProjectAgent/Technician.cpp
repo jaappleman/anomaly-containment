@@ -1,8 +1,6 @@
 
 #include "Technician.h"
-
 #include <iostream>
-
 #include "Facility.h"
 
 // ============================================================

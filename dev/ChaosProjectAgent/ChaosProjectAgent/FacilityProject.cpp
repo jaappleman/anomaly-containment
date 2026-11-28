@@ -21,7 +21,7 @@ FacilityProject::FacilityProject(std::string name, int duration)
 // ================= Project Lifecycle ========================
 
 // Advance the project by one in-game day.
-void FacilityProject::advanceProject()
+void FacilityProject::advanceProjectProgress()
 {
     if (isCompleted)
     {

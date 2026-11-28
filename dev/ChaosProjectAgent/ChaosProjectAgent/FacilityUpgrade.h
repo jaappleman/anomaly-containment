@@ -32,6 +32,10 @@ private:
     std::vector<int> assignedStaffIds;
 
 public:
+    // ================= Project Lifecycle ==================
+
+    void advanceProject() override;
+
     // ===================== Constructor ======================
 
     FacilityUpgrade(

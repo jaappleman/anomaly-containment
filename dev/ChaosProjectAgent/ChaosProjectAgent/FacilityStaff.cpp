@@ -1,9 +1,7 @@
 
 #include "Facility.h"
-
 #include <iostream>
 #include <utility>
-
 #include "Researcher.h"
 #include "Technician.h"
 #include "SecurityOfficer.h"

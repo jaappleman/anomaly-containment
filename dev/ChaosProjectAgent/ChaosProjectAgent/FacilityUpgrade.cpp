@@ -1,6 +1,5 @@
 
 #include "FacilityUpgrade.h"
-
 #include <utility>
 
 // ============================================================
@@ -9,6 +8,8 @@
 //          initialization of upgrade-specific information and
 //          retrieval of upgrade details.
 // ============================================================
+
+
 
 // ===================== Constructor ==========================
 
@@ -29,6 +30,12 @@ FacilityUpgrade::FacilityUpgrade(
     upgradeType(type),
     assignedStaffIds(std::move(assigned_staff_ids))
 {
+}
+
+// Advance facility upgrade by one in-game day.
+void FacilityUpgrade::advanceProject()
+{
+    advanceProjectProgress();
 }
 
 // ======================= Getters ============================

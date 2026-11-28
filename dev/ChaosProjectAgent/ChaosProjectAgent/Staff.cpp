@@ -1,9 +1,7 @@
 
 #include "Staff.h"
-
 #include <algorithm>
 #include <iostream>
-
 #include "Helper.h"
 
 // ============================================================

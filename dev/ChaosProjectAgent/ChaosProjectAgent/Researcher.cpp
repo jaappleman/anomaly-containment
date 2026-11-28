@@ -1,8 +1,6 @@
 
 #include "Researcher.h"
-
 #include <iostream>
-
 #include "Facility.h"
 
 // ============================================================

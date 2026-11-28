@@ -12,10 +12,11 @@
 
 #include <vector>
 #include <memory>
-
+#include <string>
 #include "Anomaly.h"
 #include "Staff.h"
 #include "FacilityUpgrade.h"
+#include "AnomalyResearch.h"
 
 // ===================== Class Declaration ====================
 
@@ -38,11 +39,16 @@ private:
 
     std::vector<Anomaly> anomalies;
 
-    // ================= Upgrade Management ====================
+    // ================= Collected Dossiers ====================
+
+    std::vector<std::string> collectedDossierIDs;
+
+    // ================= Project Management ====================
 
     std::vector<int> staffAssignedToUpgrade;
     std::vector<int> facilityUpgradeLevels;
-    std::vector<std::unique_ptr<FacilityUpgrade>> activeUpgrades;
+    std::vector<std::unique_ptr<FacilityProject>> activeProjects;
+    std::vector<std::string> registeredResearchIDs;
 
 public:
     // ===================== Constructor ======================
@@ -57,19 +63,32 @@ public:
     bool isStaffAvailable(int staff_id) const;
     Staff* findStaffById(int staff_id) const;
 
-    // ================= Upgrade Management ===================
+    // ================= Project Management ===================
 
     bool assignStaffToUpgrade(int staff_id);
     bool unassignStaffFromUpgrade(int staff_id);
     bool isStaffAssignedToUpgrade(int staff_id) const;
-    bool startFacilityUpgrade(int upgrade_type);
-    void processFacilityUpgrades();
-    void completeFacilityUpgrade(int upgrade_type);
-    int getUpgradeLevel(int upgrade_type) const;
 
+    int getUpgradeLevel(int upgrade_type) const;
     int getUpgradeCost(int upgrade_type) const;
     int getUpgradeRequiredStaff(int upgrade_type) const;
     int getUpgradeDuration(int upgrade_type) const;
+
+    // ================== Facility Upgrade ====================
+
+    bool startFacilityUpgrade(int upgrade_type);
+    void processFacilityUpgrades();
+    void completeFacilityUpgrade(int upgrade_type);
+    
+    // ================== Anomaly Research ====================
+
+    bool startAnomalyResearch(const AnomalyResearch& research_project);
+    void processAnomalyResearch();
+    void completeAnomalyResearch(const std::string& research_id);
+    bool researchIdExists(const std::string& research_id) const;
+    const AnomalyResearch* findResearchById(
+        const std::string& research_id) const;
+    const std::vector<std::string>& getRegisteredResearchIDs() const;
 
     // ================== Display Functions ====================
 
@@ -77,6 +96,7 @@ public:
     void displayAnomalies() const;
     void displayStaffRoster() const;
     void displayFacilityUpgrades() const;
+    void displayAnomalyResearch() const;
 
     // ================= Resource Management ===================
 
@@ -93,11 +113,20 @@ public:
     int getFacilityStability() const;
     int getCurrentDay() const;
     int getResearchPoints() const;
+    const std::vector<std::string>& getCollectedDossierIDs() const;
+
+    // =================== User Interface ======================
+
+    std::vector<const Staff*> getStaffRoster() const;
+    const std::vector<Anomaly>& getAnomalies() const;
+    std::vector<const FacilityProject*> getActiveProjects() const;
 
     // ================= Anomaly Management ====================
 
     Anomaly* findAnomalyById(int anomaly_id);
     bool performAnomalyMaintenance(int anomaly_id, int repair_amount);
+    bool addAnomaly(const Anomaly& new_anomaly);
+    bool addCollectedDossier(const std::string& dossier_id);
 
     // ================= Daily Operations ======================
 

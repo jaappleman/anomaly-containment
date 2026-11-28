@@ -1,6 +1,5 @@
 
 #include "Facility.h"
-
 #include <iostream>
 #include <string>
 #include <utility>
@@ -50,9 +49,14 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
     }
 
     // Prevent duplicate active upgrades of the same type.
-    for (const auto& upgrade : activeUpgrades)
+    for (const auto& project : activeProjects)
     {
-        if (upgrade->getUpgradeType() == upgrade_type)
+        // Identify facility upgrade projects.
+        const FacilityUpgrade* upgrade =
+            dynamic_cast<const FacilityUpgrade*>(project.get());
+
+        if (upgrade != nullptr &&
+            upgrade->getUpgradeType() == upgrade_type)
         {
             return false;
         }
@@ -135,7 +139,7 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
     adjustCredits(-specification.creditCost);
 
     // Store the active project.
-    activeUpgrades.push_back(std::move(newUpgrade));
+    activeProjects.push_back(std::move(newUpgrade));
 
     return true;
 }
@@ -143,15 +147,29 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
 // Advance active upgrades and remove completed projects.
 void Facility::processFacilityUpgrades()
 {
-    for (auto it = activeUpgrades.begin(); it != activeUpgrades.end(); )
+    for (auto it = activeProjects.begin();
+        it != activeProjects.end(); )
     {
-        (*it)->advanceProject();
+        // Identify facility upgrade projects.
+        FacilityUpgrade* upgrade =
+            dynamic_cast<FacilityUpgrade*>(it->get());
 
-        if ((*it)->getIsCompleted())
+        // Skip anomaly research projects.
+        if (upgrade == nullptr)
         {
-            completeFacilityUpgrade((*it)->getUpgradeType());
+            ++it;
+            continue;
+        }
 
-            it = activeUpgrades.erase(it);
+        // Advance the upgrade project.
+        upgrade->advanceProject();
+
+        // Process completed upgrades.
+        if (upgrade->getIsCompleted())
+        {
+            completeFacilityUpgrade(upgrade->getUpgradeType());
+
+            it = activeProjects.erase(it);
         }
         else
         {
@@ -176,9 +194,14 @@ void Facility::completeFacilityUpgrade(int upgrade_type)
     std::cout << "Facility upgrade completed successfully!\n";
 
     // Find the completed upgrade project.
-    for (const auto& upgrade : activeUpgrades)
+    for (const auto& project : activeProjects)
     {
-        if (upgrade->getUpgradeType() == upgrade_type &&
+        // Identify facility upgrade projects.
+        const FacilityUpgrade* upgrade =
+            dynamic_cast<const FacilityUpgrade*>(project.get());
+
+        if (upgrade != nullptr &&
+            upgrade->getUpgradeType() == upgrade_type &&
             upgrade->getIsCompleted())
         {
             // Release only staff assigned to this project.
@@ -282,31 +305,39 @@ void Facility::displayFacilityUpgrades() const
     // Display active construction projects.
     std::cout << "\n--- ACTIVE CONSTRUCTION ---\n";
 
-    if (activeUpgrades.empty())
+    bool hasActiveUpgrades = false;
+
+    for (const auto& project : activeProjects)
+    {
+        const FacilityUpgrade* upgrade =
+            dynamic_cast<const FacilityUpgrade*>(project.get());
+
+        if (upgrade == nullptr)
+            continue;
+
+        hasActiveUpgrades = true;
+
+        int upgradeType = upgrade->getUpgradeType();
+
+        std::cout << "\n" << upgradeNames[upgradeType]
+            << " | Target Level: " << upgrade->getUpgradeLevel()
+            << " | Days Remaining: " << upgrade->getDaysRemaining()
+            << "\nAssigned Staff: ";
+
+        const std::vector<int>& staffIds =
+            upgrade->getAssignedStaffIds();
+
+        for (int staffId : staffIds)
+        {
+            std::cout << staffId << " ";
+        }
+
+        std::cout << "\n";
+    }
+
+    if (!hasActiveUpgrades)
     {
         std::cout << "No active upgrade projects.\n";
-    }
-    else
-    {
-        for (const auto& upgrade : activeUpgrades)
-        {
-            int upgradeType = upgrade->getUpgradeType();
-
-            std::cout << "\n" << upgradeNames[upgradeType]
-                << " | Target Level: " << upgrade->getUpgradeLevel()
-                << " | Days Remaining: " << upgrade->getDaysRemaining()
-                << "\nAssigned Staff: ";
-
-            const std::vector<int>& staffIds =
-                upgrade->getAssignedStaffIds();
-
-            for (int staffId : staffIds)
-            {
-                std::cout << staffId << " ";
-            }
-
-            std::cout << "\n";
-        }
     }
 
     std::cout << "====================================\n";

@@ -1,8 +1,6 @@
 
 #include "SecurityOfficer.h"
-
 #include <iostream>
-
 #include "Facility.h"
 
 // ============================================================
