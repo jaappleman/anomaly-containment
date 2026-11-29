@@ -36,7 +36,7 @@ namespace Subject
                     -@# .@ +@@@@@@  #@@@@@@*=-      %   .: @@ :@%*#  #@@                            
                   @@@@   =@@  @@@=@@@%@@@*    :  :   =.*@# @*      @@  #            .               
                   @@@    +@@@@+   @@%@@     +-   : %@@@@%@:*@@@+ :  @@  @.   :@@@@@@@@@.            
-                @@ @@@* . @@  @ +=@@@+     *   @*     @@@@@@@@@@  . @   @+    . @@@@@@@@@@@.                    [AX-021]     THE SHIELDBITER
+                @@ @@@* . @@  @ +=@@@+     *   @*     @@@@@@@@@@  . @   @+    . @@@@@@@@@@@.                    [AX-021]     SHIELDBITER
                @@# :@@   -@@@@@@@@@    .    %=@@*@@*-   %@@@@@@@@:   @ %@-       :: .*@@@@@@@*      
               # @#@@@@.#*@@@@@@*#-   +     @@@@@@@# =#     :=:@%       %@*        @    @@@@@@@@     
              -@@@@++@@# * @@@#   ..  ..-  @+-         *@@@@@@    @     .@@=       :.      @@@@@@                Nobody admits to bringing the comic into the staff 
@@ -104,14 +104,14 @@ namespace Subject
            #@@@@%%+  :%*=:+:       #@@    @@@     =#*  @@.          +@@**+@@% =  %*                 
            % #@@@@@@ @@@@@:% @@@@@*=@@-+*-@@ :##+=-.  ..*   .:=#%@@%-     =  .*  *%                 
            * :@@@@@@@@@@@@@@ @@@@@@--%:=-@#@ =@@*=@@@@ #  :@.:  =      .   .   %# @                 
-           @@@@.      .:=+#%@@@@@@@@ * @%%+@ .@@@@@@@@ #@@@@+   =     +#@@@#-   @ @                 
+           @@@@.      .:=+#%@@@@@@@@ * @%%+@ .@@@@@@@@ #@@@@+   =     +#@@@#-   @ @                         [AX-022]     POP GOES
            @@@@ =@@  @@@@@%=:            :@:  -+@@@@@@@@@@  =  %@@@@:         @*@-@                 
            @%@@  -  %@          .-+*#@@@@ @  @#*+   :  @@@+ + :=        -   .@  @ @                 
-           = @@. @@@+                     *     @. @@@ @@@+=* =-@+-    @@   @@  @ @                 
+           = @@. @@@+                     *     @. @@@ @@@+=* =-@+-    @@   @@  @ @                         A wooden jack-in-the-box with a star on the front and a crank on the side. Staff hear its tune playing at night. The crank doesn't turn. The lid has been opened just a crack, and a clawed hand reaches out through it. Each night the tune plays a few notes further than the night before. It has never reached the end of the song.
            + @@  @                %              @=    @#@@@- -:  @%   @@= :@@% @ @                 
            @@@@  @               #@-              :@@% @@@@@* *. *@@  @@@@ @@@@ @ #                 
            @@@@  @               @@@                *# @@@@@: *. @@@% @@@@#@@@: @.#                 
-           %=@@  @              @@@@*               *# @@@@%* + *@@@@%@@@@ @%- @:                   
+           %=@@  @              @@@@*               *# @@@@%* + *@@@@%@@@@ @%- @:                           
            #*@@  @             =@@@@@               *@ @@@: + *.@@@@@ @@@# #:@# :-:+@@              
            * @@  @    *@@@@@@@@@@@@@@@              *# @@@- + % #@@@  @@@   -* =:   :%=             
            * @@  @      #@@@@@@@@@@@@@@@@@@@@@@:    *# @@@@++ %  @@@   @*   #   @:+ +%+             
@@ -167,10 +167,10 @@ namespace Subject
                                           @           *@@*               @@@@                       
                                           @           @@@                @@@@                       
                                           @           @@@                @@@@                       
-                                          @          @@@+                @@@@                       
+                                          @          @@@+                @@@@                AX023: NOBODY'S IT       
                                           @          @@@                 @@@@                       
                                           @          @@@                 @@@@                       
-                                          =          @@*                 @@@@                       
+                                          =          @@*                 @@@@                       A girl stands in a corner with her hands over her eyes and counts out loud to ten. She is harmless. The tall thing that shows up in the nearest doorway while she counts is not. Containment staff have one job: never let her reach ten. She has started counting faster.
                                                  :   @@                  @@@@                       
                                          @.-      .  @@                  @@@@                       
                                         :+@*@        @@                  @@@@                       
@@ -233,10 +233,10 @@ namespace Subject
                    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:@@@@@@@@@@@@@                   
                    *@@@@@@@@@@@@@@@@@@@@@@@@@@#@@@@@@@@@@@@@@@@@@@@@ @@@@@@@@@@@%                   
                     @@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@+@=@@@@@@@@@=                   
-                   *%@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%-                   
+                   *%@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%-               AX024: LOANER    
                    : =@@@@@@@@@@@@@@@@@@@@:@@#@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@#.=                   
                     : %@@@@@@@@@@@@@@@@@@ @@@*@@@@@@@@@@@@+@@@@@@@@@@@@@@@@@@@.                     
-                    : @@*@.%@@@@@@@@@@@@%:@@@@%@@@@@@@@@@@ @@@@@@@@@@@@@@ .@.@+-                    
+                    : @@*@.%@@@@@@@@@@@@%:@@@@%@@@@@@@@@@@ @@@@@@@@@@@@@@ .@.@+-                A white porcelain mask with hollow eyes, a smile that's too wide and a crack on its left cheek. Anyone who wears it is recognized by everyone they meet as someone those people loved and lost. Wearers stop taking it off, and after the ninth day they no longer can. The crack appeared on the cheek of its most recent wearer first.    
                      @@@+  -@#@@@@@@@@@@@*#    #   :=    -*@@@@@@@@@@@@*-  %=@%                     
                       @@+*@: @@@@@@@@@@@@@@@@@@:=  @@@@@@@@@@@@@@@@@@@@ =@-@@@                      
                       %@@#@@+ #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@: @@@@@@@                      
@@ -292,10 +292,10 @@ namespace Subject
                                *@=*@@-     .* **+@*=#= =     --@@*=@@                               
                                *@ +@@:     *: @@+%*%@@ :+     :@@+ @#                               
                                 @ +@@:     - #@@@+@@@@* -     :@@+ @                                
-                               %@ +@@:     : @@@@@@@@@@ :     :@@+ @@                               
+                               %@ +@@:     : @@@@@@@@@@ :     :@@+ @@                               AX025: THE LATE REFLECTION
                                *@ *@@:     # @@#@@@@@@@ +     :@@* @*                               
                                %@ #@@.     @ @@+@@*@++@ #     :@@% @%                               
-                               *@ =@@.     ==@@%=@-@  + -     :@@+ @*                               
+                               *@ =@@.     ==@@%=@-@  + -     :@@+ @*                               An antique floor mirror that shows a woman in a long dress standing with her back to the room. No one stands in front of the mirror. Each night she takes one step deeper into the glass. Staff who check the mirror alone say that when she finally reaches the back wall, she'll have to turn around.
                                #@ #@@.      @@-@:#*:  .:      .@@% @%                               
                                +@ +@@.      @@ @ *%.  -%      .@@# @*                               
                                -% =@@.      @@ % #%:  -@      .@@* %=                               
@@ -346,10 +346,10 @@ namespace Subject
                                  #*@  @ :   .@%.@@@@%@%.@    :@   -  #+ %# %-                       
                                  @@@@-    --@@   @@    @%+   @* : = @-%@  @%                        
                                @-   :*@.* %  #  -@   : @@@@  @  @ + @=  @=*=                        
-                              @@   @-.@+  + @@  @-  @ @#@@@ *@ .% @.:  * .+@                        
+                              @@   @-.@+  + @@  @-  @ @#@@@ *@ .% @.:  * .+@                        AX026: THE KEYMONGER
                             .#  @     @*#@#@@@ @%  +% %  :  @-#+  % @@ @- @@#                       
                            @@. @% *  %%   @@+ =@-   @@  :: .@#@@  *+@@ @.   @                       
-                         .@@  *#% . #% .@   : @@  .  @  @@ . =@= %@:@  *# -+                        
+                         .@@  *#% . #% .@   : @@  .  @  @@ . =@= %@:@  *# -+                        A crow whose whole body is made of old iron keys, with one more held in its beak. Every key on it has opened something in the facility. Whenever a key goes missing, a new feather grows. Last month it grew a key that fits the main containment vault. It hasn't used it yet. It has been seen near the door.
                         ++   .@@@@ +@ .@+   :%@  @@@%= @@= :    .@@*# @@@ -@                        
                         := =.@#@* :@  -@@@ #*    @:   @+ @.  *-.:@@# +#@@. @                        
                        *: @+@:    @:  @@%= @ %  %@  @@   @@@:.@   -- *    ..                        
@@ -401,10 +401,10 @@ namespace Subject
                                         @@@#           .%@@                                         
                                        @*@@@ +#%%@@%*=%=@#@                                         
                                      -@+@@@@@%=@@@@@ :@@@@@@-                                       
-                                 :@@@@:@=@ @@@  +@+  +@+@ @:@@@@                                    
+                                 :@@@@:@=@ @@@  +@+  +@+@ @:@@@@                               AX027: HEADCOUNT     
                                +@.@@@=@@%@@@#@=.  @*%@ **@@ @@@@@@@                                 
                               @@@ %@@+@@@@@@@ @@@@@@@@@@@@@@@@@@ @@@                                
-                            #=@@@=@#@@@@@@@@@@  @@@:%@@@@@@@@@@@%@@ @=                              
+                            #=@@@=@#@@@@@@@@@@  @@@:%@@@@@@@@@@@%@@ @=                         A figure in a hazmat suit with a solid black visor walks the facility at shift change, taking a headcount on its clipboard. Its total is always one higher than the number of staff on site. It has never explained the extra name. Last Tuesday its count matched the roster exactly, and nobody on that shift has been able to sleep since.     
                            -@-@.@@%*@@@@ +@@@@@@@@@@@@@@@@@  @@%@@@@@@.                             
                           :@@@@@ -@=@@@@@==@@@@@@@@@-          .  :@@ @:                            
                          =@-@@@@@@+*@*@@:.    @@@#@+              %@@ @@=                           
@@ -523,10 +523,10 @@ namespace Subject
                                              @@@@@@@@@@@@@@@@@                                      
                                             +@@@@@@@@@@@@@@@@%                                      
                                           @@@+@@@  @@@@@@@@@@                                       
-                                        .@@@@@@@@@@@@@@@@ @@%                       [AX - 016]     The Unit & Its Supervisor                
+                                        .@@@@@@@@@@@@@@@@ @@%                       AX029: THE NEIGHBOR                
                                         @@@@@@*@@@@@@@@@@%@%                                        
                                        @@@@@@  @@@@@@@@@@@                                          
-                                      %@@@@%    @@@@@@@@.                                           
+                                      %@@@@%    @@@@@@@@.                           It's only ever seen in open-plan offices, looking over cubicle walls on a neck far too long to fit behind them. It has never spoken or come any closer. Staff who look up from their desks find it already watching, and they say it has been watching for a long time. The cubicle it hangs over is always the one assigned to the next new hire.                
                                      :@@@@@      @@@@@.                                             
                                      @@@@@:                                                             
                                     @@@@@@                                                          
@@ -590,10 +590,10 @@ namespace Subject
                      @@ :+  - :+    :@#@      :-    @%@  - -==#  +  @:@  .. #:@                     
                      @@ :=   #@   =  @ + -: :  = =  @ @  =  #%.  =  @:@=.  -@:@                     
                      @@ :- : :. -  :    .  .    :. .    :-. := . =  @:@@#**#@:@                     
-                     %@ :-@%%@%%####%%%%#%@@@@@%#%%%*@%@@%##%%%@@+  %:@*++++@:@                         [AX - 016]     The Unit & Its Supervisor
+                     %@ :-@%%@%%####%%%%#%@@@@@%#%%%*@%@@%##%%%@@+  %:@*++++@:@                         AX030: EXACT CHANGE
                      @@ :                                           %:@     *:@                     
                      @@ :      :     @-             + -             @:@     *:@                     
-                     @@ :  %@@@@    *@#    @@@@+   +@@@=   @@@+     @-@@@@@@@:@                     
+                     @@ :  %@@@@    *@#    @@@@+   +@@@=   @@@+     @-@@@@@@@:@                         A vending machine in the Sublevel 4 break room, stocked with human teeth, wristwatches and wedding rings. The coin slot is shaped like a mouth, and it won't take coins. Staff who are hungry enough to use it remember making a purchase, but not what they paid. Every ring in the machine has been claimed by a staff member who doesn't remember being married.
                      @@ :=  @@@@     @#     @@@     @@@    -@@   =  @-@@@*%@@:@                     
                      %@ :=  :@:* .:  @=  :. @ @  .  @ @  .  @%   =  %-@%@@ *@:@                     
                      %@ :-   %   .=  .: ::=   : ... . : =.      --  @-@@* =@@:@                     
@@ -658,10 +658,10 @@ namespace Subject
                          -:@ @@@@* .%@@@@+@@@%# ++  :@%@@@@@@+@@  @@@@@@@+                          
                        %@@+@:#%@@@ +@@*@@@@@@@+:-  =+@@@@@@@@@@@  @ @@@@@@@                         
                      -@@@@@@@#@@@  @@@@@@@@@@.=#    +@@@@%@@@@@@@  +@@@@@@@@@                       
-                    @@@@@@@@@= @  #@@@%@@@@@:%=      =@:@@@@@@@@#@  @@@@@@@@@@                              [AX - 016]     The Unit & Its Supervisor
+                    @@@@@@@@@= @  #@@@%@@@@@:%=      =@:@@@@@@@@#@  @@@@@@@@@@                              [AX - 031]     The Comfort Object
                    @%@@@@@@@@@@  *@@@@@@@@@@@     -@  -@=@@@@@@@@@= + @@@@@@@@@=                    
                  :@@@@@@@@@@@%  *@@@@@@@@@.@=   %@@@+.. @:@@@@@@@@@  =@@@@@@@@@@@                   
-                .@@@@@@@@%@@@@  @@@@@@@@@@%-   @# @@ # @-#@@@@@@@@@@ # @@@@@@@@@@@                  
+                .@@@@@@@@%@@@@  @@@@@@@@@@%-   @# @@ # @-#@@@@@@@@@@ # @@@@@@@@@@@                          A worn teddy bear with one missing eye and a zipper down its belly. Anyone who holds it sleeps deeply and without nightmares. In the morning, the teeth behind the zipper have one more row. Staff are not allowed to hold it. Staff keep asking to.
                @@@@@@@@@@@@+-  @@@@@@@@@@@*= @*@@%@@@@@ :@@@@@@@@@@@. ++@@@@@@@@%@@                 
               +@@@@@@@@@@@@:  -@@@@@@@@@*@ @ = @@-#-    :@@%@@@@@@@@%  @@%@@@@@@@@@@                
              .@+@ * *@+@@@@=  #@@@@@@@@@@@:=  ..===@=*- +@@@@@@@@@@-@  . @-*@@@@@@@#@               
@@ -718,10 +718,10 @@ namespace Subject
                          =%* @@@  :*        --@@@  #@   @@=   @=* .+    =%:                         
                          +*# @@@   -    = @ @ %@@:  =*@@@@@@.:#  :*     %#:                         
                          =** @@@   -=   -%@@. *=%.@@@@@@ %-#@   @+      %#:                         
-                         +#% @@@        *+@@ :  @:@@@@      %.*=       .%#:                                 [AX - 016]     The Unit & Its Supervisor
+                         +#% @@@        *+@@ :  @:@@@@      %.*=       .%#:                                 [AX - 032]     The Donated Organ
                          +#@ @@@        @*@*-  *#@@@@  +#@@@@@@@@#+    -##:                         
                          +*# @@@      - @@@@#% #@@@#  .#@@@@@@+*+%+    -@#:                         
-                         +*% @@@    .@=@@@@@.@ :@@@: @@@@@:    +::     -@#:                         
+                         +*% @@@    .@=@@@@@.@ :@@@: @@@@@:    +::     -@#:                                 A human heart floats in Specimen Jar SJ-0 in the Biology Archive. There is no donor record. It beats in exact time with the most recently hired staff member, and switches the moment a new hire badges in. On 2024-08-11 at 09:14 it stopped for 40 seconds. Every staff member was found alive, HR has no record of hiring anyone that morning, and the heart has kept the new rhythm ever since.
                          +%@ @+@   .*@@%@@@=. @ -@@ -@@@@= @+:-=@*- *  .@#:                         
                          +#@ %=@   %@%@@@   @%:.   #@@@=. @@#@@   .*   :=#:                         
                          +#@ *-@   + %+   -:+@@-%@@%@@@%  @+@@@@         %:                         
@@ -775,10 +775,10 @@ namespace Subject
                               @      -*-                    =+.    - @                              
                               @      -*-                    =+.    - @                              
                               @      -*-                    =+.    : @                              
-                              @ *+   :*-                    =+.    - @                                      [AX - 016]     The Unit & Its Supervisor
+                              @ *+   :*-                    =+.    - @                                      [AX - 033]     Wipe Your Feet
                               @ #=   :*-                    =*.    : @                              
                               @ *+   :*-                    =*.    - @                              
-                              @      .*=                    =+.    - @                              
+                              @      .*=                    =+.    - @                                      A plain door at the end of the Sublevel 6 corridor. It has no handle on this side, and nobody has ever opened it. The row of shoes outside it gets one pair longer whenever a staff member goes missing, and every pair is lined up neatly with the laces tied. This morning's pair was child-sized. The facility has no children on staff.
                               @      .*********************###.    - @                              
                               @                                    - @                              
                               @                                    : @                              
@@ -840,10 +840,10 @@ namespace Subject
                            @  @   *. . :@.+.::@::::=:#      @ :   @   +%@= = .  # + =@              
                            @  @   *. :  @ #   @    : +   .  @ :   @   ++@. + .  % + =@              
                            %  @   *. :  @ #   @    : +   .  @ :   @   *%@. + .  @ + -@              
-                           @  @   *. :  @ # .  %%  . +   .  @ :   @   *%@. +    @ + -@                      [AX - 016]     The Unit & Its Supervisor
+                           @  @   *. :  @ # .  %%  . +   .  @ :   @   *%@. +    @ + -@                      [AX - 034]     The Aviary
                            %  @   *  :  @ :   #@@* . +   .  @ :   @   *%@. +    @ * -@              
                            @  %   *  :  @     *@@  . +   .  @ :   @   #%@. +    @ # -@              
-                           @  %   *  :  @  @@@+@=@@- *   .  @ :   @   #%@. +    @ # -@              
+                           @  %   *  :  @  @@@+@=@@- *   .  @ :   @   #%@. +    @ # -@                      An ornate birdcage with a researcher inside, sitting on the perch and hugging their knees. The door has been open for six years and they haven't left. Their staff file says they're still on active duty, still sending emails and still at their desk. Nobody wants to be the one who asks which of them is real.
                            @  %   *  :  @ @@@=@ -@#@ *      @ :   @   #%@: +    @ # *%@@            
                            @  %   *  :  @ @@@@+     .@   .  @ :   @   #%@: +   .@#@@##.             
                            @  %   *  :  @:@@@%@@@@@@@@      @ :   @   #%@@@*    @ # :%              
@@ -897,10 +897,10 @@ namespace Subject
       +#@@:@*-@@@@@%@@@@@@@@@@@@@+@@@@@@.:+@@@@@@@@@@@@@@%@@#@@@@@@@@@@@@@@@@@@@@@@@#++-@@-@@@      
       =+@%#%:@@@@@@#@@@@@@@@@@@@#@@@*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:@@=@@@      
       @@+=@% :                                                                        : @-@@=@      
-      @@ #@@#                                                                       .  %@@@@+@                  [AX - 016]     The Unit & Its Supervisor
+      @@ #@@#                                                                       .  %@@@@+@                  [AX - 035]     The Air Handler
       #@ %@@*  :                                                                    :  %@@@ .#      
       =@@%@@#  .#    *##- @@*@@@@=:=-@@@@@@@#@@#%@@@%@%=%@@@.@@#=-@@@@@:= @@@@%+@- @*  %@@. *@      
-      =@@@%.* :* :% -+@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+@@@@@@@@@@@@@%%:.:--=-@+ %@@ * @      
+      =@@@%.* :* :% -+@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+@@@@@@@@@@@@@%%:.:--=-@+ %@@ * @                  Whenever the corridor lights are off, a pair of eyes can be seen through a ventilation grate on Sublevel 4. The duct behind the grate was filled with concrete in 2011 and leads nowhere. For fourteen years every grate on the sublevel has breathed out together, once every six seconds, at body temperature. None of them ever breathed in. At 02:40 on 2026-10-30, every grate on the sublevel breathed in.
       +@@@@%*.@@@@@@@@@@@@@@@   =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ @@@* *=+@. = @      
       @#@@@@ @::=#@@@@*#@@@=*=@@@@#@@#+#@@%+%@++@@%*+%@@+*%+@+#%@+#-@@**%+@%*@@++%--+.@ @-@@@@      
       @+@+@@                     .                               ..                    :@-@@@@      
@@ -957,10 +957,10 @@ namespace Subject
      @@@@--  +                     = .%@+ +       :    -- # :@@  .                    =-  +@@@@     
      #@@@==  =                     -  %@+ +     -.    *   # :@@. :                    =- :*@@%*     
      @%@@   .     : .. .....  .    = .@%+ *     +:  =:    % :@@.         ...... .          @@@@     
-     @@@@.                         - .@@* *     =..+      % :@@. .                       : @@@@                 [AX - 016]     The Unit & Its Supervisor
+     @@@@.                         - .@@* *     =..+      % :@@. .                       : @@@@                 [AX - 036]     The Scale Model
      @@%@: .                       -  @@+ +     *+        + -@@.                        .. @%@@     
     %*%-*-=++#%%%%%@@@@@@@@@@@%@%@%#*=#*+*#%@@@@@@@@@@@@@@%#+#*=*##%%%#*%%@@@@@@@%%##*++=--#=%++    
-      . .                             :-                     ..                            .  .     
+      . .                             :-                     ..                            .  .                 A dollhouse in Archive Room R-7 is an exact model of the facility, correct down to the redacted floors. It has one lit room. A small doll stands in it, and the doll always matches whoever is alone in that room in the real building. A tall, thin figure with no face stands beside it. Staff who have been in the lit room report nothing unusual. The model's figure gets one room closer to the small doll every day, and its arm is now raised. Earlier this week the dollhouse grew a sixth floor that isn't on any blueprint, and its lights are on.
      @@@@                             %@ .                   @%                          -.@@@@     
      @@@@:-=.                       =-%@++-                *%%%=-                      -*#=@@@@     
      :#@@+:  :                     .:.%@--.               +=-@@--                     :.  +@@%@     
@@ -1010,10 +1010,10 @@ namespace Subject
                          #**#@@@@@@@@@@@@@@@@@@@@@@@@@@..@@-.  *  ##@*                              
                          #+ %@@@@@@*@@@@@@@@@@@@@@@@@@@@@@@%.     **@*                              
                          #@ @@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@%: @+  #*@*                              
-                         *@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*#= -   *@@*                            [AX - 016]     The Unit & Its Supervisor  
+                         *@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*#= -   *@@*                            [AX - 037]     The Door is A Jar  
                          %@ @@@@##@@@@@@@@@@@@@@@@@@@@@@@#*  :@   *@@*                              
                          *@ @@@@*@@%@@@@@@@@@@@@@@@@@@@@@@@=. *   *%@*                              
-                         =@ @@@@#%@@@@@@@@@@@@@@@@@@@@*@+ +@@@    *=@*                              
+                         =@ @@@@#%@@@@@@@@@@@@@@@@@@@@*@+ +@@@    *=@*                            A door has appeared in the north wall of Corridor C-12, which was solid brick until 1999. It is always open exactly four centimetres. Nobody has ever seen it closed, and nobody has ever seen past the gap. On every inspection the fingers around its edge are a little longer and a little more numerous. The current count is nineteen, from knee height to the lintel. Personnel are instructed never to stand where the gap can see them. The door has started trying to open wider, very slowly, like someone being polite.
                          -@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:. @*  #%@*                              
                          *@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@*@=. -.  #@@#                              
                          =@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@--@@@    *@@#                              
@@ -1082,10 +1082,10 @@ namespace Subject
                                              @*%@@@@                                                
                                              @@@@@@@                                                
                                              @@@@@@%                                                
-                                             @@@@@@%                                                [AX - 016]     The Unit & Its Supervisor
+                                             @@@@@@%                                                [AX - 038]     The Temper Tape
                                              @#=:.=%                                                
                                              # +@@@#                                                
-                                             +-*%@@#                                                
+                                             +-*%@@#                                                A tape measure in the Facilities toolbox measures how much patience a person has left, in centimetres. Managers check it before giving bad news, and HR schedules hard conversations around it. The staff average is 140 cm on Monday and 12 cm by Friday afternoon. When it was pointed at the occupant of Containment Cell 9, it ran out 400 metres of tape. Then it curled into a question mark, because it doesn't know what that occupant is being patient for.
                                              @@@@@@#                                                
                                              @@@@@@#                                                
                                              @@#: :#                                                
@@ -1144,10 +1144,10 @@ namespace Subject
               @* :@=@@@@@@@@%#*=:.        .:@@#*% :@@ @@@@@@%@@@-    .@  @@    @:=--@%              
             @-       -=*#@@%*+*++-:.  .:=#@@@@@@%+-..         -#@@+=#@@+  +#::@@@#@#. @             
            @-@@+       -@@@@@@@@@+:    :*@@@@@@@=  .#@@@@@@@-     -@  @   @@@@:  %@@@@@@            
-          %@@      -*%%%#*=-.   .#@@@@@@@@@@@@*-    -*@@@@*-     +@@-  .@@:  .= *@@@@@@-#                   [AX - 016]     The Unit & Its Supervisor
+          %@@      -*%%%#*=-.   .#@@@@@@@@@@@@*-    -*@@@@*-     +@@-  .@@:  .= *@@@@@@-#                   [AX - 039]     The Burn Notice
           @@   @%            +@@@@@@@@@@@@@@@@@@@@@@@@@@+     :@@@@ @@   @  =@@@@@@@@@@-@           
           @@  +@                         -*@@@@#=   .-+%          .@@@** *@@@@@@@= @@@@##           
-          @@  @*  @@                          :+%@@@@@@-        #@@ :@-*@@@@@@@@%@ @@@@@+           
+          @@  @*  @@                          :+%@@@@@@-        #@@ :@-*@@@@@@@@%@ @@@@@+                   An unplugged chrome toaster in the Sublevel 1 kitchenette toasts anything put into it, including paperwork and one stapler. Every slice comes out with a single burned mark rating the user's day so far: a star, a smiley face, a flat line or a frown. Staff surveys put its accuracy at 98%. On bad days it toasts a second slice nobody asked for. On 2026-11-02 Dr. L. Brandt got a star. He hadn't told anyone that his daughter was born that morning.
          :@@  @=  @@                              :%@@@@@@@   +  @@@ #@ @@#@@@@@%@ #-  .            
          +@#* @:  @@@                                  #@@@   %  @@@  @ @@ +@@@@  %@@-%@@@%         
          *@*% @   @@@:                                  #@@   #  @@@  @ @. -@+:@#*-#@*    #         
@@ -1193,10 +1193,10 @@ namespace Subject
                                        -    **@:@%@@@@@+     :   -                                  
                                        =@@@@ @@@ @@% .-    = -   :                                  
                                   .   #% @@@@@@=@=@#*@    -%=@   :                                  
-                                  .   :  #@@=@@:@:         # :   :                                      [AX - 016]     The Unit & Its Supervisor
+                                  .   :  #@@=@@:@:         # :   :                                      [AX - 040]     The Handler
                                      *@#  @@+@@@:@.*%   -    @*  :                                  
                                      @@@  +@ *@@:@ .@-  . : %@@  :                                  
-                                    .@@%- *%+:*@%   -*:.    #@@  :                                  
+                                    .@@%- *%+:*@%   -*:.    #@@  :                                      A wooden marionette in a plain grey suit hangs in Lost Property Room L-2. Its strings run up through the ceiling tiles and keep going past the floor above. No blade has ever cut them. Whenever the marionette moves, someone somewhere in the facility makes the same movement without noticing. Researchers have logged 1,204 matching movements, and affected staff wake up with thin red lines around their wrists. On 2026-11-25 the marionette's strings went slack and it dropped to the floor. Every staff member said they felt lighter afterward. The strings still hang there with nothing attached, and they are still moving.
                                   . #@@-   @*#-+@.  @@      %@@+ :                                  
                                   . @@@ :  +@@#.-% :*   ..  +@@% :                                  
                                     @@@     *@@@...@     :  =@@% :                                  

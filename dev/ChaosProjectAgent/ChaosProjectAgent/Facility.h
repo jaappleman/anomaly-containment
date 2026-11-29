@@ -16,7 +16,16 @@
 #include "Anomaly.h"
 #include "Staff.h"
 #include "FacilityUpgrade.h"
+#include "FacilityDepartmentProject.h"
 #include "AnomalyResearch.h"
+
+// ================= Mission Assignment ======================
+
+struct MissionAssignment
+{
+    int missionID;
+    std::vector<int> assignedStaffIDs;
+};
 
 // ===================== Class Declaration ====================
 
@@ -50,6 +59,15 @@ private:
     std::vector<std::unique_ptr<FacilityProject>> activeProjects;
     std::vector<std::string> registeredResearchIDs;
 
+    // ================= Facility Departments ====================
+
+    std::vector<bool> facilityDepartmentsBuilt;
+    std::vector<std::unique_ptr<FacilityDepartmentProject>> activeDepartmentProjects;
+    std::vector<int> staffAssignedToDepartment;
+    std::vector<MissionAssignment> missionAssignments;
+    std::vector<int> staffAssignedToMission;
+    
+
 public:
     // ===================== Constructor ======================
 
@@ -79,6 +97,39 @@ public:
     bool startFacilityUpgrade(int upgrade_type);
     void processFacilityUpgrades();
     void completeFacilityUpgrade(int upgrade_type);
+
+    // ================= Facility Departments ====================
+
+    bool isDepartmentBuilt(int department_type) const;
+    bool isStaffAssignedToDepartment(int staff_id) const;
+
+    bool assignStaffToDepartment(int staff_id);
+    bool unassignStaffFromDepartment(int staff_id);
+
+    int getDepartmentCost(int department_type) const;
+    int getDepartmentRequiredStaff(int department_type) const;
+    int getDepartmentDuration(int department_type) const;
+
+    bool startDepartmentConstruction(int department_type);
+    void processDepartmentConstruction();
+    void completeDepartmentConstruction(int department_type);
+
+    void displayFacilityDepartments() const;
+    bool areDepartmentPrerequisitesMet(int department_type) const;
+
+    // ================= Mission Staff Management =================
+
+    bool assignStaffToMission(int staff_id);
+    bool unassignStaffFromMission(int staff_id);
+    bool isStaffAssignedToMission(int staff_id) const;
+    MissionAssignment* findMissionAssignment(int mission_id);
+    bool registerMissionAssignment(int mission_id);
+    bool unregisterMissionAssignment(int mission_id);
+    bool hasMissionAssignment(int mission_id) const;
+    bool assignStaffToMission(int mission_id, int staff_id);
+    bool unassignStaffFromMission(int mission_id, int staff_id);
+    int getMissionAssignedStaffCount(int mission_id) const;
+    std::vector<int> getMissionAssignedStaffIDs(int mission_id) const;
     
     // ================== Anomaly Research ====================
 

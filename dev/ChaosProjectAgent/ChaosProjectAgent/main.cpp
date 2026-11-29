@@ -6,6 +6,7 @@
 // ======================== Includes ==========================
 
 #include <iostream>
+#include <windows.h>
 
 // Core game systems
 #include "Game.h"
@@ -31,11 +32,11 @@ int main()
     // ==========================================
     //                TITLE BANNERS
     // ==========================================
-
-    Helper::AnomalyBanner();
-
+   
+    
+    Helper::AnomalyTitle();
     // Wait for player input before continuing.
-    Helper::PauseConsoleWindow();
+    Helper::PauseConsoleWindowStart();
 
     // Clear the title screen.
     Helper::ClearConsoleWindow();

@@ -149,6 +149,8 @@
     <ClCompile Include="ContainmentSpecialist.cpp" />
     <ClCompile Include="Facility.cpp" />
     <ClCompile Include="FacilityAnomalyResearch.cpp" />
+    <ClCompile Include="FacilityDepartmentManagement.cpp" />
+    <ClCompile Include="FacilityDepartmentProject.cpp" />
     <ClCompile Include="FacilityOperations.cpp" />
     <ClCompile Include="FacilityProject.cpp" />
     <ClCompile Include="FacilityStaff.cpp" />
@@ -157,6 +159,8 @@
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MedicalOfficer.cpp" />
+    <ClCompile Include="Mission.cpp" />
+    <ClCompile Include="MissionDatabase.cpp" />
     <ClCompile Include="Researcher.cpp" />
     <ClCompile Include="SecurityOfficer.cpp" />
     <ClCompile Include="Staff.cpp" />
@@ -173,11 +177,16 @@
     <ClInclude Include="ArchiveTesting.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
     <ClInclude Include="Facility.h" />
+    <ClInclude Include="FacilityDepartmentProject.h" />
     <ClInclude Include="FacilityProject.h" />
     <ClInclude Include="FacilityUpgrade.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Helper.h" />
     <ClInclude Include="MedicalOfficer.h" />
+    <ClInclude Include="Mission.h" />
+    <ClInclude Include="MissionDatabase.h" />
+    <ClInclude Include="MissionDebrief.h" />
+    <ClInclude Include="MissionDebriefA.h" />
     <ClInclude Include="Researcher.h" />
     <ClInclude Include="SecurityOfficer.h" />
     <ClInclude Include="Staff.h" />

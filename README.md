@@ -12,13 +12,13 @@ Every decision affects the facility. Random events can disrupt operations, creat
 
 # Project & Portfolio 1
 
-### Student First & Last Name
+### Joshua Appleman
 
-Hello my name is [Joshua Appleman]. I am a student from [Akron, Ohio]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+Hello my name is Joshua Appleman. I am a student from Akron, Ohio. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
 <br>
 
-## 📢 &nbsp; Weekly Stand Up
+## 📢 Weekly Stand Up
 
 Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:
 
@@ -32,7 +32,7 @@ Each week I will summarize my milestone activity and progress by writing a stand
 <br>I have created each class from start to finish, testing each function and member variable along the way before moving on to the next. I have tested all the getters, setters, class functions, and calling functions within functions. I have used clamp to set int value boundaries for my private member variables within my classes and tested those set int boundaries for stability in both classes hold true despite trying to set them outside those bounds. I have made great progress toward building a strong foundation that can be 
 
 🔮 Next Steps - What I plan to prioritize and do next
-<br>My hope for this week is to complete the required base classes, menu, and game loop to make the game functional so that I can use my remaining time to implement game mechanics like Research and DevelopTech beyond the core mechanic of Contain. I want Contain to be the minimum game experience, not the total experience. I would also like to implement a base Staff class with derived class of employees with unique functions and benefits. User input will be implemented next week so I will build a functional test loop that will autorun to test functionality, cycles, and outputs for now.
+<br>My hope for this week is to complete the required base classes, menu, and game loop to make the game functional so that I can use my remaining time to implement game mechanics like ResearchAnomaly and DevelopTech beyond the core mechanic of Contain. I want Contain to be the minimum game experience, not the total experience. I would also like to implement a base Staff class with derived class of employees with unique functions and benefits. User input will be implemented next week so I will build a functional test loop that will autorun to test functionality, cycles, and outputs for now.
 # The plan for this week of building a functional foundation to the program:
 
 **Phase 1: Project creation**
@@ -57,7 +57,13 @@ Create Issues, update Project board, commit work progressively, document the pro
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+ Overview: This week I continued developing my C++ project, Anomaly//Containment. I've implemented and tested several systems, including staff hiring and roster management, anomaly management, research progression, and facility department construction. This last one is a direct application of Jacob's helpful feedback to level Staff and Anomaly, but upgrade Facility. I am actually upgrading Facility in two ways: constructing permanent Departments that will unlock game functionality and new mechanics, and with upgrading Facility systems that will either raise the rate of return or slow the decay caused by daily in-game progression. The benefit applied will be based on the upgrade level for the Facility system that regulates that element. I also expanded the facility system to include department prerequisites, construction timers, staffing requirements, and credit costs. Departments can now be built over time, and completing construction releases assigned staff back to the available pool.
+
+ Challenges: One of my biggest challenges has been figuring out how to structure the different systems so they work together without causing problems in other parts of the game. I've been working with unique_ptr, object ownership, department prerequisites, staff availability, and timed progression. I also recently ran into an issue with mission rewards not being applied correctly when advancing the day, so I'm still investigating how mission progression and rewards interact with the game's daily systems.
+
+ Accomplishments: I've successfully implemented and tested the facility department construction system, including all 10 departments, construction progression, prerequisite unlocks, credit and staffing requirements, and validation to prevent construction when requirements aren't met. I also expanded mission assignment functionality to track staff assignments and availability. Throughout this process, I've continued getting the project to compile successfully while learning more about C++ object management, code organization, and how to build systems that work together.
+
+ Next Steps: I plan to continue expanding Field Operations, including mission deployment, mission progression, and completing the reward system. I also want to continue developing the facility upgrade and department systems, adding more functionality to the game while keeping existing systems stable. As the project gets larger, I want to keep improving the organization of my code and understanding the reasoning behind my design decisions instead of just focusing on getting everything to work.
 
 ### Week 2
 

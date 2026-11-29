@@ -13,6 +13,7 @@
 #include <string>
 #include "Facility.h"
 #include "AnomalyDatabase.h"
+#include "MissionDatabase.h"
 
 // ===================== Testing Namespace ====================
 
@@ -41,6 +42,10 @@ private:
     // ================== Archive Database ====================
 
     Archive::AnomalyDatabase archiveDatabase;
+
+    // ===================== Mission Management =====================
+
+    MissionDatabase missionDatabase;
 
     // ================= Discovery Management ==================
 
@@ -81,10 +86,26 @@ public:
     void performAnomalyMaintenance();
     void manageFacilityUpgrades();
     void manageAnomalyResearch();
+    void manageFacilityDepartments();
+    void manageFieldOperations();
     void processCompletedAnomalyResearch();
     void advanceDay();
     void hireStaff();
     void dismissStaff();
+
+    // ===================== Mission Board =====================
+
+    void displayMissionBoard();
+    void displayActiveMissions() const;
+    void selectMission();
+    void processMissionProgress();
+    void processCompletedMissions();
+
+    // ================= Mission Staff Selection =================
+
+    void displayAvailableMissionStaff() const;
+    void assignMissionStaff(Mission* mission);
+    bool hasRequiredMissionStaff(const Mission* mission) const;
 
     
 };

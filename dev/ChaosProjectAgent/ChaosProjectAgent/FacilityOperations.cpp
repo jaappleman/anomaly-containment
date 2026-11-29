@@ -29,6 +29,7 @@ void Facility::advanceDay()
     processStaffContributions();
     processFacilityUpgrades();
     processAnomalyResearch();
+    processDepartmentConstruction();
 }
 
 // Consume power required for daily facility operations.
