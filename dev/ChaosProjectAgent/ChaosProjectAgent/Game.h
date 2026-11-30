@@ -105,6 +105,7 @@ public:
 
     void displayAvailableMissionStaff() const;
     void assignMissionStaff(Mission* mission);
+    void abandonMissionAssignment(int missionID);
     bool hasRequiredMissionStaff(const Mission* mission) const;
 
     

@@ -1,4 +1,5 @@
 #include <utility>
+#include <random>
 #include "Mission.h"
 
 // ============================================================
@@ -16,7 +17,8 @@ Mission::Mission(
     int staff_required,
     int mission_duration,
     int credit_reward,
-    int research_reward
+    int research_reward,
+    int mission_difficulty
 )
     : missionID(id),
     missionName(std::move(name)),
@@ -26,6 +28,8 @@ Mission::Mission(
     duration(mission_duration),
     creditReward(credit_reward),
     researchReward(research_reward),
+    difficulty(mission_difficulty),
+    outcome(MissionOutcome::Pending),
     daysRemaining(mission_duration),
     isActive(false),
     isCompleted(false)
@@ -52,6 +56,122 @@ const std::string& Mission::getMissionDescription() const
 const std::string& Mission::getMissionLocation() const
 {
     return missionLocation;
+}
+
+int Mission::getDifficulty() const
+{
+    return difficulty;
+}
+
+MissionOutcome Mission::getOutcome() const
+{
+    return outcome;
+}
+
+void Mission::setOutcome(MissionOutcome newOutcome)
+{
+    outcome = newOutcome;
+}
+
+void Mission::calculateOutcome(int averageMissionProficiency)
+{
+    // Determine the base success chance based on mission difficulty.
+    int successChance = 0;
+
+    switch (difficulty)
+    {
+    case 1:
+        successChance = 85;
+        break;
+    case 2:
+        successChance = 70;
+        break;
+    case 3:
+        successChance = 55;
+        break;
+    case 4:
+        successChance = 40;
+        break;
+    case 5:
+        successChance = 25;
+        break;
+    default:
+        successChance = 25;
+        break;
+    }
+
+    // Apply the Mission Specialist proficiency bonus.
+    if (averageMissionProficiency < 0)
+    {
+        averageMissionProficiency = 0;
+    }
+    else if (averageMissionProficiency > 100)
+    {
+        averageMissionProficiency = 100;
+    }
+
+    int proficiencyBonus = averageMissionProficiency * 15 / 100;
+    successChance += proficiencyBonus;
+
+    if (successChance > 100)
+    {
+        successChance = 100;
+    }
+
+    // Distribute the remaining probability among other outcomes.
+    int remainingChance = 100 - successChance;
+    int partialSuccessChance = remainingChance * 60 / 100;
+    int failureChance = remainingChance * 30 / 100;
+    int criticalIncidentChance =
+        remainingChance - partialSuccessChance - failureChance;
+
+    // Generate a random outcome roll.
+    static std::mt19937 generator(std::random_device{}());
+    std::uniform_int_distribution<int> distribution(1, 100);
+
+    int roll = distribution(generator);
+
+    // Determine the mission outcome.
+    if (roll <= successChance)
+    {
+        outcome = MissionOutcome::Success;
+    }
+    else if (roll <= successChance + partialSuccessChance)
+    {
+        outcome = MissionOutcome::PartialSuccess;
+    }
+    else if (roll <= successChance + partialSuccessChance + failureChance)
+    {
+        outcome = MissionOutcome::Failure;
+    }
+    else
+    {
+        outcome = MissionOutcome::CriticalIncident;
+    }
+}
+
+std::string Mission::getOutcomeName() const
+{
+    switch (outcome)
+    {
+    case MissionOutcome::Pending:
+        return "Pending";
+
+    case MissionOutcome::Success:
+        return "Success";
+
+    case MissionOutcome::PartialSuccess:
+        return "Partial Success";
+
+    case MissionOutcome::Failure:
+        return "Failure";
+
+    case MissionOutcome::CriticalIncident:
+        return "Critical Incident";
+
+    default:
+        return "Unknown Outcome";
+    }
 }
 
 int Mission::getRequiredStaff() const

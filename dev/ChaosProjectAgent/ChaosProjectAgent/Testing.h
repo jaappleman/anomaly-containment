@@ -4,8 +4,16 @@
 
 namespace Testing
 {
-    // Run all automated tests and display the summary.
-    void runAllTests();
+    // Stores the results of the automated system tests.
+    struct TestResults
+    {
+        int tests_passed = 0;
+        int tests_failed = 0;
+        int scenario_simulations = 0;
+    };
+
+    // Run all automated tests and return the results.
+    TestResults runAllTests();
 
     // Core facility system tests.
     void testAnomalyMaintenance(int& tests_passed, int& tests_failed);
@@ -27,4 +35,6 @@ namespace Testing
     void testContainmentSpecialist(int& tests_passed, int& tests_failed);
     void testSecurityOfficer(int& tests_passed, int& tests_failed);
     void testMedicalOfficer(int& tests_passed, int& tests_failed);
+    void testMissionSpecialist(int& tests_passed, int& tests_failed);
+    void testMissionOutcomes(int& tests_passed, int& tests_failed);
 }

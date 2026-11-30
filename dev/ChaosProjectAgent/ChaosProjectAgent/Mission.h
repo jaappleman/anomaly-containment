@@ -10,6 +10,17 @@
 
 #include <string>
 
+// ===================== Mission Outcomes =====================
+
+enum class MissionOutcome
+{
+    Pending,
+    Success,
+    PartialSuccess,
+    Failure,
+    CriticalIncident
+};
+
 // ===================== Class Declaration ====================
 
 class Mission
@@ -21,6 +32,8 @@ private:
     std::string missionName;
     std::string missionDescription;
     std::string missionLocation;
+    int difficulty;
+    MissionOutcome outcome;
 
     // ================= Mission Requirements =================
 
@@ -49,7 +62,8 @@ public:
         int staff_required,
         int mission_duration,
         int credit_reward,
-        int research_reward
+        int research_reward,
+        int mission_difficulty = 1
     );
 
     // ===================== Getters ==========================
@@ -58,6 +72,7 @@ public:
     const std::string& getMissionName() const;
     const std::string& getMissionDescription() const;
     const std::string& getMissionLocation() const;
+    int getDifficulty() const;
 
     int getRequiredStaff() const;
     int getDuration() const;
@@ -68,6 +83,13 @@ public:
     int getDaysRemaining() const;
     bool getIsActive() const;
     bool getIsCompleted() const;
+
+    // ============== Outcome Setters/Getters ====================
+
+    MissionOutcome getOutcome() const;
+    void setOutcome(MissionOutcome newOutcome);
+    void calculateOutcome(int averageMissionProficiency);
+    std::string getOutcomeName() const;
 
     // ================= Mission Management ======================
 

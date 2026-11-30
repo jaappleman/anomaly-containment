@@ -11,6 +11,7 @@
 #include "ContainmentSpecialist.h"
 #include "SecurityOfficer.h"
 #include "MedicalOfficer.h"
+#include "MissionSpecialist.h"
 #include "Helper.h"
 #include "Subject.h"
 #include "SubjectIcon.h"
@@ -218,7 +219,7 @@ void Game::run()
 void Game::displayMainMenu()
 {
     Helper::AnomalyMenuIcon();
-    std::cout << "\n========= anomaly//containment ====================\n";
+    std::cout << "\n=========================== anomaly//containment ==\n";
     std::cout << "1. View Facility Status\n";
     std::cout << "2. View Anomaly Registry\n";
     std::cout << "3. View Anomaly Dossiers\n";
@@ -262,7 +263,8 @@ void Game::displayStaffRoster()
 // Allow the player to perform anomaly maintenance.
 void Game::performAnomalyMaintenance()
 {
-    std::cout << "\n========== ANOMALY MAINTENANCE =====================\n";
+    
+    std::cout << "\n========================== ANOMALY MAINTENANCE ====\n";
 
     // Display the anomalies so the player can choose one.
     facility.displayAnomalies();
@@ -306,7 +308,8 @@ void Game::displayDossierMenu()
 
     do
     {
-        std::cout << "\n========== ANOMALY DOSSIERS ==========\n\n";
+        
+        std::cout << "\n============================= ANOMALY DOSSIERS ====\n\n";
         std::cout << "1. Browse Collected Dossiers\n";
         std::cout << "2. Return to Main Menu\n";
         std::cout << "\nSelect an option: ";
@@ -347,7 +350,8 @@ void Game::displayCollectedDossiers()
 
     do
     {
-        std::cout << "\n========== COLLECTED DOSSIERS ==========\n\n";
+        
+        std::cout << "\n========================== COLLECTED DOSSIERS =====\n\n";
 
         for (size_t i = 0; i < dossierIDs.size(); ++i)
         {
@@ -399,8 +403,8 @@ void Game::displayIndividualDossier(const std::string& anomalyID)
     {
         const Archive::AnomalyDossier* dossier =
             archiveDatabase.findDossierById(anomalyID);
-
-        std::cout << "\n========== ANOMALY DOSSIER ==========\n\n";
+        
+        std::cout << "\n============================== ANOMALY DOSSIER ====\n\n";
 
         if (dossier == nullptr)
         {
@@ -447,7 +451,8 @@ void Game::displayIndividualDossier(const std::string& anomalyID)
 // Display the full artwork for a selected anomaly.
 void Game::displayDossierArtwork(const std::string& anomalyID)
 {
-    std::cout << "\n========== ANOMALY ARTWORK ==========\n\n";
+    
+    std::cout << "\n============================== ANOMALY ARTWORK ====\n\n";
 
     Subject::displaySubject(anomalyID);
 }
@@ -465,8 +470,8 @@ void Game::manageFacilityUpgrades()
         "Facility Expansion",
         "Research Laboratories"
     };
-
-    std::cout << "\n========== FACILITY UPGRADES =====================\n";
+    
+    std::cout << "\n============================ FACILITY UPGRADES ====\n";
 
     // Display upgrade options and their requirements.
     for (int i = 0; i < 4; i++)
@@ -481,7 +486,8 @@ void Game::manageFacilityUpgrades()
     }
 
     std::cout << "5. Return to Main Menu\n";
-    std::cout << "===============================================\n";
+    std::cout << "===================================================\n";
+    
 
     facility.displayFacilityUpgrades();
 
@@ -524,7 +530,7 @@ void Game::manageFacilityDepartments()
 
     while (choice != 11)
     {
-        std::cout << "\n========== FACILITY DEPARTMENTS ==========\n";
+        std::cout << "\n========================= FACILITY DEPARTMENTS ====\n";
         std::cout << "Credits Available: "
             << facility.getCredits() << "\n\n";
 
@@ -653,7 +659,7 @@ void Game::processCompletedAnomalyResearch()
 // Advance the facility by one in-game day.
 void Game::advanceDay()
 {
-    std::cout << "\n========== ADVANCING DAY =====================\n";
+    std::cout << "\n================================ ADVANCING DAY ====\n";
 
     facility.advanceDay();
     processMissionProgress();
@@ -673,14 +679,16 @@ void Game::advanceDay()
 // Allow the player to recruit a new staff member.
 void Game::hireStaff()
 {
-    std::cout << "\n========== STAFF RECRUITMENT =====================\n";
+    
+    std::cout << "\n============================ STAFF RECRUITMENT ====\n";
     std::cout << "1. Researcher (200 Credits)\n";
     std::cout << "2. Technician (150 Credits)\n";
     std::cout << "3. Containment Specialist (200 Credits)\n";
     std::cout << "4. Security Officer (200 Credits)\n";
     std::cout << "5. Medical Officer (250 Credits)\n";
-    std::cout << "==================================================\n";
-
+    std::cout << "6. Mission Specialist (300 Credits)\n";
+    std::cout << "===================================================\n";
+   
     std::cout << "Select a specialization: ";
     int choice = getMenuChoice();
 
@@ -700,6 +708,10 @@ void Game::hireStaff()
 
     case 5:
         hiringCost = 250;
+        break;
+
+    case 6:
+        hiringCost = 300;
         break;
 
     default:
@@ -735,6 +747,20 @@ void Game::hireStaff()
         return;
     }
 
+    int missionProficiency = 0;
+
+    if (choice == 6)
+    {
+        std::cout << "Enter mission proficiency (0-100): ";
+        missionProficiency = getMenuChoice();
+
+        if (missionProficiency < 0 || missionProficiency > 100)
+        {
+            std::cout << "\nInvalid mission proficiency.\n";
+            return;
+        }
+    }
+
     std::unique_ptr<Staff> newStaff;
 
     // Create the appropriate staff specialization.
@@ -764,6 +790,16 @@ void Game::hireStaff()
         newStaff = std::make_unique<MedicalOfficer>(
             staffId, staffName, hiringCost, skillLevel);
         break;
+
+    case 6:
+        newStaff = std::make_unique<MissionSpecialist>(
+            staffId,
+            staffName,
+            hiringCost,
+            skillLevel,
+            missionProficiency
+        );
+        break;
     }
 
     // Transfer ownership to the Facility if hiring succeeds.
@@ -783,7 +819,8 @@ void Game::hireStaff()
 // Allow the player to dismiss an available staff member.
 void Game::dismissStaff()
 {
-    std::cout << "\n========== STAFF DISMISSAL =====================\n";
+    
+    std::cout << "\n============================== STAFF DISMISSAL ====\n";
 
     facility.displayStaffRoster();
 
@@ -829,11 +866,13 @@ void Game::manageFieldOperations()
 
     do
     {
-        std::cout << "\n========== FIELD OPERATIONS ==========\n";
+        
+        std::cout << "\n============================= FIELD OPERATIONS ====\n";
         std::cout << "[1] Mission Board\n";
         std::cout << "[2] Active Missions\n";
         std::cout << "[3] Return to Main Menu\n";
-        std::cout << "===================================\n";
+        std::cout << "===================================================\n";
+        
         std::cout << "Enter your choice: ";
         std::cin >> choice;
 
@@ -866,7 +905,8 @@ void Game::manageFieldOperations()
 
 void Game::displayMissionBoard()
 {
-    std::cout << "\n========== MISSION BOARD ==========\n";
+    
+    std::cout << "\n================================ MISSION BOARD ====\n";
 
     for (const Mission& mission : missionDatabase.getMissions())
     {
@@ -877,11 +917,13 @@ void Game::displayMissionBoard()
         std::cout << "\nName: " << mission.getMissionName();
         std::cout << "\nLocation: " << mission.getMissionLocation();
         std::cout << "\nStaff Required: " << mission.getRequiredStaff();
+        std::cout << "\nDifficulty: " << mission.getDifficulty() << "/5";
         std::cout << "\nDuration: " << mission.getDuration() << " days";
         std::cout << "\nCredit Reward: " << mission.getCreditReward();
         std::cout << "\nResearch Reward: " << mission.getResearchReward();
         std::cout << "\nDescription: " << mission.getMissionDescription();
-        std::cout << "\n--------------------------------\n";
+        std::cout << "\n---------------------------------------------------\n";
+        
     }
 
     int choice;
@@ -903,7 +945,8 @@ void Game::displayMissionBoard()
 
 void Game::displayActiveMissions() const
 {
-    std::cout << "\n========== ACTIVE MISSIONS ==========\n";
+    
+    std::cout << "\n============================== ACTIVE MISSIONS ====\n";
 
     bool activeMissionsFound = false;
 
@@ -922,7 +965,8 @@ void Game::displayActiveMissions() const
         std::cout << "\nDays Remaining: " << mission.getDaysRemaining();
         std::cout << "\nAssigned Staff: "
             << facility.getMissionAssignedStaffCount(mission.getMissionID());
-        std::cout << "\n-------------------------------------\n";
+        std::cout << "\n---------------------------------------------------\n";
+        
     }
 
     if (!activeMissionsFound)
@@ -961,15 +1005,17 @@ void Game::selectMission()
     std::cout << "Location: " << mission->getMissionLocation() << "\n";
     std::cout << "Duration: " << mission->getDuration() << " days\n";
     std::cout << "Staff Required: " << mission->getRequiredStaff() << "\n";
+    std::cout << "Difficulty: " << mission->getDifficulty() << "/5\n";
     std::cout << "Credit Reward: " << mission->getCreditReward() << "\n";
     std::cout << "Research Reward: " << mission->getResearchReward() << "\n";
 
     int choice;
 
-    std::cout << "\n========== MISSION DEPLOYMENT ==========\n";
+    
+    std::cout << "\n=========================== MISSION DEPLOYMENT ====\n";
     std::cout << "[1] Launch Mission\n";
     std::cout << "[2] Cancel\n";
-    std::cout << "=======================================\n";
+    std::cout << "===================================================\n";
     std::cout << "Enter your choice: ";
     std::cin >> choice;
 
@@ -979,6 +1025,12 @@ void Game::selectMission()
         std::cout << "\nMission deployment selected.\n";
 
         assignMissionStaff(mission);
+
+        if (!facility.hasMissionAssignment(mission->getMissionID()))
+        {
+            std::cout << "\nMission deployment cancelled.\n";
+            break;
+        }
 
         if (!hasRequiredMissionStaff(mission))
         {
@@ -1015,7 +1067,8 @@ void Game::selectMission()
 
 void Game::displayAvailableMissionStaff() const
 {
-    std::cout << "\n========== AVAILABLE MISSION STAFF ==========\n";
+    
+    std::cout << "\n====================== AVAILABLE MISSION STAFF ====\n";
 
     bool availableStaffFound = false;
 
@@ -1032,7 +1085,7 @@ void Game::displayAvailableMissionStaff() const
         std::cout << "\nName: " << staff->getStaffName();
         std::cout << "\nSkill Level: " << staff->getSkillLevel();
         std::cout << "\nCondition: " << staff->getStaffCondition();
-        std::cout << "\n---------------------------------------------\n";
+        std::cout << "\n---------------------------------------------------\n";
     }
 
     if (!availableStaffFound)
@@ -1061,8 +1114,8 @@ void Game::assignMissionStaff(Mission* mission)
             return;
         }
     }
-
-    std::cout << "\n========== MISSION STAFF ASSIGNMENT ==========\n";
+    
+    std::cout << "\n===================== MISSION STAFF ASSIGNMENT ====\n";
     std::cout << "Mission: " << mission->getMissionName() << "\n";
     std::cout << "Staff Required: " << mission->getRequiredStaff() << "\n";
 
@@ -1077,11 +1130,22 @@ void Game::assignMissionStaff(Mission* mission)
 
         int staffID;
 
-        std::cout << "\nEnter a Staff ID to assign (0 to finish): ";
+        std::cout << "\nEnter a Staff ID to assign (0 to finish, -1 to abandon): ";
         std::cin >> staffID;
+
+        if (staffID == -1)
+        {
+            abandonMissionAssignment(mission->getMissionID());
+            return;
+        }
 
         if (staffID == 0)
         {
+            if (facility.getMissionAssignedStaffCount(mission->getMissionID()) == 0)
+            {
+                facility.unregisterMissionAssignment(mission->getMissionID());
+            }
+
             std::cout << "\nStaff assignment finished.\n";
             return;
         }
@@ -1096,6 +1160,28 @@ void Game::assignMissionStaff(Mission* mission)
     }
 
     std::cout << "\nAll required mission staff have been assigned.\n";
+}
+
+// ============================================================
+// Abandon Mission Assignment
+// ============================================================
+
+void Game::abandonMissionAssignment(int missionID)
+{
+    if (!facility.hasMissionAssignment(missionID))
+    {
+        std::cout << "\nNo mission assignment exists to abandon.\n";
+        return;
+    }
+
+    if (!facility.unregisterMissionAssignment(missionID))
+    {
+        std::cout << "\nUnable to abandon mission assignment.\n";
+        return;
+    }
+
+    std::cout << "\nMission assignment abandoned.\n";
+    std::cout << "All assigned staff have been released.\n";
 }
 
 // ============================================================
@@ -1153,6 +1239,39 @@ void Game::processCompletedMissions()
         {
             continue;
         }
+       
+
+        if (mission.getOutcome() == MissionOutcome::Pending)
+        {
+            int totalProficiency = 0;
+            int specialistCount = 0;
+
+            std::vector<int> assignedStaffIDs =
+                facility.getMissionAssignedStaffIDs(mission.getMissionID());
+
+            for (int staffID : assignedStaffIDs)
+            {
+                Staff* staff = facility.findStaffById(staffID);
+
+                MissionSpecialist* specialist =
+                    dynamic_cast<MissionSpecialist*>(staff);
+
+                if (specialist != nullptr)
+                {
+                    totalProficiency += specialist->getMissionProficiency();
+                    specialistCount++;
+                }
+            }
+
+            int averageProficiency = 0;
+
+            if (specialistCount > 0)
+            {
+                averageProficiency = totalProficiency / specialistCount;
+            }
+
+            mission.calculateOutcome(averageProficiency);
+        }
 
         // Release assigned staff and remove the assignment record.
         if (!facility.unregisterMissionAssignment(mission.getMissionID()))
@@ -1160,17 +1279,45 @@ void Game::processCompletedMissions()
             continue;
         }
 
-        // Distribute mission rewards.
-        facility.adjustCredits(mission.getCreditReward());
-        facility.addResearchPoints(mission.getResearchReward());
+        std::cout << "Mission Outcome: "
+            << mission.getOutcomeName() << "\n";
 
-        std::cout << "\n========== MISSION REWARDS ==========\n";
+        
+        // Calculate mission rewards based on the outcome.
+        int creditsEarned = 0;
+        int researchEarned = 0;
+
+        switch (mission.getOutcome())
+        {
+        case MissionOutcome::Success:
+            creditsEarned = mission.getCreditReward();
+            researchEarned = mission.getResearchReward();
+            break;
+
+        case MissionOutcome::PartialSuccess:
+            creditsEarned = mission.getCreditReward() / 2;
+            researchEarned = mission.getResearchReward() / 2;
+            break;
+
+        case MissionOutcome::Failure:
+        case MissionOutcome::CriticalIncident:
+        case MissionOutcome::Pending:
+            break;
+        }
+
+        // Distribute mission rewards.
+        facility.adjustCredits(creditsEarned);
+        facility.addResearchPoints(researchEarned);
+
+        
+        std::cout << "\n============================== MISSION REWARDS ====\n";
         std::cout << "Mission: " << mission.getMissionName() << "\n";
         std::cout << "Credits Received: "
-            << mission.getCreditReward() << "\n";
+            << creditsEarned << "\n";
         std::cout << "Research Received: "
-            << mission.getResearchReward() << "\n";
+            << researchEarned << "\n";
         std::cout << "Assigned staff have returned to the facility.\n";
-        std::cout << "=====================================\n";
+        std::cout << "===================================================\n";
+        
     }
 }

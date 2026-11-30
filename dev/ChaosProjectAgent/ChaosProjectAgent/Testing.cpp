@@ -4,6 +4,7 @@
 #include <iostream>
 #include <memory>
 #include <sstream>
+#include "Mission.h"
 #include "Facility.h"
 #include "Anomaly.h"
 #include "Researcher.h"
@@ -11,6 +12,7 @@
 #include "ContainmentSpecialist.h"
 #include "SecurityOfficer.h"
 #include "MedicalOfficer.h"
+#include "MissionSpecialist.h"
 #include "ArchiveTesting.h"
 #include "Game.h"
 #include "AnomalyDossierDisplay.h"
@@ -47,7 +49,8 @@ namespace Testing
 
 	void testAnomalyMaintenance(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== ANOMALY MAINTENANCE TESTS ==========\n";
+		
+		std::cout << "\n================== ANOMALY MAINTENANCE TESTS ======\n";
 
 		bool test_passed = false;
 
@@ -385,7 +388,7 @@ namespace Testing
 
 	void testAnomalyRegistration(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== ANOMALY REGISTRATION TESTS ==========\n";
+		std::cout << "\n================= ANOMALY REGISTRATION TESTS ======\n";
 
 		bool test_passed = false;
 
@@ -529,7 +532,8 @@ namespace Testing
 	void testDiscoveredAnomalyRegistration(
 		int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== DISCOVERED ANOMALY REGISTRATION TESTS ==========\n";
+		
+		std::cout << "\n====== DISCOVERED ANOMALY REGISTRATION TESTS ======\n";
 
 		bool test_passed = false;
 
@@ -591,7 +595,8 @@ namespace Testing
 
 			if (dossier != nullptr)
 			{
-				std::cout << "\n========== DISCOVERED ANOMALY DOSSIER ==========\n\n";
+				
+				std::cout << "\n================= DISCOVERED ANOMALY DOSSIER ======\n\n";
 
 				Archive::displayDossier(*dossier);
 
@@ -642,7 +647,8 @@ namespace Testing
 
 	void testResearchSystem(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== RESEARCH SYSTEM TESTS ==========\n";
+		
+		std::cout << "\n====================== RESEARCH SYSTEM TESTS ======\n";
 
 		// Create a Facility to test the shared research point pool.
 		Facility research_facility;
@@ -783,7 +789,8 @@ namespace Testing
 	void Testing::testAnomalyResearchRewards(
 		int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== ANOMALY RESEARCH REWARD TESTS ==========\n";
+		
+		std::cout << "\n============== ANOMALY RESEARCH REWARD TESTS ======\n";
 		// Create an isolated Game instance for testing.
 		Game game;
 		// Provide research points for the test project.
@@ -903,7 +910,8 @@ namespace Testing
 
 	void testStaffRoster(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== STAFF ROSTER TESTS ==========\n";
+		
+		std::cout << "\n========================= STAFF ROSTER TESTS ======\n";
 
 
 		// --------------------------------------------------
@@ -1533,7 +1541,8 @@ namespace Testing
 
 	void testResearcher(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== RESEARCHER TESTS ==========\n";
+		
+		std::cout << "\n=========================== RESEARCHER TESTS ======\n";
 
 		// Create a Facility and a Researcher.
 		Facility facility;
@@ -1571,7 +1580,8 @@ namespace Testing
 
 	void testTechnician(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== TECHNICIAN TESTS ==========\n";
+		
+		std::cout << "\n=========================== TECHNICIAN TESTS ======\n";
 
 		// Create a Facility and a Technician.
 		Facility facility;
@@ -1606,7 +1616,8 @@ namespace Testing
 
 	void testContainmentSpecialist(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== CONTAINMENT SPECIALIST TESTS ==========\n";
+		
+		std::cout << "\n=============== CONTAINMENT SPECIALIST TESTS ======\n";
 
 		// Create a Facility and a ContainmentSpecialist.
 		Facility facility;
@@ -1747,7 +1758,7 @@ namespace Testing
 
 	void testSecurityOfficer(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== SECURITY OFFICER TESTS ==========\n";
+		std::cout << "\n===================== SECURITY OFFICER TESTS ======\n";
 
 		// Create a Facility and a SecurityOfficer.
 		Facility facility;
@@ -1815,7 +1826,7 @@ namespace Testing
 
 	void testMedicalOfficer(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== MEDICAL OFFICER TESTS ==========\n";
+		std::cout << "\n====================== MEDICAL OFFICER TESTS ======\n";
 
 		// Create a MedicalOfficer and a Researcher.
 		MedicalOfficer medical_officer(401, "Dr. Evelyn Hart", 250, 12);
@@ -1880,14 +1891,225 @@ namespace Testing
 
 
 	// ============================================================
+	//                  MISSION SPECIALIST TESTS
+	// ============================================================
+
+	void testMissionSpecialist(int& tests_passed, int& tests_failed)
+	{
+		std::cout << "\n=================== MISSION SPECIALIST TESTS ======\n";
+
+		MissionSpecialist specialist(1, "Field Operative", 300, 12, 75);
+
+		// Test initial mission proficiency
+		recordTestResult(
+			specialist.getMissionProficiency() == 75,
+			"Mission Specialist Initial Proficiency",
+			tests_passed,
+			tests_failed
+		);
+
+		// Test increasing mission proficiency
+		specialist.adjustMissionProficiency(10);
+
+		recordTestResult(
+			specialist.getMissionProficiency() == 85,
+			"Mission Specialist Proficiency Increase",
+			tests_passed,
+			tests_failed
+		);
+
+		// Test decreasing mission proficiency
+		specialist.adjustMissionProficiency(-15);
+
+		recordTestResult(
+			specialist.getMissionProficiency() == 70,
+			"Mission Specialist Proficiency Decrease",
+			tests_passed,
+			tests_failed
+		);
+
+		// Test maximum proficiency limit
+		specialist.adjustMissionProficiency(50);
+
+		recordTestResult(
+			specialist.getMissionProficiency() == 100,
+			"Mission Specialist Maximum Proficiency Limit",
+			tests_passed,
+			tests_failed
+		);
+
+		// Test minimum proficiency limit
+		specialist.adjustMissionProficiency(-150);
+
+		recordTestResult(
+			specialist.getMissionProficiency() == 0,
+			"Mission Specialist Minimum Proficiency Limit",
+			tests_passed,
+			tests_failed
+		);
+
+		// Test polymorphic behavior
+		std::unique_ptr<Staff> polymorphicSpecialist =
+			std::make_unique<MissionSpecialist>(2, "Test Operative", 300, 10, 60);
+
+		recordTestResult(
+			polymorphicSpecialist != nullptr,
+			"Mission Specialist Polymorphic Construction",
+			tests_passed,
+			tests_failed
+		);
+
+		// Test performDuty output
+		std::ostringstream output;
+		std::streambuf* originalOutput = std::cout.rdbuf(output.rdbuf());
+
+		specialist.performDuty();
+
+		std::cout.rdbuf(originalOutput);
+
+		recordTestResult(
+			output.str().find("preparing for field operations") != std::string::npos,
+			"Mission Specialist Field Operations Duty",
+			tests_passed,
+			tests_failed
+		);
+	}
+
+
+	// ============================================================
+	//                    MISSION OUTCOME TESTS
+	// ============================================================
+
+	void testMissionOutcomes(
+		int& tests_passed,
+		int& tests_failed,
+		int& scenario_simulations)
+	{		
+		std::cout << "\n====================== MISSION OUTCOME TESTS ======\n";
+		std::cout << "\n==================== 20,000 SIMULATED TESTS! ======\n";
+
+		Mission testMission(
+			1,
+			"Probability Test",
+			"Testing randomized mission outcomes.",
+			"Test Sector",
+			1,
+			1,
+			100,
+			10,
+			5
+		);
+
+		int successCount = 0;
+		int partialSuccessCount = 0;
+		int failureCount = 0;
+		int criticalIncidentCount = 0;
+
+		const int simulationCount = 10000;
+		scenario_simulations += simulationCount * 2;
+
+		// Test outcome distribution without Mission Specialist proficiency.
+		for (int i = 0; i < simulationCount; i++)
+		{
+			testMission.calculateOutcome(0);
+
+			switch (testMission.getOutcome())
+			{
+			case MissionOutcome::Success:
+				successCount++;
+				break;
+
+			case MissionOutcome::PartialSuccess:
+				partialSuccessCount++;
+				break;
+
+			case MissionOutcome::Failure:
+				failureCount++;
+				break;
+
+			case MissionOutcome::CriticalIncident:
+				criticalIncidentCount++;
+				break;
+
+			case MissionOutcome::Pending:
+				break;
+			}
+		}
+
+		// Verify all four outcomes can occur.
+		recordTestResult(
+			successCount > 0 &&
+			partialSuccessCount > 0 &&
+			failureCount > 0 &&
+			criticalIncidentCount > 0,
+			"All Four Mission Outcomes Possible",
+			tests_passed,
+			tests_failed
+		);
+
+		// Verify the approximate probability distribution.
+		recordTestResult(
+			successCount >= 2000 && successCount <= 3000,
+			"Mission Success Probability Distribution",
+			tests_passed,
+			tests_failed
+		);
+
+		recordTestResult(
+			partialSuccessCount >= 4000 && partialSuccessCount <= 5000,
+			"Partial Success Probability Distribution",
+			tests_passed,
+			tests_failed
+		);
+
+		recordTestResult(
+			failureCount >= 1700 && failureCount <= 2700,
+			"Mission Failure Probability Distribution",
+			tests_passed,
+			tests_failed
+		);
+
+		recordTestResult(
+			criticalIncidentCount >= 400 && criticalIncidentCount <= 1200,
+			"Critical Incident Probability Distribution",
+			tests_passed,
+			tests_failed
+		);
+
+		// Test the effect of maximum Mission Specialist proficiency.
+		int improvedSuccessCount = 0;
+
+		for (int i = 0; i < simulationCount; i++)
+		{
+			testMission.calculateOutcome(100);
+
+			if (testMission.getOutcome() == MissionOutcome::Success)
+			{
+				improvedSuccessCount++;
+			}
+		}
+
+		recordTestResult(
+			improvedSuccessCount >= 3500 &&
+			improvedSuccessCount <= 4500,
+			"Mission Specialist Proficiency Success Bonus",
+			tests_passed,
+			tests_failed
+		);
+	}
+
+
+	// ============================================================
 	//                     RUN ALL TESTS IN MAIN
 	// ============================================================
 
 	// Run all automated tests and display the summary.
-	void runAllTests()
+	TestResults runAllTests()
 	{
-		int tests_passed = 0;
-		int tests_failed = 0;
+		TestResults results;
+
+		int& tests_passed = results.tests_passed;
+		int& tests_failed = results.tests_failed;
 
 		// Facility system tests
 		testAnomalyMaintenance(tests_passed, tests_failed);
@@ -1904,25 +2126,17 @@ namespace Testing
 		testContainmentSpecialist(tests_passed, tests_failed);
 		testSecurityOfficer(tests_passed, tests_failed);
 		testMedicalOfficer(tests_passed, tests_failed);
+		testMissionSpecialist(tests_passed, tests_failed);
+		testMissionOutcomes(
+			tests_passed,
+			tests_failed,
+			results.scenario_simulations
+		);
 
 		// Archive database tests
 		testAnomalyDatabase(tests_passed, tests_failed);
 
-		// Test summary
-		int total_tests = tests_passed + tests_failed;
-
-		std::cout << "\n========== TEST SUMMARY ==========\n";
-		std::cout << "Tests Passed: " << tests_passed << '\n';
-		std::cout << "Tests Failed: " << tests_failed << '\n';
-		std::cout << "Total Tests: " << total_tests << '\n';
-
-		std::cout << "Overall Result: "
-			<< (tests_failed == 0
-				? "ALL TESTS PASSED"
-				: "FAILURES DETECTED")
-			<< '\n';
-
-		std::cout << "==================================\n";
+		return results;
 	}
 
 	// ========================================================
@@ -1931,7 +2145,8 @@ namespace Testing
 
 	void testResearchDossierDisplay(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n========== RESEARCH DOSSIER DISPLAY TESTS ==========\n";
+		
+		std::cout << "\n============= RESEARCH DOSSIER DISPLAY TESTS ======\n";
 
 		// Create a test dossier.
 		Archive::AnomalyDossier dossier;

@@ -5,6 +5,7 @@
 #include "Researcher.h"
 #include "Technician.h"
 #include "SecurityOfficer.h"
+#include "MissionSpecialist.h"
 
 // ============================================================
 // FacilityStaff.cpp
@@ -124,6 +125,13 @@ Staff* Facility::findStaffById(int staff_id) const
     }
 
     return nullptr;
+}
+
+MissionSpecialist* Facility::findMissionSpecialistById(int staff_id) const
+{
+    Staff* staff = findStaffById(staff_id);
+
+    return dynamic_cast<MissionSpecialist*>(staff);
 }
 
 // ================= Staff Assignments ========================

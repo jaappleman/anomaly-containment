@@ -5,17 +5,11 @@
 
 // ======================== Includes ==========================
 
-#include <iostream>
-#include <windows.h>
-
 // Core game systems
 #include "Game.h"
-#include "Facility.h"
 
 // Utilities and visual assets
-#include "Helper.h"
-#include "Subject.h"
-#include "Testing.h"
+#include "StartupSequence.h"
 
 // ============================================================
 //                       PROGRAM ENTRY
@@ -24,35 +18,21 @@
 int main()
 {
     // ==========================================
-    //      CONSOLE INTERFACE INITIALIZATION
+    //              FOUNDATION STARTUP
     // ==========================================
 
-    /// future implementation
+    StartupSequence::run();
 
     // ==========================================
-    //                TITLE BANNERS
-    // ==========================================
-   
-    
-    Helper::AnomalyTitle();
-    // Wait for player input before continuing.
-    Helper::PauseConsoleWindowStart();
-
-    // Clear the title screen.
-    Helper::ClearConsoleWindow();
-
-    // ==========================================
-    //     UNCOMMENT TO RUN ALL SYSTEM TESTS
-    // ==========================================
-
-    /// Testing::runAllTests();
-
-    // ==========================================
-    //             PROGRAM EXIT
+    //               PROGRAM RUN
     // ==========================================
 
     Game game;
     game.run();
+
+    // ==========================================
+    //              PROGRAM EXIT
+    // ==========================================
 
     return 0;
 }

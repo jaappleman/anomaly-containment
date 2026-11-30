@@ -19,7 +19,8 @@ MissionDatabase::MissionDatabase()
         2,
         3,
         250,
-        40
+        40,
+        2
     );
 
     missions.emplace_back(
@@ -30,7 +31,8 @@ MissionDatabase::MissionDatabase()
         2,
         4,
         350,
-        60
+        60,
+        3
     );
 
     missions.emplace_back(
@@ -41,7 +43,8 @@ MissionDatabase::MissionDatabase()
         3,
         5,
         500,
-        100
+        100,
+        4
     );
 }
 

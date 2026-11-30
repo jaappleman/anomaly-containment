@@ -19,6 +19,8 @@
 #include "FacilityDepartmentProject.h"
 #include "AnomalyResearch.h"
 
+class MissionSpecialist;
+
 // ================= Mission Assignment ======================
 
 struct MissionAssignment
@@ -80,6 +82,7 @@ public:
     int getStaffCount() const;
     bool isStaffAvailable(int staff_id) const;
     Staff* findStaffById(int staff_id) const;
+    MissionSpecialist* findMissionSpecialistById(int staff_id) const;
 
     // ================= Project Management ===================
 

@@ -161,9 +161,11 @@
     <ClCompile Include="MedicalOfficer.cpp" />
     <ClCompile Include="Mission.cpp" />
     <ClCompile Include="MissionDatabase.cpp" />
+    <ClCompile Include="MissionSpecialist.cpp" />
     <ClCompile Include="Researcher.cpp" />
     <ClCompile Include="SecurityOfficer.cpp" />
     <ClCompile Include="Staff.cpp" />
+    <ClCompile Include="StartupSequence.cpp" />
     <ClCompile Include="Technician.cpp" />
     <ClCompile Include="Testing.cpp" />
   </ItemGroup>
@@ -187,9 +189,11 @@
     <ClInclude Include="MissionDatabase.h" />
     <ClInclude Include="MissionDebrief.h" />
     <ClInclude Include="MissionDebriefA.h" />
+    <ClInclude Include="MissionSpecialist.h" />
     <ClInclude Include="Researcher.h" />
     <ClInclude Include="SecurityOfficer.h" />
     <ClInclude Include="Staff.h" />
+    <ClInclude Include="StartupSequence.h" />
     <ClInclude Include="Subject.h" />
     <ClInclude Include="SubjectA.h" />
     <ClInclude Include="SubjectB.h" />

@@ -56,5 +56,5 @@ public:
 
     // =================== Display Functions ==================
 
-    void displayInfo() const;
+    virtual void displayInfo() const;
 };
