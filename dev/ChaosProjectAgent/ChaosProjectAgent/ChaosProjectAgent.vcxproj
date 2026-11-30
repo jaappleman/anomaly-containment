@@ -24,7 +24,7 @@
     <ProjectGuid>{49f65be8-c658-476f-a455-ab6a30ff93a5}</ProjectGuid>
     <RootNamespace>ChaosProjectAgent</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <ProjectName>ChaosProject</ProjectName>
+    <ProjectName>anomalyContainment</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -140,7 +140,74 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Anomaly.cpp" />
+    <ClCompile Include="AnomalyDatabase.cpp" />
+    <ClCompile Include="AnomalyDossierDisplay.cpp" />
+    <ClCompile Include="AnomalyResearch.cpp" />
+    <ClCompile Include="ArchiveInitializer.cpp" />
+    <ClCompile Include="ArchiveTesting.cpp" />
+    <ClCompile Include="ContainmentSpecialist.cpp" />
+    <ClCompile Include="Facility.cpp" />
+    <ClCompile Include="FacilityAnomalyResearch.cpp" />
+    <ClCompile Include="FacilityDepartmentManagement.cpp" />
+    <ClCompile Include="FacilityDepartmentProject.cpp" />
+    <ClCompile Include="FacilityOperations.cpp" />
+    <ClCompile Include="FacilityProject.cpp" />
+    <ClCompile Include="FacilityStaff.cpp" />
+    <ClCompile Include="FacilityUpgrade.cpp" />
+    <ClCompile Include="FacilityUpgradeManagement.cpp" />
+    <ClCompile Include="Game.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MedicalOfficer.cpp" />
+    <ClCompile Include="Mission.cpp" />
+    <ClCompile Include="MissionDatabase.cpp" />
+    <ClCompile Include="MissionSpecialist.cpp" />
+    <ClCompile Include="Researcher.cpp" />
+    <ClCompile Include="SecurityOfficer.cpp" />
+    <ClCompile Include="Staff.cpp" />
+    <ClCompile Include="StartupSequence.cpp" />
+    <ClCompile Include="Technician.cpp" />
+    <ClCompile Include="Testing.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Anomaly.h" />
+    <ClInclude Include="AnomalyDatabase.h" />
+    <ClInclude Include="AnomalyDossier.h" />
+    <ClInclude Include="AnomalyDossierDisplay.h" />
+    <ClInclude Include="AnomalyResearch.h" />
+    <ClInclude Include="ArchiveInitializer.h" />
+    <ClInclude Include="ArchiveTesting.h" />
+    <ClInclude Include="ContainmentSpecialist.h" />
+    <ClInclude Include="Facility.h" />
+    <ClInclude Include="FacilityDepartmentProject.h" />
+    <ClInclude Include="FacilityProject.h" />
+    <ClInclude Include="FacilityUpgrade.h" />
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="Helper.h" />
+    <ClInclude Include="MedicalOfficer.h" />
+    <ClInclude Include="Mission.h" />
+    <ClInclude Include="MissionDatabase.h" />
+    <ClInclude Include="MissionDebrief.h" />
+    <ClInclude Include="MissionDebriefA.h" />
+    <ClInclude Include="MissionSpecialist.h" />
+    <ClInclude Include="Researcher.h" />
+    <ClInclude Include="SecurityOfficer.h" />
+    <ClInclude Include="Staff.h" />
+    <ClInclude Include="StartupSequence.h" />
+    <ClInclude Include="Subject.h" />
+    <ClInclude Include="SubjectA.h" />
+    <ClInclude Include="SubjectB.h" />
+    <ClInclude Include="SubjectC.h" />
+    <ClInclude Include="SubjectD.h" />
+    <ClInclude Include="SubjectE.h" />
+    <ClInclude Include="SubjectIcon.h" />
+    <ClInclude Include="SubjectIconA.h" />
+    <ClInclude Include="SubjectIconB.h" />
+    <ClInclude Include="SubjectIconC.h" />
+    <ClInclude Include="SubjectIconD.h" />
+    <ClInclude Include="SubjectIconE.h" />
+    <ClInclude Include="Technician.h" />
+    <ClInclude Include="Testing.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,0 +1,156 @@
+#pragma once
+
+// ============================================================
+// Subject.h
+// Purpose: Stores anomaly artwork and visual descriptions
+//          displayed throughout the facility.
+// ============================================================
+
+// ======================== Includes ==========================
+
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <string>
+
+#include "Helper.h"
+#include "SubjectA.h"
+#include "SubjectB.h"
+#include "SubjectC.h"
+#include "SubjectD.h"
+#include "SubjectE.h"
+
+// ===================== Subject Namespace ====================
+
+namespace Subject
+{
+    // ================= Anomaly Artwork Selector ==================
+
+    inline void displaySubject(const std::string& anomalyID)
+    {
+        // Validate the anomaly ID format.
+        if (anomalyID.length() != 5 ||
+            anomalyID.substr(0, 2) != "AX" ||
+            !std::all_of(anomalyID.begin() + 2, anomalyID.end(),
+                [](unsigned char character)
+                {
+                    return std::isdigit(character);
+                }))
+        {
+            std::cout << "Invalid anomaly artwork ID.\n";
+            return;
+        }
+
+        // Convert the numeric portion of the ID.
+        int anomalyNumber = std::stoi(anomalyID.substr(2));
+
+        // Route to the corresponding artwork function.
+        switch (anomalyNumber)
+        {
+        case 1: AX001(); break;
+        case 2: AX002(); break;
+        case 3: AX003(); break;
+        case 4: AX004(); break;
+        case 5: AX005(); break;
+        case 6: AX006(); break;
+        case 7: AX007(); break;
+        case 8: AX008(); break;
+        case 9: AX009(); break;
+        case 10: AX010(); break;
+        case 11: AX011(); break;
+        case 12: AX012(); break;
+        case 13: AX013(); break;
+        case 14: AX014(); break;
+        case 15: AX015(); break;
+        case 16: AX016(); break;
+        case 17: AX017(); break;
+        case 18: AX018(); break;
+        case 19: AX019(); break;
+        case 20: AX020(); break;
+        case 21: AX021(); break;
+        case 22: AX022(); break;
+        case 23: AX023(); break;
+        case 24: AX024(); break;
+        case 25: AX025(); break;
+        case 26: AX026(); break;
+        case 27: AX027(); break;
+        case 28: AX028(); break;
+        case 29: AX029(); break;
+        case 30: AX030(); break;
+        case 31: AX031(); break;
+        case 32: AX032(); break;
+        case 33: AX033(); break;
+        case 34: AX034(); break;
+        case 35: AX035(); break;
+        case 36: AX036(); break;
+        case 37: AX037(); break;
+        case 38: AX038(); break;
+        case 39: AX039(); break;
+        case 40: AX040(); break;
+        case 41: AX041(); break;
+        case 42: AX042(); break;
+        case 43: AX043(); break;
+        case 44: AX044(); break;
+        case 45: AX045(); break;
+        case 46: AX046(); break;
+        case 47: AX047(); break;
+        case 48: AX048(); break;
+        case 49: AX049(); break;
+        case 50: AX050(); break;
+        case 51: AX051(); break;
+        case 52: AX052(); break;
+        case 53: AX053(); break;
+        case 54: AX054(); break;
+        case 55: AX055(); break;
+        case 56: AX056(); break;
+        case 57: AX057(); break;
+        case 58: AX058(); break;
+        case 59: AX059(); break;
+        case 60: AX060(); break;
+        case 61: AX061(); break;
+        case 62: AX062(); break;
+        case 63: AX063(); break;
+        case 64: AX064(); break;
+        case 65: AX065(); break;
+        case 66: AX066(); break;
+        case 67: AX067(); break;
+        case 68: AX068(); break;
+        case 69: AX069(); break;
+        case 70: AX070(); break;
+        case 71: AX071(); break;
+        case 72: AX072(); break;
+        case 73: AX073(); break;
+        case 74: AX074(); break;
+        case 75: AX075(); break;
+        case 76: AX076(); break;
+        case 77: AX077(); break;
+        case 78: AX078(); break;
+        case 79: AX079(); break;
+        case 80: AX080(); break;
+        case 81: AX081(); break;
+        case 82: AX082(); break;
+        case 83: AX083(); break;
+        case 84: AX084(); break;
+        case 85: AX085(); break;
+        case 86: AX086(); break;
+        case 87: AX087(); break;
+        case 88: AX088(); break;
+        case 89: AX089(); break;
+        case 90: AX090(); break;
+        case 91: AX091(); break;
+        case 92: AX092(); break;
+        case 93: AX093(); break;
+        case 94: AX094(); break;
+        case 95: AX095(); break;
+        case 96: AX096(); break;
+        case 97: AX097(); break;
+        case 98: AX098(); break;
+        case 99: AX099(); break;
+        case 100: AX100(); break;
+
+        default:
+            std::cout << "Anomaly artwork not found.\n";
+            break;
+        }
+    }
+}
