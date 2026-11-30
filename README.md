@@ -14,7 +14,7 @@ Every decision affects the facility. Random events can disrupt operations, creat
 
 ### Joshua Appleman
 
-Hello my name is Joshua Appleman. I am a student from Akron, Ohio. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+Hello my name is [Joshua Appleman]. I am a student from [Akron, Ohio]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
 <br>
 
@@ -76,3 +76,4 @@ Stay tuned, this stand up is coming soon...
 ### Week 4
 
 My final stand up...
+
