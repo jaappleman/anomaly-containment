@@ -7,6 +7,7 @@
 #include "AnomalyDossierDisplay.h"
 #include "ArchiveTesting.h"
 #include "ArchiveInitializer.h"
+#include "Helper.h"
 
 namespace Testing
 {
@@ -31,7 +32,7 @@ namespace Testing
         }
 
         std::cout << test_name << " Test: "
-            << (test_passed ? "PASS" : "FAIL") << '\n';
+            << Helper::PEACH << (test_passed ? "PASS" : "FAIL") << '\n' << Helper::RESET;
     }
 
     // ============================================================
@@ -759,7 +760,8 @@ namespace Testing
         display_test_dossier.containmentProcedure =
             "Access is restricted to authorized archive personnel.";
 
-        std::cout << "\n========== DOSSIER DISPLAY TEST ==========\n";
+        
+        std::cout << "\n======================= " << Helper::TANGERINE << "DOSSIER DISPLAY TEST" << Helper::RESET << " ======\n";
 
         Archive::displayDossier(display_test_dossier);
 
@@ -779,7 +781,8 @@ namespace Testing
 
     void testAnomalyDatabase(int& tests_passed, int& tests_failed)
     {
-        std::cout << "\n========== ANOMALY DATABASE TESTS ==========\n";
+       
+        std::cout << "\n===================== " << Helper::TANGERINE << "ANOMALY DATABASE TESTS" << Helper::RESET << " ======\n";
 
         ArchiveTestContext context{
             Archive::AnomalyDatabase{},

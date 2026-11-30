@@ -6,6 +6,7 @@
 #include "Technician.h"
 #include "SecurityOfficer.h"
 #include "MissionSpecialist.h"
+#include "Helper.h"
 
 // ============================================================
 // FacilityStaff.cpp
@@ -399,7 +400,8 @@ std::vector<int> Facility::getMissionAssignedStaffIDs(int mission_id) const
 // Display information and assignment status for all staff.
 void Facility::displayStaffRoster() const
 {
-    std::cout << "\n========== FACILITY STAFF ROSTER ==========\n";
+    
+    std::cout << "\n====================" << Helper::AMETHYST << " FACILITY STAFF ROSTER " << Helper::RESET << "========\n";
 
     // Handle an empty staff roster.
     if (staffRoster.empty())

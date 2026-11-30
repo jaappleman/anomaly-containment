@@ -1,0 +1,470 @@
+
+#include "Facility.h"
+#include <iostream>
+#include <utility>
+#include "Researcher.h"
+#include "Technician.h"
+#include "SecurityOfficer.h"
+#include "MissionSpecialist.h"
+
+// ============================================================
+// FacilityStaff.cpp
+// Purpose: Implements staff recruitment, dismissal, assignment,
+//          roster management, and daily staff contributions.
+// ============================================================
+
+// =================== Staff Recruitment ======================
+
+// Hire a staff member if the Facility meets all requirements.
+bool Facility::hireStaff(std::unique_ptr<Staff> new_staff)
+{
+    // Prevent hiring a null staff pointer.
+    if (new_staff == nullptr)
+    {
+        return false;
+    }
+
+    // Prevent duplicate staff IDs.
+    if (findStaffById(new_staff->getStaffId()) != nullptr)
+    {
+        return false;
+    }
+
+    // Check whether the Facility can afford the hiring cost.
+    if (credits < new_staff->getHiringCost())
+    {
+        return false;
+    }
+
+    // Deduct the hiring cost.
+    adjustCredits(-new_staff->getHiringCost());
+
+    // Transfer ownership to the Facility roster.
+    staffRoster.push_back(std::move(new_staff));
+
+    return true;
+}
+
+// Dismiss an available staff member from the roster.
+bool Facility::dismissStaff(int staff_id)
+{
+    // Search for the staff member.
+    for (auto it = staffRoster.begin(); it != staffRoster.end(); ++it)
+    {
+        if ((*it)->getStaffId() == staff_id)
+        {
+            // Prevent dismissal while assigned to an upgrade.
+            if (!isStaffAvailable(staff_id))
+            {
+                return false;
+            }
+
+            // Remove the staff member from the roster.
+            staffRoster.erase(it);
+
+            return true;
+        }
+    }
+
+    // No matching staff member was found.
+    return false;
+}
+
+// Return the number of employees currently in the roster.
+int Facility::getStaffCount() const
+{
+    return static_cast<int>(staffRoster.size());
+}
+
+// ================= Staff Availability =======================
+
+
+// Check whether a staff member exists and is available.
+bool Facility::isStaffAvailable(int staff_id) const
+{
+    // Verify that the employee exists in the Facility roster.
+    if (findStaffById(staff_id) == nullptr)
+    {
+        return false;
+    }
+
+    // Check whether the employee is assigned to an upgrade.
+    for (int assigned_id : staffAssignedToUpgrade)
+    {
+        if (assigned_id == staff_id)
+        {
+            return false;
+        }
+    }
+
+    // Check whether the employee is assigned to department construction.
+    if (isStaffAssignedToDepartment(staff_id))
+    {
+        return false;
+    }
+
+    // Check whether the employee is assigned to a mission.
+    if (isStaffAssignedToMission(staff_id))
+    {
+        return false;
+    }
+
+    return true;
+}
+
+
+// Find a staff member by ID.
+Staff* Facility::findStaffById(int staff_id) const
+{
+    for (const auto& staff : staffRoster)
+    {
+        if (staff->getStaffId() == staff_id)
+        {
+            return staff.get();
+        }
+    }
+
+    return nullptr;
+}
+
+MissionSpecialist* Facility::findMissionSpecialistById(int staff_id) const
+{
+    Staff* staff = findStaffById(staff_id);
+
+    return dynamic_cast<MissionSpecialist*>(staff);
+}
+
+// ================= Staff Assignments ========================
+
+// Assign an available staff member to an upgrade.
+bool Facility::assignStaffToUpgrade(int staff_id)
+{
+    if (!isStaffAvailable(staff_id))
+    {
+        return false;
+    }
+
+    staffAssignedToUpgrade.push_back(staff_id);
+
+    return true;
+}
+
+// Release a staff member from an upgrade assignment.
+bool Facility::unassignStaffFromUpgrade(int staff_id)
+{
+    for (auto it = staffAssignedToUpgrade.begin();
+        it != staffAssignedToUpgrade.end(); ++it)
+    {
+        if (*it == staff_id)
+        {
+            staffAssignedToUpgrade.erase(it);
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Check whether a staff member is assigned to an upgrade.
+bool Facility::isStaffAssignedToUpgrade(int staff_id) const
+{
+    if (findStaffById(staff_id) == nullptr)
+    {
+        return false;
+    }
+
+    for (int assigned_id : staffAssignedToUpgrade)
+    {
+        if (assigned_id == staff_id)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Assign an available staff member to a mission.
+bool Facility::assignStaffToMission(int staff_id)
+{
+    // Verify that the employee exists and is available.
+    if (!isStaffAvailable(staff_id))
+    {
+        return false;
+    }
+
+    // Register the employee's mission assignment.
+    staffAssignedToMission.push_back(staff_id);
+
+    return true;
+}
+
+// Release a staff member from a mission.
+bool Facility::unassignStaffFromMission(int staff_id)
+{
+    for (auto it = staffAssignedToMission.begin();
+        it != staffAssignedToMission.end(); ++it)
+    {
+        if (*it == staff_id)
+        {
+            staffAssignedToMission.erase(it);
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Check whether a staff member is assigned to a mission.
+bool Facility::isStaffAssignedToMission(int staff_id) const
+{
+    for (int assigned_staff_id : staffAssignedToMission)
+    {
+        if (assigned_staff_id == staff_id)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Find a mission assignment by mission ID.
+MissionAssignment* Facility::findMissionAssignment(int mission_id)
+{
+    for (MissionAssignment& assignment : missionAssignments)
+    {
+        if (assignment.missionID == mission_id)
+        {
+            return &assignment;
+        }
+    }
+
+    return nullptr;
+}
+
+// Register a new mission assignment.
+bool Facility::registerMissionAssignment(int mission_id)
+{
+    // Prevent duplicate mission assignment records.
+    if (findMissionAssignment(mission_id) != nullptr)
+    {
+        return false;
+    }
+
+    MissionAssignment assignment;
+    assignment.missionID = mission_id;
+
+    missionAssignments.push_back(assignment);
+
+    return true;
+}
+
+// Remove a mission assignment and release all assigned staff.
+bool Facility::unregisterMissionAssignment(int mission_id)
+{
+    // Find the mission assignment record.
+    MissionAssignment* assignment = findMissionAssignment(mission_id);
+
+    if (assignment == nullptr)
+    {
+        return false;
+    }
+
+    // Copy the assigned staff IDs before modifying the assignment.
+    std::vector<int> assignedStaffIDs = assignment->assignedStaffIDs;
+
+    // Release every employee assigned to this mission.
+    for (int staff_id : assignedStaffIDs)
+    {
+        unassignStaffFromMission(mission_id, staff_id);
+    }
+
+    // Remove the mission assignment record.
+    for (auto it = missionAssignments.begin();
+        it != missionAssignments.end(); ++it)
+    {
+        if (it->missionID == mission_id)
+        {
+            missionAssignments.erase(it);
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Check whether a mission assignment record exists.
+bool Facility::hasMissionAssignment(int mission_id) const
+{
+    for (const MissionAssignment& assignment : missionAssignments)
+    {
+        if (assignment.missionID == mission_id)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Assign a staff member to a specific mission.
+bool Facility::assignStaffToMission(int mission_id, int staff_id)
+{
+    // Find the mission assignment record.
+    MissionAssignment* assignment = findMissionAssignment(mission_id);
+
+    if (assignment == nullptr)
+    {
+        return false;
+    }
+
+    // Verify that the employee is available.
+    if (!assignStaffToMission(staff_id))
+    {
+        return false;
+    }
+
+    // Record the employee under the selected mission.
+    assignment->assignedStaffIDs.push_back(staff_id);
+
+    return true;
+}
+
+// Release a staff member from a specific mission.
+bool Facility::unassignStaffFromMission(int mission_id, int staff_id)
+{
+    // Find the mission assignment record.
+    MissionAssignment* assignment = findMissionAssignment(mission_id);
+
+    if (assignment == nullptr)
+    {
+        return false;
+    }
+
+    // Find the employee in the mission's staff list.
+    for (auto it = assignment->assignedStaffIDs.begin();
+        it != assignment->assignedStaffIDs.end(); ++it)
+    {
+        if (*it == staff_id)
+        {
+            // Remove the employee from the global assignment registry.
+            if (!unassignStaffFromMission(staff_id))
+            {
+                return false;
+            }
+
+            // Remove the employee from this mission.
+            assignment->assignedStaffIDs.erase(it);
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Get the number of staff assigned to a mission.
+int Facility::getMissionAssignedStaffCount(int mission_id) const
+{
+    for (const MissionAssignment& assignment : missionAssignments)
+    {
+        if (assignment.missionID == mission_id)
+        {
+            return static_cast<int>(assignment.assignedStaffIDs.size());
+        }
+    }
+
+    return 0;
+}
+
+// Get the staff IDs assigned to a mission.
+std::vector<int> Facility::getMissionAssignedStaffIDs(int mission_id) const
+{
+    for (const MissionAssignment& assignment : missionAssignments)
+    {
+        if (assignment.missionID == mission_id)
+        {
+            return assignment.assignedStaffIDs;
+        }
+    }
+
+    return {};
+}
+
+// =================== Staff Display ==========================
+
+
+// Display information and assignment status for all staff.
+void Facility::displayStaffRoster() const
+{
+    std::cout << "\n========== FACILITY STAFF ROSTER ==========\n";
+
+    // Handle an empty staff roster.
+    if (staffRoster.empty())
+    {
+        std::cout << "No staff members currently employed.\n";
+        return;
+    }
+
+    // Display information for every staff member.
+    for (const auto& staff : staffRoster)
+    {
+        staff->displayInfo();
+
+        // Display the employee's current assignment status.
+        if (isStaffAssignedToUpgrade(staff->getStaffId()))
+        {
+            std::cout << "Assignment Status: Assigned to Upgrade\n";
+        }
+        else if (isStaffAssignedToDepartment(staff->getStaffId()))
+        {
+            std::cout << "Assignment Status: Assigned to Department Construction\n";
+        }
+        else if (isStaffAssignedToMission(staff->getStaffId()))
+        {
+            std::cout << "Assignment Status: Assigned to Mission\n";
+        }
+        else
+        {
+            std::cout << "Assignment Status: Available\n";
+        }
+
+        std::cout << "------------------------------------------\n";
+    }
+}
+
+
+// ================= Daily Staff Contributions ================
+
+// Process daily contributions from available staff members.
+void Facility::processStaffContributions()
+{
+    for (const auto& staff : staffRoster)
+    {
+        // Skip staff members assigned to an active facility upgrade.
+        if (!isStaffAvailable(staff->getStaffId()))
+        {
+            continue;
+        }
+
+        // Researchers generate research points.
+        if (Researcher* researcher = dynamic_cast<Researcher*>(staff.get()))
+        {
+            researcher->conductResearch(*this);
+        }
+
+        // Technicians restore facility power.
+        else if (Technician* technician = dynamic_cast<Technician*>(staff.get()))
+        {
+            technician->restorePower(*this);
+        }
+
+        // Security Officers restore facility stability.
+        else if (SecurityOfficer* officer = dynamic_cast<SecurityOfficer*>(staff.get()))
+        {
+            officer->respondToSecurityThreat(*this);
+        }
+    }
+}

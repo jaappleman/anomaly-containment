@@ -1,9 +1,5 @@
 
 #include "Testing.h"
-#include <algorithm>
-#include <iostream>
-#include <memory>
-#include <sstream>
 #include "Mission.h"
 #include "Facility.h"
 #include "Anomaly.h"
@@ -15,7 +11,12 @@
 #include "MissionSpecialist.h"
 #include "ArchiveTesting.h"
 #include "Game.h"
+#include "Helper.h"
 #include "AnomalyDossierDisplay.h"
+#include <algorithm>
+#include <iostream>
+#include <memory>
+#include <sstream>
 
 namespace Testing
 {
@@ -40,7 +41,7 @@ namespace Testing
 		}
 
 		std::cout << test_name << " Test: "
-			<< (test_passed ? "PASS" : "FAIL") << '\n';
+			<< Helper::PEACH << (test_passed ? "PASS" : "FAIL") << Helper::RESET << '\n';
 	}
 
 	// ============================================================
@@ -50,7 +51,7 @@ namespace Testing
 	void testAnomalyMaintenance(int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n================== ANOMALY MAINTENANCE TESTS ======\n";
+		std::cout << "\n==================" << Helper::TANGERINE << " ANOMALY MAINTENANCE TESTS " << Helper::RESET << "======\n";
 
 		bool test_passed = false;
 
@@ -388,7 +389,7 @@ namespace Testing
 
 	void testAnomalyRegistration(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n================= ANOMALY REGISTRATION TESTS ======\n";
+		std::cout << "\n=================" << Helper::TANGERINE << " ANOMALY REGISTRATION TESTS " << Helper::RESET << "======\n";
 
 		bool test_passed = false;
 
@@ -533,7 +534,7 @@ namespace Testing
 		int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n====== DISCOVERED ANOMALY REGISTRATION TESTS ======\n";
+		std::cout << "\n======" << Helper::TANGERINE << " DISCOVERED ANOMALY REGISTRATION TESTS " << Helper::RESET << "======\n";
 
 		bool test_passed = false;
 
@@ -596,7 +597,7 @@ namespace Testing
 			if (dossier != nullptr)
 			{
 				
-				std::cout << "\n================= DISCOVERED ANOMALY DOSSIER ======\n\n";
+				std::cout << "\n=================" << Helper::TANGERINE << " DISCOVERED ANOMALY DOSSIER " << Helper::RESET << "======\n\n";
 
 				Archive::displayDossier(*dossier);
 
@@ -648,7 +649,7 @@ namespace Testing
 	void testResearchSystem(int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n====================== RESEARCH SYSTEM TESTS ======\n";
+		std::cout << "\n======================" << Helper::TANGERINE << " RESEARCH SYSTEM TESTS " << Helper::RESET << "======\n";
 
 		// Create a Facility to test the shared research point pool.
 		Facility research_facility;
@@ -790,7 +791,7 @@ namespace Testing
 		int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n============== ANOMALY RESEARCH REWARD TESTS ======\n";
+		std::cout << "\n==============" << Helper::TANGERINE << " ANOMALY RESEARCH REWARD TESTS " << Helper::RESET << "======\n";
 		// Create an isolated Game instance for testing.
 		Game game;
 		// Provide research points for the test project.
@@ -911,7 +912,7 @@ namespace Testing
 	void testStaffRoster(int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n========================= STAFF ROSTER TESTS ======\n";
+		std::cout << "\n=========================" << Helper::TANGERINE << " STAFF ROSTER TESTS " << Helper::RESET << "======\n";
 
 
 		// --------------------------------------------------
@@ -1542,7 +1543,7 @@ namespace Testing
 	void testResearcher(int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n=========================== RESEARCHER TESTS ======\n";
+		std::cout << "\n===========================" << Helper::TANGERINE << " RESEARCHER TESTS " << Helper::RESET << "======\n";
 
 		// Create a Facility and a Researcher.
 		Facility facility;
@@ -1581,7 +1582,7 @@ namespace Testing
 	void testTechnician(int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n=========================== TECHNICIAN TESTS ======\n";
+		std::cout << "\n===========================" << Helper::TANGERINE << " TECHNICIAN TESTS " << Helper::RESET << "======\n";
 
 		// Create a Facility and a Technician.
 		Facility facility;
@@ -1617,7 +1618,7 @@ namespace Testing
 	void testContainmentSpecialist(int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n=============== CONTAINMENT SPECIALIST TESTS ======\n";
+		std::cout << "\n===============" << Helper::TANGERINE << " CONTAINMENT SPECIALIST TESTS " << Helper::RESET  << "======\n";
 
 		// Create a Facility and a ContainmentSpecialist.
 		Facility facility;
@@ -1758,7 +1759,7 @@ namespace Testing
 
 	void testSecurityOfficer(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n===================== SECURITY OFFICER TESTS ======\n";
+		std::cout << "\n=====================" << Helper::TANGERINE << " SECURITY OFFICER TESTS " << Helper::RESET << "======\n";
 
 		// Create a Facility and a SecurityOfficer.
 		Facility facility;
@@ -1826,7 +1827,7 @@ namespace Testing
 
 	void testMedicalOfficer(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n====================== MEDICAL OFFICER TESTS ======\n";
+		std::cout << "\n======================" << Helper::TANGERINE << " MEDICAL OFFICER TESTS " << Helper::RESET << "======\n";
 
 		// Create a MedicalOfficer and a Researcher.
 		MedicalOfficer medical_officer(401, "Dr. Evelyn Hart", 250, 12);
@@ -1896,7 +1897,7 @@ namespace Testing
 
 	void testMissionSpecialist(int& tests_passed, int& tests_failed)
 	{
-		std::cout << "\n=================== MISSION SPECIALIST TESTS ======\n";
+		std::cout << "\n===================" << Helper::TANGERINE << " MISSION SPECIALIST TESTS " << Helper::RESET << "======\n";
 
 		MissionSpecialist specialist(1, "Field Operative", 300, 12, 75);
 
@@ -1985,8 +1986,8 @@ namespace Testing
 		int& tests_failed,
 		int& scenario_simulations)
 	{		
-		std::cout << "\n====================== MISSION OUTCOME TESTS ======\n";
-		std::cout << "\n==================== 20,000 SIMULATED TESTS! ======\n";
+		std::cout << "\n======================" << Helper::TANGERINE << " MISSION OUTCOME TESTS " << Helper::RESET << "======\n";
+		std::cout << "\n====================" << Helper::ELECTRIC_BLUE << " 20,000 SIMULATED TESTS! " << Helper::RESET << "======\n";
 
 		Mission testMission(
 			1,
@@ -2146,7 +2147,7 @@ namespace Testing
 	void testResearchDossierDisplay(int& tests_passed, int& tests_failed)
 	{
 		
-		std::cout << "\n============= RESEARCH DOSSIER DISPLAY TESTS ======\n";
+		std::cout << "\n=============" << Helper::TANGERINE << " RESEARCH DOSSIER DISPLAY TESTS " << Helper::RESET << "======\n";
 
 		// Create a test dossier.
 		Archive::AnomalyDossier dossier;

@@ -82,16 +82,16 @@ namespace Archive
 
     void displayDossier(const AnomalyDossier& dossier)
     {
-        std::cout << "\n";
-        std::cout << "============================================================\n";
+        std::cout << "\n" << Helper::STEEL_BLUE;
+        std::cout << "===================================================\n";
         std::cout << "                    ANOMALY DOSSIER\n";
-        std::cout << "============================================================\n\n";
+        std::cout << "===================================================\n\n" << Helper::RESET;
 
         // Display anomaly artwork.
         Subject::displayIcon(dossier.id);
 
         // Display identification.
-        std::cout << "\n========== IDENTIFICATION ==========\n";
+        std::cout << "\n=========================== " << Helper::STEEL_BLUE << "IDENTIFICATION" << Helper::RESET << " ========\n";
 
         std::cout << "Designation: " << dossier.designation << "\n";
         std::cout << "Anomaly ID:  " << dossier.id << "\n";
@@ -114,7 +114,8 @@ namespace Archive
         }
 
         // Display discovery information.
-        std::cout << "\n========== DISCOVERY INFORMATION ==========\n";
+        
+        std::cout << "\n==================== " << Helper::STEEL_BLUE << "DISCOVERY INFORMATION" << Helper::RESET << " ========\n";
 
         std::cout << "Discovery Location: "
             << (dossier.discoveryLocation.empty()
@@ -127,7 +128,8 @@ namespace Archive
                 : dossier.discoveryDate) << "\n";
 
         // Display classification.
-        std::cout << "\n========== CLASSIFICATION ==========\n";
+        
+        std::cout << "\n=========================== " << Helper::STEEL_BLUE << "CLASSIFICATION" << Helper::RESET << " ========\n";
 
         std::cout << "Threat Level: "
             << getThreatLevelText(dossier.threatLevel) << "\n";
@@ -139,7 +141,8 @@ namespace Archive
             << getStabilityText(dossier.stability) << "\n";
 
         // Display description and behavior.
-        std::cout << "\n========== DESCRIPTION AND BEHAVIOR ==========\n";
+       
+        std::cout << "\n================= " << Helper::STEEL_BLUE << "DESCRIPTION AND BEHAVIOR" << Helper::RESET << " ========\n";
 
         std::cout << "\nPhysical Description:\n";
         std::cout << (dossier.physicalDescription.empty()
@@ -167,7 +170,8 @@ namespace Archive
             : dossier.rangeOfInfluence) << "\n";
 
         // Display containment information.
-        std::cout << "\n========== CONTAINMENT INFORMATION ==========\n";
+       
+        std::cout << "\n================== " << Helper::STEEL_BLUE << "CONTAINMENT INFORMATION" << Helper::RESET << " ========\n";
 
         std::cout << "\nContainment Location:\n";
         std::cout << (dossier.containmentLocation.empty()
@@ -210,7 +214,8 @@ namespace Archive
             : dossier.breachConsequences) << "\n";
 
         // Display personnel and interaction information.
-        std::cout << "\n========== PERSONNEL AND INTERACTION ==========\n";
+       
+        std::cout << "\n================ " << Helper::STEEL_BLUE << "PERSONNEL AND INTERACTION" << Helper::RESET << " ========\n";
 
         // Assigned personnel.
         std::cout << "\nAssigned Personnel:\n";
@@ -248,7 +253,8 @@ namespace Archive
             : dossier.researchRestrictions) << "\n";
 
         // Display research and incident history.
-        std::cout << "\n========== RESEARCH AND INCIDENT HISTORY ==========\n";
+  
+        std::cout << "\n========== " << Helper::STEEL_BLUE << "RESEARCH AND INCIDENT HISTORY" << Helper::RESET << " ==========\n";
 
         // Research findings.
         std::cout << "\nResearch Findings:\n";
@@ -316,7 +322,7 @@ namespace Archive
         }
 
         // Display operational information.
-        std::cout << "\n========== OPERATIONAL INFORMATION ==========\n";
+        std::cout << "\n================== " << Helper::STEEL_BLUE << "OPERATIONAL INFORMATION" << Helper::RESET << " ========\n";
 
         std::cout << "\nMaintenance Requirements:\n";
         std::cout << (dossier.maintenanceRequirements.empty()
@@ -344,7 +350,7 @@ namespace Archive
             : dossier.resourceCosts) << "\n";
 
         // Display unknown properties and research questions.
-        std::cout << "\n========== UNCONFIRMED PROPERTIES AND RESEARCH QUESTIONS ==========\n";
+        std::cout << "\n== " << Helper::STEEL_BLUE << "UNCONFIRMED PROPERTIES AND RESEARCH QUESTIONS" << Helper::RESET << " ==\n";
 
         // Unconfirmed properties.
         std::cout << "\nUnconfirmed Properties:\n";
@@ -392,7 +398,8 @@ namespace Archive
         }
 
         // Display administrative notes.
-        std::cout << "\n========== ADMINISTRATIVE NOTES ==========\n";
+        
+        std::cout << "\n===================== " << Helper::STEEL_BLUE << "ADMINISTRATIVE NOTES" << Helper::RESET << " ========\n";
 
         // Director's notes.
         std::cout << "\nDirector's Notes:\n";
@@ -430,7 +437,8 @@ namespace Archive
         }
 
         // Display record administration.
-        std::cout << "\n========== RECORD ADMINISTRATION ==========\n";
+        
+        std::cout << "\n==================== " << Helper::STEEL_BLUE << "RECORD ADMINISTRATION" << Helper::RESET << " ========\n";
 
         std::cout << "\nRecord Author: "
             << (dossier.recordAuthor.empty()
@@ -453,7 +461,8 @@ namespace Archive
                 : dossier.recordStatus) << "\n";
 
         // Record versioning.
-        std::cout << "\n========== RECORD VERSIONING ==========\n";
+        
+        std::cout << "\n======================== " << Helper::STEEL_BLUE << "RECORD VERSIONING" << Helper::RESET << " ========\n";
 
         std::cout << "Revision Number: " << dossier.revisionNumber << "\n";
 
@@ -461,9 +470,10 @@ namespace Archive
         Subject::displayIcon(dossier.id);
 
         // Dossier footer.
-        std::cout << "\n============================================================\n";
+       
+        std::cout << Helper::STEEL_BLUE << "\n=====================================================\n";
         std::cout << "                 END OF ANOMALY DOSSIER\n";
-        std::cout << "============================================================\n\n";
+        std::cout << "=====================================================\n\n" << Helper::RESET;
     }
 
 
@@ -473,10 +483,11 @@ namespace Archive
 
     void displayResearchDossier(const AnomalyDossier& dossier)
     {
-        std::cout << "\n";
-        std::cout << "============================================================\n";
+        std::cout << "\n" << Helper::ICE_BLUE;
+        
+        std::cout << "=====================================================\n";
         std::cout << "                 ANOMALY DOSSIER\n";
-        std::cout << "============================================================\n\n";
+        std::cout << "=====================================================\n\n" << Helper::RESET;
 
         // Display anomaly artwork.
         Subject::displayIcon(dossier.id);
@@ -484,7 +495,8 @@ namespace Archive
         // Display identification.
         if (isFieldRevealed(dossier, DossierFields::Identification))
         {
-            std::cout << "\n========== IDENTIFICATION ==========\n";
+           
+            std::cout << "\n=========================== IDENTIFICATION ========\n";
 
             std::cout << "Designation: " << dossier.designation << "\n";
             std::cout << "Anomaly ID:  " << dossier.id << "\n";
@@ -510,7 +522,8 @@ namespace Archive
         // Display discovery information.
         if (isFieldRevealed(dossier, DossierFields::Discovery))
         {
-            std::cout << "\n========== DISCOVERY INFORMATION ==========\n";
+            
+            std::cout << "\n==================== DISCOVERY INFORMATION ========\n";
 
             std::cout << "Discovery Location: "
                 << (dossier.discoveryLocation.empty()
@@ -526,7 +539,8 @@ namespace Archive
         // Display classification.
         if (isFieldRevealed(dossier, DossierFields::Classification))
         {
-            std::cout << "\n========== CLASSIFICATION ==========\n";
+            
+            std::cout << "\n=========================== CLASSIFICATION ========\n";
 
             std::cout << "Threat Level: "
                 << getThreatLevelText(dossier.threatLevel) << "\n";
@@ -541,7 +555,7 @@ namespace Archive
         // Display description and behavior.
         if (isFieldRevealed(dossier, DossierFields::Description))
         {
-            std::cout << "\n========== DESCRIPTION AND BEHAVIOR ==========\n";
+            std::cout << "\n================= DESCRIPTION AND BEHAVIOR ========\n";
 
             std::cout << "\nPhysical Description:\n";
             std::cout << (dossier.physicalDescription.empty()
@@ -572,7 +586,8 @@ namespace Archive
         // Display containment information.
         if (isFieldRevealed(dossier, DossierFields::Containment))
         {
-            std::cout << "\n========== CONTAINMENT INFORMATION ==========\n";
+            
+            std::cout << "\n================== CONTAINMENT INFORMATION ========\n";
 
             std::cout << "\nContainment Location:\n";
             std::cout << (dossier.containmentLocation.empty()
@@ -618,7 +633,8 @@ namespace Archive
         // Display personnel and interaction information.
         if (isFieldRevealed(dossier, DossierFields::Personnel))
         {
-            std::cout << "\n========== PERSONNEL AND INTERACTION ==========\n";
+            
+            std::cout << "\n================ PERSONNEL AND INTERACTION ========\n";
 
             // Assigned personnel.
             std::cout << "\nAssigned Personnel:\n";
@@ -659,7 +675,8 @@ namespace Archive
         // Display research and incident history.
         if (isFieldRevealed(dossier, DossierFields::ResearchHistory))
         {
-            std::cout << "\n========== RESEARCH AND INCIDENT HISTORY ==========\n";
+           
+            std::cout << "\n============ RESEARCH AND INCIDENT HISTORY ========\n";
 
             // Research findings.
             std::cout << "\nResearch Findings:\n";
@@ -730,7 +747,7 @@ namespace Archive
         // Display operational information.
         if (isFieldRevealed(dossier, DossierFields::Operations))
         {
-            std::cout << "\n========== OPERATIONAL INFORMATION ==========\n";
+            std::cout << "\n================== OPERATIONAL INFORMATION ========\n";
 
             std::cout << "\nMaintenance Requirements:\n";
             std::cout << (dossier.maintenanceRequirements.empty()
@@ -761,7 +778,7 @@ namespace Archive
         // Display unknown properties and research questions.
         if (isFieldRevealed(dossier, DossierFields::UnknownProperties))
         {
-            std::cout << "\n========== UNCONFIRMED PROPERTIES AND RESEARCH QUESTIONS ==========\n";
+            std::cout << "\n== UNCONFIRMED PROPERTIES AND RESEARCH QUESTIONS ==\n";
 
             // Unconfirmed properties.
             std::cout << "\nUnconfirmed Properties:\n";
@@ -812,7 +829,7 @@ namespace Archive
         // Display administrative notes.
         if (isFieldRevealed(dossier, DossierFields::Administration))
         {
-            std::cout << "\n========== ADMINISTRATIVE NOTES ==========\n";
+            std::cout << "\n===================== ADMINISTRATIVE NOTES ========\n";
 
             // Director's notes.
             std::cout << "\nDirector's Notes:\n";
@@ -853,7 +870,7 @@ namespace Archive
         // Display record administration.
         if (isFieldRevealed(dossier, DossierFields::RecordAdministration))
         {
-            std::cout << "\n========== RECORD ADMINISTRATION ==========\n";
+            std::cout << "\n==================== RECORD ADMINISTRATION ========\n";
 
             std::cout << "\nRecord Author: "
                 << (dossier.recordAuthor.empty()
@@ -876,15 +893,17 @@ namespace Archive
                     : dossier.recordStatus) << "\n";
 
             // Record versioning.
-            std::cout << "\n========== RECORD VERSIONING ==========\n";
+            
+            std::cout << "\n======================== RECORD VERSIONING ========\n";
 
             std::cout << "Revision Number: " << dossier.revisionNumber << "\n";
         }
 
         // Dossier footer.
-        std::cout << "\n============================================================\n";
+        
+        std::cout << "\n===================================================\n";
         std::cout << "              END OF ANOMALY DOSSIER\n";
-        std::cout << "============================================================\n\n";
+        std::cout << "=====================================================\n\n";
     }
 
 } // namespace Archive

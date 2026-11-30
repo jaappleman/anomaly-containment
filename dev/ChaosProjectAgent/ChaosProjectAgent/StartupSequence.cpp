@@ -68,7 +68,7 @@ namespace StartupSequence
 
         std::cout << Helper::ICE_BLUE;
         std::cout << "============================================================\n";
-        std::cout << "              FOUNDATION INTERNAL NETWORK                  \n";
+        std::cout << "              C.H.A.O.S. INTERNAL NETWORK                  \n";
         std::cout << "============================================================\n";
         std::cout << Helper::RESET;
 
@@ -85,7 +85,7 @@ namespace StartupSequence
 
         // Foundation network initialization
         std::cout << Helper::STEEL_BLUE
-            << "Initializing Foundation network...\n"
+            << "Initializing C.H.A.O.S. network...\n"
             << "Establishing secure connection...\n"
             << Helper::RESET;
 
@@ -279,9 +279,11 @@ namespace StartupSequence
             << '\n';
 
         std::cout << Helper::CYAN
-            << "================================\n"
+            << "==================================\n"
             << Helper::RESET
             << "\n";
+
+        Helper::ChaosIcon();
 
         std::cout << "\n"
             << Helper::STEEL_BLUE
@@ -295,7 +297,7 @@ namespace StartupSequence
             << "Loading ["
             << Helper::BLINK
             << Helper::BRICK_RED
-            << "anomaly//containment"
+            << " anomaly//containment "
             << Helper::RESET
             << Helper::LIGHT_GRAY
             << "] now...\n\n"
