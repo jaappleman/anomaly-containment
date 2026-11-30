@@ -399,84 +399,121 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	)" << Helper::RESET;
 	}
 
+	// ============================================================
+	// Secret Console Access
+	// Description: Checks whether the entered command matches the
+	//             secret console activation phrase, regardless of case.
+	// ============================================================
+
+	static bool IsSecretCommand(const std::string& input)
+	{
+		std::string command = input;
+
+		for (char& character : command)
+		{
+			character = static_cast<char>(tolower(static_cast<unsigned char>(character)));
+		}
+
+		return command == "chaos";
+	}
+
 	// ================= Input Validation ========================
 
 	static bool IntegerValidation(char* input)
 	{
-		bool isValid = false; /// set bool to false
-		int intValue; /// intiate an int
-		/// using sscanf_s to convert the input from a char array to an int by assigning it to the memory address of the uninitialized int intValue
-		if (sscanf_s(input, "%d", &intValue) > NULL && *input != '\n') /// if statement to check if something has been entered by the user and that the input was converted to an int that is more than 0
+		// Validate the input pointer.
+		if (input == nullptr)
 		{
-			printf("\nValid integer followed by ENTER key.\n"); /// print the result of the check of the user successfully entering an int value and pressing ENTER
-			printf("User input: %d", intValue); /// print the user input valiue converted successfully to an int value of intValue
-			isValid = true; /// set bool to true
-		} 
-		else
-		{
-			printf("\nUser entry not valid.\n"); /// output error message that a valid integer was not entered
-			isValid = false; /// set bool to false
+			printf("\nUser entry not valid.\n");
+			return false;
 		}
-		
-		return isValid; /// return bool result
-	}			
-	//  Description: Validates that the parameter is a valid integer. It should accept a char* as input, converting the input into an integer and ensuring the input is valid. If the input is not a valid integer, it will return false.
-	//  Example parameters: char* (the input char[] to validate)
-	//  Return type: bool (true if valid, false if invalid)
-	//  Good Test case is to use user input to use this as a validation.
-	//  Hint: You will need to do independent research for determining if the data entered in the char* is a valid integer value.
+
+		int intValue;
+		char extraChar;
+
+		// Validate integer input and reject additional non-whitespace characters.
+		if (sscanf_s(input, "%d %c", &intValue, &extraChar, 1) == 1)
+		{
+			printf("\nValid integer followed by ENTER key.\n");
+			printf("User input: %d", intValue);
+			return true;
+		}
+
+		// Input was not a valid integer.
+		printf("\nUser entry not valid.\n");
+		return false;
+	}
+	
 
 	// ================= Number Conversion =======================
 
+	// PrintIntegerBinary
+	// Description: Prints the binary representation of an integer.
 	static void PrintIntegerBinary(int* num)
 	{
-		if (num == NULL) /// if statement to check for a NULL pointer
+		// Validate the pointer.
+		if (num == nullptr)
 		{
-			printf("Error: NULL pointer passed.\n"); /// print error message for a NULL pointer
-			return; /// return to main
+			printf("Error: Null pointer passed.\n");
+			return;
 		}
 
-		unsigned int value = (unsigned int)(*num); /// Handle negative numbers via unsigned cast
-		int totalBits = sizeof(int) * 8;           /// Number of bits in an int
+		// Convert to unsigned representation for bitwise operations.
+		unsigned int value = static_cast<unsigned int>(*num);
 
-		for (int i = totalBits - 1; i >= 0; i--) /// iterate through the bits from left to right
+		// Determine the number of bits in an integer.
+		int totalBits = sizeof(int) * 8;
+
+		// Print bits from most significant to least significant.
+		for (int i = totalBits - 1; i >= 0; i--)
 		{
-			unsigned int mask = 1u << i; /// set mask for collecting the bits
-			printf("%c", (value & mask) ? '1' : '0'); /// print bits from most significant to least significant
+			unsigned int mask = 1u << i;
+
+			printf("%c", (value & mask) ? '1' : '0');
 		}
 	}
-	//  Description: Prints the binary representation of an integer passed as a pointer
-	//  Example parameters: int* num (point to the integer to convert)
-	//  Return type: void
-	//  Bitset is NOT allowed in this function
-	//  This function must print all 32 bits of the passed integer
+	
 
 	// ================= Sorting Utilities =======================
 
 	static void BubbleSort(int* arr, int size)
 	{
-		for (int i = 0; i < size - 1; i++) /// iterates through each position in the array, ititiating a second for loop to iterate through the array from that position, moving right after the inner loop completes
+		// Validate array pointer and size.
+		if (arr == nullptr || size <= 1)
 		{
-			for (int j = 0; j < size - i - 1; j++) /// interates through each position in the array for each interation of i until the next element is larger than the current element, returning to move to the next position in the array and start again
+			return;
+		}
+
+		// Iterate through the array, shrinking the unsorted section.
+		for (int i = 0; i < size - 1; i++)
+		{
+			bool swapped = false;
+
+			// Compare adjacent elements in the unsorted section.
+			for (int j = 0; j < size - i - 1; j++)
 			{
-				if (arr[j] > arr[j + 1]) /// if statement to compare the value of the index with the value of the element that comes next in the array, completeing the code if the index is greater of the two
+				if (arr[j] > arr[j + 1])
 				{
-					std::swap(arr[j], arr[j + 1]); /// switch the position (values) of the two elements if the index is greater than the element that follows in the array
+					std::swap(arr[j], arr[j + 1]);
+					swapped = true;
 				}
+			}
+
+			// If no swaps occurred, the array is already sorted.
+			if (!swapped)
+			{
+				break;
 			}
 		}
 	}
-	//  Description : Implements the bubble sort algorithm to sort an array of integers.
-	//  It should take an array and its size as parameters and sort the array in ascending order.
-	//  Example parameters : int* arr, int size(pointer to the array and its size).
-	//  Return type: void
+	
 
 	// ================= Console Utilities =======================
 
 	static void ClearInputBuffer()
 	{
 		std::cin.clear();
-		std::cin.ignore(INT_MAX, '\n');
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	}
 	//   Description: Clears any residual input from the buffer that may have been left over from previous cin operations, ensuring no invalid data is left to affect future user input.
 	//   Example parameters : None required.
@@ -491,9 +528,8 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	//   Example parameters : None required.
 
 	// Pause execution until the user presses ENTER.
-	static void PauseConsoleWindowStart(bool silent = false)
+	static void PauseConsoleWindowStart()
 	{
-
 		std::cin.ignore(
 			(std::numeric_limits<std::streamsize>::max)(),
 			'\n'
@@ -522,30 +558,33 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 	static bool isPositiveInteger(char* input)
 	{
-		int convertedInt; /// creating unititialized variable int
-		sscanf_s(input, "%d", &convertedInt); /// converting the value passed by pointer into an int
-		bool isPosInt = false; /// initializing bool IsPosInt as false
-		if (sscanf_s(input, "%d", &convertedInt) > NULL && *input != '\n') /// if statement to check if something has been entered by the user and that the input was converted to an int that is more than 0
+		// Validate the input pointer.
+		if (input == nullptr)
 		{
-			printf("\nValid integer followed by ENTER key.\n"); /// print the result of the validation check of the user successfully entering an int value and pressing ENTER
-			printf("User input: %d", convertedInt); /// print the user input value converted successfully to an int value of convertedInt
-			
-			if (convertedInt > 0) /// if statement to check if value of int convertedInt is more than 0, so positive
+			printf("\nUser entry not valid.\n");
+			return false;
+		}
+
+		int convertedInt;
+		char extraChar;
+
+		// Validate integer input and reject additional non-whitespace characters.
+		if (sscanf_s(input, "%d %c", &convertedInt, &extraChar, 1) == 1)
+		{
+			// Ensure the integer is greater than zero.
+			if (convertedInt > 0)
 			{
-				isPosInt = true; /// set bool to true
+				printf("\nValid positive integer entered.\n");
+				printf("User input: %d", convertedInt);
+				return true;
 			}
 		}
-		else
-		{
-			printf("\nUser entry not valid integer.\n"); /// output error message to the user that a valid integer was not entered
-			isPosInt = false; /// set bool to false
-		}
-		return isPosInt; /// return bool result
+
+		// Input was invalid or was not a positive integer.
+		printf("\nUser entry not valid positive integer.\n");
+		return false;
 	}
-	//   Description : Validates that the parameter is a positive integer.If the input is not a valid positive integer(0 should be rejected as well), it will return false.
-	//   Example parameters : char\ * input(a pointer to the char \[\] value).
-	//   Return type : bool(true if valid, false if invalid)
-	//   Good Test case is to use user input to use this as a validation.
+	
 
 	// RandomNumberGenerator
 	// Description: Generates a random integer within an inclusive range.
@@ -605,7 +644,12 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 		while (true)
 		{
 			std::cout << "Enter true or false: ";
-			std::cin >> userInput;
+
+			if (!(std::cin >> userInput))
+			{
+				std::cout << "Input stream error.\n";
+				return;
+			}
 
 			if (userInput == "true" || userInput == "1")
 			{
@@ -636,22 +680,23 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 		printf("Before: a: %d b: %d \n", *a, *b);
 
-		int tempInt = *a;
-		*a = *b;
-		*b = tempInt;
+		std::swap(*a, *b);
 
 		printf("\nAfter: a: %d b: %d \n", *a, *b);
 	}
 
 	static bool IsEven(int* num)
 	{
-		bool isEven = false; /// set bool to false
-		if (*num % 2 == 0) isEven = true; /// if statement checking if the number is divisable by two with no remainder, making it even, sets bool to true
-		return isEven; /// return bool result
+		// Validate pointer before dereferencing.
+		if (num == nullptr)
+		{
+			return false;
+		}
+
+		// Check if the number is divisible by two.
+		return (*num % 2 == 0);
 	}
-	//  Description : Checks if the number passed in is even.The method should return a boolean(true if the number is even, false otherwise).
-	//  Example parameters : int\ * num(pointer to the integer to check).
-	//  Return type : bool(true if even, false if not)
+	
 
 	// GetMaxValue
 	// Description: Returns the larger of two integers.
@@ -709,40 +754,39 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 	static bool IsPrime(int num)
 	{
-		int i = 3; /// initiating an int i with a value of 3, as prime numbers are odd, this will be the start of my interator once I complete the conditions checks for the exceptions, incrementing by 2 to only check odd numbers and reduce the amount of loops to complete to check the int value against the conditions
-		bool isPrime = true; /// the default value will be true, that the number is prime
-		if (num < 2) /// if statement to exclude all negative values, 0, and 1 as not being prime
+		// Numbers less than 2 are not prime.
+		if (num < 2)
 		{
-			isPrime = false; /// set bool to false for the exceptions
+			return false;
 		}
-		else if (num == 2) /// else if to include 2 as a special case for true, is the only even prime number (making it a special case allows me to check the rest in my loop condition without overly complicating the interation. And it is proper practice to set the strictest conditions first when using a if, else if, else statement)
+
+		// 2 is the only even prime number.
+		if (num == 2)
 		{
-			isPrime = true; /// set bool to true (it is already) for the special case inclusion of 2
+			return true;
 		}
-		else if (num >= i) /// evaluating all remaining values
+
+		// All other even numbers are not prime.
+		if (num % 2 == 0)
 		{
-			for (i; i <= (int)sqrt(num); i += 2) /// setting the limit to the square root of my number as it is not possible to have a factor greater than this without a factor lower than this
-				/// also setting the interval to skip all positive values to remove redundancy evaluations as I will exclude all positive numbers first
+			return false;
+		}
+
+		// Check odd divisors up to the square root of the number.
+		for (int i = 3; i <= (int)sqrt(num); i += 2)
+		{
+			if (num % i == 0)
 			{
-				if (num % 2 == 0) /// excluding all positive values for number
-				{
-					isPrime = false;  /// set bool value to false for all even numbers
-				}
-				else if (num % i == 0) /// checking for any factors of the number up to the sqrt(number) and removing any values that are divisible by those factors
-				{
-					isPrime = false; /// setting bool to false for all odd numbers that can be divided by numbers other than just themselves and 1
-				}
+				return false;
 			}
-
 		}
-		return isPrime; /// return bool result
-	}
-	//  Description : Checks if the number passed in is a prime number.The method should return a boolean value(true if the number is prime, false otherwise).
-	//  Example parameters : int num(the integer to check).
-	//  Return type : bool(true if prime, false otherwise)
 
+		// No divisors were found, so the number is prime.
+		return true;
+	}
+	
 	// UserInputChar
-	// Description: Prompts the user to enter exactly one character.
+	// Description: Prompts the user for a valid single character.
 	static void UserInputChar(char* input)
 	{
 		if (input == nullptr)
@@ -756,7 +800,12 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 		while (true)
 		{
 			std::cout << "Enter a single character: ";
-			std::cin >> userInput;
+
+			if (!(std::cin >> userInput))
+			{
+				std::cout << "Input stream error.\n";
+				return;
+			}
 
 			if (userInput.length() == 1)
 			{
@@ -770,23 +819,29 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 	static bool ValidateRange(int value, int min, int max)
 	{
-		bool isInRange = false; /// set bool to false
-		if (value >= min && value <= max) isInRange = true; /// if statement to check if int value is in the range of min-max, set bool to true
-		return isInRange; /// return bool result
-	}
-	//  Description : Verifies that a given value lies within a specified range(inclusive).If the value is out of range, it should either prompt the user again or return an error message.
-	//  Example parameters : int value, int min, int max(the value to check, and the min and max range).
-	//  Return type : bool(true if within range, false if out of range)
+		// Reject invalid range boundaries.
+		if (min > max)
+		{
+			return false;
+		}
 
+		// Check whether value falls within the inclusive range.
+		return (value >= min && value <= max);
+	}
+	
+
+	// SafeDivide
+	// Description: Safely divides two integers, preventing division by zero.
 	static int SafeDivide(int numerator, int denominator)
 	{
-		if (denominator == 0) return 0;
-		int dividedInt = numerator / denominator;
-		return dividedInt;
+		if (denominator == 0)
+		{
+			return 0;
+		}
+
+		return numerator / denominator;
 	}
-	//  Description : Divides two numbers, but checks if the denominator is zero before performing the division.If the denominator is zero, it returns 0 to avoid division by zero errors.
-	//  Example parameters : int numerator, int denominator(the numbers to divide).
-	//  Return type : int(the result of the division, or 0 if denominator is zero)
+
 
 	// VectorSum
 	// Description: Returns the sum of all elements in a vector.
@@ -808,5 +863,6 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 		return sum;
 	}
 
+	
 }
 

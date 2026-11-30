@@ -39,6 +39,12 @@ namespace
             return 11;
         }
 
+        // Check for the secret console activation phrase.
+        if (Helper::IsSecretCommand(input))
+        {
+            return -2;
+        }
+
         try
         {
             size_t position = 0;
@@ -134,7 +140,7 @@ bool Game::registerDiscoveredAnomaly(const Anomaly& anomaly)
 // ===================== Game Loop ============================
 
 
- // Run the main game loop.
+// Run the main game loop.
 void Game::run()
 {
 
@@ -146,6 +152,9 @@ void Game::run()
 
         switch (choice)
         {
+        case -2:
+            runSecretConsole();
+            break;
         case 1:
             displayFacilityStatus();
             break;
@@ -237,6 +246,104 @@ void Game::displayMainMenu()
     std::cout << "Select an option: ";
 }
 
+// ================= Facility Displays ========================
+
+// Run the restricted secret console.
+void Game::runSecretConsole()
+{
+    bool secretConsoleRunning = true;
+
+    while (secretConsoleRunning)
+    {
+        Helper::ClearConsoleWindow();
+
+        std::cout << "\n";
+        std::cout << "\n=========================== anomaly//containment ==\n";
+        std::cout << "===================================================\n";
+        std::cout << "            FOUNDATION INTERNAL TERMINAL              \n";
+        std::cout << "                 RESTRICTED ACCESS                  \n";
+        std::cout << "===================================================\n";
+
+        std::cout << "\n";
+        std::cout << "  1. System Diagnostics\n";
+        std::cout << "  2. Archived Message\n";
+        std::cout << "  3. Return to Facility\n";
+
+        std::cout << "\n";
+        std::cout << "---------------------------------------------------\n";
+        std::cout << "WARNING: UNLISTED INTERFACE DETECTED\n";
+        std::cout << "---------------------------------------------------\n";
+
+        std::cout << "\nSelect an option: ";
+
+        std::string input;
+
+        if (!std::getline(std::cin, input))
+        {
+            secretConsoleRunning = false;
+            break;
+        }
+
+        int choice = -1;
+
+        try
+        {
+            size_t position = 0;
+            choice = std::stoi(input, &position);
+
+            while (position < input.length() &&
+                std::isspace(static_cast<unsigned char>(input[position])))
+            {
+                position++;
+            }
+
+            if (position != input.length())
+            {
+                choice = -1;
+            }
+        }
+        catch (...)
+        {
+            choice = -1;
+        }
+
+        switch (choice)
+        {
+        case 1:
+            std::cout << "\nSYSTEM DIAGNOSTICS\n";
+            std::cout << "----------------------------------\n";
+            std::cout << "Facility connection: ACTIVE\n";
+            std::cout << "Archive connection: ACTIVE\n";
+            std::cout << "Security protocols: ACTIVE\n";
+            std::cout << "Unresolved discrepancy: 1\n";
+            std::cout << "Terminal status: OPERATIONAL\n";
+            Helper::PauseConsoleWindow();
+            break;
+
+        case 2:
+            std::cout << "\nARCHIVED MESSAGE\n";
+            std::cout << "----------------------------------\n";
+            std::cout << "The facility remembers what the\n";
+            std::cout << "personnel files have forgotten.\n\n";
+            std::cout << "If you are reading this terminal,\n";
+            std::cout << "then it has already recognized you.\n\n";
+            std::cout << "Do not attempt to identify the source\n";
+            std::cout << "of the additional system activity.\n";
+            Helper::PauseConsoleWindow();
+            break;
+
+        case 3:
+            secretConsoleRunning = false;
+            std::cout << "\nReturning to facility interface...\n";
+            break;
+
+        default:
+            std::cout << "\nInvalid selection.\n";
+            Helper::PauseConsoleWindow();
+            break;
+        }
+    }
+}
 
 // ================= Facility Displays ========================
 

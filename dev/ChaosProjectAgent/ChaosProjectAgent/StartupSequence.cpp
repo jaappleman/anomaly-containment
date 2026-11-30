@@ -6,6 +6,8 @@
 #include "Helper.h"
 
 // Standard libraries
+#include <conio.h>
+#include <Windows.h>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -18,11 +20,34 @@
 
 namespace StartupSequence
 {
+    // Wait for a specified duration, allowing the player to skip.
+    static bool waitWithSkip(int milliseconds)
+    {
+        int elapsed = 0;
+        const int interval = 25;
+
+        while (elapsed < milliseconds)
+        {
+            if (_kbhit())
+            {
+                _getch();
+                return true;
+            }
+
+            Sleep(interval);
+            elapsed += interval;
+        }
+
+        return false;
+    }
+
     void run()
     {
         // ============================================================
         //                  SYSTEM FILE REGISTRY
         // ============================================================
+
+        bool skipLoading = false;
 
         const std::vector<std::string> systemFiles =
         {
@@ -56,14 +81,16 @@ namespace StartupSequence
 
         std::cout << "\n";
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(800));
+        // Initial startup animation.
+        skipLoading = waitWithSkip(800);
 
-        Helper::AnomalyMenuIcon();
+        if (!skipLoading)
+        {
+            Helper::AnomalyMenuIcon();
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1800));
-        
+            skipLoading = waitWithSkip(1800);
+        }
+
         Helper::ClearConsoleWindow();
 
         std::cout << Helper::ICE_BLUE;
@@ -123,128 +150,169 @@ namespace StartupSequence
 
         for (const std::string& file : systemFiles)
         {
+            if (skipLoading)
+            {
+                break;
+            }
+
             std::cout << Helper::STEEL_BLUE
                 << "Loading " << file << "...\n"
                 << Helper::RESET;
 
-            std::this_thread::sleep_for(
-                std::chrono::milliseconds(100));
+            skipLoading = waitWithSkip(100);
+
+            if (skipLoading)
+            {
+                break;
+            }
 
             std::cout << Helper::EMERALD
                 << file << " loaded.\n"
                 << Helper::RESET;
 
-            std::this_thread::sleep_for(
-                std::chrono::milliseconds(50));
+            skipLoading = waitWithSkip(50);
         }
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1000));
+        if (!skipLoading)
+        {
+            skipLoading = waitWithSkip(1000);
+        }
 
         // System file loading completion
-        std::cout << "\n"
-            << Helper::EMERALD
-            << Helper::BOLD
-            << "All system files loaded.\n"
-            << Helper::RESET
-            << "\n";
+        if (!skipLoading)
+        {
+            std::cout << "\n"
+                << Helper::EMERALD
+                << Helper::BOLD
+                << "All system files loaded.\n"
+                << Helper::RESET
+                << "\n";
+        }
 
         // Initialization completion
-        std::cout << Helper::EMERALD
-            << "Facility systems initialized.\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            std::cout << Helper::EMERALD
+                << "Facility systems initialized.\n"
+                << Helper::RESET;
 
-        std::cout << Helper::LIGHT_GRAY
-            << "Awaiting diagnostic verification...\n\n"
-            << Helper::RESET;
+            std::cout << Helper::LIGHT_GRAY
+                << "Awaiting diagnostic verification...\n\n"
+                << Helper::RESET;
+        }
 
         // Mandatory system diagnostics
-        std::cout << Helper::CYAN
-            << "Running mandatory system diagnostics...\n"
-            << "Verifying containment integrity...\n"
-            << "Verifying personnel database...\n"
-            << "Verifying anomaly registry...\n"
-            << "Verifying security infrastructure...\n\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            std::cout << Helper::CYAN
+                << "Running mandatory system diagnostics...\n"
+                << "Verifying containment integrity...\n"
+                << "Verifying personnel database...\n"
+                << "Verifying anomaly registry...\n"
+                << "Verifying security infrastructure...\n\n"
+                << Helper::RESET;
+        }
 
         // Unresolved system discrepancy
-        std::cout << Helper::AMBER
-            << Helper::BOLD
-            << "WARNING: 1 UNRESOLVED SYSTEM DISCREPANCY.\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            std::cout << Helper::AMBER
+                << Helper::BOLD
+                << "WARNING: 1 UNRESOLVED SYSTEM DISCREPANCY.\n"
+                << Helper::RESET;
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1800));
+            skipLoading = waitWithSkip(1800);
+        }
 
-        std::cout << Helper::DARK_GOLD
-            << "Discrepancy logged.\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            std::cout << Helper::DARK_GOLD
+                << "Discrepancy logged.\n"
+                << Helper::RESET;
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1200));
+            skipLoading = waitWithSkip(1200);
+        }
 
-        std::cout << Helper::LIGHT_GRAY
-            << "Status: NON-CRITICAL.\n"
-            << "Further investigation is not required.\n\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            std::cout << Helper::LIGHT_GRAY
+                << "Status: NON-CRITICAL.\n"
+                << "Further investigation is not required.\n\n"
+                << Helper::RESET;
+        }
 
         Testing::TestResults results = Testing::runAllTests();
 
-        std::cout << "\n"
-            << Helper::CYAN
-            << "All system tests complete.\n"
-            << Helper::RESET
-            << "\n";
+        if (!skipLoading)
+        {
+            std::cout << "\n"
+                << Helper::CYAN
+                << "All system tests complete.\n"
+                << Helper::RESET
+                << "\n";
+        }
 
         // Personnel access authorization
-        std::cout << Helper::EMERALD
-            << "============================================================\n"
-            << "                 PERSONNEL ACCESS GRANTED                   \n"
-            << "============================================================\n"
-            << Helper::RESET
-            << "\n";
+        if (!skipLoading)
+        {
+            std::cout << Helper::EMERALD
+                << "============================================================\n"
+                << "                 PERSONNEL ACCESS GRANTED                   \n"
+                << "============================================================\n"
+                << Helper::RESET
+                << "\n";
 
-        std::cout << Helper::BRIGHT_WHITE
-            << Helper::BOLD
-            << "Welcome back, Personnel.\n"
-            << Helper::RESET
-            << "\n";
+            std::cout << Helper::BRIGHT_WHITE
+                << Helper::BOLD
+                << "Welcome back, Personnel.\n"
+                << Helper::RESET
+                << "\n";
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1200));
+            skipLoading = waitWithSkip(1200);
+        }
 
-        std::cout << "Authorization confirmed.\n\n";
+        if (!skipLoading)
+        {
+            std::cout << "Authorization confirmed.\n\n";
+        }
 
         // Personnel reminder
-        std::cout << Helper::AMBER
-            << Helper::BOLD
-            << "REMINDER:\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            std::cout << Helper::AMBER
+                << Helper::BOLD
+                << "REMINDER:\n"
+                << Helper::RESET;
 
-        std::cout << Helper::LIGHT_GRAY
-            << "You are authorized to access this terminal.\n"
-            << Helper::RESET;
+            std::cout << Helper::LIGHT_GRAY
+                << "You are authorized to access this terminal.\n"
+                << Helper::RESET;
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1200));
+            skipLoading = waitWithSkip(1200);
+        }
 
-        std::cout << Helper::BRIGHT_WHITE
-            << Helper::BOLD
-            << "This does not necessarily mean you are alone.\n"
-            << Helper::RESET
-            << "\n";
+        if (!skipLoading)
+        {
+            std::cout << Helper::BRIGHT_WHITE
+                << Helper::BOLD
+                << "This does not necessarily mean you are alone.\n"
+                << Helper::RESET
+                << "\n";
+        }
 
         int total_executions =
             results.tests_passed +
             results.tests_failed +
             results.scenario_simulations;
 
-        std::cout << Helper::STEEL_BLUE
-            << "Preparing system diagnostic report...\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            std::cout << Helper::STEEL_BLUE
+                << "Preparing system diagnostic report...\n"
+                << Helper::RESET;
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1200));
+            skipLoading = waitWithSkip(1200);
+        }
         
         std::cout << Helper::CYAN
             << "========== TEST SUMMARY ==========\n"
@@ -285,23 +353,39 @@ namespace StartupSequence
 
         Helper::ChaosIcon();
 
-        std::cout << "\n"
-            << Helper::STEEL_BLUE
-            << "Initializing user environment...\n"
-            << Helper::RESET;
+        if (!skipLoading)
+        {
+            
 
-        std::this_thread::sleep_for(
-            std::chrono::milliseconds(1800));
+            std::cout << "\n"
+                << Helper::STEEL_BLUE
+                << "Initializing user environment...\n"
+                << Helper::RESET;
 
-        std::cout << Helper::LIGHT_GRAY
-            << "Loading ["
-            << Helper::BLINK
-            << Helper::BRICK_RED
-            << " anomaly//containment "
-            << Helper::RESET
-            << Helper::LIGHT_GRAY
-            << "] now...\n\n"
-            << Helper::RESET;
+            skipLoading = waitWithSkip(1800);
+        }
+
+        if (!skipLoading)
+        {
+            std::cout << Helper::LIGHT_GRAY
+                << "Loading ["
+                << Helper::BLINK
+                << Helper::BRICK_RED
+                << " anomaly//containment "
+                << Helper::RESET
+                << Helper::LIGHT_GRAY
+                << "] now...\n\n"
+                << Helper::RESET;
+        }
+
+        if (skipLoading)
+        {
+            std::cout << "\n"
+                << Helper::CYAN
+                << "LOADING SEQUENCE BYPASSED.\n"
+                << "SYSTEM READY.\n"
+                << Helper::RESET;
+        }
 
         Helper::Wipe();
     }

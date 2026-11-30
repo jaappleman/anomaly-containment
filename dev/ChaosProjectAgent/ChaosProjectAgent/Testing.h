@@ -37,4 +37,7 @@ namespace Testing
     void testMedicalOfficer(int& tests_passed, int& tests_failed);
     void testMissionSpecialist(int& tests_passed, int& tests_failed);
     void testMissionOutcomes(int& tests_passed, int& tests_failed);
+
+    // Helper function tests
+    void testHelperFunctions(int& tests_passed, int& tests_failed, TestResults& results);
 }

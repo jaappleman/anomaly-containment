@@ -70,6 +70,7 @@ public:
     // ===================== Menu Functions =====================
 
     void displayMainMenu();
+    void runSecretConsole();
     void displayDossierMenu();
     void displayCollectedDossiers();
     void displayIndividualDossier(const std::string& anomalyID);

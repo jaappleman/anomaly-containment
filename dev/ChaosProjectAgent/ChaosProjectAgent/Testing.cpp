@@ -17,6 +17,8 @@
 #include <iostream>
 #include <memory>
 #include <sstream>
+#include <cstdio>
+#include <io.h>
 
 namespace Testing
 {
@@ -112,7 +114,7 @@ namespace Testing
 		// or anomaly stability.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INSUFFICIENT CREDITS TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INSUFFICIENT CREDITS TEST ---\n" << Helper::RESET;
 
 		Facility poor_facility;
 
@@ -171,7 +173,7 @@ namespace Testing
 		// lacks sufficient power, preserving all values.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INSUFFICIENT POWER TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INSUFFICIENT POWER TEST ---\n" << Helper::RESET;
 
 		Facility low_power_facility;
 
@@ -230,7 +232,7 @@ namespace Testing
 		// anomaly does not exist, preserving all values.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INVALID ANOMALY ID TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INVALID ANOMALY ID TEST ---\n" << Helper::RESET;
 
 		Facility invalid_facility;
 
@@ -286,7 +288,7 @@ namespace Testing
 		// stability beyond 100, while still charging resources.
 		// --------------------------------------------------
 
-		std::cout << "\n--- STABILITY CAP TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- STABILITY CAP TEST ---\n" << Helper::RESET;
 
 		Facility cap_facility;
 
@@ -347,7 +349,7 @@ namespace Testing
 		// Verify that anomaly stability cannot fall below 0.
 		// --------------------------------------------------
 
-		std::cout << "\n--- STABILITY FLOOR TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- STABILITY FLOOR TEST ---\n" << Helper::RESET;
 
 		Facility floor_facility;
 
@@ -430,7 +432,7 @@ namespace Testing
 		// Verify that an existing anomaly ID cannot be added again.
 		// --------------------------------------------------
 
-		std::cout << "\n--- DUPLICATE ANOMALY ID TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- DUPLICATE ANOMALY ID TEST ---\n" << Helper::RESET;
 
 		Anomaly duplicate_anomaly(8, "Duplicate Asphodel", 50);
 
@@ -464,7 +466,7 @@ namespace Testing
 		// Verify that a new dossier ID can be collected.
 		// --------------------------------------------------
 
-		std::cout << "\n--- SUCCESSFUL DOSSIER COLLECTION TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- SUCCESSFUL DOSSIER COLLECTION TEST ---\n" << Helper::RESET;
 
 		bool dossier_success = facility.addCollectedDossier("AX008");
 
@@ -496,7 +498,7 @@ namespace Testing
 		// Verify that the same dossier cannot be collected twice.
 		// --------------------------------------------------
 
-		std::cout << "\n--- DUPLICATE DOSSIER COLLECTION TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- DUPLICATE DOSSIER COLLECTION TEST ---\n" << Helper::RESET;
 
 		bool duplicate_dossier_success =
 			facility.addCollectedDossier("AX008");
@@ -613,7 +615,7 @@ namespace Testing
 		// be registered or collected a second time.
 		// --------------------------------------------------
 
-		std::cout << "\n--- DUPLICATE DISCOVERY REGISTRATION TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- DUPLICATE DISCOVERY REGISTRATION TEST ---\n" << Helper::RESET;
 
 		bool duplicate_success =
 			game.registerDiscoveredAnomaly(discovered_anomaly);
@@ -679,7 +681,7 @@ namespace Testing
 		// Verify that valid research contributions increase the balance.
 		// --------------------------------------------------
 
-		std::cout << "\n--- ADD RESEARCH POINTS TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- ADD RESEARCH POINTS TEST ---\n" << Helper::RESET;
 
 		research_facility.addResearchPoints(50);
 
@@ -702,7 +704,7 @@ namespace Testing
 		// The existing balance should remain unchanged.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INVALID RESEARCH CONTRIBUTION TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INVALID RESEARCH CONTRIBUTION TEST ---\n" << Helper::RESET;
 
 		research_facility.addResearchPoints(0);
 		research_facility.addResearchPoints(-20);
@@ -725,7 +727,7 @@ namespace Testing
 		// Verify that a valid purchase deducts the correct amount.
 		// --------------------------------------------------
 
-		std::cout << "\n--- SPEND RESEARCH POINTS TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- SPEND RESEARCH POINTS TEST ---\n" << Helper::RESET;
 
 		test_passed = research_facility.spendResearchPoints(20)
 			&& research_facility.getResearchPoints() == 30;
@@ -747,7 +749,7 @@ namespace Testing
 		// The balance must remain unchanged.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INSUFFICIENT RESEARCH POINTS TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INSUFFICIENT RESEARCH POINTS TEST ---\n" << Helper::RESET; 
 
 		test_passed = !research_facility.spendResearchPoints(40)
 			&& research_facility.getResearchPoints() == 30;
@@ -768,7 +770,7 @@ namespace Testing
 		// Verify that zero and negative spending amounts are rejected.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INVALID RESEARCH SPENDING TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INVALID RESEARCH SPENDING TEST ---\n" << Helper::RESET;
 
 		research_facility.spendResearchPoints(0);
 		research_facility.spendResearchPoints(-10);
@@ -956,7 +958,7 @@ namespace Testing
 		// afford the employee, preserving its credit balance.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INSUFFICIENT HIRING CREDITS TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INSUFFICIENT HIRING CREDITS TEST ---\n" << Helper::RESET;
 
 		Facility poor_facility;
 
@@ -994,7 +996,7 @@ namespace Testing
 		// whose ID is already assigned to another employee.
 		// --------------------------------------------------
 
-		std::cout << "\n--- DUPLICATE STAFF ID TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- DUPLICATE STAFF ID TEST ---\n" << Helper::RESET;
 
 		Facility duplicate_facility;
 
@@ -1039,7 +1041,7 @@ namespace Testing
 		// pointer without changing its credit balance.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INVALID STAFF POINTER TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INVALID STAFF POINTER TEST ---\n" << Helper::RESET;
 
 		Facility invalid_facility;
 
@@ -1069,7 +1071,7 @@ namespace Testing
 		// from the Facility roster.
 		// --------------------------------------------------
 
-		std::cout << "\n--- SUCCESSFUL STAFF DISMISSAL TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- SUCCESSFUL STAFF DISMISSAL TEST ---\n" << Helper::RESET;
 
 		Facility dismissal_facility;
 
@@ -1104,7 +1106,7 @@ namespace Testing
 		// fails without affecting existing staff.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INVALID STAFF DISMISSAL TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INVALID STAFF DISMISSAL TEST ---\n" << Helper::RESET;
 
 		Facility invalid_dismissal_facility;
 
@@ -1141,7 +1143,7 @@ namespace Testing
 		// number of employees in its roster.
 		// --------------------------------------------------
 
-		std::cout << "\n--- STAFF COUNT TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- STAFF COUNT TEST ---\n" << Helper::RESET;
 
 		Facility count_facility;
 
@@ -1194,7 +1196,7 @@ namespace Testing
 		// makes them unavailable for normal duties.
 		// --------------------------------------------------
 
-		std::cout << "\n--- STAFF ASSIGNMENT TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- STAFF ASSIGNMENT TEST ---\n" << Helper::RESET;
 
 		Facility assignment_facility;
 
@@ -1241,7 +1243,7 @@ namespace Testing
 		// an upgrade more than once.
 		// --------------------------------------------------
 
-		std::cout << "\n--- DUPLICATE STAFF ASSIGNMENT TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- DUPLICATE STAFF ASSIGNMENT TEST ---\n" << Helper::RESET;
 
 		Facility duplicate_assignment_facility;
 
@@ -1281,7 +1283,7 @@ namespace Testing
 		// assignment restores their availability.
 		// --------------------------------------------------
 
-		std::cout << "\n--- STAFF UNASSIGNMENT TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- STAFF UNASSIGNMENT TEST ---\n" << Helper::RESET;
 
 		Facility unassignment_facility;
 
@@ -1333,7 +1335,7 @@ namespace Testing
 		// upgrade assignment cannot be unassigned.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INVALID STAFF UNASSIGNMENT TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INVALID STAFF UNASSIGNMENT TEST ---\n" << Helper::RESET;
 
 		Facility invalid_unassignment_facility;
 
@@ -1376,7 +1378,7 @@ namespace Testing
 		// cannot be dismissed from the Facility.
 		// --------------------------------------------------
 
-		std::cout << "\n--- DISMISSAL WHILE ASSIGNED TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- DISMISSAL WHILE ASSIGNED TEST ---\n" << Helper::RESET;
 
 		Facility assigned_dismissal_facility;
 
@@ -1424,7 +1426,7 @@ namespace Testing
 		// their upgrade assignment has been removed.
 		// --------------------------------------------------
 
-		std::cout << "\n--- DISMISSAL AFTER UNASSIGNMENT TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- DISMISSAL AFTER UNASSIGNMENT TEST ---\n" << Helper::RESET;
 
 		Facility released_dismissal_facility;
 
@@ -1480,7 +1482,7 @@ namespace Testing
 		// are displayed correctly.
 		// --------------------------------------------------
 
-		std::cout << "\n--- STAFF CONDITION DISPLAY TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- STAFF CONDITION DISPLAY TEST ---\n" << Helper::RESET;
 
 		Facility display_facility;
 
@@ -1665,7 +1667,7 @@ namespace Testing
 		// Verify that specialist maintenance cannot exceed 100% stability.
 		// --------------------------------------------------
 
-		std::cout << "\n--- CONTAINMENT STABILITY CAP TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- CONTAINMENT STABILITY CAP TEST ---\n" << Helper::RESET;
 
 		Facility cap_facility;
 
@@ -1706,7 +1708,7 @@ namespace Testing
 		// anomaly does not exist, preserving all values.
 		// --------------------------------------------------
 
-		std::cout << "\n--- INVALID ANOMALY ID TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- INVALID ANOMALY ID TEST ---\n" << Helper::RESET;
 
 		Facility invalid_facility;
 
@@ -1796,7 +1798,7 @@ namespace Testing
 		//          SECURITY STABILITY CAP TEST
 		// ==========================================
 
-		std::cout << "\n--- SECURITY STABILITY CAP TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- SECURITY STABILITY CAP TEST ---\n" << Helper::RESET;
 
 		// Create a separate Facility for this test.
 		Facility cap_facility;
@@ -1864,7 +1866,7 @@ namespace Testing
 		//           MEDICAL CONDITION CAP TEST
 		// ==========================================
 
-		std::cout << "\n--- MEDICAL CONDITION CAP TEST ---\n";
+		std::cout << Helper::CYAN << "\n--- MEDICAL CONDITION CAP TEST ---\n" << Helper::RESET;
 
 		// Create a separate MedicalOfficer and Technician.
 		MedicalOfficer cap_medical_officer(402, "Dr. Sarah Chen", 250, 20);
@@ -2136,6 +2138,7 @@ namespace Testing
 
 		// Archive database tests
 		testAnomalyDatabase(tests_passed, tests_failed);
+		testHelperFunctions(tests_passed, tests_failed, results);
 
 		return results;
 	}
@@ -2230,5 +2233,734 @@ namespace Testing
 			tests_passed,
 			tests_failed
 		);
+	}
+
+	void testHelperFunctions(int& tests_passed, int& tests_failed, TestResults& results)
+	{
+		std::cout << "\n======================" << Helper::TANGERINE << " HELPER FUNCTION TESTS " << Helper::RESET << "======\n";
+
+		// ============================================================
+		// IS PRIME TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- IsPrime Tests ---\n" << Helper::RESET;
+
+		if (Helper::IsPrime(2) &&
+			Helper::IsPrime(3) &&
+			Helper::IsPrime(7) &&
+			!Helper::IsPrime(9) &&
+			!Helper::IsPrime(0) &&
+			!Helper::IsPrime(1) &&
+			!Helper::IsPrime(-5))
+		{
+			std::cout << Helper::EMERALD << "[PASS] IsPrime tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] IsPrime tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// IS EVEN TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- IsEven Tests ---\n" << Helper::RESET;
+
+		int evenValue = 8;
+		int oddValue = 7;
+		int zeroValue = 0;
+		int negativeEven = -4;
+		int negativeOdd = -3;
+
+		if (Helper::IsEven(&evenValue) &&
+			!Helper::IsEven(&oddValue) &&
+			Helper::IsEven(&zeroValue) &&
+			Helper::IsEven(&negativeEven) &&
+			!Helper::IsEven(&negativeOdd) &&
+			!Helper::IsEven(nullptr))
+		{
+			std::cout << Helper::EMERALD << "[PASS] IsEven tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] IsEven tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// VALIDATE RANGE TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- ValidateRange Tests ---\n" << Helper::RESET;
+
+		if (Helper::ValidateRange(5, 1, 10) &&
+			Helper::ValidateRange(1, 1, 10) &&
+			Helper::ValidateRange(10, 1, 10) &&
+			!Helper::ValidateRange(0, 1, 10) &&
+			!Helper::ValidateRange(11, 1, 10) &&
+			Helper::ValidateRange(-5, -10, 0) &&
+			!Helper::ValidateRange(5, 10, 1))
+		{
+			std::cout << Helper::EMERALD << "[PASS] ValidateRange tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] ValidateRange tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// BUBBLE SORT TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- BubbleSort Tests ---\n" << Helper::RESET;
+
+		int unsortedArray[] = { 5, 2, 8, 1, 3 };
+		int sortedArray[] = { 1, 2, 3, 4 };
+		int reverseArray[] = { 5, 4, 3, 2, 1 };
+		int duplicateArray[] = { 4, 2, 4, 1, 2 };
+		int singleArray[] = { 42 };
+		int emptyArray[] = { 9, 7, 5 };
+
+		Helper::BubbleSort(unsortedArray, 5);
+		Helper::BubbleSort(sortedArray, 4);
+		Helper::BubbleSort(reverseArray, 5);
+		Helper::BubbleSort(duplicateArray, 5);
+		Helper::BubbleSort(singleArray, 1);
+		Helper::BubbleSort(emptyArray, 0);
+		Helper::BubbleSort(nullptr, 5);
+
+		if (unsortedArray[0] == 1 && unsortedArray[1] == 2 &&
+			unsortedArray[2] == 3 && unsortedArray[3] == 5 &&
+			unsortedArray[4] == 8 &&
+
+			sortedArray[0] == 1 && sortedArray[1] == 2 &&
+			sortedArray[2] == 3 && sortedArray[3] == 4 &&
+
+			reverseArray[0] == 1 && reverseArray[1] == 2 &&
+			reverseArray[2] == 3 && reverseArray[3] == 4 &&
+			reverseArray[4] == 5 &&
+
+			duplicateArray[0] == 1 && duplicateArray[1] == 2 &&
+			duplicateArray[2] == 2 && duplicateArray[3] == 4 &&
+			duplicateArray[4] == 4 &&
+
+			singleArray[0] == 42 &&
+
+			emptyArray[0] == 9 && emptyArray[1] == 7 &&
+			emptyArray[2] == 5)
+		{
+			std::cout << Helper::EMERALD << "[PASS] BubbleSort tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] BubbleSort tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// GET MAX VALUE TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- GetMaxValue Tests ---\n" << Helper::RESET;
+
+		int maxValue1 = 4;
+		int maxValue2 = 9;
+
+		int maxValue3 = -8;
+		int maxValue4 = -3;
+
+		int maxValue5 = -12;
+		int maxValue6 = 7;
+
+		int maxValue7 = 5;
+		int maxValue8 = 5;
+
+		if (Helper::GetMaxValue(&maxValue1, &maxValue2) == 9 &&
+			Helper::GetMaxValue(&maxValue3, &maxValue4) == -3 &&
+			Helper::GetMaxValue(&maxValue5, &maxValue6) == 7 &&
+			Helper::GetMaxValue(&maxValue7, &maxValue8) == 5 &&
+			Helper::GetMaxValue(nullptr, &maxValue2) == 0 &&
+			Helper::GetMaxValue(&maxValue1, nullptr) == 0)
+		{
+			std::cout << Helper::EMERALD << "[PASS] GetMaxValue tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] GetMaxValue tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// GET MIN VALUE TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- GetMinValue Tests ---\n" << Helper::RESET;
+
+		int minValue1 = 4;
+		int minValue2 = 9;
+
+		int minValue3 = -8;
+		int minValue4 = -3;
+
+		int minValue5 = -12;
+		int minValue6 = 7;
+
+		int minValue7 = 5;
+		int minValue8 = 5;
+
+		if (Helper::GetMinValue(&minValue1, &minValue2) == 4 &&
+			Helper::GetMinValue(&minValue3, &minValue4) == -8 &&
+			Helper::GetMinValue(&minValue5, &minValue6) == -12 &&
+			Helper::GetMinValue(&minValue7, &minValue8) == 5 &&
+			Helper::GetMinValue(nullptr, &minValue2) == 0 &&
+			Helper::GetMinValue(&minValue1, nullptr) == 0)
+		{
+			std::cout << Helper::EMERALD << "[PASS] GetMinValue tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] GetMinValue tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// INTEGER SWAP TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- IntegerSwap Tests ---\n" << Helper::RESET;
+
+		int swapValue1 = 10;
+		int swapValue2 = 25;
+
+		int swapValue3 = -5;
+		int swapValue4 = 12;
+
+		int swapValue5 = 7;
+		int swapValue6 = 7;
+
+		Helper::IntegerSwap(&swapValue1, &swapValue2);
+		Helper::IntegerSwap(&swapValue3, &swapValue4);
+		Helper::IntegerSwap(&swapValue5, &swapValue6);
+
+		// Null pointer safety checks
+		int nullSwapValue = 100;
+
+		Helper::IntegerSwap(&nullSwapValue, nullptr);
+		Helper::IntegerSwap(nullptr, &nullSwapValue);
+		Helper::IntegerSwap(nullptr, nullptr);
+
+		if (swapValue1 == 25 && swapValue2 == 10 &&
+			swapValue3 == 12 && swapValue4 == -5 &&
+			swapValue5 == 7 && swapValue6 == 7 &&
+			nullSwapValue == 100)
+		{
+			std::cout << Helper::EMERALD << "[PASS] IntegerSwap tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] IntegerSwap tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// CLAMP INTEGER TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- ClampInteger Tests ---\n" << Helper::RESET;
+
+		int clampValue1 = 5;
+		int clampValue2 = 150;
+		int clampValue3 = 50;
+		int clampValue4 = 10;
+		int clampValue5 = 100;
+		int clampValue6 = -15;
+
+		Helper::ClampInteger(&clampValue1, 10, 100);
+		Helper::ClampInteger(&clampValue2, 10, 100);
+		Helper::ClampInteger(&clampValue3, 10, 100);
+		Helper::ClampInteger(&clampValue4, 10, 100);
+		Helper::ClampInteger(&clampValue5, 10, 100);
+		Helper::ClampInteger(&clampValue6, -10, 0);
+
+		if (clampValue1 == 10 &&
+			clampValue2 == 100 &&
+			clampValue3 == 50 &&
+			clampValue4 == 10 &&
+			clampValue5 == 100 &&
+			clampValue6 == -10)
+		{
+			std::cout << Helper::EMERALD << "[PASS] ClampInteger tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] ClampInteger tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// INTEGER VALIDATION TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- IntegerValidation Tests ---\n" << Helper::RESET;
+
+		char validInteger[] = "42";
+		char negativeInteger[] = "-15";
+		char zeroInteger[] = "0";
+		char trailingText[] = "123 abc";
+		char invalidText[] = "hello";
+		char emptyInput[] = "";
+		char decimalInput[] = "42.5";
+
+		if (Helper::IntegerValidation(validInteger) &&
+			Helper::IntegerValidation(negativeInteger) &&
+			Helper::IntegerValidation(zeroInteger) &&
+			!Helper::IntegerValidation(trailingText) &&
+			!Helper::IntegerValidation(invalidText) &&
+			!Helper::IntegerValidation(emptyInput) &&
+			!Helper::IntegerValidation(decimalInput) &&
+			!Helper::IntegerValidation(nullptr))
+		{
+			std::cout << Helper::EMERALD << "\n[PASS] IntegerValidation tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "\n[FAIL] IntegerValidation tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// POSITIVE INTEGER TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- isPositiveInteger Tests ---\n" << Helper::RESET;
+
+		char positiveValue[] = "42";
+		char smallestPositive[] = "1";
+		char largePositive[] = "999";
+		char positiveZeroValue[] = "0";
+		char negativeValue[] = "-15";
+		char invalidPositive[] = "hello";
+		char emptyPositive[] = "";
+		char trailingPositive[] = "42 abc";
+
+		if (Helper::isPositiveInteger(positiveValue) &&
+			Helper::isPositiveInteger(smallestPositive) &&
+			Helper::isPositiveInteger(largePositive) &&
+			!Helper::isPositiveInteger(positiveZeroValue) &&
+			!Helper::isPositiveInteger(negativeValue) &&
+			!Helper::isPositiveInteger(invalidPositive) &&
+			!Helper::isPositiveInteger(emptyPositive) &&
+			!Helper::isPositiveInteger(trailingPositive) &&
+			!Helper::isPositiveInteger(nullptr))
+		{
+			std::cout << Helper::EMERALD << "\n[PASS] isPositiveInteger tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "\n[FAIL] isPositiveInteger tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// USER INPUT BOOL TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- UserInputBool Tests ---\n" << Helper::RESET;
+
+		bool boolTest1 = false;
+		bool boolTest2 = true;
+		bool boolTest3 = false;
+		bool boolTest4 = true;
+
+		// Preserve the original input stream.
+		std::streambuf* originalInput = std::cin.rdbuf();
+
+		// Test true.
+		{
+			std::istringstream simulatedInput("true");
+			std::cin.rdbuf(simulatedInput.rdbuf());
+
+			Helper::UserInputBool(&boolTest1);
+		}
+
+		// Test 1.
+		{
+			std::istringstream simulatedInput("1");
+			std::cin.rdbuf(simulatedInput.rdbuf());
+
+			Helper::UserInputBool(&boolTest2);
+		}
+
+		// Test false.
+		{
+			std::istringstream simulatedInput("false");
+			std::cin.rdbuf(simulatedInput.rdbuf());
+			Helper::UserInputBool(&boolTest3);
+		}
+
+		// Test 0.
+		{
+			std::istringstream simulatedInput("0");
+			std::cin.rdbuf(simulatedInput.rdbuf());
+
+			Helper::UserInputBool(&boolTest4);
+		}
+
+		// Restore original input stream.
+		std::cin.rdbuf(originalInput);
+		std::cin.clear();
+
+		Helper::UserInputBool(nullptr);
+
+		if (boolTest1 &&
+			boolTest2 &&
+			!boolTest3 &&
+			!boolTest4)
+		{
+			std::cout << Helper::EMERALD << "[PASS] UserInputBool tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] UserInputBool tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// USER INPUT CHAR TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- UserInputChar Tests ---\n" << Helper::RESET;
+
+		char charTest1 = '\0';
+		char charTest2 = '\0';
+		char charTest3 = '\0';
+
+		// Preserve the original input stream.
+		std::streambuf* originalCharInput = std::cin.rdbuf();
+
+		// Test lowercase character.
+		{
+			std::istringstream simulatedInput("a");
+			std::cin.rdbuf(simulatedInput.rdbuf());
+
+			Helper::UserInputChar(&charTest1);
+		}
+
+		// Test uppercase character.
+		{
+			std::istringstream simulatedInput("Z");
+			std::cin.rdbuf(simulatedInput.rdbuf());
+
+			Helper::UserInputChar(&charTest2);
+		}
+
+		// Test invalid input followed by a valid character.
+		{
+			std::istringstream simulatedInput("hello\n7");
+			std::cin.rdbuf(simulatedInput.rdbuf());
+
+			Helper::UserInputChar(&charTest3);
+		}
+
+		// Restore original input stream.
+		std::cin.rdbuf(originalCharInput);
+		std::cin.clear();
+
+		// Test null pointer handling.
+		Helper::UserInputChar(nullptr);
+
+		if (charTest1 == 'a' &&
+			charTest2 == 'Z' &&
+			charTest3 == '7')
+		{
+			std::cout << Helper::EMERALD << "[PASS] UserInputChar tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] UserInputChar tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		// ============================================================
+		// RANDOM NUMBER GENERATOR TESTS
+		// ============================================================
+
+		std::cout << Helper::CYAN << "\n--- RandomNumberGenerator Tests ---\n" << Helper::RESET;
+
+		bool randomTestsPassed = true;
+
+		// Default range: 1-100
+		for (int i = 0; i < 8000; i++)
+		{
+			int randomValue = Helper::RandomNumberGenerator();
+			results.scenario_simulations++;
+
+			if (randomValue < 1 || randomValue > 100)
+			{
+				randomTestsPassed = false;
+				break;
+			}
+		}
+
+		// Custom range: 50-75
+		for (int i = 0; i < 8000; i++)
+		{
+			int randomValue = Helper::RandomNumberGenerator(50, 75);
+			results.scenario_simulations++;
+
+			if (randomValue < 50 || randomValue > 75)
+			{
+				randomTestsPassed = false;
+				break;
+			}
+		}
+
+		// Negative range: -20 to 20
+		for (int i = 0; i < 8000; i++)
+		{
+			int randomValue = Helper::RandomNumberGenerator(-20, 20);
+			results.scenario_simulations++;
+
+			if (randomValue < -20 || randomValue > 20)
+			{
+				randomTestsPassed = false;
+				break;
+			}
+		}
+
+		// Equal range: 10-10
+		for (int i = 0; i < 600; i++)
+		{
+			results.scenario_simulations++;
+
+			if (Helper::RandomNumberGenerator(10, 10) != 10)
+			{
+				randomTestsPassed = false;
+				break;
+			}
+		}
+
+		results.scenario_simulations++;
+
+		if (Helper::RandomNumberGenerator(20, 10) != 0)
+		{
+			randomTestsPassed = false;
+		}
+		
+
+		if (randomTestsPassed)
+		{
+			std::cout << Helper::EMERALD << "[PASS] RandomNumberGenerator tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] RandomNumberGenerator tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		std::cout << Helper::CYAN << "\n--- SafeDivide Tests ---\n" << Helper::RESET;
+
+		if (Helper::SafeDivide(10, 2) == 5 &&
+			Helper::SafeDivide(9, 2) == 4 &&
+			Helper::SafeDivide(-10, 2) == -5 &&
+			Helper::SafeDivide(10, -2) == -5 &&
+			Helper::SafeDivide(-10, -2) == 5 &&
+			Helper::SafeDivide(0, 5) == 0 &&
+			Helper::SafeDivide(100, 0) == 0)
+		{
+			std::cout << Helper::EMERALD << "[PASS] SafeDivide tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] SafeDivide tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		std::cout << Helper::CYAN << "\n--- VectorSum Tests ---\n" << Helper::RESET;
+
+		std::vector<int> sumVector1 = { 1, 2, 3, 4, 5 };
+		std::vector<int> sumVector2 = { -1, -2, -3, -4, -5 };
+		std::vector<int> sumVector3 = { -10, 20, -5, 15 };
+		std::vector<int> sumVector4 = {};
+		std::vector<int> sumVector5 = { 100 };
+		std::vector<int> sumVector6 = { 5, 5, 5, 5 };
+
+		if (Helper::VectorSum(&sumVector1) == 15 &&
+			Helper::VectorSum(&sumVector2) == -15 &&
+			Helper::VectorSum(&sumVector3) == 20 &&
+			Helper::VectorSum(&sumVector4) == 0 &&
+			Helper::VectorSum(&sumVector5) == 100 &&
+			Helper::VectorSum(&sumVector6) == 20 &&
+			Helper::VectorSum(nullptr) == 0)
+		{
+			std::cout << Helper::EMERALD << "[PASS] VectorSum tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] VectorSum tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		std::cout << Helper::CYAN << "\n--- PrintIntegerHex Tests ---\n" << Helper::RESET;
+
+		int hexValue1 = 42;
+		int hexValue2 = 255;
+		int hexValue3 = 0;
+		int hexValue4 = -1;
+
+		std::ostringstream hexOutput;
+		std::streambuf* originalCoutBuffer = std::cout.rdbuf();
+
+		std::cout.rdbuf(hexOutput.rdbuf());
+
+		Helper::PrintIntegerHex(&hexValue1);
+		Helper::PrintIntegerHex(&hexValue2);
+		Helper::PrintIntegerHex(&hexValue3);
+		Helper::PrintIntegerHex(&hexValue4);
+		Helper::PrintIntegerHex(nullptr);
+
+		std::cout.rdbuf(originalCoutBuffer);
+
+		std::string expectedHexOutput =
+			"Hexadecimal: 0x2a\n"
+			"Hexadecimal: 0xff\n"
+			"Hexadecimal: 0x0\n"
+			"Hexadecimal: 0xffffffff\n"
+			"Invalid integer pointer.\n";
+
+		if (hexOutput.str() == expectedHexOutput)
+		{
+			std::cout << Helper::EMERALD << "[PASS] PrintIntegerHex tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] PrintIntegerHex tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		std::cout << Helper::CYAN << "\n--- PrintIntegerBinary Tests ---\n" << Helper::RESET;
+
+		int binaryValue1 = 0;
+		int binaryValue2 = 1;
+		int binaryValue3 = 5;
+		int binaryValue4 = -1;
+
+		FILE* tempOutput = nullptr;
+
+		if (tmpfile_s(&tempOutput) != 0)
+		{
+			tempOutput = nullptr;
+		}
+		int originalStdout = _dup(_fileno(stdout));
+
+		bool binaryTestsPassed = false;
+
+		if (tempOutput != nullptr && originalStdout != -1)
+		{
+			fflush(stdout);
+
+			_dup2(_fileno(tempOutput), _fileno(stdout));
+
+			Helper::PrintIntegerBinary(&binaryValue1);
+			printf("\n");
+			Helper::PrintIntegerBinary(&binaryValue2);
+			printf("\n");
+			Helper::PrintIntegerBinary(&binaryValue3);
+			printf("\n");
+			Helper::PrintIntegerBinary(&binaryValue4);
+			printf("\n");
+			Helper::PrintIntegerBinary(nullptr);
+
+			fflush(stdout);
+
+			_dup2(originalStdout, _fileno(stdout));
+			_close(originalStdout);
+
+			rewind(tempOutput);
+
+			char binaryOutput[256] = {};
+			fread(binaryOutput, 1, sizeof(binaryOutput) - 1, tempOutput);
+
+			std::string expectedBinaryOutput =
+				"00000000000000000000000000000000\n"
+				"00000000000000000000000000000001\n"
+				"00000000000000000000000000000101\n"
+				"11111111111111111111111111111111\n"
+				"Error: Null pointer passed.\n";
+
+			binaryTestsPassed = (std::string(binaryOutput) == expectedBinaryOutput);
+
+			fclose(tempOutput);
+		}
+
+		if (binaryTestsPassed)
+		{
+			std::cout << Helper::EMERALD << "[PASS] PrintIntegerBinary tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] PrintIntegerBinary tests\n" << Helper::RESET;
+			tests_failed++;
+		}
+
+		std::cout << Helper::CYAN << "\n--- PrintIntegerOct Tests ---\n" << Helper::RESET;
+
+		int octValue1 = 8;
+		int octValue2 = 64;
+		int octValue3 = 0;
+		int octValue4 = 511;
+		int octValue5 = 10;
+
+		std::ostringstream octOutput;
+		std::streambuf* originalOctBuffer = std::cout.rdbuf();
+
+		std::cout.rdbuf(octOutput.rdbuf());
+
+		Helper::PrintIntegerOct(&octValue1);
+		Helper::PrintIntegerOct(&octValue2);
+		Helper::PrintIntegerOct(&octValue3);
+		Helper::PrintIntegerOct(&octValue4);
+		Helper::PrintIntegerOct(&octValue5);
+		Helper::PrintIntegerOct(nullptr);
+
+		std::cout.rdbuf(originalOctBuffer);
+
+		std::string expectedOctOutput =
+			"Octal: 10\n"
+			"Octal: 100\n"
+			"Octal: 0\n"
+			"Octal: 777\n"
+			"Octal: 12\n"
+			"Invalid integer pointer.\n";
+
+		if (octOutput.str() == expectedOctOutput)
+		{
+			std::cout << Helper::EMERALD << "[PASS] PrintIntegerOct tests\n" << Helper::RESET;
+			tests_passed++;
+		}
+		else
+		{
+			std::cout << Helper::SCARLET << "[FAIL] PrintIntegerOct tests\n" << Helper::RESET;
+			tests_failed++;
+		}
 	}
 }
