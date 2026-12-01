@@ -140,22 +140,10 @@
     <ClInclude Include="Testing.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="AnomalyDossier.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="AnomalyDatabase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ArchiveTesting.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="SubjectIcon.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="AnomalyDossierDisplay.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ArchiveInitializer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AnomalyResearch.h">

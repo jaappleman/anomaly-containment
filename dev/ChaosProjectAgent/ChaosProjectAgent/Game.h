@@ -12,7 +12,6 @@
 
 #include <string>
 #include "Facility.h"
-#include "AnomalyDatabase.h"
 #include "MissionDatabase.h"
 
 // ===================== Testing Namespace ====================
@@ -34,14 +33,12 @@ private:
     // =================== Game State =========================
 
     bool isRunning;
+    // Tracks whether AX008 has been secretly unlocked.
+    bool asphodelUnlocked = false;
 
     // ================= Facility Management ==================
 
     Facility facility;
-
-    // ================== Archive Database ====================
-
-    Archive::AnomalyDatabase archiveDatabase;
 
     // ===================== Mission Management =====================
 
@@ -71,16 +68,20 @@ public:
 
     void displayMainMenu();
     void runSecretConsole();
-    void displayDossierMenu();
-    void displayCollectedDossiers();
-    void displayIndividualDossier(const std::string& anomalyID);
-    void displayDossierArtwork(const std::string& anomalyID);
+    
+    // Display the collected anomaly viewer.
+    void displayAnomalyViewer();
 
     // ================= Facility Displays ====================
 
     void displayFacilityStatus();
     void displayAnomalyRegistry();
     void displayStaffRoster();
+
+    // Display anomaly information with smaller artwork.
+    void displayAnomalyInformation(const std::string& anomalyID);
+    // Display large anomaly artwork.
+    void displayAnomalyArt(const std::string& anomalyID);
 
     // ================= Player Actions =======================
 

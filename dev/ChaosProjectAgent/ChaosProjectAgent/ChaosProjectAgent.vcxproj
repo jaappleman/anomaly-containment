@@ -172,11 +172,7 @@
   <ItemGroup>
     <ClInclude Include="Anomaly.h" />
     <ClInclude Include="AnomalyDatabase.h" />
-    <ClInclude Include="AnomalyDossier.h" />
-    <ClInclude Include="AnomalyDossierDisplay.h" />
     <ClInclude Include="AnomalyResearch.h" />
-    <ClInclude Include="ArchiveInitializer.h" />
-    <ClInclude Include="ArchiveTesting.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
     <ClInclude Include="Facility.h" />
     <ClInclude Include="FacilityDepartmentProject.h" />

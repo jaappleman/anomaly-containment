@@ -3,16 +3,15 @@
 #include "Mission.h"
 #include "Facility.h"
 #include "Anomaly.h"
+#include "AnomalyDatabase.h"
 #include "Researcher.h"
 #include "Technician.h"
 #include "ContainmentSpecialist.h"
 #include "SecurityOfficer.h"
 #include "MedicalOfficer.h"
 #include "MissionSpecialist.h"
-#include "ArchiveTesting.h"
 #include "Game.h"
 #include "Helper.h"
-#include "AnomalyDossierDisplay.h"
 #include <algorithm>
 #include <iostream>
 #include <memory>
@@ -402,7 +401,7 @@ namespace Testing
 
 		Facility facility;
 
-		Anomaly new_anomaly(8, "Asphodel", 75);
+		Anomaly new_anomaly(8, "Asphodel", "A mysterious woman discovered inside the facility's oldest terminal, dealing cards from a unique 78-card ASCII deck. Her readings always come true within 72 hours, and none have been favorable. She never speaks. The final card in every reading remains face-down, and researchers who have attempted to reveal it can no longer explain what they saw.", 75);
 
 		bool registration_success = facility.addAnomaly(new_anomaly);
 
@@ -434,7 +433,7 @@ namespace Testing
 
 		std::cout << Helper::CYAN << "\n--- DUPLICATE ANOMALY ID TEST ---\n" << Helper::RESET;
 
-		Anomaly duplicate_anomaly(8, "Duplicate Asphodel", 50);
+		Anomaly duplicate_anomaly(8, "Duplicate Asphodel", "A mysterious woman discovered inside the facility's oldest terminal, dealing cards from a unique 78-card ASCII deck. Her readings always come true within 72 hours, and none have been favorable. She never speaks. The final card in every reading remains face-down, and researchers who have attempted to reveal it can no longer explain what they saw.", 50);
 
 		bool duplicate_success = facility.addAnomaly(duplicate_anomaly);
 
@@ -461,187 +460,98 @@ namespace Testing
 			<< '\n';
 
 
-		// --------------------------------------------------
-		// SUCCESSFUL DOSSIER COLLECTION
-		// Verify that a new dossier ID can be collected.
-		// --------------------------------------------------
+		
 
-		std::cout << Helper::CYAN << "\n--- SUCCESSFUL DOSSIER COLLECTION TEST ---\n" << Helper::RESET;
+	}
 
-		bool dossier_success = facility.addCollectedDossier("AX008");
+	// Test the master anomaly catalog.
+	void testAnomalyCatalog(int& tests_passed, int& tests_failed)
+	{
+		std::cout << "\n======================" << Helper::TANGERINE << " ANOMALY CATALOG TESTS " << Helper::RESET << "======\n";
 
-		const auto& collected_dossiers = facility.getCollectedDossierIDs();
+		AnomalyDatabase database;
 
-		bool dossier_found = std::find(
-			collected_dossiers.begin(),
-			collected_dossiers.end(),
-			"AX008") != collected_dossiers.end();
+		// Initialize the master catalog.
+		database.initializeCatalog();
 
-		test_passed = dossier_success && dossier_found;
+		// Verify catalog initialization.
+		if (database.getCatalogSize() == 41)
+		{
+			tests_passed++;
+			std::cout << "[PASS] Catalog initialization and size.\n";
+		}
+		else
+		{
+			tests_failed++;
+			std::cout << "[FAIL] Catalog initialization and size.\n";
+		}
 
-		recordTestResult(
-			test_passed,
-			"Successful Dossier Collection",
-			tests_passed,
-			tests_failed
-		);
+		// Verify AX001 exists.
+		if (database.containsAnomaly(1))
+		{
+			tests_passed++;
+			std::cout << "[PASS] AX001 exists in catalog.\n";
+		}
+		else
+		{
+			tests_failed++;
+			std::cout << "[FAIL] AX001 exists in catalog.\n";
+		}
 
-		std::cout << "Dossier Collection Successful: "
-			<< dossier_success << '\n';
+		// Verify AX000 exists in the master catalog.
+		if (database.containsAnomaly(0))
+		{
+			tests_passed++;
+			std::cout << "[PASS] AX000 exists in catalog.\n";
+		}
+		else
+		{
+			tests_failed++;
+			std::cout << "[FAIL] AX000 exists in catalog.\n";
+		}
 
-		std::cout << "Dossier Found: "
-			<< dossier_found << '\n';
+		// Verify AX040 exists in the master catalog.
+		if (database.containsAnomaly(40))
+		{
+			tests_passed++;
+			std::cout << "[PASS] AX040 exists in catalog.\n";
+		}
+		else
+		{
+			tests_failed++;
+			std::cout << "[FAIL] AX040 exists in catalog.\n";
+		}
 
+		// Verify anomaly descriptions can be retrieved.
+		const Anomaly* anomaly = database.getAnomalyById(1);
 
-		// --------------------------------------------------
-		// DUPLICATE DOSSIER COLLECTION
-		// Verify that the same dossier cannot be collected twice.
-		// --------------------------------------------------
+		if (anomaly != nullptr &&
+			!anomaly->getAnomalyDescription().empty())
+		{
+			tests_passed++;
+			std::cout << "[PASS] Anomaly description retrieval.\n";
+		}
+		else
+		{
+			tests_failed++;
+			std::cout << "[FAIL] Anomaly description retrieval.\n";
+		}
 
-		std::cout << Helper::CYAN << "\n--- DUPLICATE DOSSIER COLLECTION TEST ---\n" << Helper::RESET;
-
-		bool duplicate_dossier_success =
-			facility.addCollectedDossier("AX008");
-
-		test_passed = !duplicate_dossier_success
-			&& std::count(
-				collected_dossiers.begin(),
-				collected_dossiers.end(),
-				"AX008") == 1;
-
-		recordTestResult(
-			test_passed,
-			"Duplicate Dossier Collection",
-			tests_passed,
-			tests_failed
-		);
-
-		std::cout << "Duplicate Collection Successful: "
-			<< duplicate_dossier_success << '\n';
-
-		std::cout << "AX008 Collection Count: "
-			<< std::count(
-				collected_dossiers.begin(),
-				collected_dossiers.end(),
-				"AX008") << '\n';
-
+		// Verify AX999 does not exist.
+		if (!database.containsAnomaly(999))
+		{
+			tests_passed++;
+			std::cout << "[PASS] Invalid anomaly ID rejected.\n";
+		}
+		else
+		{
+			tests_failed++;
+			std::cout << "[FAIL] Invalid anomaly ID rejected.\n";
+		}
 	}
 	
 
-	// ============================================================
-	//              DISCOVERED ANOMALY REGISTRATION TESTS
-	// ============================================================
-
-	void testDiscoveredAnomalyRegistration(
-		int& tests_passed, int& tests_failed)
-	{
-		
-		std::cout << "\n======" << Helper::TANGERINE << " DISCOVERED ANOMALY REGISTRATION TESTS " << Helper::RESET << "======\n";
-
-		bool test_passed = false;
-
-		// --------------------------------------------------
-		// SUCCESSFUL DISCOVERY REGISTRATION
-		// Verify that discovering an anomaly registers it
-		// and automatically collects its corresponding dossier.
-		// --------------------------------------------------
-
-		Game game;
-
-		Anomaly discovered_anomaly(8, "Asphodel", 75);
-
-		bool registration_success =
-			game.registerDiscoveredAnomaly(discovered_anomaly);
-
-		Anomaly* registered_anomaly =
-			game.facility.findAnomalyById(8);
-
-		const auto& collected_dossiers =
-			game.facility.getCollectedDossierIDs();
-
-		bool dossier_found = std::find(
-			collected_dossiers.begin(),
-			collected_dossiers.end(),
-			"AX008") != collected_dossiers.end();
-
-		test_passed = registration_success
-			&& registered_anomaly != nullptr
-			&& registered_anomaly->getAnomalyName() == "Asphodel"
-			&& registered_anomaly->getStability() == 75
-			&& dossier_found;
-
-		recordTestResult(
-			test_passed,
-			"Successful Discovery Registration",
-			tests_passed,
-			tests_failed
-		);
-
-		std::cout << "Registration Successful: "
-			<< registration_success << '\n';
-
-		std::cout << "Anomaly Found: "
-			<< (registered_anomaly != nullptr) << '\n';
-
-		std::cout << "AX008 Dossier Collected: "
-			<< dossier_found << '\n';
-
-		// --------------------------------------------------
-		// DISPLAY DISCOVERED ANOMALY DOSSIER AND ARTWORK
-		// --------------------------------------------------
-
-		if (registration_success && dossier_found)
-		{
-			// Retrieve and display the newly collected dossier.
-			const Archive::AnomalyDossier* dossier =
-				game.archiveDatabase.findDossierById("AX008");
-
-			if (dossier != nullptr)
-			{
-				
-				std::cout << "\n=================" << Helper::TANGERINE << " DISCOVERED ANOMALY DOSSIER " << Helper::RESET << "======\n\n";
-
-				Archive::displayDossier(*dossier);
-
-				// Display the anomaly's large artwork.
-				game.displayDossierArtwork("AX008");
-			}
-		}
-
-
-		// --------------------------------------------------
-		// DUPLICATE DISCOVERY REGISTRATION
-		// Verify that an already registered anomaly cannot
-		// be registered or collected a second time.
-		// --------------------------------------------------
-
-		std::cout << Helper::CYAN << "\n--- DUPLICATE DISCOVERY REGISTRATION TEST ---\n" << Helper::RESET;
-
-		bool duplicate_success =
-			game.registerDiscoveredAnomaly(discovered_anomaly);
-
-		test_passed = !duplicate_success
-			&& std::count(
-				collected_dossiers.begin(),
-				collected_dossiers.end(),
-				"AX008") == 1;
-
-		recordTestResult(
-			test_passed,
-			"Duplicate Discovery Registration",
-			tests_passed,
-			tests_failed
-		);
-
-		std::cout << "Duplicate Registration Successful: "
-			<< duplicate_success << '\n';
-
-		std::cout << "AX008 Collection Count: "
-			<< std::count(
-				collected_dossiers.begin(),
-				collected_dossiers.end(),
-				"AX008") << '\n';
-	}
+	
 
 
 	// ============================================================
@@ -786,125 +696,6 @@ namespace Testing
 
 		std::cout << "Research Points After Invalid Spending: "
 			<< research_facility.getResearchPoints() << '\n';
-	}
-
-	// Test completed anomaly research reward processing.
-	void Testing::testAnomalyResearchRewards(
-		int& tests_passed, int& tests_failed)
-	{
-		
-		std::cout << "\n==============" << Helper::TANGERINE << " ANOMALY RESEARCH REWARD TESTS " << Helper::RESET << "======\n";
-		// Create an isolated Game instance for testing.
-		Game game;
-		// Provide research points for the test project.
-		game.facility.addResearchPoints(100);
-		// Create an anomaly for the research test.
-		Anomaly testAnomaly(8, "Asphodel", 100);
-		// Add the anomaly directly to the test Facility.
-		game.facility.addAnomaly(testAnomaly);
-		// Register the corresponding collected dossier.
-		game.facility.addCollectedDossier("AX008");
-		// Verify the test dossier exists.
-		const Archive::AnomalyDossier* dossier =
-			game.archiveDatabase.findDossierById("AX008");
-		// Confirm the dossier exists in the test archive.
-		bool dossierExists = (dossier != nullptr);
-		// Verify the AX008 dossier is available.
-		recordTestResult(
-			dossierExists,
-			"Research Reward Test Dossier Exists",
-			tests_passed,
-			tests_failed);
-		// Confirm the Description field is initially locked.
-		bool descriptionInitiallyLocked =
-			std::find(
-				dossier->revealedFields.begin(),
-				dossier->revealedFields.end(),
-				Archive::DossierFields::Description)
-			== dossier->revealedFields.end();
-		// Verify the Description field starts locked.
-		recordTestResult(
-			descriptionInitiallyLocked,
-			"Research Reward Description Initially Locked",
-			tests_passed,
-			tests_failed);
-		// Create a dossier research project.
-		AnomalyResearch research(
-			"AR000001",
-			"Asphodel Description Research",
-			1,
-			8,
-			100,
-			ResearchType::Dossier,
-			Archive::DossierFields::Description);
-		// Start the anomaly research project.
-		bool researchStarted =
-			game.facility.startAnomalyResearch(research);
-
-		// Verify the research project started successfully.
-		recordTestResult(
-			researchStarted,
-			"Research Reward Project Started",
-			tests_passed,
-			tests_failed);
-		// Advance the research project by one day.
-		game.facility.processAnomalyResearch();
-		// Process completed anomaly research rewards.
-		game.processCompletedAnomalyResearch();
-		// Retrieve the updated AX008 dossier.
-		dossier = game.archiveDatabase.findDossierById("AX008");
-
-		// Check whether the Description field was unlocked.
-		bool descriptionUnlocked =
-			dossier != nullptr &&
-			std::find(
-				dossier->revealedFields.begin(),
-				dossier->revealedFields.end(),
-				Archive::DossierFields::Description)
-			!= dossier->revealedFields.end();
-
-		// Verify the research reward unlocked Description.
-		recordTestResult(
-			descriptionUnlocked,
-			"Research Reward Description Unlocked",
-			tests_passed,
-			tests_failed);
-		// Verify the completed research project is no longer active.
-		bool researchRemoved =
-			game.facility.findResearchById("AR000001") == nullptr;
-
-		// Confirm completed research was removed.
-		recordTestResult(
-			researchRemoved,
-			"Completed Research Project Removed",
-			tests_passed,
-			tests_failed);
-		// Verify the completed research ID remains registered.
-		bool researchIDRegistered =
-			game.facility.researchIdExists("AR000001");
-
-		// Confirm the research ID remains permanently registered.
-		recordTestResult(
-			researchIDRegistered,
-			"Completed Research ID Remains Registered",
-			tests_passed,
-			tests_failed);
-		// Process completed research rewards a second time.
-		game.processCompletedAnomalyResearch();
-
-		// Count occurrences of the Description field.
-		int descriptionCount = static_cast<int>(
-			std::count(
-				dossier->revealedFields.begin(),
-				dossier->revealedFields.end(),
-				Archive::DossierFields::Description));
-
-		// Verify Description appears exactly once.
-		recordTestResult(
-			descriptionCount == 1,
-			"Research Reward Does Not Duplicate Unlocked Field",
-			tests_passed,
-			tests_failed);
 	}
 
 	// ============================================================
@@ -2117,10 +1908,8 @@ namespace Testing
 		// Facility system tests
 		testAnomalyMaintenance(tests_passed, tests_failed);
 		testAnomalyRegistration(tests_passed, tests_failed);
-		testDiscoveredAnomalyRegistration(tests_passed, tests_failed);
-		testResearchDossierDisplay(tests_passed, tests_failed);
+		testAnomalyCatalog(tests_passed, tests_failed);
 		testResearchSystem(tests_passed, tests_failed);
-		testAnomalyResearchRewards(tests_passed, tests_failed);
 		testStaffRoster(tests_passed, tests_failed);
 
 		// Staff specialization tests
@@ -2136,104 +1925,12 @@ namespace Testing
 			results.scenario_simulations
 		);
 
-		// Archive database tests
-		testAnomalyDatabase(tests_passed, tests_failed);
 		testHelperFunctions(tests_passed, tests_failed, results);
 
 		return results;
 	}
 
-	// ========================================================
-	// RESEARCH-AWARE DOSSIER DISPLAY TEST
-	// ========================================================
-
-	void testResearchDossierDisplay(int& tests_passed, int& tests_failed)
-	{
-		
-		std::cout << "\n=============" << Helper::TANGERINE << " RESEARCH DOSSIER DISPLAY TESTS " << Helper::RESET << "======\n";
-
-		// Create a test dossier.
-		Archive::AnomalyDossier dossier;
-
-		dossier.id = "AX008";
-		dossier.designation = "Asphodel";
-
-		// Add identifiable information for testing.
-		dossier.physicalDescription = "TEST DESCRIPTION";
-		dossier.revealedFields.clear();
-
-		// Capture dossier output.
-		std::ostringstream output;
-		std::streambuf* originalBuffer = std::cout.rdbuf();
-
-		std::cout.rdbuf(output.rdbuf());
-		Archive::displayResearchDossier(dossier);
-		std::cout.rdbuf(originalBuffer);
-
-		const std::string hiddenOutput = output.str();
-
-		// Verify unrevealed information remains hidden.
-		bool hiddenFieldTest =
-			hiddenOutput.find("DESCRIPTION AND BEHAVIOR") == std::string::npos &&
-			hiddenOutput.find("TEST DESCRIPTION") == std::string::npos;
-
-		recordTestResult(
-			hiddenFieldTest,
-			"Unrevealed Dossier Information Hidden",
-			tests_passed,
-			tests_failed
-		);
-
-		// Verify anomaly artwork remains visible without research.
-		bool artworkDisplayTest =
-			hiddenOutput.find("@@@@@@@") != std::string::npos;
-
-		recordTestResult(
-			artworkDisplayTest,
-			"Anomaly Artwork Always Visible",
-			tests_passed,
-			tests_failed
-		);
-
-		// Reveal the description category.
-		dossier.revealedFields.push_back(
-			Archive::DossierFields::Description
-		);
-
-		// Capture the updated dossier output.
-		output.str("");
-		output.clear();
-
-		std::cout.rdbuf(output.rdbuf());
-		Archive::displayResearchDossier(dossier);
-		std::cout.rdbuf(originalBuffer);
-
-		const std::string revealedOutput = output.str();
-
-		// Verify revealed information becomes visible.
-		bool revealedFieldTest =
-			revealedOutput.find("DESCRIPTION AND BEHAVIOR") != std::string::npos &&
-			revealedOutput.find("TEST DESCRIPTION") != std::string::npos;
-
-		recordTestResult(
-			revealedFieldTest,
-			"Research-Unlocked Dossier Information Visible",
-			tests_passed,
-			tests_failed
-		);
-
-		// Verify the dossier title and footer remain visible.
-		bool persistentDisplayTest =
-			revealedOutput.find("ANOMALY DOSSIER") != std::string::npos &&
-			revealedOutput.find("END OF ANOMALY DOSSIER") != std::string::npos;
-
-		recordTestResult(
-			persistentDisplayTest,
-			"Dossier Title and Footer Always Visible",
-			tests_passed,
-			tests_failed
-		);
-	}
+	
 
 	void testHelperFunctions(int& tests_passed, int& tests_failed, TestResults& results)
 	{

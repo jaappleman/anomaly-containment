@@ -55,7 +55,6 @@ namespace StartupSequence
             "Anomaly.cpp",
             "AnomalyDatabase.cpp",
             "AnomalyResearch.cpp",
-            "ArchiveInitializer.cpp",
             "ContainmentSpecialist.cpp",
             "Facility.cpp",
             "FacilityAnomalyResearch.cpp",

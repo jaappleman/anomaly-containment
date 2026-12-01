@@ -1,5 +1,6 @@
 
 #include "Facility.h"
+#include "Helper.h"
 #include <algorithm>
 #include <iostream>
 
@@ -22,11 +23,19 @@ Facility::Facility()
     facilityDepartmentsBuilt(10, false)
 {
     // Initialize starter anomalies.
-    anomalies.emplace_back(1, "The Whispering Archive", 45);
-    anomalies.emplace_back(2, "The Forgotten Signal", 10);
+    anomalies.emplace_back(
+        1,
+        "The Whispering Archive",
+        "A shifting archive containing records that rewrite themselves.",
+        45
+    );
 
-    // Initialize starter collected dossiers.
-    collectedDossierIDs = { "AX001", "AX002" };
+    anomalies.emplace_back(
+        2,
+        "The Forgotten Signal",
+        "A repeating signal originating from an unknown source.",
+        10
+    );
 }
 
 // =================== Display Functions ======================
@@ -34,7 +43,8 @@ Facility::Facility()
 // Display current facility statistics.
 void Facility::displayStatus() const
 {
-    std::cout << "\n========== FACILITY STATUS ==========\n";
+
+    std::cout << "\n=============================" << Helper::CYAN << " FACILITY STATUS " << Helper::RESET << "====\n";
 
     std::cout << "Current Day: " << currentDay << '\n';
     std::cout << "Power: " << power << '\n';
@@ -46,13 +56,15 @@ void Facility::displayStatus() const
     std::cout << "Facility Stability: " << facilityStability << "%\n";
     std::cout << "Registered Anomalies: " << anomalies.size() << '\n';
 
-    std::cout << "=====================================\n";
+    std::cout << "==================================================\n";
+    
 }
 
 // Display all registered anomalies.
 void Facility::displayAnomalies() const
 {
-    std::cout << "\n========== ANOMALY REGISTRY =====================\n\n";
+    
+    std::cout << "\n==============================" << Helper::CYAN << " ANOMALY STATUS " << Helper::RESET << "====\n\n";
 
     for (const Anomaly& anomaly : anomalies)
     {
@@ -60,7 +72,7 @@ void Facility::displayAnomalies() const
         std::cout << "Status: " << anomaly.getStatus() << "\n\n";
     }
 
-    std::cout << "=================================================\n";
+    std::cout << "==================================================\n";
 }
 
 // ================= Resource Management ======================
@@ -184,12 +196,6 @@ std::vector<const FacilityProject*> Facility::getActiveProjects() const
     return projects;
 }
 
-// Return the collected anomaly dossier IDs.
-const std::vector<std::string>& Facility::getCollectedDossierIDs() const
-{
-    return collectedDossierIDs;
-}
-
 // ================= Anomaly Management =======================
 
 // Find an anomaly by ID and return its address.
@@ -216,23 +222,6 @@ bool Facility::addAnomaly(const Anomaly& new_anomaly)
     }
 
     anomalies.push_back(new_anomaly);
-
-    return true;
-}
-
-// Add a newly collected dossier ID to the Facility.
-bool Facility::addCollectedDossier(const std::string& dossier_id)
-{
-    // Prevent duplicate dossier entries.
-    if (std::find(
-        collectedDossierIDs.begin(),
-        collectedDossierIDs.end(),
-        dossier_id) != collectedDossierIDs.end())
-    {
-        return false;
-    }
-
-    collectedDossierIDs.push_back(dossier_id);
 
     return true;
 }

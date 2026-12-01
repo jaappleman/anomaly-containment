@@ -23,15 +23,13 @@ AnomalyResearch::AnomalyResearch(
     int duration,
     int anomaly_id,
     int research_cost,
-    ResearchType research_type,
-    std::string unlocked_field
+    ResearchType research_type
 )
     : FacilityProject(std::move(name), duration),
     researchId(std::move(research_id)),
     anomalyId(anomaly_id),
     researchCost(research_cost),
-    researchType(research_type),
-    unlockedField(std::move(unlocked_field))
+    researchType(research_type)
 {
 }
 
@@ -61,27 +59,7 @@ std::string AnomalyResearch::getResearchId() const
     return researchId;
 }
 
-const std::string& AnomalyResearch::getUnlockedField() const
-{
-    return unlockedField;
-}
 
-// Validate the unlocked field against the research category.
-bool AnomalyResearch::hasValidUnlockedField() const
-{
-    switch (researchType)
-    {
-    case ResearchType::Dossier:
-        return !unlockedField.empty();
-
-    case ResearchType::FacilityBenefit:
-    case ResearchType::AnomalyPower:
-        return unlockedField.empty();
-
-    default:
-        return false;
-    }
-}
 
 // Validate the format of a research project identifier.
 bool AnomalyResearch::isValidResearchId(

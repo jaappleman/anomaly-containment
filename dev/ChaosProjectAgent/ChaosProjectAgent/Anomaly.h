@@ -19,14 +19,16 @@ private:
     // Anomaly identification
     int anomalyId;
     std::string anomalyName;
-
+    std::string anomalyDescription;
     // Anomaly condition
     int anomalyStability;
 
 public:
     // ===================== Constructor ======================
 
-    Anomaly(int anomaly_id, std::string anomaly_name,
+    Anomaly(int anomaly_id, 
+        std::string anomaly_name, 
+        std::string anomaly_description,
         int starting_stability);
 
     // ===================== Display ==========================
@@ -43,5 +45,6 @@ public:
     int getStability() const;
     int getAnomalyId() const;
     std::string getAnomalyName() const;
+    std::string getAnomalyDescription() const;
     std::string getStatus() const;
 };

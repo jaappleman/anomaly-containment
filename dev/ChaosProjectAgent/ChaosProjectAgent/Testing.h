@@ -18,17 +18,10 @@ namespace Testing
     // Core facility system tests.
     void testAnomalyMaintenance(int& tests_passed, int& tests_failed);
     void testAnomalyRegistration(int& tests_passed, int& tests_failed);
+    void testAnomalyCatalog(int& tests_passed, int& tests_failed);
     void testResearchSystem(int& tests_passed, int& tests_failed);
     void testStaffRoster(int& tests_passed, int& tests_failed);
-    void testDiscoveredAnomalyRegistration(
-        int& tests_passed, int& tests_failed);
-    void testAnomalyResearchRewards(
-        int& tests_passed, int& tests_failed);
-    
-    // Archive dossier display tests.
-    void testResearchDossierDisplay(
-        int& tests_passed, int& tests_failed);
-
+   
     // Staff specialization tests.
     void testResearcher(int& tests_passed, int& tests_failed);
     void testTechnician(int& tests_passed, int& tests_failed);

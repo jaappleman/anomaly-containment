@@ -14,10 +14,14 @@
 
 // ====================== Constructor =========================
 
-Anomaly::Anomaly(int anomaly_id, std::string anomaly_name,
+Anomaly::Anomaly(
+    int anomaly_id, 
+    std::string anomaly_name,
+    std::string anomaly_description, 
     int starting_stability)
     : anomalyId(anomaly_id),
     anomalyName(anomaly_name),
+    anomalyDescription(anomaly_description),
     anomalyStability(std::clamp(starting_stability, 0, 100))
 {
 }
@@ -59,6 +63,11 @@ int Anomaly::getAnomalyId() const
 std::string Anomaly::getAnomalyName() const
 {
     return anomalyName;
+}
+
+std::string Anomaly::getAnomalyDescription() const
+{
+    return anomalyDescription;
 }
 
 std::string Anomaly::getStatus() const

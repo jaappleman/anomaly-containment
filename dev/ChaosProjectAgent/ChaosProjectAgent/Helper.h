@@ -417,6 +417,20 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 		return command == "chaos";
 	}
 
+	// Check for the secret Asphodel unlock phrase.
+	static bool IsAsphodelCommand(const std::string& input)
+	{
+		std::string command = input;
+
+		for (char& character : command)
+		{
+			character = static_cast<char>(
+				tolower(static_cast<unsigned char>(character)));
+		}
+
+		return command == "drawthefinalcard";
+	}
+
 	// ================= Input Validation ========================
 
 	static bool IntegerValidation(char* input)

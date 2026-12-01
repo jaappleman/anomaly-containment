@@ -16,7 +16,6 @@
 
 enum class ResearchType
 {
-    Dossier,
     FacilityBenefit,
     AnomalyPower
 };
@@ -31,7 +30,6 @@ private:
     int anomalyId;
     int researchCost;
     ResearchType researchType;
-    std::string unlockedField;
 
 public:
     // ================= Project Lifecycle ==================
@@ -46,8 +44,7 @@ public:
         int duration,
         int anomaly_id,
         int research_cost,
-        ResearchType research_type,
-        std::string unlocked_field
+        ResearchType research_type
     );
 
     // ======================= Getters ========================
@@ -56,7 +53,5 @@ public:
     int getResearchCost() const;
     ResearchType getResearchType() const;
     std::string getResearchId() const;
-    const std::string& getUnlockedField() const;
-    bool hasValidUnlockedField() const;
     static bool isValidResearchId(const std::string& research_id);
 };

@@ -1,11 +1,5 @@
 
 #include "Game.h"
-#include <algorithm>
-#include <cctype>
-#include <iostream>
-#include <memory>
-#include <string>
-#include <utility>
 #include "Researcher.h"
 #include "Technician.h"
 #include "ContainmentSpecialist.h"
@@ -15,8 +9,14 @@
 #include "Helper.h"
 #include "Subject.h"
 #include "SubjectIcon.h"
-#include "ArchiveInitializer.h"
-#include "AnomalyDossierDisplay.h"
+#include "AnomalyDatabase.h"
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <utility>
+
 
 // ============================================================
 // Game.cpp
@@ -29,6 +29,10 @@
 
 namespace
 {
+    // Reserved return codes for hidden console commands.
+    constexpr int SECRET_CONSOLE_CODE = -20001;
+    constexpr int ASPHODEL_UNLOCK_CODE = -20002;
+
     // Read and validate an integer menu choice.
     int getMenuChoice()
     {
@@ -42,7 +46,13 @@ namespace
         // Check for the secret console activation phrase.
         if (Helper::IsSecretCommand(input))
         {
-            return -2;
+            return SECRET_CONSOLE_CODE;
+        }
+
+        // Check for the secret Asphodel unlock phrase.
+        if (Helper::IsAsphodelCommand(input))
+        {
+            return ASPHODEL_UNLOCK_CODE;
         }
 
         try
@@ -76,65 +86,30 @@ namespace
 Game::Game()
 {
     isRunning = true;
-    Archive::initializeArchive(archiveDatabase);
 }
 
 // ================== Anomaly Discovery ========================
 
-// Register a newly discovered anomaly and collect its dossier.
+// Register a newly discovered anomaly.
 bool Game::registerDiscoveredAnomaly(const Anomaly& anomaly)
 {
     // Get the numeric anomaly ID.
     int anomalyID = anomaly.getAnomalyId();
 
-    // Ensure the ID can be represented as a three-digit designation.
+    // Validate the anomaly ID.
     if (anomalyID < 1 || anomalyID > 999)
     {
         return false;
     }
 
-    // Generate the corresponding dossier ID.
-    std::string idNumber = std::to_string(anomalyID);
-
-    std::string dossierID =
-        "AX" + std::string(3 - idNumber.length(), '0') + idNumber;
-
-    // Verify the dossier exists in the archive.
-    if (archiveDatabase.findDossierById(dossierID) == nullptr)
-    {
-        return false;
-    }
-
-    // Prevent duplicate live anomaly registration.
+    // Prevent duplicate anomaly registration.
     if (facility.findAnomalyById(anomalyID) != nullptr)
     {
         return false;
     }
 
-    // Prevent duplicate dossier collection.
-    const auto& collectedDossiers = facility.getCollectedDossierIDs();
-
-    if (std::find(
-        collectedDossiers.begin(),
-        collectedDossiers.end(),
-        dossierID) != collectedDossiers.end())
-    {
-        return false;
-    }
-
-    // Register the live anomaly.
-    if (!facility.addAnomaly(anomaly))
-    {
-        return false;
-    }
-
-    // Immediately collect its corresponding dossier.
-    if (!facility.addCollectedDossier(dossierID))
-    {
-        return false;
-    }
-
-    return true;
+    // Register the newly discovered anomaly.
+    return facility.addAnomaly(anomaly);
 }
 
 // ===================== Game Loop ============================
@@ -152,7 +127,47 @@ void Game::run()
 
         switch (choice)
         {
-        case -2:
+        case ASPHODEL_UNLOCK_CODE:
+        {
+            if (!asphodelUnlocked)
+            {
+                // Initialize the master anomaly catalog.
+                AnomalyDatabase database;
+                database.initializeCatalog();
+
+                // Retrieve AX008 from the master catalog.
+                const Anomaly* asphodel =
+                    database.getAnomalyById(8);
+
+                if (asphodel != nullptr)
+                {
+                    // Register Asphodel with the facility.
+                    if (registerDiscoveredAnomaly(*asphodel))
+                    {
+                        asphodelUnlocked = true;
+
+                        std::cout << "\n";
+                        std::cout << "========================================\n";
+                        std::cout << "      RESTRICTED ARCHIVE UNLOCKED       \n";
+                        std::cout << "========================================\n";
+                        std::cout << Helper::PURPLE << "AX008 // ASPHODEL\n" << Helper::RESET;
+                        std::cout << "Access authorization accepted.\n";
+                        std::cout << "New console entry detected.\n";
+                    }
+                }
+                else
+                {
+                    std::cout << "\nERROR: AX008 NOT FOUND IN MASTER CATALOG.\n";
+                }
+            }
+            else
+            {
+                std::cout << "\nRestricted archive already unlocked.\n";
+            }
+
+            break;
+        }
+        case SECRET_CONSOLE_CODE:
             runSecretConsole();
             break;
         case 1:
@@ -164,7 +179,7 @@ void Game::run()
             break;
 
         case 3:
-            displayDossierMenu();
+            displayAnomalyViewer();
             break;
 
         case 4:
@@ -228,10 +243,10 @@ void Game::run()
 void Game::displayMainMenu()
 {
     Helper::AnomalyMenuIcon();
-    std::cout << "\n=========================== anomaly//containment ==\n";
+    std::cout << "\n========================== anomaly//containment ==\n";
     std::cout << "1. View Facility Status\n";
-    std::cout << "2. View Anomaly Registry\n";
-    std::cout << "3. View Anomaly Dossiers\n";
+    std::cout << "2. View Anomaly Status\n";
+    std::cout << "3. View Anomaly Info\n";
     std::cout << "4. View Staff Roster\n";
     std::cout << "5. Hire Staff\n";
     std::cout << "6. Dismiss Staff\n";
@@ -242,7 +257,7 @@ void Game::displayMainMenu()
     std::cout << "11. Field Operations\n";
     std::cout << "12. Start Campaign (Coming Soon)\n";
     std::cout << "13. Exit\n";
-    std::cout << "===================================================\n";
+    std::cout << "==================================================\n";
     std::cout << "Select an option: ";
 }
 
@@ -267,7 +282,14 @@ void Game::runSecretConsole()
         std::cout << "\n";
         std::cout << "  1. System Diagnostics\n";
         std::cout << "  2. Archived Message\n";
-        std::cout << "  3. Return to Facility\n";
+
+        // Display the restricted archive only after unlocking AX008.
+        if (asphodelUnlocked)
+        {
+            std::cout << "  3. Restricted Archive: AX008\n";
+        }
+
+        std::cout << "  4. Return to Facility\n";
 
         std::cout << "\n";
         std::cout << "---------------------------------------------------\n";
@@ -333,6 +355,40 @@ void Game::runSecretConsole()
             break;
 
         case 3:
+            if (asphodelUnlocked)
+            {
+                std::cout << "\nRESTRICTED ARCHIVE // AX008\n";
+                std::cout << "----------------------------------\n";
+
+                AnomalyDatabase database;
+                database.initializeCatalog();
+
+                const Anomaly* asphodel =
+                    database.getAnomalyById(8);
+
+                if (asphodel != nullptr)
+                {
+                    std::cout << asphodel->getAnomalyName() << "\n\n";
+                    std::cout << asphodel->getAnomalyDescription() << "\n";
+
+                    displayAnomalyArt("AX008");
+                }
+                else
+                {
+                    std::cout << "ERROR: AX008 RECORD NOT FOUND.\n";
+                }
+
+                Helper::PauseConsoleWindow();
+            }
+            else
+            {
+                std::cout << "\nACCESS DENIED.\n";
+                Helper::PauseConsoleWindow();
+            }
+
+            break;
+
+        case 4:
             secretConsoleRunning = false;
             std::cout << "\nReturning to facility interface...\n";
             break;
@@ -359,6 +415,181 @@ void Game::displayAnomalyRegistry()
     facility.displayAnomalies();
 }
 
+// Display anomaly information with smaller artwork.
+void Game::displayAnomalyInformation(const std::string& anomalyID)
+{
+    // Convert the AX designation into a numeric ID.
+    int numericID = -1;
+
+    try
+    {
+        numericID = std::stoi(anomalyID.substr(2));
+    }
+    catch (...)
+    {
+        std::cout << "\nInvalid anomaly ID.\n";
+        return;
+    }
+
+    // Locate the anomaly in the facility registry.
+    Anomaly* anomaly = facility.findAnomalyById(numericID);
+
+    if (anomaly == nullptr)
+    {
+        std::cout << "\nAnomaly record not found.\n";
+        return;
+    }
+    
+    std::cout << "\n==========================" << Helper::ELECTRIC_BLUE << " ANOMALY INFORMATION " << Helper::RESET << "====\n\n";
+
+    // Display the compact anomaly artwork.
+    Subject::displayIcon(anomalyID);
+
+    // Display the anomaly information.
+    anomaly->displayInfo();
+
+    std::cout << "\nDescription:\n";
+    std::cout << anomaly->getAnomalyDescription() << "\n";
+
+    std::cout << "\n==================================================\n";
+    
+}
+
+// Display the collected anomaly viewer.
+void Game::displayAnomalyViewer()
+{
+    const std::vector<Anomaly>& anomalies = facility.getAnomalies();
+
+    if (anomalies.empty())
+    {
+        std::cout << "\nNo collected anomalies available.\n";
+        return;
+    }
+    
+    std::cout << "\n==========================" << Helper::ELECTRIC_BLUE << " COLLECTED ANOMALIES " << Helper::RESET << "====\n\n";
+
+    // Display collected anomalies with selection numbers.
+    for (size_t i = 0; i < anomalies.size(); i++)
+    {
+        const Anomaly& anomaly = anomalies[i];
+
+        int numericID = anomaly.getAnomalyId();
+
+        std::string anomalyID = "AX";
+
+        if (numericID < 10)
+        {
+            anomalyID += "00";
+        }
+        else if (numericID < 100)
+        {
+            anomalyID += "0";
+        }
+
+        anomalyID += std::to_string(numericID);
+
+        std::cout << numericID << " - "
+            << anomalyID << " - "
+            << anomaly.getAnomalyName() << "\n";
+    }
+
+    std::cout << "\n==================================================\n";
+    
+
+    std::string selectedID;
+
+    std::cout << "\nEnter Anomaly ID to view (or 0 to return): ";
+    std::getline(std::cin, selectedID);
+
+    if (selectedID == "0")
+    {
+        return;
+    }
+
+    // Normalize the selected ID to uppercase.
+    for (char& character : selectedID)
+    {
+        character = static_cast<char>(
+            std::toupper(static_cast<unsigned char>(character)));
+    }
+
+    // Allow numeric IDs without the AX prefix.
+    if (selectedID.length() == 3 &&
+        std::isdigit(static_cast<unsigned char>(selectedID[0])) &&
+        std::isdigit(static_cast<unsigned char>(selectedID[1])) &&
+        std::isdigit(static_cast<unsigned char>(selectedID[2])))
+    {
+        selectedID = "AX" + selectedID;
+    }
+
+    // Check whether the selected anomaly is collected.
+    bool found = false;
+
+    for (size_t i = 0; i < anomalies.size(); i++)
+    {
+        const Anomaly& anomaly = anomalies[i];
+
+        int numericID = anomaly.getAnomalyId();
+
+        std::string currentID = "AX";
+
+        if (numericID < 10)
+        {
+            currentID += "00";
+        }
+        else if (numericID < 100)
+        {
+            currentID += "0";
+        }
+
+        currentID += std::to_string(numericID);
+
+        // Accept the numbered selection, full AX ID, or numeric ID.
+        std::string numberedSelection = std::to_string(numericID);
+        std::string numericSelection = currentID.substr(2);
+
+        if (selectedID == numberedSelection ||
+            selectedID == currentID ||
+            selectedID == numericSelection)
+        {
+            selectedID = currentID;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+    {
+        std::cout << "\nAnomaly not found in collected registry.\n";
+        return;
+    }
+    
+    std::cout << "\n===============================" << Helper::ELECTRIC_BLUE << " ANOMALY VIEWER " << Helper::RESET << "====\n";
+    std::cout << "Selected: " << selectedID << "\n\n";
+
+    std::cout << "1. View Anomaly Information (Small Artwork)\n";
+    std::cout << "2. View Full Anomaly Artwork\n";
+    std::cout << "0. Return to Anomaly List\n";
+
+    std::cout << "\nSelect an option: ";
+
+    std::string viewChoice;
+    std::getline(std::cin, viewChoice);
+
+    if (viewChoice == "1")
+    {
+        displayAnomalyInformation(selectedID);
+    }
+    else if (viewChoice == "2")
+    {
+        displayAnomalyArt(selectedID);
+    }
+    else if (viewChoice != "0")
+    {
+        std::cout << "\nInvalid selection.\n";
+    }
+}
+
 // Display the facility staff roster.
 void Game::displayStaffRoster()
 {
@@ -371,7 +602,7 @@ void Game::displayStaffRoster()
 void Game::performAnomalyMaintenance()
 {
     
-    std::cout << "\n========================== ANOMALY MAINTENANCE ====\n";
+    std::cout << "\n==========================" << Helper::ELECTRIC_BLUE << " ANOMALY MAINTENANCE " << Helper::RESET << "====\n";
 
     // Display the anomalies so the player can choose one.
     facility.displayAnomalies();
@@ -406,160 +637,11 @@ void Game::performAnomalyMaintenance()
     facility.displayAnomalies();
 }
 
-// ==================== Dossier Menu ==========================
-
-// Display the anomaly dossier menu.
-void Game::displayDossierMenu()
-{
-    int choice;
-
-    do
-    {
-        
-        std::cout << "\n============================= ANOMALY DOSSIERS ====\n\n";
-        std::cout << "1. Browse Collected Dossiers\n";
-        std::cout << "2. Return to Main Menu\n";
-        std::cout << "\nSelect an option: ";
-
-        choice = getMenuChoice();
-
-        switch (choice)
-        {
-        case 1:
-            displayCollectedDossiers();
-            break;
-
-        case 2:
-            return;
-
-        default:
-            std::cout << "\nInvalid selection. Please try again.\n";
-            break;
-        }
-
-    } while (choice != 2);
-}
-
-
-
-// Display and navigate the collected anomaly dossiers.
-void Game::displayCollectedDossiers()
-{
-    const auto& dossierIDs = facility.getCollectedDossierIDs();
-
-    if (dossierIDs.empty())
-    {
-        std::cout << "\nNo anomaly dossiers have been collected.\n";
-        return;
-    }
-
-    int choice;
-
-    do
-    {
-        
-        std::cout << "\n========================== COLLECTED DOSSIERS =====\n\n";
-
-        for (size_t i = 0; i < dossierIDs.size(); ++i)
-        {
-            const Archive::AnomalyDossier* dossier =
-                archiveDatabase.findDossierById(dossierIDs[i]);
-
-            std::cout << i + 1 << ". ";
-
-            if (dossier != nullptr)
-            {
-                std::cout << dossier->id << " - "
-                    << dossier->designation << '\n';
-            }
-            else
-            {
-                std::cout << dossierIDs[i]
-                    << " - Dossier record unavailable\n";
-            }
-        }
-
-        std::cout << "\n0. Return to Dossier Menu\n";
-        std::cout << "\nSelect a dossier: ";
-
-        choice = getMenuChoice();
-
-        if (choice == 0)
-        {
-            return;
-        }
-
-        if (choice < 1 || choice > static_cast<int>(dossierIDs.size()))
-        {
-            std::cout << "\nInvalid selection. Please try again.\n";
-            continue;
-        }
-
-        displayIndividualDossier(dossierIDs[choice - 1]);
-
-    } while (true);
-}
-
-
-// Display the menu for an individual anomaly dossier.
-void Game::displayIndividualDossier(const std::string& anomalyID)
-{
-    int choice;
-
-    do
-    {
-        const Archive::AnomalyDossier* dossier =
-            archiveDatabase.findDossierById(anomalyID);
-        
-        std::cout << "\n============================== ANOMALY DOSSIER ====\n\n";
-
-        if (dossier == nullptr)
-        {
-            std::cout << "Dossier record unavailable.\n";
-            return;
-        }
-
-        std::cout << dossier->id << " - "
-            << dossier->designation << "\n\n";
-
-        std::cout << "1. View Full Dossier\n";
-        std::cout << "2. View Anomaly Artwork\n";
-        std::cout << "3. Return to Collected Dossiers\n";
-        std::cout << "4. Return to Main Menu\n";
-
-        std::cout << "\nSelect an option: ";
-
-        choice = getMenuChoice();
-
-        switch (choice)
-        {
-        case 1:
-            Archive::displayDossier(*dossier);
-            break;
-
-        case 2:
-            displayDossierArtwork(anomalyID);
-            break;
-
-        case 3:
-            return;
-
-        case 4:
-            return;
-
-        default:
-            std::cout << "\nInvalid selection. Please try again.\n";
-            break;
-        }
-
-    } while (true);
-}
-
 // Display the full artwork for a selected anomaly.
-void Game::displayDossierArtwork(const std::string& anomalyID)
+void Game::displayAnomalyArt(const std::string& anomalyID)
 {
     
-    std::cout << "\n============================== ANOMALY ARTWORK ====\n\n";
+    std::cout << "\n================================" << Helper::ELECTRIC_BLUE << " ANOMALY INFO " << Helper::RESET << "====\n\n";
 
     Subject::displaySubject(anomalyID);
 }
@@ -578,7 +660,7 @@ void Game::manageFacilityUpgrades()
         "Research Laboratories"
     };
     
-    std::cout << "\n============================ FACILITY UPGRADES ====\n";
+    std::cout << "\n============================" << Helper::ELECTRIC_BLUE << " FACILITY UPGRADES " << Helper::RESET << "====\n";
 
     // Display upgrade options and their requirements.
     for (int i = 0; i < 4; i++)
@@ -593,7 +675,8 @@ void Game::manageFacilityUpgrades()
     }
 
     std::cout << "5. Return to Main Menu\n";
-    std::cout << "===================================================\n";
+    std::cout << "==================================================\n";
+    
     
 
     facility.displayFacilityUpgrades();
@@ -637,7 +720,7 @@ void Game::manageFacilityDepartments()
 
     while (choice != 11)
     {
-        std::cout << "\n========================= FACILITY DEPARTMENTS ====\n";
+        std::cout << "\n=========================" << Helper::ELECTRIC_BLUE << " FACILITY DEPARTMENTS " << Helper::RESET << "====\n";
         std::cout << "Credits Available: "
             << facility.getCredits() << "\n\n";
 
@@ -703,12 +786,6 @@ void Game::processCompletedAnomalyResearch()
             continue;
         }
 
-        // Only process dossier research for now.
-        if (research->getResearchType() != ResearchType::Dossier)
-        {
-            continue;
-        }
-
         // Get the numeric anomaly ID.
         int anomalyID = research->getAnomalyId();
 
@@ -717,44 +794,14 @@ void Game::processCompletedAnomalyResearch()
         {
             continue;
         }
+        
 
-        // Generate the corresponding dossier ID.
-        std::string idNumber = std::to_string(anomalyID);
+        
 
-        std::string dossierID =
-            "AX" + std::string(3 - idNumber.length(), '0') + idNumber;
+        
 
-        // Retrieve a copy of the dossier.
-        Archive::AnomalyDossier dossier;
+        
 
-        if (!archiveDatabase.getDossierCopy(dossierID, dossier))
-        {
-            continue;
-        }
-
-        // Get the dossier category to unlock.
-        const std::string& unlockedField = research->getUnlockedField();
-
-        // Check whether the field has already been unlocked.
-        if (std::find(
-            dossier.revealedFields.begin(),
-            dossier.revealedFields.end(),
-            unlockedField) != dossier.revealedFields.end())
-        {
-            // Remove the project because its reward is already applied.
-            facility.completeAnomalyResearch(researchID);
-
-            continue;
-        }
-
-        // Reveal the researched dossier field.
-        dossier.revealedFields.push_back(unlockedField);
-
-        // Save the updated dossier to the archive.
-        if (!archiveDatabase.updateDossier(dossier))
-        {
-            continue;
-        }
 
         // Remove the completed research project.
         facility.completeAnomalyResearch(researchID);
@@ -766,7 +813,7 @@ void Game::processCompletedAnomalyResearch()
 // Advance the facility by one in-game day.
 void Game::advanceDay()
 {
-    std::cout << "\n================================ ADVANCING DAY ====\n";
+    std::cout << "\n================================" << Helper::ELECTRIC_BLUE << " ADVANCING DAY " << Helper::RESET << "====\n";
 
     facility.advanceDay();
     processMissionProgress();
@@ -787,14 +834,15 @@ void Game::advanceDay()
 void Game::hireStaff()
 {
     
-    std::cout << "\n============================ STAFF RECRUITMENT ====\n";
+    std::cout << "\n============================" << Helper::ELECTRIC_BLUE << " STAFF RECRUITMENT " << Helper::RESET << "====\n";
     std::cout << "1. Researcher (200 Credits)\n";
     std::cout << "2. Technician (150 Credits)\n";
     std::cout << "3. Containment Specialist (200 Credits)\n";
     std::cout << "4. Security Officer (200 Credits)\n";
     std::cout << "5. Medical Officer (250 Credits)\n";
     std::cout << "6. Mission Specialist (300 Credits)\n";
-    std::cout << "===================================================\n";
+    std::cout << "==================================================\n";
+    
    
     std::cout << "Select a specialization: ";
     int choice = getMenuChoice();
@@ -927,7 +975,7 @@ void Game::hireStaff()
 void Game::dismissStaff()
 {
     
-    std::cout << "\n============================== STAFF DISMISSAL ====\n";
+    std::cout << "\n==============================" << Helper::ELECTRIC_BLUE << " STAFF DISMISSAL " << Helper::RESET << "====\n";
 
     facility.displayStaffRoster();
 
@@ -974,11 +1022,12 @@ void Game::manageFieldOperations()
     do
     {
         
-        std::cout << "\n============================= FIELD OPERATIONS ====\n";
+        std::cout << "\n=============================" << Helper::ELECTRIC_BLUE << " FIELD OPERATIONS " << Helper::RESET << "====\n";
         std::cout << "[1] Mission Board\n";
         std::cout << "[2] Active Missions\n";
         std::cout << "[3] Return to Main Menu\n";
-        std::cout << "===================================================\n";
+        std::cout << "==================================================\n";
+       
         
         std::cout << "Enter your choice: ";
         std::cin >> choice;
@@ -1013,7 +1062,7 @@ void Game::manageFieldOperations()
 void Game::displayMissionBoard()
 {
     
-    std::cout << "\n================================ MISSION BOARD ====\n";
+    std::cout << "\n================================" << Helper::ELECTRIC_BLUE << " MISSION BOARD " << Helper::RESET << "====\n";
 
     for (const Mission& mission : missionDatabase.getMissions())
     {
@@ -1053,7 +1102,7 @@ void Game::displayMissionBoard()
 void Game::displayActiveMissions() const
 {
     
-    std::cout << "\n============================== ACTIVE MISSIONS ====\n";
+    std::cout << "\n==============================" << Helper::ELECTRIC_BLUE << " ACTIVE MISSIONS " << Helper::RESET << "====\n";
 
     bool activeMissionsFound = false;
 
@@ -1119,10 +1168,11 @@ void Game::selectMission()
     int choice;
 
     
-    std::cout << "\n=========================== MISSION DEPLOYMENT ====\n";
+    std::cout << "\n===========================" << Helper::ELECTRIC_BLUE << "MISSION DEPLOYMENT " << Helper::RESET << "====\n";
     std::cout << "[1] Launch Mission\n";
     std::cout << "[2] Cancel\n";
-    std::cout << "===================================================\n";
+    std::cout << "==================================================\n";
+   
     std::cout << "Enter your choice: ";
     std::cin >> choice;
 
@@ -1175,7 +1225,7 @@ void Game::selectMission()
 void Game::displayAvailableMissionStaff() const
 {
     
-    std::cout << "\n====================== AVAILABLE MISSION STAFF ====\n";
+    std::cout << "\n======================" << Helper::ELECTRIC_BLUE << " AVAILABLE MISSION STAFF " << Helper::RESET << "====\n";
 
     bool availableStaffFound = false;
 
@@ -1222,7 +1272,7 @@ void Game::assignMissionStaff(Mission* mission)
         }
     }
     
-    std::cout << "\n===================== MISSION STAFF ASSIGNMENT ====\n";
+    std::cout << "\n=====================" << Helper::ELECTRIC_BLUE << " MISSION STAFF ASSIGNMENT " << Helper::RESET << "====\n";
     std::cout << "Mission: " << mission->getMissionName() << "\n";
     std::cout << "Staff Required: " << mission->getRequiredStaff() << "\n";
 
@@ -1417,7 +1467,7 @@ void Game::processCompletedMissions()
         facility.addResearchPoints(researchEarned);
 
         
-        std::cout << "\n============================== MISSION REWARDS ====\n";
+        std::cout << "\n==============================" << Helper::EMERALD << " MISSION REWARDS " << Helper::RESET << "====\n";
         std::cout << "Mission: " << mission.getMissionName() << "\n";
         std::cout << "Credits Received: "
             << creditsEarned << "\n";

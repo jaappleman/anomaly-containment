@@ -64,7 +64,6 @@ bool Facility::startAnomalyResearch(
     // Verify that the research category is recognized.
     switch (research_project.getResearchType())
     {
-    case ResearchType::Dossier:
     case ResearchType::FacilityBenefit:
     case ResearchType::AnomalyPower:
         break;
@@ -193,10 +192,6 @@ void Facility::displayAnomalyResearch() const
 
         switch (research->getResearchType())
         {
-        case ResearchType::Dossier:
-            std::cout << "Dossier Research";
-            break;
-
         case ResearchType::FacilityBenefit:
             std::cout << "Facility Benefit";
             break;

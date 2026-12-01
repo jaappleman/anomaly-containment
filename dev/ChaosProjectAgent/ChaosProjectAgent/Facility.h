@@ -50,10 +50,6 @@ private:
 
     std::vector<Anomaly> anomalies;
 
-    // ================= Collected Dossiers ====================
-
-    std::vector<std::string> collectedDossierIDs;
-
     // ================= Project Management ====================
 
     std::vector<int> staffAssignedToUpgrade;
@@ -167,7 +163,6 @@ public:
     int getFacilityStability() const;
     int getCurrentDay() const;
     int getResearchPoints() const;
-    const std::vector<std::string>& getCollectedDossierIDs() const;
 
     // =================== User Interface ======================
 
@@ -180,7 +175,6 @@ public:
     Anomaly* findAnomalyById(int anomaly_id);
     bool performAnomalyMaintenance(int anomaly_id, int repair_amount);
     bool addAnomaly(const Anomaly& new_anomaly);
-    bool addCollectedDossier(const std::string& dossier_id);
 
     // ================= Daily Operations ======================
 
