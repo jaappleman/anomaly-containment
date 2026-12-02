@@ -142,10 +142,7 @@
   <ItemGroup>
     <ClCompile Include="Anomaly.cpp" />
     <ClCompile Include="AnomalyDatabase.cpp" />
-    <ClCompile Include="AnomalyDossierDisplay.cpp" />
     <ClCompile Include="AnomalyResearch.cpp" />
-    <ClCompile Include="ArchiveInitializer.cpp" />
-    <ClCompile Include="ArchiveTesting.cpp" />
     <ClCompile Include="ContainmentSpecialist.cpp" />
     <ClCompile Include="Facility.cpp" />
     <ClCompile Include="FacilityAnomalyResearch.cpp" />
@@ -165,6 +162,7 @@
     <ClCompile Include="Researcher.cpp" />
     <ClCompile Include="SecurityOfficer.cpp" />
     <ClCompile Include="Staff.cpp" />
+    <ClCompile Include="StaffSkillGenerator.cpp" />
     <ClCompile Include="StartupSequence.cpp" />
     <ClCompile Include="Technician.cpp" />
     <ClCompile Include="Testing.cpp" />
@@ -189,6 +187,8 @@
     <ClInclude Include="Researcher.h" />
     <ClInclude Include="SecurityOfficer.h" />
     <ClInclude Include="Staff.h" />
+    <ClInclude Include="StaffIDGenerator.h" />
+    <ClInclude Include="StaffSkillGenerator.h" />
     <ClInclude Include="StartupSequence.h" />
     <ClInclude Include="Subject.h" />
     <ClInclude Include="SubjectA.h" />

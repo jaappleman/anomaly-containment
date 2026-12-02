@@ -406,7 +406,7 @@ void Facility::displayStaffRoster() const
     // Handle an empty staff roster.
     if (staffRoster.empty())
     {
-        std::cout << "No staff members currently employed.\n";
+        std::cout << Helper::SCARLET << "No staff members currently employed.\n" << Helper::RESET;
         return;
     }
 
@@ -418,23 +418,23 @@ void Facility::displayStaffRoster() const
         // Display the employee's current assignment status.
         if (isStaffAssignedToUpgrade(staff->getStaffId()))
         {
-            std::cout << "Assignment Status: Assigned to Upgrade\n";
+            std::cout << "Assignment Status: " << Helper::CYAN << "Assigned to Upgrade\n\n" << Helper::RESET;
         }
         else if (isStaffAssignedToDepartment(staff->getStaffId()))
         {
-            std::cout << "Assignment Status: Assigned to Department Construction\n";
+            std::cout << "Assignment Status: " << Helper::CYAN << "Assigned to Department Construction\n\n" << Helper::RESET;
         }
         else if (isStaffAssignedToMission(staff->getStaffId()))
         {
-            std::cout << "Assignment Status: Assigned to Mission\n";
+            std::cout << "Assignment Status: " << Helper::CYAN << "Assigned to Mission\n\n" << Helper::RESET;
         }
         else
         {
-            std::cout << "Assignment Status: Available\n";
+            std::cout << "Assignment Status: " << Helper::CYAN << "Available\n" << Helper::RESET;
         }
-
-        std::cout << "------------------------------------------\n";
     }
+
+    std::cout << Helper::AMETHYST << "\n===================================================\n" << Helper::RESET;
 }
 
 

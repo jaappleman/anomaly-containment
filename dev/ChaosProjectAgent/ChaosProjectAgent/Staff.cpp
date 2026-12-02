@@ -1,8 +1,10 @@
 
+#include "Helper.h"
 #include "Staff.h"
+#include <iomanip>
 #include <algorithm>
 #include <iostream>
-#include "Helper.h"
+
 
 // ============================================================
 // Staff.cpp
@@ -14,8 +16,17 @@
 // ===================== Constructor ==========================
 
 // Initialize a staff member.
-Staff::Staff(int staff_id, std::string staff_name, int hiring_cost, int skill_level)
-    : staffId(staff_id),
+Staff::Staff(
+    std::string staff_name,
+    int hiring_cost,
+    int skill_level,
+    bool is_test_staff
+)
+    : staffId(
+        is_test_staff
+        ? StaffIDGenerator::generateTestStaffID()
+        : StaffIDGenerator::generateStaffID()
+    ),
     staffName(staff_name),
     hiringCost(hiring_cost),
     skillLevel(skill_level)
@@ -74,16 +85,28 @@ void Staff::adjustStaffCondition(int change_amount)
 
 // =================== Display Functions ======================
 
-// Display employee information and condition.
+// Display compact employee information and condition.
 void Staff::displayInfo() const
 {
-    std::cout << "\n========== STAFF RECORD ==========\n";
+    // Display employee ID, name, specialization, and skill level.
+    std::cout << "\n"
+        << Helper::CYAN << "STF-"
+        << std::right
+        << std::setfill('0')
+        << std::setw(3)
+        << getStaffId()
+        << std::setfill(' ')
+        << Helper::RESET << " | "
 
-    std::cout << "Staff ID: " << staffId << '\n';
-    std::cout << "Name: " << staffName << '\n';
-    std::cout << "Hiring Cost: " << hiringCost << " Credits\n";
-    std::cout << "Skill Level: " << skillLevel << '\n';
-    std::cout << "Staff Condition: " << staffCondition << "%\n";
+        << Helper::CYAN
+        << std::left << staffName
+        << Helper::RESET << " | "
+
+        << Helper::CYAN
+        << std::left << getStaffType()
+        << Helper::RESET << " level: "
+        << Helper::CYAN
+        << skillLevel << "\n" << Helper::RESET;
 
     // Calculate the number of filled condition-bar blocks.
     const int bar_width = 20;
@@ -122,6 +145,6 @@ void Staff::displayInfo() const
         }
     }
 
-    std::cout << Helper::RESET << "]\n";
-    std::cout << "==================================\n";
+    std::cout << Helper::RESET << "] "
+        << staffCondition << "%\n";
 }

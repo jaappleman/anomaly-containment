@@ -31,6 +31,13 @@ namespace Testing
     void testMissionSpecialist(int& tests_passed, int& tests_failed);
     void testMissionOutcomes(int& tests_passed, int& tests_failed);
 
+    // Automatic staff skill generation tests.
+    void testStaffSkillGeneration(
+        int& tests_passed,
+        int& tests_failed,
+        int& scenario_simulations
+    );
+
     // Helper function tests
     void testHelperFunctions(int& tests_passed, int& tests_failed, TestResults& results);
 }

@@ -1,5 +1,7 @@
-#include <iostream>
 #include "Facility.h"
+#include "Helper.h"
+#include <iostream>
+
 
 // ============================================================
 // FacilityDepartmentManagement.cpp
@@ -393,7 +395,7 @@ void Facility::displayFacilityDepartments() const
 
     // ================= Display Header =======================
 
-    std::cout << "\n========== FACILITY DEPARTMENTS ==========\n";
+    std::cout << "\n========== " << Helper::CYAN << "FACILITY DEPARTMENTS" << Helper::RESET << " ==========\n";
 
     // ================= Display Departments ================
 

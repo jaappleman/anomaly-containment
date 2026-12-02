@@ -10,6 +10,7 @@
 #include "Subject.h"
 #include "SubjectIcon.h"
 #include "AnomalyDatabase.h"
+#include "StaffSkillGenerator.h"
 #include <algorithm>
 #include <cctype>
 #include <iostream>
@@ -243,7 +244,7 @@ void Game::run()
 void Game::displayMainMenu()
 {
     Helper::AnomalyMenuIcon();
-    std::cout << "\n========================== anomaly//containment ==\n";
+    std::cout << Helper::SCARLET << "\n========================== anomaly//containment ==\n" << Helper::RESET;
     std::cout << "1. View Facility Status\n";
     std::cout << "2. View Anomaly Status\n";
     std::cout << "3. View Anomaly Info\n";
@@ -257,7 +258,7 @@ void Game::displayMainMenu()
     std::cout << "11. Field Operations\n";
     std::cout << "12. Start Campaign (Coming Soon)\n";
     std::cout << "13. Exit\n";
-    std::cout << "==================================================\n";
+    std::cout << Helper::SCARLET << "==================================================\n" << Helper::RESET;
     std::cout << "Select an option: ";
 }
 
@@ -493,7 +494,7 @@ void Game::displayAnomalyViewer()
             << anomaly.getAnomalyName() << "\n";
     }
 
-    std::cout << "\n==================================================\n";
+    std::cout << "\n===================================================\n";
     
 
     std::string selectedID;
@@ -660,14 +661,14 @@ void Game::manageFacilityUpgrades()
         "Research Laboratories"
     };
     
-    std::cout << "\n============================" << Helper::ELECTRIC_BLUE << " FACILITY UPGRADES " << Helper::RESET << "====\n";
+    std::cout << "\n===========================" << Helper::ELECTRIC_BLUE << " FACILITY UPGRADES " << Helper::RESET << "====\n";
 
     // Display upgrade options and their requirements.
     for (int i = 0; i < 4; i++)
     {
         std::cout << i + 1 << ". " << upgradeNames[i]
             << " | Cost: " << facility.getUpgradeCost(i)
-            << " Credits | Staff: "
+            << " Credits \n\t| Staff: "
             << facility.getUpgradeRequiredStaff(i)
             << " | Duration: "
             << facility.getUpgradeDuration(i)
@@ -813,7 +814,9 @@ void Game::processCompletedAnomalyResearch()
 // Advance the facility by one in-game day.
 void Game::advanceDay()
 {
-    std::cout << "\n================================" << Helper::ELECTRIC_BLUE << " ADVANCING DAY " << Helper::RESET << "====\n";
+    std::cout << "\n================================" << Helper::ELECTRIC_BLUE 
+        << " ADVANCING DAY " << Helper::RESET << Helper::EMERALD 
+        << ">" << Helper::LEMON << ">" << Helper::TANGERINE << ">\n" << Helper::RESET;
 
     facility.advanceDay();
     processMissionProgress();
@@ -830,10 +833,10 @@ void Game::advanceDay()
 
 // =================== Staff Management =======================
 
+
 // Allow the player to recruit a new staff member.
 void Game::hireStaff()
 {
-    
     std::cout << "\n============================" << Helper::ELECTRIC_BLUE << " STAFF RECRUITMENT " << Helper::RESET << "====\n";
     std::cout << "1. Researcher (200 Credits)\n";
     std::cout << "2. Technician (150 Credits)\n";
@@ -841,9 +844,8 @@ void Game::hireStaff()
     std::cout << "4. Security Officer (200 Credits)\n";
     std::cout << "5. Medical Officer (250 Credits)\n";
     std::cout << "6. Mission Specialist (300 Credits)\n";
-    std::cout << "==================================================\n";
-    
-   
+    std::cout << "===================================================\n";
+
     std::cout << "Select a specialization: ";
     int choice = getMenuChoice();
 
@@ -874,18 +876,9 @@ void Game::hireStaff()
         return;
     }
 
-    std::cout << "\nEnter a staff ID: ";
-    int staffId = getMenuChoice();
-
-    if (staffId < 1)
-    {
-        std::cout << "\nInvalid staff ID.\n";
-        return;
-    }
-
     std::string staffName;
 
-    std::cout << "Enter the staff member's name: ";
+    std::cout << "\nEnter the staff member's name: ";
 
     if (!std::getline(std::cin, staffName) || staffName.empty())
     {
@@ -893,14 +886,15 @@ void Game::hireStaff()
         return;
     }
 
-    std::cout << "Enter skill level (1-20): ";
-    int skillLevel = getMenuChoice();
+    // Automatically generate staff skill based on facility development.
+    int skillLevel = StaffSkillGenerator::generateSkill(
+        facility,
+        choice
+    );
 
-    if (skillLevel < 1 || skillLevel > 20)
-    {
-        std::cout << "\nInvalid skill level.\n";
-        return;
-    }
+    // Display the recruit's generated skill.
+    std::cout << "\nGenerated Staff Skill: "
+        << skillLevel << "/20\n";
 
     int missionProficiency = 0;
 
@@ -923,32 +917,31 @@ void Game::hireStaff()
     {
     case 1:
         newStaff = std::make_unique<Researcher>(
-            staffId, staffName, hiringCost, skillLevel);
+            staffName, hiringCost, skillLevel);
         break;
 
     case 2:
         newStaff = std::make_unique<Technician>(
-            staffId, staffName, hiringCost, skillLevel);
+            staffName, hiringCost, skillLevel);
         break;
 
     case 3:
         newStaff = std::make_unique<ContainmentSpecialist>(
-            staffId, staffName, hiringCost, skillLevel);
+            staffName, hiringCost, skillLevel);
         break;
 
     case 4:
         newStaff = std::make_unique<SecurityOfficer>(
-            staffId, staffName, hiringCost, skillLevel);
+            staffName, hiringCost, skillLevel);
         break;
 
     case 5:
         newStaff = std::make_unique<MedicalOfficer>(
-            staffId, staffName, hiringCost, skillLevel);
+            staffName, hiringCost, skillLevel);
         break;
 
     case 6:
         newStaff = std::make_unique<MissionSpecialist>(
-            staffId,
             staffName,
             hiringCost,
             skillLevel,
@@ -964,12 +957,13 @@ void Game::hireStaff()
     }
     else
     {
-        std::cout << "\nHiring failed. Check available credits and staff ID.\n";
+        std::cout << "\nHiring failed. Check available credits.\n";
     }
 
     facility.displayStatus();
     facility.displayStaffRoster();
 }
+
 
 // Allow the player to dismiss an available staff member.
 void Game::dismissStaff()
@@ -1022,11 +1016,11 @@ void Game::manageFieldOperations()
     do
     {
         
-        std::cout << "\n=============================" << Helper::ELECTRIC_BLUE << " FIELD OPERATIONS " << Helper::RESET << "====\n";
+        std::cout << "\n=================" << Helper::ELECTRIC_BLUE << " FIELD OPERATIONS " << Helper::RESET << "====\n";
         std::cout << "[1] Mission Board\n";
         std::cout << "[2] Active Missions\n";
         std::cout << "[3] Return to Main Menu\n";
-        std::cout << "==================================================\n";
+        std::cout << Helper::ELECTRIC_BLUE << "===================================================\n" << Helper::RESET;
        
         
         std::cout << "Enter your choice: ";
@@ -1101,7 +1095,6 @@ void Game::displayMissionBoard()
 
 void Game::displayActiveMissions() const
 {
-    
     std::cout << "\n==============================" << Helper::ELECTRIC_BLUE << " ACTIVE MISSIONS " << Helper::RESET << "====\n";
 
     bool activeMissionsFound = false;
@@ -1168,11 +1161,11 @@ void Game::selectMission()
     int choice;
 
     
-    std::cout << "\n===========================" << Helper::ELECTRIC_BLUE << "MISSION DEPLOYMENT " << Helper::RESET << "====\n";
+    std::cout << "\n============================" << Helper::ELECTRIC_BLUE << "MISSION DEPLOYMENT " << Helper::RESET << "====\n";
     std::cout << "[1] Launch Mission\n";
     std::cout << "[2] Cancel\n";
-    std::cout << "==================================================\n";
-   
+    std::cout << Helper::ELECTRIC_BLUE << "===================================================\n" << Helper::RESET;
+    
     std::cout << "Enter your choice: ";
     std::cin >> choice;
 
@@ -1474,7 +1467,7 @@ void Game::processCompletedMissions()
         std::cout << "Research Received: "
             << researchEarned << "\n";
         std::cout << "Assigned staff have returned to the facility.\n";
-        std::cout << "===================================================\n";
+        std::cout << Helper::EMERALD << "===================================================\n" << Helper::RESET;
         
     }
 }

@@ -292,7 +292,7 @@ void Facility::displayFacilityUpgrades() const
         "Research Laboratories"
     };
 
-    std::cout << "\n========== FACILITY UPGRADES ==========\n";
+    std::cout << "\n========= FACILITY UPGRADES ========\n";
 
     // Display current upgrade levels.
     for (int i = 0; i < static_cast<int>(facilityUpgradeLevels.size()); i++)
