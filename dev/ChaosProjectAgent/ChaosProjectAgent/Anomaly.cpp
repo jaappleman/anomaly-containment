@@ -29,7 +29,8 @@ Anomaly::Anomaly(
 }
 
 
-// ======================== Display ===========================
+
+
 
 // Display anomaly information and current stability condition.
 void Anomaly::displayInfo() const
@@ -53,39 +54,40 @@ void Anomaly::displayInfo() const
         statusColor = Helper::SCARLET;
     }
 
-    // Display anomaly identification.
-    std::cout << "Anomaly " << anomalyId << " ID: "
+    // Calculate the number of filled bar segments.
+    const int barWidth = 20;
+    int filledSegments = anomalyStability / 5;
+
+    // Retrieve the current console row.
+    COORD cursorPosition = Helper::GetCursorPosition();
+
+    // Position the anomaly entry in the right panel.
+    Helper::MoveCursor(60, cursorPosition.Y);
+
+    // Display anomaly identification and name.
+    std::cout << "Anomaly #" << anomalyId
+        << ", ID: "
         << Helper::ICE_BLUE << "AX"
         << std::right
         << std::setfill('0')
         << std::setw(3)
         << anomalyId
         << std::setfill(' ')
-        << Helper::RESET << '\n';
-
-    // Display anomaly name.
-    std::cout << "Name: " << anomalyName << '\n';
-
-    // Display stability percentage and current status.
-    std::cout << "Stability: "
-        << std::setw(3) << anomalyStability << "%    "
+        << Helper::RESET
+        << ", Name: \"" << anomalyName << "\""
+        << " | Stability: "
+        << std::setw(3) << anomalyStability << "%, "
         << statusColor << status
-        << Helper::RESET << '\n';
-
-    // Calculate the number of filled bar segments.
-    const int barWidth = 20;
-    int filledSegments = anomalyStability / 5;
-
-    // Display the condition bar.
-    std::cout << "           ["
+        << Helper::RESET << " ["
         << statusColor;
 
+    // Display filled stability bar segments.
     for (int i = 0; i < filledSegments; i++)
     {
         std::cout << '#';
     }
 
-    // Display the remaining unfilled segments.
+    // Display remaining unfilled segments.
     std::cout << Helper::LIGHT_GRAY;
 
     for (int i = filledSegments; i < barWidth; i++)
@@ -95,6 +97,9 @@ void Anomaly::displayInfo() const
 
     std::cout << Helper::RESET << "]\n";
 }
+
+
+
 
 // ================ Stability Management ======================
 

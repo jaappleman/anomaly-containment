@@ -62,6 +62,18 @@ struct DailyStaffContribution
     int contributionAmount;
 };
 
+// Identify the result of attempting to start a facility upgrade.
+enum class UpgradeStartResult
+{
+    Success,
+    InvalidUpgrade,
+    MaximumLevelReached,
+    ProjectAlreadyActive,
+    InsufficientCredits,
+    InsufficientStaff,
+    AssignmentFailed
+};
+
 // ===================== Class Declaration ====================
 
 class Facility
@@ -139,7 +151,7 @@ public:
 
     // ================== Facility Upgrade ====================
 
-    bool startFacilityUpgrade(int upgrade_type);
+    UpgradeStartResult startFacilityUpgrade(int upgrade_type);
     void processFacilityUpgrades();
     void completeFacilityUpgrade(int upgrade_type);
 
@@ -202,7 +214,7 @@ public:
     // ================== Display Functions ====================
 
     void displayStatus() const;
-    void displayAnomalies() const;
+    void displayAnomalies(short startRow = 0) const;
     void displayStaffRoster() const;
     void displayFacilityUpgrades() const;
     void displayAnomalyResearch() const;

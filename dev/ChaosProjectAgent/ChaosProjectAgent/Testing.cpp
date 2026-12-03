@@ -1908,7 +1908,7 @@ namespace Testing
 			upgradeReportFacility.hireStaff(std::move(upgradeResearcher2));
 
 		// Start Power Infrastructure upgrade.
-		bool upgradeStarted =
+		UpgradeStartResult upgradeStarted =
 			upgradeReportFacility.startFacilityUpgrade(0);
 
 		// Advance one day.
@@ -1927,7 +1927,7 @@ namespace Testing
 
 		if (upgradeHire1 &&
 			upgradeHire2 &&
-			upgradeStarted &&
+			upgradeStarted == UpgradeStartResult::Success &&
 			correctUpgradeProgress)
 		{
 			tests_passed++;

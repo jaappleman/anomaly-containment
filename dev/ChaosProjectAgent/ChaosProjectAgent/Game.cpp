@@ -1,4 +1,5 @@
 
+
 #include "Game.h"
 #include "Researcher.h"
 #include "Technician.h"
@@ -11,6 +12,7 @@
 #include "SubjectIcon.h"
 #include "AnomalyDatabase.h"
 #include "StaffSkillGenerator.h"
+#include <sstream>
 #include <algorithm>
 #include <cctype>
 #include <iostream>
@@ -119,12 +121,27 @@ bool Game::registerDiscoveredAnomaly(const Anomaly& anomaly)
 // Run the main game loop.
 void Game::run()
 {
+    // Display the main menu once.
+    displayMainMenu();
+
+    // Save the menu input position.
+    COORD menuInputPosition = Helper::GetCursorPosition();
+    // Move the saved position to the beginning of the prompt.
+    menuInputPosition.X = 0;
 
     while (isRunning)
     {
-        displayMainMenu();
-
         int choice = getMenuChoice();
+
+        // Clear the previous main menu prompt.
+        Helper::MoveCursor(
+            menuInputPosition.X,
+            menuInputPosition.Y);
+
+        std::cout << std::string(50, ' ');
+
+        // Clear the previous operation from the right panel.
+        Helper::ClearRightPanel();
 
         switch (choice)
         {
@@ -226,13 +243,25 @@ void Game::run()
 
         }
 
-        // Pause after displaying the results.
-        if (isRunning)
-        {
-            Helper::PauseConsoleWindow();
-            Helper::ClearConsoleWindow();
-        }
+        // Return to the original menu input position.
+        Helper::MoveCursor(
+            menuInputPosition.X,
+            menuInputPosition.Y);
+
+        // Clear the previous input from the prompt line.
+        std::cout << std::string(50, ' ');
+
+        // Return to the beginning of the prompt line.
+        Helper::MoveCursor(
+            menuInputPosition.X,
+            menuInputPosition.Y);
+
+        // Display the menu prompt again.
+        std::cout << "Select an option: ";
+
+
     }
+
 }
 
 
@@ -602,17 +631,32 @@ void Game::displayStaffRoster()
 void Game::performAnomalyMaintenance()
 {
     
-    std::cout << "\n==========================" << Helper::ELECTRIC_BLUE << " ANOMALY MAINTENANCE " << Helper::RESET << "====\n";
-
     // Display the anomalies so the player can choose one.
     facility.displayAnomalies();
 
-    std::cout << "\nEnter the ID of the anomaly to maintain: ";
+    // Retrieve the current cursor position after displaying the registry.
+    COORD anomalyPanelPosition = Helper::GetCursorPosition();
+
+    // Position the maintenance prompt beneath the anomaly registry.
+    Helper::MoveCursor(60, anomalyPanelPosition.Y + 1);
+
+    std::cout << "Enter the ID of the anomaly to maintain: ";
+
+    // Collect the selected anomaly ID.
     int anomalyId = getMenuChoice();
 
     if (anomalyId == -1)
     {
-        std::cout << "\nInvalid anomaly ID input.\n";
+        // Retrieve the current panel position.
+        COORD errorPosition = Helper::GetCursorPosition();
+
+        // Display the validation message beneath the prompt.
+        Helper::MoveCursor(60, errorPosition.Y);
+
+        std::cout << Helper::SCARLET
+            << "Invalid anomaly ID input."
+            << Helper::RESET;
+
         return;
     }
 
@@ -622,29 +666,121 @@ void Game::performAnomalyMaintenance()
     // Attempt maintenance through the Facility system.
     if (facility.performAnomalyMaintenance(anomalyId, repairAmount))
     {
-        std::cout << "\nMaintenance completed successfully!\n";
+        // Display the successful maintenance result.
+        COORD resultPosition = Helper::GetCursorPosition();
+        Helper::MoveCursor(60, resultPosition.Y + 1);
+
+        std::cout << Helper::EMERALD
+            << "Maintenance completed successfully!"
+            << Helper::RESET;
     }
     else
     {
-        std::cout << "\nMaintenance failed. Verify the anomaly ID and facility resources.\n";
+        // Display the maintenance failure result.
+        COORD resultPosition = Helper::GetCursorPosition();
+        Helper::MoveCursor(60, resultPosition.Y + 1);
+
+        std::cout << Helper::SCARLET
+            << "Maintenance failed. Verify the anomaly ID and facility resources."
+            << Helper::RESET;
     }
 
-    // Display the updated facility information.
-    std::cout << "\nUpdated Facility Status:\n";
+    // Clear the maintenance interaction before displaying updated information.
+    Helper::ClearRightPanel();
+
+    // Display updated facility statistics.
     facility.displayStatus();
 
-    std::cout << "\nUpdated Anomaly Registry:\n";
-    facility.displayAnomalies();
+    // Display the updated anomaly registry beneath facility status.
+    facility.displayAnomalies(14);
 }
+
+
+
 
 // Display the full artwork for a selected anomaly.
 void Game::displayAnomalyArt(const std::string& anomalyID)
 {
-    
-    std::cout << "\n================================" << Helper::ELECTRIC_BLUE << " ANOMALY INFO " << Helper::RESET << "====\n\n";
+    // Define the artwork display panel dimensions.
+    const short panelStart = 60;
+    const short panelTop = 2;
+    const short panelWidth = 119;
+    const short panelHeight = 200;
+
+    // Retrieve the current console dimensions.
+    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_SCREEN_BUFFER_INFO screenInfo;
+
+    if (GetConsoleScreenBufferInfo(console, &screenInfo))
+    {
+        // Display the current console dimensions for diagnostics.
+        std::cout << "\nBuffer Height: " << screenInfo.dwSize.Y;
+        std::cout << "\nWindow Height: "
+            << screenInfo.srWindow.Bottom
+            - screenInfo.srWindow.Top + 1;
+
+        // Preserve the current console width.
+        COORD bufferSize = screenInfo.dwSize;
+
+        // Expand the console buffer to accommodate the artwork.
+        if (bufferSize.Y < 250)
+        {
+            bufferSize.Y = 250;
+        }
+
+        SetConsoleScreenBufferSize(console, bufferSize);
+    }
+
+    // Display the artwork heading.
+    Helper::MoveCursor(60, 0);
+
+    std::cout << "================================"
+        << Helper::ELECTRIC_BLUE
+        << " ANOMALY INFO "
+        << Helper::RESET
+        << "====";
+
+
+    // Capture the selected anomaly artwork.
+    std::ostringstream artworkOutput;
+
+    std::streambuf* originalOutput = std::cout.rdbuf(
+        artworkOutput.rdbuf());
 
     Subject::displaySubject(anomalyID);
+
+    std::cout.rdbuf(originalOutput);
+
+    // Prepare the captured artwork for display.
+    std::istringstream artworkInput(artworkOutput.str());
+
+    std::string artworkLine;
+    short displayRow = 2;
+
+    while (std::getline(artworkInput, artworkLine))
+    {
+        // Stop displaying artwork when the panel reaches its height limit.
+        if (displayRow >= panelTop + panelHeight)
+        {
+            break;
+        }
+
+        // Prevent artwork from wrapping into the left panel.
+        if (artworkLine.length() > panelWidth)
+        {
+            artworkLine.resize(panelWidth);
+        }
+
+        // Display the artwork within the defined panel.
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << artworkLine;
+    }
+
+
 }
+
+
+
 
 
 // ================= Facility Upgrades ========================
@@ -660,55 +796,176 @@ void Game::manageFacilityUpgrades()
         "Research Laboratories"
     };
     
-    std::cout << "\n===========================" << Helper::ELECTRIC_BLUE << " FACILITY UPGRADES " << Helper::RESET << "====\n";
+    // Check whether all currently available upgrades are complete.
+    bool allUpgradesComplete = true;
 
-    // Display upgrade options and their requirements.
     for (int i = 0; i < 4; i++)
     {
+        if (facility.getUpgradeLevel(i) < 3)
+        {
+            allUpgradesComplete = false;
+            break;
+        }
+    }
+
+    // Position the facility upgrades heading in the right-hand panel.
+    Helper::MoveCursor(60, 14);
+
+    std::cout << "==========================="
+        << Helper::ELECTRIC_BLUE
+        << " FACILITY UPGRADES "
+        << Helper::RESET << "====\n";
+
+    // Display upgrade options and their requirements in the right panel.
+    short displayRow = 16;
+
+    for (int i = 0; i < 4; i++)
+    {
+        Helper::MoveCursor(60, displayRow++);
+
         std::cout << i + 1 << ". " << upgradeNames[i]
             << " | Cost: " << facility.getUpgradeCost(i)
-            << " Credits \n\t| Staff: "
+            << " Credits";
+
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "   | Staff: "
             << facility.getUpgradeRequiredStaff(i)
             << " | Duration: "
             << facility.getUpgradeDuration(i)
-            << " Days\n";
+            << " Days";
     }
 
-    std::cout << "5. Return to Main Menu\n";
-    std::cout << "==================================================\n";
+    // Notify the player when all currently available upgrades are complete.
+    if (allUpgradesComplete)
+    {
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::EMERALD
+            << "All currently available facility upgrades are complete."
+            << Helper::RESET;
+
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Additional upgrades may become available "
+            << "following Facility Expansion.";
+    }
+
+    // Display the return option beneath the upgrade choices.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "5. Return to Main Menu";
+
+    // Display the menu divider.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "==================================================";
     
     
 
+    // Display current facility upgrade progress beneath the menu.
     facility.displayFacilityUpgrades();
 
-    std::cout << "\nSelect an upgrade: ";
+    // Position the upgrade selection prompt beneath the upgrade information.
+    Helper::MoveCursor(60, displayRow + 1);
+
+    std::cout << "Select an upgrade: ";
     int choice = getMenuChoice();
 
     if (choice == 5)
     {
+        // Clear the right panel before returning to the main menu.
+        Helper::ClearRightPanel();
+
+        // Restore the facility status display.
+        facility.displayStatus();
+
         return;
     }
 
     if (choice < 1 || choice > 4)
     {
-        std::cout << "\nInvalid upgrade selection.\n";
+        // Display the invalid selection message in the right panel.
+        Helper::MoveCursor(60, 28);
+
+        std::cout << Helper::SCARLET
+            << "Invalid upgrade selection."
+            << Helper::RESET;
+
         return;
     }
 
     int upgradeType = choice - 1;
 
-    if (facility.startFacilityUpgrade(upgradeType))
+    // Store the result of the upgrade attempt.
+    UpgradeStartResult upgradeResult =
+        facility.startFacilityUpgrade(upgradeType);
+
+    if (upgradeResult == UpgradeStartResult::Success)
     {
-        std::cout << "\nFacility upgrade project started successfully!\n";
+        // Display the successful upgrade result.
+        Helper::MoveCursor(60, 28);
+
+        std::cout << Helper::EMERALD
+            << "Facility upgrade project started successfully!"
+            << Helper::RESET;
     }
     else
     {
-        std::cout << "\nUnable to start upgrade. Check credits, staff availability, "
-            "upgrade level, or active projects.\n";
+        // Position the specific failure message in the right panel.
+        Helper::MoveCursor(60, 28);
+
+        // Identify the reason the upgrade could not start.
+        switch (upgradeResult)
+        {
+        case UpgradeStartResult::InvalidUpgrade:
+            std::cout << Helper::SCARLET
+                << "Invalid facility upgrade selection."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::MaximumLevelReached:
+            std::cout << Helper::SCARLET
+                << "This upgrade has already reached its maximum level."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::ProjectAlreadyActive:
+            std::cout << Helper::SCARLET
+                << "This upgrade is already under construction."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::InsufficientCredits:
+            std::cout << Helper::SCARLET
+                << "Insufficient credits to start this upgrade."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::InsufficientStaff:
+            std::cout << Helper::SCARLET
+                << "Not enough available staff to start this upgrade."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::AssignmentFailed:
+            std::cout << Helper::SCARLET
+                << "Unable to assign the required staff to this upgrade."
+                << Helper::RESET;
+            break;
+
+        default:
+            std::cout << Helper::SCARLET
+                << "An unexpected upgrade error occurred."
+                << Helper::RESET;
+            break;
+        }
     }
 
+    // Refresh facility statistics after the upgrade attempt.
     facility.displayStatus();
-    facility.displayStaffRoster();
+
+    // Refresh current upgrade levels and active projects.
     facility.displayFacilityUpgrades();
 }
 
@@ -720,17 +977,75 @@ void Game::manageFacilityDepartments()
 
     while (choice != 11)
     {
-        std::cout << "\n=========================" << Helper::ELECTRIC_BLUE << " FACILITY DEPARTMENTS " << Helper::RESET << "====\n";
-        std::cout << "Credits Available: "
-            << facility.getCredits() << "\n\n";
+        // Clear the previous department display.
+        Helper::ClearRightPanel();
+
+        // Display the current facility status above the department menu.
+        facility.displayStatus();
+
+        // Capture the facility department display output.
+        std::ostringstream departmentOutput;
+
+        std::streambuf* originalOutput = std::cout.rdbuf();
+
+        std::cout.rdbuf(departmentOutput.rdbuf());
 
         facility.displayFacilityDepartments();
 
-        std::cout << "\n[1-10] Construct a Department\n";
-        std::cout << "[11] Return to Main Menu\n";
+        // Restore the original console output stream.
+        std::cout.rdbuf(originalOutput);
 
-        std::cout << "\nEnter your choice: ";
-        std::cin >> choice;
+        // Position the department heading in the right-hand panel.
+        Helper::MoveCursor(60, 12);
+
+        std::cout << "========================="
+            << Helper::ELECTRIC_BLUE
+            << " FACILITY DEPARTMENTS "
+            << Helper::RESET << "====";
+
+        // Read the captured department information line by line.
+        std::istringstream departmentInput(departmentOutput.str());
+
+        std::string departmentLine;
+        short displayRow = 14;
+
+        // Display each department line in the right-hand panel.
+        while (std::getline(departmentInput, departmentLine))
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << departmentLine;
+        }
+
+        // Display the return option beneath the department information.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[11] Return to Main Menu";
+
+        // Display the menu divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "==================================================";
+
+        // Position the selection prompt beneath the menu.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << "Enter your choice: ";
+
+        // Read and validate the player's menu selection.
+        choice = getMenuChoice();
+
+        // Handle invalid menu input.
+        if (choice == -1)
+        {
+            Helper::MoveCursor(60, displayRow + 2);
+
+            std::cout << Helper::SCARLET
+                << "Invalid input. Please enter a valid department number."
+                << Helper::RESET;
+
+            continue;
+        }
 
         if (choice >= 1 && choice <= 10)
         {
@@ -738,23 +1053,73 @@ void Game::manageFacilityDepartments()
 
             if (facility.startDepartmentConstruction(department_type))
             {
-                std::cout << "\nDepartment construction started successfully!\n";
-
+                // Display the updated staff roster.
                 facility.displayStaffRoster();
+
+                // Display the successful construction message beneath the roster.
+                Helper::MoveCursor(60, displayRow + 2);
+
+                std::cout << Helper::EMERALD
+                    << "Department construction started successfully!"
+                    << Helper::RESET;
+
+                // Allow the player to read the construction result.
+                Helper::MoveCursor(60, displayRow + 4);
+
+                std::cout << "Press Enter to continue...";
+
+                std::string pauseInput;
+                std::getline(std::cin, pauseInput);
             }
             else
             {
-                std::cout << "\nUnable to start department construction.\n";
-                std::cout << "Check your credits, available staff, and department status.\n";
+                // Display the construction failure message.
+                Helper::MoveCursor(60, displayRow + 2);
+
+                std::cout << Helper::SCARLET
+                    << "Unable to start department construction."
+                    << Helper::RESET;
+
+                Helper::MoveCursor(60, displayRow + 3);
+
+                std::cout << "Check credits, available staff, "
+                    << "and department status.";
+
+                // Allow the player to read the construction failure.
+                Helper::MoveCursor(60, displayRow + 5);
+
+                std::cout << "Press Enter to continue...";
+
+                std::string pauseInput;
+                std::getline(std::cin, pauseInput);
             }
         }
         else if (choice == 11)
         {
-            std::cout << "\nReturning to the main menu...\n";
+            // Clear the right panel before returning to the main menu.
+            Helper::ClearRightPanel();
+
+            // Restore the facility status display.
+            facility.displayStatus();
+
+            return;
         }
         else
         {
-            std::cout << "\nInvalid selection. Please try again.\n";
+            // Display the invalid selection message in the right panel.
+            Helper::MoveCursor(60, displayRow + 2);
+
+            std::cout << Helper::SCARLET
+                << "Invalid department selection."
+                << Helper::RESET;
+
+            // Allow the player to read the validation message.
+            Helper::MoveCursor(60, displayRow + 4);
+
+            std::cout << "Press Enter to continue...";
+
+            std::string pauseInput;
+            std::getline(std::cin, pauseInput);
         }
     }
 }
@@ -794,14 +1159,6 @@ void Game::processCompletedAnomalyResearch()
         {
             continue;
         }
-        
-
-        
-
-        
-
-        
-
 
         // Remove the completed research project.
         facility.completeAnomalyResearch(researchID);
@@ -813,21 +1170,82 @@ void Game::processCompletedAnomalyResearch()
 // Advance the facility by one in-game day.
 void Game::advanceDay()
 {
-    std::cout << "\n================================" << Helper::ELECTRIC_BLUE 
-        << " ADVANCING DAY " << Helper::RESET << Helper::EMERALD 
-        << ">" << Helper::LEMON << ">" << Helper::TANGERINE << ">\n" << Helper::RESET;
+    // Display the advancing-day heading in the right-hand panel.
+    Helper::MoveCursor(60, 0);
 
+    std::cout << "================================"
+        << Helper::ELECTRIC_BLUE
+        << " ADVANCING DAY "
+        << Helper::RESET
+        << Helper::EMERALD << ">"
+        << Helper::LEMON << ">"
+        << Helper::TANGERINE << ">"
+        << Helper::RESET;
+
+    // Capture the output generated by daily facility processing.
+    std::ostringstream dailyReport;
+
+    // Temporarily redirect console output into the daily report.
+    std::streambuf* originalCout = std::cout.rdbuf(dailyReport.rdbuf());
+
+    // Process the new in-game day.
     facility.advanceDay();
     processMissionProgress();
     processCompletedMissions();
 
-    std::cout << "\nDay advanced successfully!\n";
+    // Restore normal console output.
+    std::cout.rdbuf(originalCout);
+
+    // Display the successful day advancement message.
+    Helper::MoveCursor(60, 2);
+
+    std::cout << Helper::EMERALD
+        << "Day advanced successfully!"
+        << Helper::RESET;
+
+    // Capture output generated by completed anomaly research.
+    std::ostringstream researchReport;
+
+    // Temporarily redirect console output into the research report.
+    originalCout = std::cout.rdbuf(researchReport.rdbuf());
+
     processCompletedAnomalyResearch();
-    // Display the results of daily processing.
+
+    // Restore normal console output.
+    std::cout.rdbuf(originalCout);
+    // Clear the daily processing output before displaying updated information.
+    Helper::ClearRightPanel();
+
+    // Display updated facility statistics.
     facility.displayStatus();
 
-    std::cout << "\nUpdated Anomaly Registry:\n";
-    facility.displayAnomalies();
+    // Prepare the captured daily report for display.
+    std::istringstream reportInput(dailyReport.str());
+
+    std::string reportLine;
+    short reportRow = 12;
+
+    // Display each daily report line in the right-hand panel.
+    while (std::getline(reportInput, reportLine))
+    {
+        Helper::MoveCursor(60, reportRow++);
+        std::cout << reportLine;
+    }
+
+    // Prepare the captured research report for display.
+    std::istringstream researchInput(researchReport.str());
+
+    std::string researchLine;
+
+    // Continue displaying beneath the daily operations report.
+    while (std::getline(researchInput, researchLine))
+    {
+        Helper::MoveCursor(60, reportRow++);
+        std::cout << researchLine;
+    }
+
+    // Display the updated anomaly registry beneath facility status.
+    facility.displayAnomalies(14);
 }
 
 // =================== Staff Management =======================
@@ -835,18 +1253,48 @@ void Game::advanceDay()
 
 // Allow the player to recruit a new staff member.
 void Game::hireStaff()
-{
-    std::cout << "\n============================" << Helper::ELECTRIC_BLUE << " STAFF RECRUITMENT " << Helper::RESET << "====\n";
-    std::cout << "1. Researcher (200 Credits)\n";
-    std::cout << "2. Technician (150 Credits)\n";
-    std::cout << "3. Containment Specialist (200 Credits)\n";
-    std::cout << "4. Security Officer (200 Credits)\n";
-    std::cout << "5. Medical Officer (250 Credits)\n";
-    std::cout << "6. Mission Specialist (300 Credits)\n";
-    std::cout << "===================================================\n";
 
+{
+    // Track the current row in the right-hand panel.
+    short displayRow = 0;
+
+    // Display the recruitment heading.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "============================"
+        << Helper::ELECTRIC_BLUE
+        << " STAFF RECRUITMENT "
+        << Helper::RESET
+        << "====";
+
+    // Display available staff specializations.
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "1. Researcher (200 Credits)";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "2. Technician (150 Credits)";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "3. Containment Specialist (200 Credits)";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "4. Security Officer (200 Credits)";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "5. Medical Officer (250 Credits)";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "6. Mission Specialist (300 Credits)";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "===================================================";
+
+    // Request the specialization selection.
+    Helper::MoveCursor(60, displayRow);
     std::cout << "Select a specialization: ";
+
     int choice = getMenuChoice();
+
 
     int hiringCost = 0;
 
@@ -870,20 +1318,45 @@ void Game::hireStaff()
         hiringCost = 300;
         break;
 
+
     default:
-        std::cout << "\nInvalid specialization selection.\n";
+        // Display the invalid selection message in the right-hand panel.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << Helper::SCARLET
+            << "Invalid specialization selection."
+            << Helper::RESET;
+
         return;
     }
 
+    // Store the staff member's name.
     std::string staffName;
 
-    std::cout << "\nEnter the staff member's name: ";
+    // Display the name prompt in the right-hand panel.
+    Helper::MoveCursor(60, displayRow + 1);
+    std::cout << "Enter the staff member's name: ";
 
+    // Collect the staff member's name.
     if (!std::getline(std::cin, staffName) || staffName.empty())
     {
-        std::cout << "\nInvalid staff name.\n";
+        // Display the invalid name message in the right-hand panel.
+        // Clear the name prompt from the right-hand panel.
+        Helper::MoveCursor(60, displayRow + 1);
+        std::cout << std::string(119, ' ');
+
+        // Display the invalid name message on the cleared row.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << Helper::SCARLET
+            << "Invalid staff name."
+            << Helper::RESET;
+
         return;
     }
+
+    // Advance the display row.
+    displayRow += 2;
 
     // Automatically generate staff skill based on facility development.
     int skillLevel = StaffSkillGenerator::generateSkill(
@@ -891,22 +1364,44 @@ void Game::hireStaff()
         choice
     );
 
-    // Display the recruit's generated skill.
-    std::cout << "\nGenerated Staff Skill: "
-        << skillLevel << "/20\n";
+    // Display the recruit's generated skill in the right-hand panel.
+    Helper::MoveCursor(60, displayRow);
+    std::cout << "Generated Staff Skill: "
+        << skillLevel << "/20";
+
+    // Advance to the next display row.
+    displayRow++;
 
     int missionProficiency = 0;
 
     if (choice == 6)
     {
+        // Display the proficiency prompt in the right-hand panel.
+        Helper::MoveCursor(60, displayRow);
         std::cout << "Enter mission proficiency (0-100): ";
+
+        // Collect the mission proficiency value.
         missionProficiency = getMenuChoice();
 
+        // Validate the entered proficiency.
         if (missionProficiency < 0 || missionProficiency > 100)
         {
-            std::cout << "\nInvalid mission proficiency.\n";
+            // Clear the proficiency prompt from the right-hand panel.
+            Helper::MoveCursor(60, displayRow + 1);
+            std::cout << std::string(119, ' ');
+
+            // Display the validation message on the cleared row.
+            Helper::MoveCursor(60, displayRow + 1);
+
+            std::cout << Helper::SCARLET
+                << "Invalid mission proficiency."
+                << Helper::RESET;
+
             return;
         }
+
+        // Advance the display row.
+        displayRow++;
     }
 
     std::unique_ptr<Staff> newStaff;
@@ -952,13 +1447,23 @@ void Game::hireStaff()
     // Transfer ownership to the Facility if hiring succeeds.
     if (facility.hireStaff(std::move(newStaff)))
     {
-        std::cout << "\nStaff member hired successfully!\n";
+        Helper::MoveCursor(60, displayRow + 1);
+        std::cout << Helper::EMERALD
+            << "Staff member hired successfully!"
+            << Helper::RESET;
     }
     else
     {
-        std::cout << "\nHiring failed. Check available credits.\n";
+        Helper::MoveCursor(60, displayRow + 1);
+        std::cout << Helper::SCARLET
+            << "Hiring failed. Check available credits."
+            << Helper::RESET;
     }
 
+    // Clear the recruitment interface before displaying updated information.
+    Helper::ClearRightPanel();
+
+    // Display updated facility and staff information.
     facility.displayStatus();
     facility.displayStaffRoster();
 }
@@ -968,26 +1473,53 @@ void Game::hireStaff()
 void Game::dismissStaff()
 {
     
-    std::cout << "\n==============================" << Helper::ELECTRIC_BLUE << " STAFF DISMISSAL " << Helper::RESET << "====\n";
+    // Display the dismissal heading in the right-hand panel.
+    Helper::MoveCursor(60, 0);
 
+    std::cout << "=============================="
+        << Helper::ELECTRIC_BLUE
+        << " STAFF DISMISSAL "
+        << Helper::RESET
+        << "====";
+
+    // Display the staff roster beneath the dismissal heading.
     facility.displayStaffRoster();
 
-    std::cout << "\nEnter the ID of the staff member to dismiss: ";
+    // Request the staff ID above the roster.
+    Helper::MoveCursor(60, 12);
+    std::cout << "Enter the ID of the staff member to dismiss: ";
+
+    // Collect the selected staff ID.
     int staffId = getMenuChoice();
 
     if (staffId < 1)
     {
-        std::cout << "\nInvalid staff ID.\n";
+        // Display the validation message beneath the prompt.
+        Helper::MoveCursor(60, 13);
+
+        std::cout << Helper::SCARLET
+            << "Invalid staff ID."
+            << Helper::RESET;
+
         return;
     }
 
+    // Attempt to dismiss the selected staff member.
     if (facility.dismissStaff(staffId))
     {
-        std::cout << "\nStaff member dismissed successfully!\n";
+        Helper::MoveCursor(60, 13);
+
+        std::cout << Helper::EMERALD
+            << "Staff member dismissed successfully!"
+            << Helper::RESET;
     }
     else
     {
-        std::cout << "\nDismissal failed. Verify the staff ID and assignment status.\n";
+        Helper::MoveCursor(60, 13);
+
+        std::cout << Helper::SCARLET
+            << "Dismissal failed. Verify the staff ID and assignment status."
+            << Helper::RESET;
     }
 
     facility.displayStatus();

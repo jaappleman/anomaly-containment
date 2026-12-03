@@ -1,5 +1,6 @@
 
 #include "Facility.h"
+#include "Staff.h"
 #include "Helper.h"
 #include <algorithm>
 #include <iostream>
@@ -40,38 +41,63 @@ Facility::Facility()
 
 // =================== Display Functions ======================
 
+
 // Display current facility statistics.
 void Facility::displayStatus() const
 {
+    // Position the facility status panel on the right.
+    Helper::MoveCursor(60, 0);
 
-    std::cout << "\n=============================" << Helper::CYAN << " FACILITY STATUS " << Helper::RESET << "====\n";
+    std::cout << Helper::CYAN
+        << "============================= FACILITY STATUS ===="
+        << Helper::RESET << '\n';
 
-    std::cout << "Current Day: " << currentDay << '\n';
-    std::cout << "Power: " << power << '\n';
-    std::cout << "Credits: " << credits << '\n';
+    Helper::MoveCursor(60, 2);
+    std::cout << "Current Day: " << currentDay;
+
+    Helper::MoveCursor(60, 3);
+    std::cout << "Power: " << power;
+
+    Helper::MoveCursor(60, 4);
+    std::cout << "Credits: " << credits;
+
+    Helper::MoveCursor(60, 5);
     std::cout << "Government Funding: "
         << calculateGovernmentFunding()
-        << " credits/day\n";
-    std::cout << "Research Points: " << researchPoints << '\n';
-    std::cout << "Facility Stability: " << facilityStability << "%\n";
-    std::cout << "Registered Anomalies: " << anomalies.size() << '\n';
+        << " credits/day";
 
-    std::cout << "==================================================\n";
-    
+    Helper::MoveCursor(60, 6);
+    std::cout << "Research Points: " << researchPoints;
+
+    Helper::MoveCursor(60, 7);
+    std::cout << "Facility Stability: " << facilityStability << "%";
+
+    Helper::MoveCursor(60, 8);
+    std::cout << "Registered Anomalies: " << anomalies.size();
+
+    Helper::MoveCursor(60, 9);
+    std::cout << "Registered Staff: " << staffRoster.size();
+
+    Helper::MoveCursor(60, 11);
+    std::cout << Helper::CYAN << "==================================================" << Helper::RESET;
 }
 
+
 // Display all registered anomalies.
-void Facility::displayAnomalies() const
+void Facility::displayAnomalies(short startRow) const
 {
     
-    std::cout << "\n==============================" << Helper::CYAN << " ANOMALY STATUS " << Helper::RESET << "====\n\n";
+    // Position the anomaly registry in the right panel.
+    Helper::MoveCursor(60, startRow);
+
+    std::cout << "=============================="
+        << Helper::CYAN << " ANOMALY STATUS "
+        << Helper::RESET << "====\n\n";
 
     for (const Anomaly& anomaly : anomalies)
     {
         anomaly.displayInfo();
     }
-
-    std::cout << "==================================================\n";
 }
 
 // ================= Resource Management ======================

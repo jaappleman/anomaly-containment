@@ -9,6 +9,7 @@
 
 // ======================== Includes ==========================
 
+#include <windows.h>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -431,108 +432,86 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 		return command == "drawthefinalcard";
 	}
 
-	// ================= Input Validation ========================
-
-	static bool IntegerValidation(char* input)
-	{
-		// Validate the input pointer.
-		if (input == nullptr)
-		{
-			printf("\nUser entry not valid.\n");
-			return false;
-		}
-
-		int intValue;
-		char extraChar;
-
-		// Validate integer input and reject additional non-whitespace characters.
-		if (sscanf_s(input, "%d %c", &intValue, &extraChar, 1) == 1)
-		{
-			printf("\nValid integer followed by ENTER key.\n");
-			printf("User input: %d", intValue);
-			return true;
-		}
-
-		// Input was not a valid integer.
-		printf("\nUser entry not valid.\n");
-		return false;
-	}
 	
-
-	// ================= Number Conversion =======================
-
-	// PrintIntegerBinary
-	// Description: Prints the binary representation of an integer.
-	static void PrintIntegerBinary(int* num)
-	{
-		// Validate the pointer.
-		if (num == nullptr)
-		{
-			printf("Error: Null pointer passed.\n");
-			return;
-		}
-
-		// Convert to unsigned representation for bitwise operations.
-		unsigned int value = static_cast<unsigned int>(*num);
-
-		// Determine the number of bits in an integer.
-		int totalBits = sizeof(int) * 8;
-
-		// Print bits from most significant to least significant.
-		for (int i = totalBits - 1; i >= 0; i--)
-		{
-			unsigned int mask = 1u << i;
-
-			printf("%c", (value & mask) ? '1' : '0');
-		}
-	}
-	
-
-	// ================= Sorting Utilities =======================
-
-	static void BubbleSort(int* arr, int size)
-	{
-		// Validate array pointer and size.
-		if (arr == nullptr || size <= 1)
-		{
-			return;
-		}
-
-		// Iterate through the array, shrinking the unsorted section.
-		for (int i = 0; i < size - 1; i++)
-		{
-			bool swapped = false;
-
-			// Compare adjacent elements in the unsorted section.
-			for (int j = 0; j < size - i - 1; j++)
-			{
-				if (arr[j] > arr[j + 1])
-				{
-					std::swap(arr[j], arr[j + 1]);
-					swapped = true;
-				}
-			}
-
-			// If no swaps occurred, the array is already sorted.
-			if (!swapped)
-			{
-				break;
-			}
-		}
-	}
-	
-
 	// ================= Console Utilities =======================
 
-	static void ClearInputBuffer()
+	// Move the console cursor to a specified column and row.
+	static void MoveCursor(short column, short row)
 	{
-		std::cin.clear();
-		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-	}
-	//   Description: Clears any residual input from the buffer that may have been left over from previous cin operations, ensuring no invalid data is left to affect future user input.
-	//   Example parameters : None required.
-	//   Return type : void
+		// Retrieve the active console output handle.
+		HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
 
+		// Define the cursor destination.
+		COORD position;
+
+		position.X = column;
+		position.Y = row;
+
+		// Move the console cursor.
+		SetConsoleCursorPosition(console, position);
+	}
+
+	// Retrieve the current console cursor position.
+	static COORD GetCursorPosition()
+	{
+		// Retrieve the active console output handle.
+		HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+
+		// Store console screen information.
+		CONSOLE_SCREEN_BUFFER_INFO screenInfo;
+
+		// Return the current cursor position.
+		if (GetConsoleScreenBufferInfo(console, &screenInfo))
+		{
+			return screenInfo.dwCursorPosition;
+		}
+
+		// Return the default position if retrieval fails.
+		return { 0, 0 };
+	}
+
+
+	// Clear only the right-hand console display panel.
+	static void ClearRightPanel()
+	{
+		// Retrieve console dimensions and visible window boundaries.
+		HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+
+		CONSOLE_SCREEN_BUFFER_INFO screenInfo;
+
+		if (!GetConsoleScreenBufferInfo(console, &screenInfo))
+		{
+			return;
+		}
+
+		// Define the right panel boundaries.
+		const short panelStart = 60;
+
+		short consoleWidth = screenInfo.dwSize.X;
+
+		if (consoleWidth <= panelStart)
+		{
+			return;
+		}
+
+		// Calculate the width of the right panel.
+		std::string blankLine(consoleWidth - panelStart, ' ');
+
+		// Clear the visible right panel, one row at a time.
+		for (short row = screenInfo.srWindow.Top;
+			row <= screenInfo.srWindow.Bottom;
+			row++)
+		{
+			MoveCursor(panelStart, row);
+			std::cout << blankLine;
+		}
+
+		// Return the cursor to the top of the right panel.
+		MoveCursor(panelStart, screenInfo.srWindow.Top);
+	}
+
+
+	
 
 	static void ClearConsoleWindow()
 	{
@@ -569,314 +548,6 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 		PauseConsoleWindow();
 		ClearConsoleWindow();
 	}
-
-	static bool isPositiveInteger(char* input)
-	{
-		// Validate the input pointer.
-		if (input == nullptr)
-		{
-			printf("\nUser entry not valid.\n");
-			return false;
-		}
-
-		int convertedInt;
-		char extraChar;
-
-		// Validate integer input and reject additional non-whitespace characters.
-		if (sscanf_s(input, "%d %c", &convertedInt, &extraChar, 1) == 1)
-		{
-			// Ensure the integer is greater than zero.
-			if (convertedInt > 0)
-			{
-				printf("\nValid positive integer entered.\n");
-				printf("User input: %d", convertedInt);
-				return true;
-			}
-		}
-
-		// Input was invalid or was not a positive integer.
-		printf("\nUser entry not valid positive integer.\n");
-		return false;
-	}
-	
-
-	// RandomNumberGenerator
-	// Description: Generates a random integer within an inclusive range.
-	static int RandomNumberGenerator(int min = 1, int max = 100)
-	{
-		if (min > max)
-		{
-			std::cout << "Invalid random number range.\n";
-			return 0;
-		}
-
-		return min + (rand() % (max - min + 1));
-	}
-
-	// PrintIntegerHex
-	// Description: Prints the hexadecimal representation of an integer.
-	static void PrintIntegerHex(int* num)
-	{
-		if (num == nullptr)
-		{
-			std::cout << "Invalid integer pointer.\n";
-			return;
-		}
-
-		std::cout << "Hexadecimal: 0x"
-			<< std::hex << *num
-			<< std::dec << '\n';
-	}
-
-	// PrintIntegerOct
-	// Description: Prints the octal representation of an integer.
-	static void PrintIntegerOct(int* num)
-	{
-		if (num == nullptr)
-		{
-			std::cout << "Invalid integer pointer.\n";
-			return;
-		}
-
-		std::cout << "Octal: "
-			<< std::oct << *num
-			<< std::dec << '\n';
-	}
-
-	// UserInputBool
-	// Description: Prompts the user for a valid boolean value.
-	static void UserInputBool(bool* input)
-	{
-		if (input == nullptr)
-		{
-			std::cout << "Invalid boolean pointer.\n";
-			return;
-		}
-
-		std::string userInput;
-
-		while (true)
-		{
-			std::cout << "Enter true or false: ";
-
-			if (!(std::cin >> userInput))
-			{
-				std::cout << "Input stream error.\n";
-				return;
-			}
-
-			if (userInput == "true" || userInput == "1")
-			{
-				*input = true;
-				break;
-			}
-			else if (userInput == "false" || userInput == "0")
-			{
-				*input = false;
-				break;
-			}
-
-			std::cout << "Invalid input. Please enter true or false.\n";
-		}
-	}
-
-	// ================= Integer Utilities =======================
-
-	// IntegerSwap
-	// Description: Swaps the values of two integers.
-	static void IntegerSwap(int* a, int* b)
-	{
-		if (a == nullptr || b == nullptr)
-		{
-			std::cout << "Invalid integer pointer.\n";
-			return;
-		}
-
-		printf("Before: a: %d b: %d \n", *a, *b);
-
-		std::swap(*a, *b);
-
-		printf("\nAfter: a: %d b: %d \n", *a, *b);
-	}
-
-	static bool IsEven(int* num)
-	{
-		// Validate pointer before dereferencing.
-		if (num == nullptr)
-		{
-			return false;
-		}
-
-		// Check if the number is divisible by two.
-		return (*num % 2 == 0);
-	}
-	
-
-	// GetMaxValue
-	// Description: Returns the larger of two integers.
-	static int GetMaxValue(int* num1, int* num2)
-	{
-		if (num1 == nullptr || num2 == nullptr)
-		{
-			std::cout << "Invalid integer pointer.\n";
-			return 0;
-		}
-
-		return (*num1 > *num2) ? *num1 : *num2;
-	}
-
-	// GetMinValue
-	// Description: Returns the smaller of two integers.
-	static int GetMinValue(int* num1, int* num2)
-	{
-		if (num1 == nullptr || num2 == nullptr)
-		{
-			std::cout << "Invalid integer pointer.\n";
-			return 0;
-		}
-
-		return (*num1 < *num2) ? *num1 : *num2;
-	}
-
-	// ClampInteger
-	// Description: Clamps an integer between a specified minimum and maximum.
-	static void ClampInteger(int* value, int min, int max)
-	{
-		if (value == nullptr)
-		{
-			std::cout << "Invalid integer pointer.\n";
-			return;
-		}
-
-		if (min > max)
-		{
-			std::cout << "Invalid range: minimum cannot exceed maximum.\n";
-			return;
-		}
-
-		if (*value < min)
-		{
-			*value = min;
-		}
-		else if (*value > max)
-		{
-			*value = max;
-		}
-	}
-
-	// ================= Mathematical Utilities ==================
-
-	static bool IsPrime(int num)
-	{
-		// Numbers less than 2 are not prime.
-		if (num < 2)
-		{
-			return false;
-		}
-
-		// 2 is the only even prime number.
-		if (num == 2)
-		{
-			return true;
-		}
-
-		// All other even numbers are not prime.
-		if (num % 2 == 0)
-		{
-			return false;
-		}
-
-		// Check odd divisors up to the square root of the number.
-		for (int i = 3; i <= (int)sqrt(num); i += 2)
-		{
-			if (num % i == 0)
-			{
-				return false;
-			}
-		}
-
-		// No divisors were found, so the number is prime.
-		return true;
-	}
-	
-	// UserInputChar
-	// Description: Prompts the user for a valid single character.
-	static void UserInputChar(char* input)
-	{
-		if (input == nullptr)
-		{
-			std::cout << "Invalid character pointer.\n";
-			return;
-		}
-
-		std::string userInput;
-
-		while (true)
-		{
-			std::cout << "Enter a single character: ";
-
-			if (!(std::cin >> userInput))
-			{
-				std::cout << "Input stream error.\n";
-				return;
-			}
-
-			if (userInput.length() == 1)
-			{
-				*input = userInput[0];
-				break;
-			}
-
-			std::cout << "Invalid input. Please enter exactly one character.\n";
-		}
-	}
-
-	static bool ValidateRange(int value, int min, int max)
-	{
-		// Reject invalid range boundaries.
-		if (min > max)
-		{
-			return false;
-		}
-
-		// Check whether value falls within the inclusive range.
-		return (value >= min && value <= max);
-	}
-	
-
-	// SafeDivide
-	// Description: Safely divides two integers, preventing division by zero.
-	static int SafeDivide(int numerator, int denominator)
-	{
-		if (denominator == 0)
-		{
-			return 0;
-		}
-
-		return numerator / denominator;
-	}
-
-
-	// VectorSum
-	// Description: Returns the sum of all elements in a vector.
-	static int VectorSum(std::vector<int>* vec)
-	{
-		if (vec == nullptr)
-		{
-			std::cout << "Invalid vector pointer.\n";
-			return 0;
-		}
-
-		int sum = 0;
-
-		for (int value : *vec)
-		{
-			sum += value;
-		}
-
-		return sum;
-	}
-
 	
 }
 
