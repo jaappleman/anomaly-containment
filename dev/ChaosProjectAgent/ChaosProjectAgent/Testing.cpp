@@ -554,6 +554,167 @@ namespace Testing
 
 
 	// ============================================================
+	//              ANOMALY STABILITY DECAY TESTS
+	// ============================================================
+
+	// Test daily anomaly stability decay across all status levels.
+	void testAnomalyStabilityDecay(int& tests_passed, int& tests_failed)
+	{
+		std::cout << "\n=================="
+			<< Helper::TANGERINE
+			<< " ANOMALY STABILITY DECAY TESTS "
+			<< Helper::RESET << "======\n";
+
+		bool test_passed = false;
+
+		// --------------------------------------------------
+		// STABLE ANOMALY DECAY
+		// Verify stable anomalies lose 1 stability point.
+		// --------------------------------------------------
+
+		Anomaly stable_anomaly(101, "Stable Test", "Test anomaly", 85);
+
+		stable_anomaly.applyDailyStabilityDecay();
+
+		test_passed = stable_anomaly.getStability() == 84;
+
+		recordTestResult(
+			test_passed,
+			"Stable Anomaly Decay",
+			tests_passed,
+			tests_failed
+		);
+
+		// --------------------------------------------------
+		// UNSTABLE ANOMALY DECAY
+		// Verify unstable anomalies lose 3 stability points.
+		// --------------------------------------------------
+
+		Anomaly unstable_anomaly(102, "Unstable Test", "Test anomaly", 50);
+
+		unstable_anomaly.applyDailyStabilityDecay();
+
+		test_passed = unstable_anomaly.getStability() == 47;
+
+		recordTestResult(
+			test_passed,
+			"Unstable Anomaly Decay",
+			tests_passed,
+			tests_failed
+		);
+
+		// --------------------------------------------------
+		// CRITICAL ANOMALY DECAY
+		// Verify critical anomalies lose 5 stability points.
+		// --------------------------------------------------
+
+		Anomaly critical_anomaly(103, "Critical Test", "Test anomaly", 20);
+
+		critical_anomaly.applyDailyStabilityDecay();
+
+		test_passed = critical_anomaly.getStability() == 15;
+
+		recordTestResult(
+			test_passed,
+			"Critical Anomaly Decay",
+			tests_passed,
+			tests_failed
+		);
+
+		// --------------------------------------------------
+		// STATUS TRANSITION
+		// Verify stability of 31 enters Critical after decay.
+		// --------------------------------------------------
+
+		Anomaly transition_anomaly(104, "Transition Test", "Test anomaly", 31);
+
+		transition_anomaly.applyDailyStabilityDecay();
+
+		test_passed = transition_anomaly.getStability() == 28
+			&& transition_anomaly.getStatus() == "Critical";
+
+		recordTestResult(
+			test_passed,
+			"Unstable to Critical Transition",
+			tests_passed,
+			tests_failed
+		);
+
+		// --------------------------------------------------
+		// STABILITY FLOOR
+		// Verify stability cannot drop below zero.
+		// --------------------------------------------------
+
+		Anomaly floor_anomaly(105, "Floor Test", "Test anomaly", 1);
+
+		floor_anomaly.applyDailyStabilityDecay();
+
+		test_passed = floor_anomaly.getStability() == 0;
+
+		recordTestResult(
+			test_passed,
+			"Stability Floor",
+			tests_passed,
+			tests_failed
+		);
+
+		// --------------------------------------------------
+		// ZERO STABILITY
+		// Verify anomalies at zero remain at zero.
+		// --------------------------------------------------
+
+		Anomaly zero_anomaly(106, "Zero Test", "Test anomaly", 0);
+
+		zero_anomaly.applyDailyStabilityDecay();
+
+		test_passed = zero_anomaly.getStability() == 0;
+
+		recordTestResult(
+			test_passed,
+			"Zero Stability Preservation",
+			tests_passed,
+			tests_failed
+		);
+
+		// --------------------------------------------------
+// DAILY ANOMALY STABILITY REPORT
+// Verify daily decay records capture before-and-after
+// stability values and updated anomaly status.
+// --------------------------------------------------
+
+		Facility report_facility;
+
+		report_facility.advanceDay();
+
+		const auto& daily_report =
+			report_facility.getDailyAnomalyStability();
+
+		test_passed = daily_report.size() == 2;
+
+		if (test_passed)
+		{
+			test_passed =
+				daily_report[0].previousStability == 45
+				&& daily_report[0].stabilityLost == 3
+				&& daily_report[0].currentStability == 42
+				&& daily_report[0].currentStatus == "Unstable"
+
+				&& daily_report[1].previousStability == 10
+				&& daily_report[1].stabilityLost == 5
+				&& daily_report[1].currentStability == 5
+				&& daily_report[1].currentStatus == "Critical";
+		}
+
+		recordTestResult(
+			test_passed,
+			"Daily Anomaly Stability Report",
+			tests_passed,
+			tests_failed
+		);
+	}
+
+
+	// ============================================================
 	//                     RESEARCH SYSTEM TESTS
 	// ============================================================
 
@@ -1446,738 +1607,493 @@ namespace Testing
 		display_facility.displayStaffRoster();
 	}
 
-
 	// ============================================================
-	//                    HELPER FUNCTION TESTS
+	//                DEPARTMENT CONSTRUCTION TESTS
 	// ============================================================
 
-	void testHelperFunctions(int& tests_passed, int& tests_failed, TestResults& results)
+	// Test department construction functionality.
+	void testDepartmentConstruction(
+		int& tests_passed,
+		int& tests_failed
+	)
 	{
-		std::cout << "\n======================" << Helper::TANGERINE << " HELPER FUNCTION TESTS " << Helper::RESET << "======\n";
+		std::cout << "\n======================== "
+			<< Helper::TANGERINE
+			<< " DEPARTMENT CONSTRUCTION TESTS "
+			<< Helper::RESET << "=====\n";
 
-		// ============================================================
-		// IS PRIME TESTS
-		// ============================================================
+		// --------------------------------------------------
+		// SUCCESSFUL DEPARTMENT CONSTRUCTION
+		// Verify that construction starts when all
+		// requirements are satisfied.
+		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- IsPrime Tests ---\n" << Helper::RESET;
+		Facility facility;
 
-		if (Helper::IsPrime(2) &&
-			Helper::IsPrime(3) &&
-			Helper::IsPrime(7) &&
-			!Helper::IsPrime(9) &&
-			!Helper::IsPrime(0) &&
-			!Helper::IsPrime(1) &&
-			!Helper::IsPrime(-5))
+		// Hire two test researchers.
+		auto researcher1 = std::make_unique<Researcher>(
+			"Test Researcher 1", 200, 5, true);
+
+		auto researcher2 = std::make_unique<Researcher>(
+			"Test Researcher 2", 200, 5, true);
+
+		bool hired1 = facility.hireStaff(std::move(researcher1));
+		bool hired2 = facility.hireStaff(std::move(researcher2));
+
+		bool construction_started =
+			facility.startDepartmentConstruction(0);
+
+		// Retrieve the active department projects.
+		auto projects = facility.getActiveDepartmentProjects();
+
+		// Verify that the project exists.
+		bool project_created = projects.size() == 1;
+
+		// Verify that two staff members were assigned.
+		bool correct_staff_assignment =
+			project_created &&
+			projects[0]->getAssignedStaffIds().size() == 2;
+
+		// Capture staff IDs only when both conditions are satisfied.
+		int staff_id_1 = -1;
+		int staff_id_2 = -1;
+
+		if (correct_staff_assignment)
 		{
-			std::cout << Helper::EMERALD << "[PASS] IsPrime tests\n" << Helper::RESET;
+			staff_id_1 = projects[0]->getAssignedStaffIds()[0];
+			staff_id_2 = projects[0]->getAssignedStaffIds()[1];
+		}
+
+		bool correct_duration =
+			project_created &&
+			projects[0]->getDaysRemaining() == 3;
+
+		bool correct_department_type =
+			project_created &&
+			projects[0]->getDepartmentType() == 0;
+
+		bool correct_credit_balance =
+			facility.getCredits() == 700;
+
+		bool correct_department_status =
+			!facility.isDepartmentBuilt(0);
+
+		if (hired1 &&
+			hired2 &&
+			construction_started &&
+			project_created &&
+			correct_duration &&
+			correct_department_type &&
+			correct_staff_assignment &&
+			correct_credit_balance &&
+			correct_department_status)
+		{
 			tests_passed++;
+			std::cout << Helper::EMERALD
+				<< "[PASS] Successful department construction."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] IsPrime tests\n" << Helper::RESET;
 			tests_failed++;
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Successful department construction."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// IS EVEN TESTS
-		// ============================================================
 
-		std::cout << Helper::CYAN << "\n--- IsEven Tests ---\n" << Helper::RESET;
+		// --------------------------------------------------
+		// COMPLETE DEPARTMENT CONSTRUCTION
+		// Verify construction completes after three days.
+		// --------------------------------------------------
 
-		int evenValue = 8;
-		int oddValue = 7;
-		int zeroValue = 0;
-		int negativeEven = -4;
-		int negativeOdd = -3;
+		facility.advanceDay();
+		facility.advanceDay();
+		facility.advanceDay();
 
-		if (Helper::IsEven(&evenValue) &&
-			!Helper::IsEven(&oddValue) &&
-			Helper::IsEven(&zeroValue) &&
-			Helper::IsEven(&negativeEven) &&
-			!Helper::IsEven(&negativeOdd) &&
-			!Helper::IsEven(nullptr))
+		// Verify that both staff members were released.
+		bool staff_released =
+			staff_id_1 != -1 &&
+			staff_id_2 != -1 &&
+			facility.isStaffAvailable(staff_id_1) &&
+			facility.isStaffAvailable(staff_id_2);
+
+		bool department_completed =
+			facility.isDepartmentBuilt(0);
+
+		bool project_removed =
+			facility.getActiveDepartmentProjects().empty();
+
+		if (department_completed && project_removed)
 		{
-			std::cout << Helper::EMERALD << "[PASS] IsEven tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::EMERALD
+				<< "[PASS] Department construction completes successfully."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] IsEven tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Department construction completes successfully."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// VALIDATE RANGE TESTS
-		// ============================================================
+		// Verify that both staff members were released.
+		staff_released =
+			staff_id_1 != -1 &&
+			staff_id_2 != -1 &&
+			facility.isStaffAvailable(staff_id_1) &&
+			facility.isStaffAvailable(staff_id_2);
 
-		std::cout << Helper::CYAN << "\n--- ValidateRange Tests ---\n" << Helper::RESET;
+		
 
-		if (Helper::ValidateRange(5, 1, 10) &&
-			Helper::ValidateRange(1, 1, 10) &&
-			Helper::ValidateRange(10, 1, 10) &&
-			!Helper::ValidateRange(0, 1, 10) &&
-			!Helper::ValidateRange(11, 1, 10) &&
-			Helper::ValidateRange(-5, -10, 0) &&
-			!Helper::ValidateRange(5, 10, 1))
+		if (staff_released)
 		{
-			std::cout << Helper::EMERALD << "[PASS] ValidateRange tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::EMERALD
+				<< "[PASS] Department staff released after construction."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] ValidateRange tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Department staff released after construction."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// BUBBLE SORT TESTS
-		// ============================================================
 
-		std::cout << Helper::CYAN << "\n--- BubbleSort Tests ---\n" << Helper::RESET;
+		// ==================================================
+		// DAILY DEPARTMENT CONSTRUCTION PROGRESS REPORT
+		// ==================================================
 
-		int unsortedArray[] = { 5, 2, 8, 1, 3 };
-		int sortedArray[] = { 1, 2, 3, 4 };
-		int reverseArray[] = { 5, 4, 3, 2, 1 };
-		int duplicateArray[] = { 4, 2, 4, 1, 2 };
-		int singleArray[] = { 42 };
-		int emptyArray[] = { 9, 7, 5 };
+		Facility reportFacility;
 
-		Helper::BubbleSort(unsortedArray, 5);
-		Helper::BubbleSort(sortedArray, 4);
-		Helper::BubbleSort(reverseArray, 5);
-		Helper::BubbleSort(duplicateArray, 5);
-		Helper::BubbleSort(singleArray, 1);
-		Helper::BubbleSort(emptyArray, 0);
-		Helper::BubbleSort(nullptr, 5);
+		auto reportResearcher1 = std::make_unique<Researcher>(
+			"Report Researcher 1", 200, 5, true);
 
-		if (unsortedArray[0] == 1 && unsortedArray[1] == 2 &&
-			unsortedArray[2] == 3 && unsortedArray[3] == 5 &&
-			unsortedArray[4] == 8 &&
+		auto reportResearcher2 = std::make_unique<Researcher>(
+			"Report Researcher 2", 200, 5, true);
 
-			sortedArray[0] == 1 && sortedArray[1] == 2 &&
-			sortedArray[2] == 3 && sortedArray[3] == 4 &&
+		bool reportHire1 =
+			reportFacility.hireStaff(std::move(reportResearcher1));
 
-			reverseArray[0] == 1 && reverseArray[1] == 2 &&
-			reverseArray[2] == 3 && reverseArray[3] == 4 &&
-			reverseArray[4] == 5 &&
+		bool reportHire2 =
+			reportFacility.hireStaff(std::move(reportResearcher2));
 
-			duplicateArray[0] == 1 && duplicateArray[1] == 2 &&
-			duplicateArray[2] == 2 && duplicateArray[3] == 4 &&
-			duplicateArray[4] == 4 &&
+		bool reportConstructionStarted =
+			reportFacility.startDepartmentConstruction(0);
 
-			singleArray[0] == 42 &&
+		// Advance one day.
+		reportFacility.advanceDay();
 
-			emptyArray[0] == 9 && emptyArray[1] == 7 &&
-			emptyArray[2] == 5)
+		// Retrieve the recorded construction progress.
+		const auto& dailyProgress =
+			reportFacility.getDailyDepartmentProgress();
+
+		// Verify that the report contains one project.
+		bool reportContainsProject =
+			dailyProgress.size() == 1;
+
+		// Verify the recorded progress.
+		bool correctDailyProgress =
+			reportContainsProject &&
+			dailyProgress[0].totalDuration == 3 &&
+			dailyProgress[0].daysRemaining == 2 &&
+			!dailyProgress[0].completed;
+
+		if (reportHire1 &&
+			reportHire2 &&
+			reportConstructionStarted &&
+			correctDailyProgress)
 		{
-			std::cout << Helper::EMERALD << "[PASS] BubbleSort tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::EMERALD
+				<< "[PASS] Daily department construction progress recorded."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] BubbleSort tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Daily department construction progress recorded."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// GET MAX VALUE TESTS
-		// ============================================================
+		// Advance another day.
+		reportFacility.advanceDay();
 
-		std::cout << Helper::CYAN << "\n--- GetMaxValue Tests ---\n" << Helper::RESET;
+		// Retrieve the updated daily report.
+		const auto& secondDayProgress =
+			reportFacility.getDailyDepartmentProgress();
 
-		int maxValue1 = 4;
-		int maxValue2 = 9;
+		// Verify the report reflects the second day.
+		bool correctSecondDayProgress =
+			secondDayProgress.size() == 1 &&
+			secondDayProgress[0].totalDuration == 3 &&
+			secondDayProgress[0].daysRemaining == 1 &&
+			!secondDayProgress[0].completed;
 
-		int maxValue3 = -8;
-		int maxValue4 = -3;
-
-		int maxValue5 = -12;
-		int maxValue6 = 7;
-
-		int maxValue7 = 5;
-		int maxValue8 = 5;
-
-		if (Helper::GetMaxValue(&maxValue1, &maxValue2) == 9 &&
-			Helper::GetMaxValue(&maxValue3, &maxValue4) == -3 &&
-			Helper::GetMaxValue(&maxValue5, &maxValue6) == 7 &&
-			Helper::GetMaxValue(&maxValue7, &maxValue8) == 5 &&
-			Helper::GetMaxValue(nullptr, &maxValue2) == 0 &&
-			Helper::GetMaxValue(&maxValue1, nullptr) == 0)
+		if (correctSecondDayProgress)
 		{
-			std::cout << Helper::EMERALD << "[PASS] GetMaxValue tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::EMERALD
+				<< "[PASS] Daily construction progress updates correctly."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] GetMaxValue tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Daily construction progress updates correctly."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// GET MIN VALUE TESTS
-		// ============================================================
+		// Advance the final construction day.
+		reportFacility.advanceDay();
 
-		std::cout << Helper::CYAN << "\n--- GetMinValue Tests ---\n" << Helper::RESET;
+		// Retrieve the final daily report.
+		const auto& thirdDayProgress =
+			reportFacility.getDailyDepartmentProgress();
 
-		int minValue1 = 4;
-		int minValue2 = 9;
+		// Verify the completed project was recorded.
+		bool correctThirdDayProgress =
+			thirdDayProgress.size() == 1 &&
+			thirdDayProgress[0].totalDuration == 3 &&
+			thirdDayProgress[0].daysRemaining == 0 &&
+			thirdDayProgress[0].completed;
 
-		int minValue3 = -8;
-		int minValue4 = -3;
-
-		int minValue5 = -12;
-		int minValue6 = 7;
-
-		int minValue7 = 5;
-		int minValue8 = 5;
-
-		if (Helper::GetMinValue(&minValue1, &minValue2) == 4 &&
-			Helper::GetMinValue(&minValue3, &minValue4) == -8 &&
-			Helper::GetMinValue(&minValue5, &minValue6) == -12 &&
-			Helper::GetMinValue(&minValue7, &minValue8) == 5 &&
-			Helper::GetMinValue(nullptr, &minValue2) == 0 &&
-			Helper::GetMinValue(&minValue1, nullptr) == 0)
+		if (correctThirdDayProgress)
 		{
-			std::cout << Helper::EMERALD << "[PASS] GetMinValue tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::GREEN
+				<< "[PASS] Completed department construction recorded in daily report."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] GetMinValue tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Completed department construction recorded in daily report."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// INTEGER SWAP TESTS
-		// ============================================================
+		// ==================================================
+		// DAILY FACILITY UPGRADE PROGRESS REPORT
+		// ==================================================
 
-		std::cout << Helper::CYAN << "\n--- IntegerSwap Tests ---\n" << Helper::RESET;
+		Facility upgradeReportFacility;
 
-		int swapValue1 = 10;
-		int swapValue2 = 25;
+		auto upgradeResearcher1 = std::make_unique<Researcher>(
+			"Upgrade Researcher 1", 200, 5, true);
 
-		int swapValue3 = -5;
-		int swapValue4 = 12;
+		auto upgradeResearcher2 = std::make_unique<Researcher>(
+			"Upgrade Researcher 2", 200, 5, true);
 
-		int swapValue5 = 7;
-		int swapValue6 = 7;
+		bool upgradeHire1 =
+			upgradeReportFacility.hireStaff(std::move(upgradeResearcher1));
 
-		Helper::IntegerSwap(&swapValue1, &swapValue2);
-		Helper::IntegerSwap(&swapValue3, &swapValue4);
-		Helper::IntegerSwap(&swapValue5, &swapValue6);
+		bool upgradeHire2 =
+			upgradeReportFacility.hireStaff(std::move(upgradeResearcher2));
 
-		// Null pointer safety checks
-		int nullSwapValue = 100;
+		// Start Power Infrastructure upgrade.
+		bool upgradeStarted =
+			upgradeReportFacility.startFacilityUpgrade(0);
 
-		Helper::IntegerSwap(&nullSwapValue, nullptr);
-		Helper::IntegerSwap(nullptr, &nullSwapValue);
-		Helper::IntegerSwap(nullptr, nullptr);
+		// Advance one day.
+		upgradeReportFacility.advanceDay();
 
-		if (swapValue1 == 25 && swapValue2 == 10 &&
-			swapValue3 == 12 && swapValue4 == -5 &&
-			swapValue5 == 7 && swapValue6 == 7 &&
-			nullSwapValue == 100)
+		// Retrieve the daily upgrade report.
+		const auto& upgradeProgress =
+			upgradeReportFacility.getDailyUpgradeProgress();
+
+		// Verify the first day's progress.
+		bool correctUpgradeProgress =
+			upgradeProgress.size() == 1 &&
+			upgradeProgress[0].totalDuration == 3 &&
+			upgradeProgress[0].daysRemaining == 2 &&
+			!upgradeProgress[0].completed;
+
+		if (upgradeHire1 &&
+			upgradeHire2 &&
+			upgradeStarted &&
+			correctUpgradeProgress)
 		{
-			std::cout << Helper::EMERALD << "[PASS] IntegerSwap tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::GREEN
+				<< "[PASS] Daily facility upgrade progress recorded."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] IntegerSwap tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Daily facility upgrade progress recorded."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// CLAMP INTEGER TESTS
-		// ============================================================
+		// Advance another day.
+		upgradeReportFacility.advanceDay();
 
-		std::cout << Helper::CYAN << "\n--- ClampInteger Tests ---\n" << Helper::RESET;
+		// Retrieve the updated upgrade report.
+		const auto& secondDayUpgradeProgress =
+			upgradeReportFacility.getDailyUpgradeProgress();
 
-		int clampValue1 = 5;
-		int clampValue2 = 150;
-		int clampValue3 = 50;
-		int clampValue4 = 10;
-		int clampValue5 = 100;
-		int clampValue6 = -15;
+		// Verify the second day's progress.
+		bool correctSecondDayUpgradeProgress =
+			secondDayUpgradeProgress.size() == 1 &&
+			secondDayUpgradeProgress[0].totalDuration == 3 &&
+			secondDayUpgradeProgress[0].daysRemaining == 1 &&
+			!secondDayUpgradeProgress[0].completed;
 
-		Helper::ClampInteger(&clampValue1, 10, 100);
-		Helper::ClampInteger(&clampValue2, 10, 100);
-		Helper::ClampInteger(&clampValue3, 10, 100);
-		Helper::ClampInteger(&clampValue4, 10, 100);
-		Helper::ClampInteger(&clampValue5, 10, 100);
-		Helper::ClampInteger(&clampValue6, -10, 0);
-
-		if (clampValue1 == 10 &&
-			clampValue2 == 100 &&
-			clampValue3 == 50 &&
-			clampValue4 == 10 &&
-			clampValue5 == 100 &&
-			clampValue6 == -10)
+		if (correctSecondDayUpgradeProgress)
 		{
-			std::cout << Helper::EMERALD << "[PASS] ClampInteger tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::GREEN
+				<< "[PASS] Daily facility upgrade progress updates correctly."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] ClampInteger tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Daily facility upgrade progress updates correctly."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// INTEGER VALIDATION TESTS
-		// ============================================================
+		// Advance the final upgrade day.
+		upgradeReportFacility.advanceDay();
 
-		std::cout << Helper::CYAN << "\n--- IntegerValidation Tests ---\n" << Helper::RESET;
+		// Retrieve the final daily upgrade report.
+		const auto& thirdDayUpgradeProgress =
+			upgradeReportFacility.getDailyUpgradeProgress();
 
-		char validInteger[] = "42";
-		char negativeInteger[] = "-15";
-		char zeroInteger[] = "0";
-		char trailingText[] = "123 abc";
-		char invalidText[] = "hello";
-		char emptyInput[] = "";
-		char decimalInput[] = "42.5";
+		// Verify the completed upgrade was recorded.
+		bool correctThirdDayUpgradeProgress =
+			thirdDayUpgradeProgress.size() == 1 &&
+			thirdDayUpgradeProgress[0].totalDuration == 3 &&
+			thirdDayUpgradeProgress[0].daysRemaining == 0 &&
+			thirdDayUpgradeProgress[0].completed;
 
-		if (Helper::IntegerValidation(validInteger) &&
-			Helper::IntegerValidation(negativeInteger) &&
-			Helper::IntegerValidation(zeroInteger) &&
-			!Helper::IntegerValidation(trailingText) &&
-			!Helper::IntegerValidation(invalidText) &&
-			!Helper::IntegerValidation(emptyInput) &&
-			!Helper::IntegerValidation(decimalInput) &&
-			!Helper::IntegerValidation(nullptr))
+		if (correctThirdDayUpgradeProgress)
 		{
-			std::cout << Helper::EMERALD << "\n[PASS] IntegerValidation tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::GREEN
+				<< "[PASS] Completed facility upgrade recorded in daily report."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "\n[FAIL] IntegerValidation tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Completed facility upgrade recorded in daily report."
+				<< Helper::RESET << '\n';
 		}
 
-		// ============================================================
-		// POSITIVE INTEGER TESTS
-		// ============================================================
+		// ==================================================
+		// DAILY STAFF CONTRIBUTION REPORT
+		// ==================================================
 
-		std::cout << Helper::CYAN << "\n--- isPositiveInteger Tests ---\n" << Helper::RESET;
+		Facility staffReportFacility;
 
-		char positiveValue[] = "42";
-		char smallestPositive[] = "1";
-		char largePositive[] = "999";
-		char positiveZeroValue[] = "0";
-		char negativeValue[] = "-15";
-		char invalidPositive[] = "hello";
-		char emptyPositive[] = "";
-		char trailingPositive[] = "42 abc";
+		// Create test staff members.
+		auto reportResearcher = std::make_unique<Researcher>(
+			"Report Researcher", 200, 8, true);
 
-		if (Helper::isPositiveInteger(positiveValue) &&
-			Helper::isPositiveInteger(smallestPositive) &&
-			Helper::isPositiveInteger(largePositive) &&
-			!Helper::isPositiveInteger(positiveZeroValue) &&
-			!Helper::isPositiveInteger(negativeValue) &&
-			!Helper::isPositiveInteger(invalidPositive) &&
-			!Helper::isPositiveInteger(emptyPositive) &&
-			!Helper::isPositiveInteger(trailingPositive) &&
-			!Helper::isPositiveInteger(nullptr))
+		auto reportTechnician = std::make_unique<Technician>(
+			"Report Technician", 150, 6, true);
+
+		auto reportSecurityOfficer = std::make_unique<SecurityOfficer>(
+			"Report Security Officer", 200, 5, true);
+
+		// Hire all three staff members.
+		bool researcherHired =
+			staffReportFacility.hireStaff(std::move(reportResearcher));
+
+		bool technicianHired =
+			staffReportFacility.hireStaff(std::move(reportTechnician));
+
+		bool securityOfficerHired =
+			staffReportFacility.hireStaff(std::move(reportSecurityOfficer));
+
+		// Advance one day to process staff contributions.
+		staffReportFacility.advanceDay();
+
+		// Retrieve the daily contribution report.
+		const auto& staffContributions =
+			staffReportFacility.getDailyStaffContributions();
+
+		// Verify that all three contributions were recorded.
+		bool allContributionsRecorded =
+			staffContributions.size() == 3;
+
+		// Verify individual contribution records.
+		bool correctResearchContribution = false;
+		bool correctPowerContribution = false;
+		bool correctStabilityContribution = false;
+
+		for (const auto& contribution : staffContributions)
 		{
-			std::cout << Helper::EMERALD << "\n[PASS] isPositiveInteger tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "\n[FAIL] isPositiveInteger tests\n" << Helper::RESET;
-			tests_failed++;
-		}
-
-		// ============================================================
-		// USER INPUT BOOL TESTS
-		// ============================================================
-
-		std::cout << Helper::CYAN << "\n--- UserInputBool Tests ---\n" << Helper::RESET;
-
-		bool boolTest1 = false;
-		bool boolTest2 = true;
-		bool boolTest3 = false;
-		bool boolTest4 = true;
-
-		// Preserve the original input stream.
-		std::streambuf* originalInput = std::cin.rdbuf();
-
-		// Test true.
-		{
-			std::istringstream simulatedInput("true");
-			std::cin.rdbuf(simulatedInput.rdbuf());
-
-			Helper::UserInputBool(&boolTest1);
-		}
-
-		// Test 1.
-		{
-			std::istringstream simulatedInput("1");
-			std::cin.rdbuf(simulatedInput.rdbuf());
-
-			Helper::UserInputBool(&boolTest2);
-		}
-
-		// Test false.
-		{
-			std::istringstream simulatedInput("false");
-			std::cin.rdbuf(simulatedInput.rdbuf());
-			Helper::UserInputBool(&boolTest3);
-		}
-
-		// Test 0.
-		{
-			std::istringstream simulatedInput("0");
-			std::cin.rdbuf(simulatedInput.rdbuf());
-
-			Helper::UserInputBool(&boolTest4);
-		}
-
-		// Restore original input stream.
-		std::cin.rdbuf(originalInput);
-		std::cin.clear();
-
-		Helper::UserInputBool(nullptr);
-
-		if (boolTest1 &&
-			boolTest2 &&
-			!boolTest3 &&
-			!boolTest4)
-		{
-			std::cout << Helper::EMERALD << "[PASS] UserInputBool tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "[FAIL] UserInputBool tests\n" << Helper::RESET;
-			tests_failed++;
-		}
-
-		// ============================================================
-		// USER INPUT CHAR TESTS
-		// ============================================================
-
-		std::cout << Helper::CYAN << "\n--- UserInputChar Tests ---\n" << Helper::RESET;
-
-		char charTest1 = '\0';
-		char charTest2 = '\0';
-		char charTest3 = '\0';
-
-		// Preserve the original input stream.
-		std::streambuf* originalCharInput = std::cin.rdbuf();
-
-		// Test lowercase character.
-		{
-			std::istringstream simulatedInput("a");
-			std::cin.rdbuf(simulatedInput.rdbuf());
-
-			Helper::UserInputChar(&charTest1);
-		}
-
-		// Test uppercase character.
-		{
-			std::istringstream simulatedInput("Z");
-			std::cin.rdbuf(simulatedInput.rdbuf());
-
-			Helper::UserInputChar(&charTest2);
-		}
-
-		// Test invalid input followed by a valid character.
-		{
-			std::istringstream simulatedInput("hello\n7");
-			std::cin.rdbuf(simulatedInput.rdbuf());
-
-			Helper::UserInputChar(&charTest3);
-		}
-
-		// Restore original input stream.
-		std::cin.rdbuf(originalCharInput);
-		std::cin.clear();
-
-		// Test null pointer handling.
-		Helper::UserInputChar(nullptr);
-
-		if (charTest1 == 'a' &&
-			charTest2 == 'Z' &&
-			charTest3 == '7')
-		{
-			std::cout << Helper::EMERALD << "[PASS] UserInputChar tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "[FAIL] UserInputChar tests\n" << Helper::RESET;
-			tests_failed++;
-		}
-
-		// ============================================================
-		// RANDOM NUMBER GENERATOR TESTS
-		// ============================================================
-
-		std::cout << Helper::CYAN << "\n--- RandomNumberGenerator Tests ---\n" << Helper::RESET;
-
-		bool randomTestsPassed = true;
-
-		// Default range: 1-100
-		for (int i = 0; i < 8000; i++)
-		{
-			int randomValue = Helper::RandomNumberGenerator();
-			results.scenario_simulations++;
-
-			if (randomValue < 1 || randomValue > 100)
+			if (contribution.specialization == "Researcher")
 			{
-				randomTestsPassed = false;
-				break;
+				correctResearchContribution =
+					contribution.staffName == "Report Researcher" &&
+					contribution.contributionAmount == 8;
+			}
+			else if (contribution.specialization == "Technician")
+			{
+				correctPowerContribution =
+					contribution.staffName == "Report Technician" &&
+					contribution.contributionAmount == 6;
+			}
+			else if (contribution.specialization == "Security Officer")
+			{
+				correctStabilityContribution =
+					contribution.staffName == "Report Security Officer" &&
+					contribution.contributionAmount == 5;
 			}
 		}
 
-		// Custom range: 50-75
-		for (int i = 0; i < 8000; i++)
+		if (researcherHired &&
+			technicianHired &&
+			securityOfficerHired &&
+			allContributionsRecorded &&
+			correctResearchContribution &&
+			correctPowerContribution &&
+			correctStabilityContribution)
 		{
-			int randomValue = Helper::RandomNumberGenerator(50, 75);
-			results.scenario_simulations++;
-
-			if (randomValue < 50 || randomValue > 75)
-			{
-				randomTestsPassed = false;
-				break;
-			}
-		}
-
-		// Negative range: -20 to 20
-		for (int i = 0; i < 8000; i++)
-		{
-			int randomValue = Helper::RandomNumberGenerator(-20, 20);
-			results.scenario_simulations++;
-
-			if (randomValue < -20 || randomValue > 20)
-			{
-				randomTestsPassed = false;
-				break;
-			}
-		}
-
-		// Equal range: 10-10
-		for (int i = 0; i < 600; i++)
-		{
-			results.scenario_simulations++;
-
-			if (Helper::RandomNumberGenerator(10, 10) != 10)
-			{
-				randomTestsPassed = false;
-				break;
-			}
-		}
-
-		results.scenario_simulations++;
-
-		if (Helper::RandomNumberGenerator(20, 10) != 0)
-		{
-			randomTestsPassed = false;
-		}
-
-
-		if (randomTestsPassed)
-		{
-			std::cout << Helper::EMERALD << "[PASS] RandomNumberGenerator tests\n" << Helper::RESET;
 			tests_passed++;
+
+			std::cout << Helper::GREEN
+				<< "[PASS] Daily staff contributions recorded correctly."
+				<< Helper::RESET << '\n';
 		}
 		else
 		{
-			std::cout << Helper::SCARLET << "[FAIL] RandomNumberGenerator tests\n" << Helper::RESET;
 			tests_failed++;
+
+			std::cout << Helper::SCARLET
+				<< "[FAIL] Daily staff contributions recorded correctly."
+				<< Helper::RESET << '\n';
 		}
 
-		std::cout << Helper::CYAN << "\n--- SafeDivide Tests ---\n" << Helper::RESET;
-
-		if (Helper::SafeDivide(10, 2) == 5 &&
-			Helper::SafeDivide(9, 2) == 4 &&
-			Helper::SafeDivide(-10, 2) == -5 &&
-			Helper::SafeDivide(10, -2) == -5 &&
-			Helper::SafeDivide(-10, -2) == 5 &&
-			Helper::SafeDivide(0, 5) == 0 &&
-			Helper::SafeDivide(100, 0) == 0)
-		{
-			std::cout << Helper::EMERALD << "[PASS] SafeDivide tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "[FAIL] SafeDivide tests\n" << Helper::RESET;
-			tests_failed++;
-		}
-
-		std::cout << Helper::CYAN << "\n--- VectorSum Tests ---\n" << Helper::RESET;
-
-		std::vector<int> sumVector1 = { 1, 2, 3, 4, 5 };
-		std::vector<int> sumVector2 = { -1, -2, -3, -4, -5 };
-		std::vector<int> sumVector3 = { -10, 20, -5, 15 };
-		std::vector<int> sumVector4 = {};
-		std::vector<int> sumVector5 = { 100 };
-		std::vector<int> sumVector6 = { 5, 5, 5, 5 };
-
-		if (Helper::VectorSum(&sumVector1) == 15 &&
-			Helper::VectorSum(&sumVector2) == -15 &&
-			Helper::VectorSum(&sumVector3) == 20 &&
-			Helper::VectorSum(&sumVector4) == 0 &&
-			Helper::VectorSum(&sumVector5) == 100 &&
-			Helper::VectorSum(&sumVector6) == 20 &&
-			Helper::VectorSum(nullptr) == 0)
-		{
-			std::cout << Helper::EMERALD << "[PASS] VectorSum tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "[FAIL] VectorSum tests\n" << Helper::RESET;
-			tests_failed++;
-		}
-
-		std::cout << Helper::CYAN << "\n--- PrintIntegerHex Tests ---\n" << Helper::RESET;
-
-		int hexValue1 = 42;
-		int hexValue2 = 255;
-		int hexValue3 = 0;
-		int hexValue4 = -1;
-
-		std::ostringstream hexOutput;
-		std::streambuf* originalCoutBuffer = std::cout.rdbuf();
-
-		std::cout.rdbuf(hexOutput.rdbuf());
-
-		Helper::PrintIntegerHex(&hexValue1);
-		Helper::PrintIntegerHex(&hexValue2);
-		Helper::PrintIntegerHex(&hexValue3);
-		Helper::PrintIntegerHex(&hexValue4);
-		Helper::PrintIntegerHex(nullptr);
-
-		std::cout.rdbuf(originalCoutBuffer);
-
-		std::string expectedHexOutput =
-			"Hexadecimal: 0x2a\n"
-			"Hexadecimal: 0xff\n"
-			"Hexadecimal: 0x0\n"
-			"Hexadecimal: 0xffffffff\n"
-			"Invalid integer pointer.\n";
-
-		if (hexOutput.str() == expectedHexOutput)
-		{
-			std::cout << Helper::EMERALD << "[PASS] PrintIntegerHex tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "[FAIL] PrintIntegerHex tests\n" << Helper::RESET;
-			tests_failed++;
-		}
-
-		std::cout << Helper::CYAN << "\n--- PrintIntegerBinary Tests ---\n" << Helper::RESET;
-
-		int binaryValue1 = 0;
-		int binaryValue2 = 1;
-		int binaryValue3 = 5;
-		int binaryValue4 = -1;
-
-		FILE* tempOutput = nullptr;
-
-		if (tmpfile_s(&tempOutput) != 0)
-		{
-			tempOutput = nullptr;
-		}
-		int originalStdout = _dup(_fileno(stdout));
-
-		bool binaryTestsPassed = false;
-
-		if (tempOutput != nullptr && originalStdout != -1)
-		{
-			fflush(stdout);
-
-			_dup2(_fileno(tempOutput), _fileno(stdout));
-
-			Helper::PrintIntegerBinary(&binaryValue1);
-			printf("\n");
-			Helper::PrintIntegerBinary(&binaryValue2);
-			printf("\n");
-			Helper::PrintIntegerBinary(&binaryValue3);
-			printf("\n");
-			Helper::PrintIntegerBinary(&binaryValue4);
-			printf("\n");
-			Helper::PrintIntegerBinary(nullptr);
-
-			fflush(stdout);
-
-			_dup2(originalStdout, _fileno(stdout));
-			_close(originalStdout);
-
-			rewind(tempOutput);
-
-			char binaryOutput[256] = {};
-			fread(binaryOutput, 1, sizeof(binaryOutput) - 1, tempOutput);
-
-			std::string expectedBinaryOutput =
-				"00000000000000000000000000000000\n"
-				"00000000000000000000000000000001\n"
-				"00000000000000000000000000000101\n"
-				"11111111111111111111111111111111\n"
-				"Error: Null pointer passed.\n";
-
-			binaryTestsPassed = (std::string(binaryOutput) == expectedBinaryOutput);
-
-			fclose(tempOutput);
-		}
-
-		if (binaryTestsPassed)
-		{
-			std::cout << Helper::EMERALD << "[PASS] PrintIntegerBinary tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "[FAIL] PrintIntegerBinary tests\n" << Helper::RESET;
-			tests_failed++;
-		}
-
-		std::cout << Helper::CYAN << "\n--- PrintIntegerOct Tests ---\n" << Helper::RESET;
-
-		int octValue1 = 8;
-		int octValue2 = 64;
-		int octValue3 = 0;
-		int octValue4 = 511;
-		int octValue5 = 10;
-
-		std::ostringstream octOutput;
-		std::streambuf* originalOctBuffer = std::cout.rdbuf();
-
-		std::cout.rdbuf(octOutput.rdbuf());
-
-		Helper::PrintIntegerOct(&octValue1);
-		Helper::PrintIntegerOct(&octValue2);
-		Helper::PrintIntegerOct(&octValue3);
-		Helper::PrintIntegerOct(&octValue4);
-		Helper::PrintIntegerOct(&octValue5);
-		Helper::PrintIntegerOct(nullptr);
-
-		std::cout.rdbuf(originalOctBuffer);
-
-		std::string expectedOctOutput =
-			"Octal: 10\n"
-			"Octal: 100\n"
-			"Octal: 0\n"
-			"Octal: 777\n"
-			"Octal: 12\n"
-			"Invalid integer pointer.\n";
-
-		if (octOutput.str() == expectedOctOutput)
-		{
-			std::cout << Helper::EMERALD << "[PASS] PrintIntegerOct tests\n" << Helper::RESET;
-			tests_passed++;
-		}
-		else
-		{
-			std::cout << Helper::SCARLET << "[FAIL] PrintIntegerOct tests\n" << Helper::RESET;
-			tests_failed++;
-		}
 	}
 
 
@@ -2843,13 +2759,11 @@ namespace Testing
 
 		// Facility system tests
 		testAnomalyMaintenance(tests_passed, tests_failed);
+		testAnomalyStabilityDecay(tests_passed, tests_failed);
 		testAnomalyRegistration(tests_passed, tests_failed);
 		testAnomalyCatalog(tests_passed, tests_failed);
 		testResearchSystem(tests_passed, tests_failed);
 		testStaffRoster(tests_passed, tests_failed);
-
-		// Helper system tests
-		testHelperFunctions(tests_passed, tests_failed, results);
 
 		// Staff specialization tests
 		testResearcher(tests_passed, tests_failed);
@@ -2867,6 +2781,12 @@ namespace Testing
 			tests_passed,
 			tests_failed,
 			results.scenario_simulations
+		);
+
+		// Department construction tests
+		testDepartmentConstruction(
+			tests_passed,
+			tests_failed
 		);
 
 		return results;

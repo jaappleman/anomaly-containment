@@ -36,7 +36,12 @@ void Researcher::performDuty()
 // ================= Research Contributions ===================
 
 // Accumulate facility research points based on the Researcher's skill level.
-void Researcher::conductResearch(Facility& facility)
+// Return the actual number of research points generated.
+int Researcher::conductResearch(Facility& facility)
 {
-    facility.addResearchPoints(getSkillLevel());
+    int research_generated = getSkillLevel();
+
+    facility.addResearchPoints(research_generated);
+
+    return research_generated;
 }

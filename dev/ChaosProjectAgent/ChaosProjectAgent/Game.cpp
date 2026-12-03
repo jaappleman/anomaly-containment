@@ -247,7 +247,7 @@ void Game::displayMainMenu()
     std::cout << Helper::SCARLET << "\n========================== anomaly//containment ==\n" << Helper::RESET;
     std::cout << "1. View Facility Status\n";
     std::cout << "2. View Anomaly Status\n";
-    std::cout << "3. View Anomaly Info\n";
+    std::cout << "3. View Anomaly Art\n";
     std::cout << "4. View Staff Roster\n";
     std::cout << "5. Hire Staff\n";
     std::cout << "6. Dismiss Staff\n";
@@ -456,6 +456,7 @@ void Game::displayAnomalyInformation(const std::string& anomalyID)
     
 }
 
+
 // Display the collected anomaly viewer.
 void Game::displayAnomalyViewer()
 {
@@ -466,130 +467,128 @@ void Game::displayAnomalyViewer()
         std::cout << "\nNo collected anomalies available.\n";
         return;
     }
-    
-    std::cout << "\n==========================" << Helper::ELECTRIC_BLUE << " COLLECTED ANOMALIES " << Helper::RESET << "====\n\n";
 
-    // Display collected anomalies with selection numbers.
-    for (size_t i = 0; i < anomalies.size(); i++)
+    // Keep the viewer open until the player exits or selects an anomaly.
+    while (true)
     {
-        const Anomaly& anomaly = anomalies[i];
+        std::cout << "\n=========================="
+            << Helper::ELECTRIC_BLUE
+            << " COLLECTED ANOMALIES "
+            << Helper::RESET
+            << "====\n\n";
 
-        int numericID = anomaly.getAnomalyId();
-
-        std::string anomalyID = "AX";
-
-        if (numericID < 10)
+        // Display collected anomalies with selection numbers.
+        for (size_t i = 0; i < anomalies.size(); i++)
         {
-            anomalyID += "00";
-        }
-        else if (numericID < 100)
-        {
-            anomalyID += "0";
-        }
+            const Anomaly& anomaly = anomalies[i];
 
-        anomalyID += std::to_string(numericID);
+            int numericID = anomaly.getAnomalyId();
 
-        std::cout << numericID << " - "
-            << anomalyID << " - "
-            << anomaly.getAnomalyName() << "\n";
-    }
+            std::string anomalyID = "AX";
 
-    std::cout << "\n===================================================\n";
-    
+            if (numericID < 10)
+            {
+                anomalyID += "00";
+            }
+            else if (numericID < 100)
+            {
+                anomalyID += "0";
+            }
 
-    std::string selectedID;
+            anomalyID += std::to_string(numericID);
 
-    std::cout << "\nEnter Anomaly ID to view (or 0 to return): ";
-    std::getline(std::cin, selectedID);
-
-    if (selectedID == "0")
-    {
-        return;
-    }
-
-    // Normalize the selected ID to uppercase.
-    for (char& character : selectedID)
-    {
-        character = static_cast<char>(
-            std::toupper(static_cast<unsigned char>(character)));
-    }
-
-    // Allow numeric IDs without the AX prefix.
-    if (selectedID.length() == 3 &&
-        std::isdigit(static_cast<unsigned char>(selectedID[0])) &&
-        std::isdigit(static_cast<unsigned char>(selectedID[1])) &&
-        std::isdigit(static_cast<unsigned char>(selectedID[2])))
-    {
-        selectedID = "AX" + selectedID;
-    }
-
-    // Check whether the selected anomaly is collected.
-    bool found = false;
-
-    for (size_t i = 0; i < anomalies.size(); i++)
-    {
-        const Anomaly& anomaly = anomalies[i];
-
-        int numericID = anomaly.getAnomalyId();
-
-        std::string currentID = "AX";
-
-        if (numericID < 10)
-        {
-            currentID += "00";
-        }
-        else if (numericID < 100)
-        {
-            currentID += "0";
+            std::cout << numericID << " - "
+                << anomalyID << " - "
+                << anomaly.getAnomalyName() << "\n";
         }
 
-        currentID += std::to_string(numericID);
+        std::cout << "\n===================================================\n";
 
-        // Accept the numbered selection, full AX ID, or numeric ID.
-        std::string numberedSelection = std::to_string(numericID);
-        std::string numericSelection = currentID.substr(2);
+        std::string selectedID;
 
-        if (selectedID == numberedSelection ||
-            selectedID == currentID ||
-            selectedID == numericSelection)
+        std::cout << "\nEnter Anomaly ID to view (or 0 to return): ";
+        std::getline(std::cin, selectedID);
+
+        // Return to the main menu.
+        if (selectedID == "0")
         {
-            selectedID = currentID;
-            found = true;
-            break;
+            return;
         }
-    }
 
-    if (!found)
-    {
-        std::cout << "\nAnomaly not found in collected registry.\n";
-        return;
-    }
-    
-    std::cout << "\n===============================" << Helper::ELECTRIC_BLUE << " ANOMALY VIEWER " << Helper::RESET << "====\n";
-    std::cout << "Selected: " << selectedID << "\n\n";
+        // Normalize the selected ID to uppercase.
+        for (char& character : selectedID)
+        {
+            character = static_cast<char>(
+                std::toupper(static_cast<unsigned char>(character)));
+        }
 
-    std::cout << "1. View Anomaly Information (Small Artwork)\n";
-    std::cout << "2. View Full Anomaly Artwork\n";
-    std::cout << "0. Return to Anomaly List\n";
+        // Allow numeric IDs without the AX prefix.
+        if (selectedID.length() == 3 &&
+            std::isdigit(static_cast<unsigned char>(selectedID[0])) &&
+            std::isdigit(static_cast<unsigned char>(selectedID[1])) &&
+            std::isdigit(static_cast<unsigned char>(selectedID[2])))
+        {
+            selectedID = "AX" + selectedID;
+        }
 
-    std::cout << "\nSelect an option: ";
+        // Check whether the selected anomaly is collected.
+        bool found = false;
 
-    std::string viewChoice;
-    std::getline(std::cin, viewChoice);
+        for (size_t i = 0; i < anomalies.size(); i++)
+        {
+            const Anomaly& anomaly = anomalies[i];
 
-    if (viewChoice == "1")
-    {
-        displayAnomalyInformation(selectedID);
-    }
-    else if (viewChoice == "2")
-    {
+            int numericID = anomaly.getAnomalyId();
+
+            std::string currentID = "AX";
+
+            if (numericID < 10)
+            {
+                currentID += "00";
+            }
+            else if (numericID < 100)
+            {
+                currentID += "0";
+            }
+
+            currentID += std::to_string(numericID);
+
+            // Accept the numbered selection, full AX ID, or numeric ID.
+            std::string numberedSelection = std::to_string(numericID);
+            std::string numericSelection = currentID.substr(2);
+
+            if (selectedID == numberedSelection ||
+                selectedID == currentID ||
+                selectedID == numericSelection)
+            {
+                selectedID = currentID;
+                found = true;
+                break;
+            }
+        }
+
+        // Keep the viewer open when the selection is invalid.
+        if (!found)
+        {
+            std::cout << "\nAnomaly not found in collected registry.\n";
+            continue;
+        }
+
+        std::cout << "\n==============================="
+            << Helper::ELECTRIC_BLUE
+            << " ANOMALY ARTWORK "
+            << Helper::RESET
+            << "====\n";
+
+        std::cout << "Selected: " << selectedID << "\n\n";
+
+        // Display the selected anomaly's full ASCII artwork.
         displayAnomalyArt(selectedID);
-    }
-    else if (viewChoice != "0")
-    {
-        std::cout << "\nInvalid selection.\n";
+
+        return;
     }
 }
+
 
 // Display the facility staff roster.
 void Game::displayStaffRoster()

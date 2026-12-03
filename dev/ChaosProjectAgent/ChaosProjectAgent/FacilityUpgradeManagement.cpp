@@ -15,17 +15,18 @@
 
 struct UpgradeSpecification
 {
+    std::string upgradeName;
     int creditCost;
     int requiredStaff;
     int duration;
 };
 
-constexpr UpgradeSpecification upgradeSpecifications[] =
+const UpgradeSpecification upgradeSpecifications[] =
 {
-    { 300, 2, 3 }, // Power Infrastructure
-    { 350, 2, 4 }, // Containment Systems
-    { 500, 3, 5 }, // Facility Expansion
-    { 400, 2, 4 }  // Research Laboratories
+    { "Power Infrastructure", 300, 2, 3 },
+    { "Containment Systems", 350, 2, 4 },
+    { "Facility Expansion", 500, 3, 5 },
+    { "Research Laboratories", 400, 2, 4 }
 };
 
 // ================= Upgrade Project Management ===============
@@ -126,7 +127,7 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
     // Create the facility upgrade project.
     std::unique_ptr<FacilityUpgrade> newUpgrade =
         std::make_unique<FacilityUpgrade>(
-            "Facility Upgrade",
+            specification.upgradeName,
             facilityUpgradeLevels[upgrade_type],
             specification.creditCost,
             specification.requiredStaff,
@@ -144,9 +145,13 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
     return true;
 }
 
-// Advance active upgrades and remove completed projects.
+// Advance active upgrades, record daily progress,
+// and remove completed projects.
 void Facility::processFacilityUpgrades()
 {
+    // Clear the previous day's upgrade report.
+    dailyUpgradeProgress.clear();
+
     for (auto it = activeProjects.begin();
         it != activeProjects.end(); )
     {
@@ -163,6 +168,16 @@ void Facility::processFacilityUpgrades()
 
         // Advance the upgrade project.
         upgrade->advanceProject();
+
+        // Capture the updated upgrade progress.
+        DailyProjectProgress progress;
+
+        progress.projectName = upgrade->getProjectName();
+        progress.totalDuration = upgrade->getTotalDuration();
+        progress.daysRemaining = upgrade->getDaysRemaining();
+        progress.completed = upgrade->getIsCompleted();
+
+        dailyUpgradeProgress.push_back(progress);
 
         // Process completed upgrades.
         if (upgrade->getIsCompleted())

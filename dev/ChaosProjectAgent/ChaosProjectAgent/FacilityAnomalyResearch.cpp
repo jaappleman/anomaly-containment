@@ -220,3 +220,4 @@ void Facility::displayAnomalyResearch() const
 
     std::cout << "======================================\n";
 }
+

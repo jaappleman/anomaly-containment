@@ -13,6 +13,7 @@
 // Initialize a facility project.
 FacilityProject::FacilityProject(std::string name, int duration)
     : projectName(name),
+    totalDuration(duration),
     daysRemaining(duration),
     isCompleted(false)
 {
@@ -45,6 +46,12 @@ void FacilityProject::advanceProjectProgress()
 std::string FacilityProject::getProjectName() const
 {
     return projectName;
+}
+
+// Return the original project duration.
+int FacilityProject::getTotalDuration() const
+{
+    return totalDuration;
 }
 
 // Return the number of days remaining.

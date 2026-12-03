@@ -36,7 +36,12 @@ void Technician::performDuty()
 // ================= Power Contributions ======================
 
 // Restore facility power based on the Technician's skill level.
-void Technician::restorePower(Facility& facility)
+// Return the actual amount of power restored.
+int Technician::restorePower(Facility& facility)
 {
-    facility.adjustPower(getSkillLevel());
+    int power_restored = getSkillLevel();
+
+    facility.adjustPower(power_restored);
+
+    return power_restored;
 }

@@ -202,6 +202,8 @@
     <ClInclude Include="SubjectIconC.h" />
     <ClInclude Include="SubjectIconD.h" />
     <ClInclude Include="SubjectIconE.h" />
+    <ClInclude Include="Tech.h" />
+    <ClInclude Include="TechA.h" />
     <ClInclude Include="Technician.h" />
     <ClInclude Include="Testing.h" />
   </ItemGroup>

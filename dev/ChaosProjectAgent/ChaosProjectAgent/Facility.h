@@ -29,6 +29,39 @@ struct MissionAssignment
     std::vector<int> assignedStaffIDs;
 };
 
+// ================= Daily Project Progress ==================
+
+struct DailyProjectProgress
+{
+    std::string projectName;
+    int totalDuration;
+    int daysRemaining;
+    bool completed;
+};
+
+// Records daily anomaly stability changes.
+struct DailyAnomalyStability
+{
+    int anomalyId;
+    std::string anomalyName;
+
+    int previousStability;
+    int stabilityLost;
+    int currentStability;
+
+    std::string currentStatus;
+};
+
+// ================= Daily Staff Contributions ===============
+
+struct DailyStaffContribution
+{
+    int staffId;
+    std::string staffName;
+    std::string specialization;
+    int contributionAmount;
+};
+
 // ===================== Class Declaration ====================
 
 class Facility
@@ -57,6 +90,16 @@ private:
     std::vector<std::unique_ptr<FacilityProject>> activeProjects;
     std::vector<std::string> registeredResearchIDs;
 
+    // ================= Daily Operations Report =================
+
+    std::vector<DailyProjectProgress> dailyDepartmentProgress;
+    // Stores facility upgrade progress recorded during the current day.
+    std::vector<DailyProjectProgress> dailyUpgradeProgress;
+    // Stores individual staff contributions recorded during the current day.
+    std::vector<DailyStaffContribution> dailyStaffContributions;
+    // Stores daily anomaly stability changes.
+    std::vector<DailyAnomalyStability> dailyAnomalyStability;
+
     // ================= Facility Departments ====================
 
     std::vector<bool> facilityDepartmentsBuilt;
@@ -65,8 +108,11 @@ private:
     std::vector<MissionAssignment> missionAssignments;
     std::vector<int> staffAssignedToMission;
     
+    
 
 public:
+    
+
     // ===================== Constructor ======================
 
     Facility();
@@ -116,6 +162,19 @@ public:
     void displayFacilityDepartments() const;
     bool areDepartmentPrerequisitesMet(int department_type) const;
 
+    const std::vector<DailyProjectProgress>&
+        getDailyDepartmentProgress() const;
+    const std::vector<DailyProjectProgress>&
+        getDailyUpgradeProgress() const;
+    // Return a read-only view of active department projects.
+    std::vector<const FacilityDepartmentProject*>
+        getActiveDepartmentProjects() const;
+    const std::vector<DailyStaffContribution>&
+        getDailyStaffContributions() const;
+    // Retrieve daily anomaly stability changes.
+    const std::vector<DailyAnomalyStability>&
+        getDailyAnomalyStability() const;
+
     // ================= Mission Staff Management =================
 
     bool assignStaffToMission(int staff_id);
@@ -147,12 +206,16 @@ public:
     void displayStaffRoster() const;
     void displayFacilityUpgrades() const;
     void displayAnomalyResearch() const;
+    // Display the daily facility operations report.
+    void displayDailyOperationsReport() const;
 
     // ================= Resource Management ===================
 
     void adjustPower(int change_amount);
     void adjustCredits(int change_amount);
     void adjustFacilityStability(int change_amount);
+    // Apply daily stability decay to all anomalies.
+    void processAnomalyStabilityDecay();
     void addResearchPoints(int research_amount);
     bool spendResearchPoints(int research_cost);
 
@@ -180,6 +243,8 @@ public:
 
     void advanceDay();
     void consumeDailyPower();
+    // Apply daily stability decay based on anomaly status.
+    void applyDailyStabilityDecay();
     void monitorAnomalyStability();
     void processStaffContributions();
     int calculateGovernmentFunding() const;

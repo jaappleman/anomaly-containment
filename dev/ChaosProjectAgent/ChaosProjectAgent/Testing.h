@@ -21,6 +21,7 @@ namespace Testing
     void testAnomalyCatalog(int& tests_passed, int& tests_failed);
     void testResearchSystem(int& tests_passed, int& tests_failed);
     void testStaffRoster(int& tests_passed, int& tests_failed);
+    void testDepartmentConstruction(int& tests_passed, int& tests_failed);
    
     // Staff specialization tests.
     void testResearcher(int& tests_passed, int& tests_failed);

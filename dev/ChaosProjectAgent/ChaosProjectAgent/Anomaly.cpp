@@ -11,6 +11,8 @@
 
 #include <iostream>
 #include <algorithm>
+#include <iomanip>
+#include "Helper.h"
 
 // ====================== Constructor =========================
 
@@ -26,13 +28,72 @@ Anomaly::Anomaly(
 {
 }
 
+
 // ======================== Display ===========================
 
+// Display anomaly information and current stability condition.
 void Anomaly::displayInfo() const
 {
-    std::cout << "Anomaly ID: " << anomalyId << '\n';
+    // Retrieve the current anomaly status.
+    std::string status = getStatus();
+
+    // Determine the display color based on anomaly status.
+    std::string statusColor;
+
+    if (status == "Stable")
+    {
+        statusColor = Helper::EMERALD;
+    }
+    else if (status == "Unstable")
+    {
+        statusColor = Helper::AMBER;
+    }
+    else
+    {
+        statusColor = Helper::SCARLET;
+    }
+
+    // Display anomaly identification.
+    std::cout << "Anomaly " << anomalyId << " ID: "
+        << Helper::ICE_BLUE << "AX"
+        << std::right
+        << std::setfill('0')
+        << std::setw(3)
+        << anomalyId
+        << std::setfill(' ')
+        << Helper::RESET << '\n';
+
+    // Display anomaly name.
     std::cout << "Name: " << anomalyName << '\n';
-    std::cout << "Stability: " << anomalyStability << "%\n";
+
+    // Display stability percentage and current status.
+    std::cout << "Stability: "
+        << std::setw(3) << anomalyStability << "%    "
+        << statusColor << status
+        << Helper::RESET << '\n';
+
+    // Calculate the number of filled bar segments.
+    const int barWidth = 20;
+    int filledSegments = anomalyStability / 5;
+
+    // Display the condition bar.
+    std::cout << "           ["
+        << statusColor;
+
+    for (int i = 0; i < filledSegments; i++)
+    {
+        std::cout << '#';
+    }
+
+    // Display the remaining unfilled segments.
+    std::cout << Helper::LIGHT_GRAY;
+
+    for (int i = filledSegments; i < barWidth; i++)
+    {
+        std::cout << ' ';
+    }
+
+    std::cout << Helper::RESET << "]\n";
 }
 
 // ================ Stability Management ======================
@@ -46,6 +107,30 @@ void Anomaly::adjustStability(int change_amount)
 void Anomaly::performMaintenance(int repair_amount)
 {
     adjustStability(repair_amount);
+}
+
+// Apply daily stability decay based on anomaly status.
+void Anomaly::applyDailyStabilityDecay()
+{
+    // Determine stability decay based on current anomaly status.
+    if (getStatus() == "Stable")
+    {
+        anomalyStability -= 1;
+    }
+    else if (getStatus() == "Unstable")
+    {
+        anomalyStability -= 3;
+    }
+    else
+    {
+        anomalyStability -= 5;
+    }
+
+    // Prevent anomaly stability from dropping below zero.
+    if (anomalyStability < 0)
+    {
+        anomalyStability = 0;
+    }
 }
 
 // ======================= Getters ============================

@@ -45,6 +45,6 @@ public:
     // ================= Research Contributions ===============
 
     // Accumulate research points based on the Researcher's skill level.
-    void conductResearch(Facility& facility);
+    int conductResearch(Facility& facility);
 };
 

@@ -203,5 +203,11 @@
     <ClInclude Include="StaffSkillGenerator.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="TechA.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tech.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

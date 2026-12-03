@@ -69,7 +69,6 @@ void Facility::displayAnomalies() const
     for (const Anomaly& anomaly : anomalies)
     {
         anomaly.displayInfo();
-        std::cout << "Status: " << anomaly.getStatus() << "\n\n";
     }
 
     std::cout << "==================================================\n";

@@ -45,7 +45,7 @@ public:
     // ================= Security Management ===================
 
     // Restore facility stability based on the officer's skill level.
-    void respondToSecurityThreat(Facility& facility);
+    int respondToSecurityThreat(Facility& facility);
 };
 
 

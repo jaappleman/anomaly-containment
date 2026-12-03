@@ -440,33 +440,63 @@ void Facility::displayStaffRoster() const
 
 // ================= Daily Staff Contributions ================
 
-// Process daily contributions from available staff members.
+// Process daily contributions from available staff members
+// and record their contributions in the daily operations report.
 void Facility::processStaffContributions()
 {
+    // Clear the previous day's contribution report.
+    dailyStaffContributions.clear();
+
     for (const auto& staff : staffRoster)
     {
-        // Skip staff members assigned to an active facility upgrade.
+        // Skip staff members assigned to an active project.
         if (!isStaffAvailable(staff->getStaffId()))
         {
             continue;
         }
 
+        // Store the employee's contribution.
+        DailyStaffContribution contribution;
+
+        contribution.staffId = staff->getStaffId();
+        contribution.staffName = staff->getStaffName();
+
         // Researchers generate research points.
-        if (Researcher* researcher = dynamic_cast<Researcher*>(staff.get()))
+        if (Researcher* researcher =
+            dynamic_cast<Researcher*>(staff.get()))
         {
-            researcher->conductResearch(*this);
+            contribution.specialization = "Researcher";
+
+            contribution.contributionAmount =
+                researcher->conductResearch(*this);
         }
 
         // Technicians restore facility power.
-        else if (Technician* technician = dynamic_cast<Technician*>(staff.get()))
+        else if (Technician* technician =
+            dynamic_cast<Technician*>(staff.get()))
         {
-            technician->restorePower(*this);
+            contribution.specialization = "Technician";
+
+            contribution.contributionAmount =
+                technician->restorePower(*this);
         }
 
         // Security Officers restore facility stability.
-        else if (SecurityOfficer* officer = dynamic_cast<SecurityOfficer*>(staff.get()))
+        else if (SecurityOfficer* officer =
+            dynamic_cast<SecurityOfficer*>(staff.get()))
         {
-            officer->respondToSecurityThreat(*this);
+            contribution.specialization = "Security Officer";
+
+            contribution.contributionAmount =
+                officer->respondToSecurityThreat(*this);
         }
+        else
+        {
+            // Skip staff specializations without daily contributions.
+            continue;
+        }
+
+        // Store the completed contribution record.
+        dailyStaffContributions.push_back(contribution);
     }
 }

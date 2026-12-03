@@ -45,7 +45,7 @@ public:
     // ================= Power Contributions ==================
 
     // Restore facility power based on the Technician's skill level.
-    void restorePower(Facility& facility);
+    int restorePower(Facility& facility);
 };
 
 
