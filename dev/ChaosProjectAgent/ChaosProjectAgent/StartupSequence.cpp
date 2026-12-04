@@ -1,33 +1,46 @@
-// Core systems
-#include "StartupSequence.h"
-#include "Testing.h"
 
-// Utilities and visual assets
+// ============================================================
+// StartupSequence.cpp
+// Purpose: Manages the application startup sequence, system
+//          initialization, automated diagnostics, and launch
+//          presentation.
+// ============================================================
+
+// ======================== Includes ==========================
+
+// Corresponding header
+#include "StartupSequence.h"
+
+// Project dependencies
+#include "Testing.h"
 #include "Helper.h"
 
 // Standard libraries
+#include <iostream>
+#include <string_view>
+
+// Windows console utilities
 #include <conio.h>
 #include <Windows.h>
-#include <iostream>
-#include <string>
-#include <vector>
-#include <chrono>
-#include <thread>
 
 // ============================================================
 //                    STARTUP SEQUENCE
 // ============================================================
 
+
 namespace StartupSequence
 {
-    // Wait for a specified duration, allowing the player to skip.
-    static bool waitWithSkip(int milliseconds)
-    {
-        int elapsed = 0;
-        const int interval = 25;
 
-        while (elapsed < milliseconds)
+    // Wait for a specified duration, allowing the player to skip.
+    // Returns true if a keypress interrupts the delay.
+    [[nodiscard]] static bool waitWithSkip(int milliseconds)
+    {
+        // Check for keyboard input every 25 milliseconds.
+        constexpr int interval = 25;
+
+        for (int elapsed = 0; elapsed < milliseconds; elapsed += interval)
         {
+            // Consume the keypress and signal a skip request.
             if (_kbhit())
             {
                 _getch();
@@ -35,21 +48,107 @@ namespace StartupSequence
             }
 
             Sleep(interval);
-            elapsed += interval;
         }
 
         return false;
     }
 
-    void run()
+
+    // ==================== Startup Animation =====================
+
+    // Display the initial startup artwork and allow the player
+    // to bypass the remaining loading sequence.
+    [[nodiscard]] static bool displayStartupAnimation()
     {
-        // ============================================================
-        //                  SYSTEM FILE REGISTRY
-        // ============================================================
+        std::cout << "\n";
 
-        bool skipLoading = false;
+        // Wait before displaying the startup artwork.
+        bool skipLoading = waitWithSkip(800);
 
-        const std::vector<std::string> systemFiles =
+        if (!skipLoading)
+        {
+            Helper::AnomalyMenuIcon();
+
+            // Allow the player to view the startup artwork.
+            skipLoading = waitWithSkip(1800);
+        }
+
+        // Prepare the console for network initialization.
+        Helper::ClearConsoleWindow();
+
+        return skipLoading;
+    }
+
+
+    // ================= Network Initialization ===================
+
+    // Display the C.H.A.O.S. network initialization sequence.
+    static void displayNetworkInitialization()
+    {
+        // Display the internal network banner.
+        std::cout << Helper::ICE_BLUE
+            << "============================================================\n"
+            << "              C.H.A.O.S. INTERNAL NETWORK                  \n"
+            << "============================================================\n"
+            << Helper::RESET;
+
+        // Display the application title.
+        std::cout << Helper::BRIGHT_WHITE
+            << Helper::BOLD
+            << "ANOMALY//CONTAINMENT"
+            << Helper::RESET
+            << "\n";
+
+        std::cout << Helper::LIGHT_GRAY
+            << "SECURE FACILITY MANAGEMENT TERMINAL"
+            << Helper::RESET
+            << "\n\n";
+
+        // Initialize the C.H.A.O.S. network.
+        std::cout << Helper::STEEL_BLUE
+            << "Initializing C.H.A.O.S. network...\n"
+            << "Establishing secure connection...\n"
+            << Helper::RESET;
+
+        std::cout << Helper::EMERALD
+            << "Connection established.\n\n"
+            << Helper::RESET;
+
+        // Verify personnel credentials.
+        std::cout << Helper::CYAN
+            << "Verifying personnel credentials...\n"
+            << Helper::RESET;
+
+        std::cout << Helper::GREEN
+            << "Personnel identity confirmed.\n"
+            << "Clearance level accepted.\n\n"
+            << Helper::RESET;
+
+        // Initialize facility infrastructure.
+        std::cout << Helper::STEEL_BLUE
+            << "Initializing Facility infrastructure...\n"
+            << "Establishing internal communications...\n"
+            << "Connecting security network...\n"
+            << Helper::RESET;
+
+        // Load databases and archives.
+        std::cout << Helper::CYAN
+            << "Accessing personnel database...\n"
+            << "Loading anomaly registry...\n"
+            << "Loading containment protocols...\n"
+            << "Loading incident archives...\n\n"
+            << Helper::RESET;
+    }
+
+
+    // =================== System File Loading ====================
+
+    // Display the simulated system file loading sequence.
+    // Returns true if the player bypasses the loading sequence.
+    [[nodiscard]] static bool displaySystemFileLoading(bool skipLoading)
+    {
+        // Fixed registry of system filenames displayed during startup.
+        static constexpr std::string_view systemFiles[] =
         {
             "main.cpp",
             "Anomaly.cpp",
@@ -78,232 +177,189 @@ namespace StartupSequence
             "Testing.cpp"
         };
 
-        std::cout << "\n";
-
-        // Initial startup animation.
-        skipLoading = waitWithSkip(800);
-
-        if (!skipLoading)
-        {
-            Helper::AnomalyMenuIcon();
-
-            skipLoading = waitWithSkip(1800);
-        }
-
-        Helper::ClearConsoleWindow();
-
-        std::cout << Helper::ICE_BLUE;
-        std::cout << "============================================================\n";
-        std::cout << "              C.H.A.O.S. INTERNAL NETWORK                  \n";
-        std::cout << "============================================================\n";
-        std::cout << Helper::RESET;
-
-        std::cout << Helper::BRIGHT_WHITE
-            << Helper::BOLD
-            << "ANOMALY//CONTAINMENT"
-            << Helper::RESET
-            << "\n";
-
-        std::cout << Helper::LIGHT_GRAY
-            << "SECURE FACILITY MANAGEMENT TERMINAL"
-            << Helper::RESET
-            << "\n\n";
-
-        // Foundation network initialization
-        std::cout << Helper::STEEL_BLUE
-            << "Initializing C.H.A.O.S. network...\n"
-            << "Establishing secure connection...\n"
-            << Helper::RESET;
-
-        std::cout << Helper::EMERALD
-            << "Connection established.\n\n"
-            << Helper::RESET;
-
-
-        // Personnel verification
-        std::cout << Helper::CYAN
-            << "Verifying personnel credentials...\n"
-            << Helper::RESET;
-
-        std::cout << Helper::GREEN
-            << "Personnel identity confirmed.\n"
-            << "Clearance level accepted.\n\n"
-            << Helper::RESET;
-
-        // Facility infrastructure initialization
-        std::cout << Helper::STEEL_BLUE
-            << "Initializing Facility infrastructure...\n"
-            << "Establishing internal communications...\n"
-            << "Connecting security network...\n"
-            << Helper::RESET;
-
-        // Database and archive loading
-        std::cout << Helper::CYAN
-            << "Accessing personnel database...\n"
-            << "Loading anomaly registry...\n"
-            << "Loading containment protocols...\n"
-            << "Loading incident archives...\n\n"
-            << Helper::RESET;
-
         std::cout << "\nLoading system files...\n\n";
 
-        for (const std::string& file : systemFiles)
+        // Preserve any previous skip request.
+        if (skipLoading)
         {
-            if (skipLoading)
-            {
-                break;
-            }
+            return true;
+        }
 
+        // Display the loading animation for each registered file.
+        for (const std::string_view file : systemFiles)
+        {
             std::cout << Helper::STEEL_BLUE
                 << "Loading " << file << "...\n"
                 << Helper::RESET;
 
-            skipLoading = waitWithSkip(100);
-
-            if (skipLoading)
+            if (waitWithSkip(100))
             {
-                break;
+                return true;
             }
 
             std::cout << Helper::EMERALD
                 << file << " loaded.\n"
                 << Helper::RESET;
 
-            skipLoading = waitWithSkip(50);
+            if (waitWithSkip(50))
+            {
+                return true;
+            }
         }
 
-        if (!skipLoading)
+        // Allow the player to review the completed loading sequence.
+        if (waitWithSkip(1000))
         {
-            skipLoading = waitWithSkip(1000);
+            return true;
         }
 
-        // System file loading completion
-        if (!skipLoading)
+        // Confirm successful completion.
+        std::cout << "\n"
+            << Helper::EMERALD
+            << Helper::BOLD
+            << "All system files loaded.\n"
+            << Helper::RESET
+            << "\n";
+
+        return false;
+    }
+
+    // ================= Personnel Authorization ==================
+
+        // Display personnel access authorization and security reminders.
+        // Returns true if the player bypasses the loading sequence.
+    [[nodiscard]] static bool displayPersonnelAuthorization(bool skipLoading)
+    {
+        // Preserve any previous skip request.
+        if (skipLoading)
         {
-            std::cout << "\n"
-                << Helper::EMERALD
-                << Helper::BOLD
-                << "All system files loaded.\n"
-                << Helper::RESET
-                << "\n";
+            return true;
         }
 
-        // Initialization completion
-        if (!skipLoading)
+        // Confirm completion of automated system testing.
+        std::cout << "\n"
+            << Helper::CYAN
+            << "All system tests complete.\n"
+            << Helper::RESET
+            << "\n";
+
+        // Display personnel access authorization.
+        std::cout << Helper::EMERALD
+            << "============================================================\n"
+            << "                 PERSONNEL ACCESS GRANTED                   \n"
+            << "============================================================\n"
+            << Helper::RESET
+            << "\n";
+
+        std::cout << Helper::BRIGHT_WHITE
+            << Helper::BOLD
+            << "Welcome back, Personnel.\n"
+            << Helper::RESET
+            << "\n";
+
+        if (waitWithSkip(1200))
         {
-            std::cout << Helper::EMERALD
-                << "Facility systems initialized.\n"
-                << Helper::RESET;
-
-            std::cout << Helper::LIGHT_GRAY
-                << "Awaiting diagnostic verification...\n\n"
-                << Helper::RESET;
+            return true;
         }
 
-        // Mandatory system diagnostics
-        if (!skipLoading)
+        std::cout << "Authorization confirmed.\n\n";
+
+        // Display the personnel security reminder.
+        std::cout << Helper::AMBER
+            << Helper::BOLD
+            << "REMINDER:\n"
+            << Helper::RESET;
+
+        std::cout << Helper::LIGHT_GRAY
+            << "You are authorized to access this terminal.\n"
+            << Helper::RESET;
+
+        if (waitWithSkip(1200))
         {
-            std::cout << Helper::CYAN
-                << "Running mandatory system diagnostics...\n"
-                << "Verifying containment integrity...\n"
-                << "Verifying personnel database...\n"
-                << "Verifying anomaly registry...\n"
-                << "Verifying security infrastructure...\n\n"
-                << Helper::RESET;
+            return true;
         }
 
-        // Unresolved system discrepancy
-        if (!skipLoading)
+        // Display the final narrative warning.
+        std::cout << Helper::BRIGHT_WHITE
+            << Helper::BOLD
+            << "This does not necessarily mean you are alone.\n"
+            << Helper::RESET
+            << "\n";
+
+        return false;
+    }
+
+    // ==================== System Diagnostics ====================
+
+    // Display the simulated facility diagnostic sequence.
+    // Returns true if the player bypasses the loading sequence.
+    [[nodiscard]] static bool displaySystemDiagnostics(bool skipLoading)
+    {
+        // Preserve any previous skip request.
+        if (skipLoading)
         {
-            std::cout << Helper::AMBER
-                << Helper::BOLD
-                << "WARNING: 1 UNRESOLVED SYSTEM DISCREPANCY.\n"
-                << Helper::RESET;
-
-            skipLoading = waitWithSkip(1800);
+            return true;
         }
 
-        if (!skipLoading)
+        // Confirm facility initialization.
+        std::cout << Helper::EMERALD
+            << "Facility systems initialized.\n"
+            << Helper::RESET;
+
+        std::cout << Helper::LIGHT_GRAY
+            << "Awaiting diagnostic verification...\n\n"
+            << Helper::RESET;
+
+        // Display mandatory system diagnostics.
+        std::cout << Helper::CYAN
+            << "Running mandatory system diagnostics...\n"
+            << "Verifying containment integrity...\n"
+            << "Verifying personnel database...\n"
+            << "Verifying anomaly registry...\n"
+            << "Verifying security infrastructure...\n\n"
+            << Helper::RESET;
+
+        // Display the unresolved system discrepancy.
+        std::cout << Helper::AMBER
+            << Helper::BOLD
+            << "WARNING: 1 UNRESOLVED SYSTEM DISCREPANCY.\n"
+            << Helper::RESET;
+
+        if (waitWithSkip(1800))
         {
-            std::cout << Helper::DARK_GOLD
-                << "Discrepancy logged.\n"
-                << Helper::RESET;
-
-            skipLoading = waitWithSkip(1200);
+            return true;
         }
 
-        if (!skipLoading)
+        // Confirm that the discrepancy has been recorded.
+        std::cout << Helper::DARK_GOLD
+            << "Discrepancy logged.\n"
+            << Helper::RESET;
+
+        if (waitWithSkip(1200))
         {
-            std::cout << Helper::LIGHT_GRAY
-                << "Status: NON-CRITICAL.\n"
-                << "Further investigation is not required.\n\n"
-                << Helper::RESET;
+            return true;
         }
 
-        Testing::TestResults results = Testing::runAllTests();
+        // Display the official discrepancy classification.
+        std::cout << Helper::LIGHT_GRAY
+            << "Status: NON-CRITICAL.\n"
+            << "Further investigation is not required.\n\n"
+            << Helper::RESET;
 
-        if (!skipLoading)
-        {
-            std::cout << "\n"
-                << Helper::CYAN
-                << "All system tests complete.\n"
-                << Helper::RESET
-                << "\n";
-        }
+        return false;
+    }
 
-        // Personnel access authorization
-        if (!skipLoading)
-        {
-            std::cout << Helper::EMERALD
-                << "============================================================\n"
-                << "                 PERSONNEL ACCESS GRANTED                   \n"
-                << "============================================================\n"
-                << Helper::RESET
-                << "\n";
 
-            std::cout << Helper::BRIGHT_WHITE
-                << Helper::BOLD
-                << "Welcome back, Personnel.\n"
-                << Helper::RESET
-                << "\n";
 
-            skipLoading = waitWithSkip(1200);
-        }
+    // =================== Automated Test Summary =================
 
-        if (!skipLoading)
-        {
-            std::cout << "Authorization confirmed.\n\n";
-        }
-
-        // Personnel reminder
-        if (!skipLoading)
-        {
-            std::cout << Helper::AMBER
-                << Helper::BOLD
-                << "REMINDER:\n"
-                << Helper::RESET;
-
-            std::cout << Helper::LIGHT_GRAY
-                << "You are authorized to access this terminal.\n"
-                << Helper::RESET;
-
-            skipLoading = waitWithSkip(1200);
-        }
-
-        if (!skipLoading)
-        {
-            std::cout << Helper::BRIGHT_WHITE
-                << Helper::BOLD
-                << "This does not necessarily mean you are alone.\n"
-                << Helper::RESET
-                << "\n";
-        }
-
-        int total_executions =
-            results.tests_passed +
-            results.tests_failed +
-            results.scenario_simulations;
-
+    // Display the mandatory automated system diagnostic report.
+    // Returns the updated startup skip state.
+    [[nodiscard]] static bool displayTestSummary(
+        const Testing::TestResults& results,
+        bool skipLoading)
+    {
+        // Prepare the diagnostic report unless loading was bypassed.
         if (!skipLoading)
         {
             std::cout << Helper::STEEL_BLUE
@@ -312,7 +368,17 @@ namespace StartupSequence
 
             skipLoading = waitWithSkip(1200);
         }
-        
+
+        // Calculate the total number of test executions.
+        const int totalExecutions =
+            results.tests_passed +
+            results.tests_failed +
+            results.scenario_simulations;
+
+        // Determine whether all automated tests passed.
+        const bool allTestsPassed = results.tests_failed == 0;
+
+        // Display the diagnostic report heading.
         std::cout << Helper::CYAN
             << "========== TEST SUMMARY ==========\n"
             << Helper::RESET;
@@ -331,31 +397,42 @@ namespace StartupSequence
             << Helper::RESET;
 
         std::cout << Helper::BRIGHT_WHITE
-            << "Total Executions: " << total_executions << '\n'
+            << "Total Executions: " << totalExecutions << '\n'
             << Helper::RESET;
 
+        // Display the overall diagnostic result.
         std::cout << Helper::BOLD
-            << (results.tests_failed == 0
+            << (allTestsPassed
                 ? Helper::EMERALD
                 : Helper::SCARLET)
             << "Overall Result: "
-            << (results.tests_failed == 0
+            << (allTestsPassed
                 ? "ALL TESTS PASSED"
                 : "FAILURES DETECTED")
             << Helper::RESET
             << '\n';
 
+        // Display the diagnostic report footer.
         std::cout << Helper::CYAN
             << "==================================\n"
             << Helper::RESET
             << "\n";
 
+        return skipLoading;
+    }
+
+    // ================= Final Startup Presentation ===============
+
+    // Display the final startup presentation and prepare the
+    // console for the main game interface.
+    static void displayFinalStartup(bool skipLoading)
+    {
+        // Display the C.H.A.O.S. artwork.
         Helper::ChaosIcon();
 
+        // Initialize the user environment.
         if (!skipLoading)
         {
-            
-
             std::cout << "\n"
                 << Helper::STEEL_BLUE
                 << "Initializing user environment...\n"
@@ -364,7 +441,15 @@ namespace StartupSequence
             skipLoading = waitWithSkip(1800);
         }
 
-        if (!skipLoading)
+        // Display the appropriate startup completion message.
+        if (skipLoading)
+        {
+            std::cout << "\n"
+                << Helper::CYAN
+                << "LOADING SEQUENCE BYPASSED.\n"
+                << "SYSTEM READY.\n";
+        }
+        else
         {
             std::cout << Helper::LIGHT_GRAY
                 << "Loading ["
@@ -373,23 +458,39 @@ namespace StartupSequence
                 << " anomaly//containment "
                 << Helper::RESET
                 << Helper::LIGHT_GRAY
-                << "] now...\n\n"
-                << Helper::EMERALD
-                << "Maximize console window before continuing for best performance.\n"
-                << Helper::RESET;
+                << "] now...\n\n";
         }
 
-        if (skipLoading)
-        {
-            std::cout << "\n"
-                << Helper::CYAN
-                << "LOADING SEQUENCE BYPASSED.\n"
-                << "SYSTEM READY.\n"
-                << Helper::EMERALD 
-                << "Maximize console window before continuing for best performance.\n"
-                << Helper::RESET;
-        }
+        // Display the console configuration reminder.
+        std::cout << Helper::EMERALD
+            << "Maximize console window before continuing for best performance.\n"
+            << Helper::RESET;
 
+        // Transition to the main game interface.
         Helper::Wipe();
+    }
+
+    // ===================== Startup Execution ====================
+
+    // Coordinate the complete application startup sequence.
+    void run()
+    {
+        // Display the initial startup presentation.
+        bool skipLoading = displayStartupAnimation();
+        displayNetworkInitialization();
+
+        // Display system loading and diagnostics.
+        skipLoading = displaySystemFileLoading(skipLoading);
+        skipLoading = displaySystemDiagnostics(skipLoading);
+
+        // Execute mandatory automated system tests.
+        const Testing::TestResults results = Testing::runAllTests();
+
+        // Display personnel authorization and diagnostic results.
+        skipLoading = displayPersonnelAuthorization(skipLoading);
+        skipLoading = displayTestSummary(results, skipLoading);
+
+        // Complete the startup presentation.
+        displayFinalStartup(skipLoading);
     }
 }

@@ -1,4 +1,7 @@
 
+// ======================== Includes ==========================
+
+// Project dependencies.
 #include "Testing.h"
 #include "Mission.h"
 #include "Facility.h"
@@ -13,13 +16,14 @@
 #include "Game.h"
 #include "Helper.h"
 #include "StaffSkillGenerator.h"
-#include <utility>
-#include <algorithm>
+
+// Standard library dependencies.
 #include <iostream>
 #include <memory>
 #include <sstream>
-#include <cstdio>
-#include <io.h>
+#include <streambuf>
+#include <string>
+#include <utility>
 
 namespace Testing
 {
