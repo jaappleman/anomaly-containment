@@ -74,6 +74,21 @@ enum class UpgradeStartResult
     AssignmentFailed
 };
 
+// ================= Daily Resource Changes ==================
+
+struct DailyResourceChanges
+{
+    int creditsReceived = 0;
+
+    int powerConsumed = 0;
+    int powerRestored = 0;
+
+    int stabilityRestored = 0;
+    int stabilityPenalties = 0;
+
+    int researchGenerated = 0;
+};
+
 // ===================== Class Declaration ====================
 
 class Facility
@@ -111,6 +126,8 @@ private:
     std::vector<DailyStaffContribution> dailyStaffContributions;
     // Stores daily anomaly stability changes.
     std::vector<DailyAnomalyStability> dailyAnomalyStability;
+    // Stores resource changes recorded during the current day.
+    DailyResourceChanges dailyResourceChanges;
 
     // ================= Facility Departments ====================
 
@@ -260,4 +277,6 @@ public:
     void monitorAnomalyStability();
     void processStaffContributions();
     int calculateGovernmentFunding() const;
+    // Display a concise summary of the current day's operations.
+    void displayDailyOperationsSummary() const;
 };

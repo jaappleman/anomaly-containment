@@ -93,6 +93,12 @@
     <ClCompile Include="StaffSkillGenerator.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="AX000Message.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AX000MessageDatabase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Helper.h">
@@ -207,6 +213,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Tech.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AX000Message.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AX000MessageDatabase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

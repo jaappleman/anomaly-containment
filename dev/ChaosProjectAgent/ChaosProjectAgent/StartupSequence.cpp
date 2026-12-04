@@ -374,6 +374,8 @@ namespace StartupSequence
                 << Helper::RESET
                 << Helper::LIGHT_GRAY
                 << "] now...\n\n"
+                << Helper::EMERALD
+                << "Maximize console window before continuing for best performance.\n"
                 << Helper::RESET;
         }
 
@@ -383,6 +385,8 @@ namespace StartupSequence
                 << Helper::CYAN
                 << "LOADING SEQUENCE BYPASSED.\n"
                 << "SYSTEM READY.\n"
+                << Helper::EMERALD 
+                << "Maximize console window before continuing for best performance.\n"
                 << Helper::RESET;
         }
 

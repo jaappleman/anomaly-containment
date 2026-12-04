@@ -13,6 +13,7 @@
 #include <string>
 #include "Facility.h"
 #include "MissionDatabase.h"
+#include "AX000MessageDatabase.h"
 
 // ===================== Testing Namespace ====================
 
@@ -35,6 +36,8 @@ private:
     bool isRunning;
     // Tracks whether AX008 has been secretly unlocked.
     bool asphodelUnlocked = false;
+    // Tracks whether the player has accessed the Secret Console.
+    bool secretConsoleAccessed = false;
 
     // ================= Facility Management ==================
 
@@ -68,6 +71,10 @@ public:
 
     void displayMainMenu();
     void runSecretConsole();
+    // Display unread transmissions or previously read messages.
+    void displayAX000Messages(bool showUnreadMessages);
+    // Display persistent unread communication notifications.
+    void displayCommunicationMonitor() const;
     
     // Display the collected anomaly viewer.
     void displayAnomalyViewer();
@@ -109,6 +116,10 @@ public:
     void assignMissionStaff(Mission* mission);
     void abandonMissionAssignment(int missionID);
     bool hasRequiredMissionStaff(const Mission* mission) const;
+
+    // ================= AX000 Communication ==================
+
+    AX000MessageDatabase ax000MessageDatabase;
 
     
 };

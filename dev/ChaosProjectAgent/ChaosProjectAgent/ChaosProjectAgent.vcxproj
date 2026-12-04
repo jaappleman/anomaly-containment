@@ -143,6 +143,8 @@
     <ClCompile Include="Anomaly.cpp" />
     <ClCompile Include="AnomalyDatabase.cpp" />
     <ClCompile Include="AnomalyResearch.cpp" />
+    <ClCompile Include="AX000Message.cpp" />
+    <ClCompile Include="AX000MessageDatabase.cpp" />
     <ClCompile Include="ContainmentSpecialist.cpp" />
     <ClCompile Include="Facility.cpp" />
     <ClCompile Include="FacilityAnomalyResearch.cpp" />
@@ -171,6 +173,8 @@
     <ClInclude Include="Anomaly.h" />
     <ClInclude Include="AnomalyDatabase.h" />
     <ClInclude Include="AnomalyResearch.h" />
+    <ClInclude Include="AX000Message.h" />
+    <ClInclude Include="AX000MessageDatabase.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
     <ClInclude Include="Facility.h" />
     <ClInclude Include="FacilityDepartmentProject.h" />

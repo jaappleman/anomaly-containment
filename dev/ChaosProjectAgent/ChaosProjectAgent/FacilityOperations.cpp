@@ -16,11 +16,15 @@
 // Advance the facility by one in-game day.
 void Facility::advanceDay()
 {
+    // Reset resource tracking for the new in-game day.
+    dailyResourceChanges = DailyResourceChanges{};
     currentDay++;
 
     // Receive government funding based on anomaly stability.
     int governmentFunding = calculateGovernmentFunding();
     adjustCredits(governmentFunding);
+    // Record government funding received during the current day.
+    dailyResourceChanges.creditsReceived = governmentFunding;
 
     std::cout << "\nGovernment funding received: "
         << governmentFunding << " credits.\n";
@@ -34,14 +38,16 @@ void Facility::advanceDay()
     processAnomalyResearch();
     processDepartmentConstruction();
 
-    // Display the completed daily operations report.
-    displayDailyOperationsReport();
 }
 
 // Consume power required for daily facility operations.
 void Facility::consumeDailyPower()
 {
+    // Apply daily facility power consumption.
     adjustPower(-10);
+
+    // Record the power consumed during the current day.
+    dailyResourceChanges.powerConsumed = 10;
 }
 
 // Apply daily stability decay to all registered anomalies.
@@ -274,11 +280,18 @@ Facility::getDailyAnomalyStability() const
 // Monitor anomaly stability and apply facility penalties.
 void Facility::monitorAnomalyStability()
 {
+    // Reset the daily monitoring penalty.
+    dailyResourceChanges.stabilityPenalties = 0;
+
     for (const Anomaly& anomaly : anomalies)
     {
         if (anomaly.getStability() <= 30)
         {
+            // Apply the facility stability penalty.
             adjustFacilityStability(-5);
+
+            // Record the penalty applied during the current day.
+            dailyResourceChanges.stabilityPenalties += 5;
         }
     }
 }
@@ -299,6 +312,92 @@ int Facility::calculateGovernmentFunding() const
     }
 
     return total_funding;
+}
+
+// Display a concise summary of the current day's operations.
+void Facility::displayDailyOperationsSummary() const
+{
+    std::cout << "\n"
+        << Helper::EMERALD
+        << "============================================\n"
+        << "          DAILY OPERATIONS SUMMARY\n"
+        << "============================================\n"
+        << Helper::RESET;
+
+    std::cout << "\nFacility Day: " << currentDay << '\n';
+
+    // Display daily resource changes.
+    std::cout << "\n"
+        << Helper::CYAN
+        << "RESOURCE CHANGES\n"
+        << Helper::RESET;
+
+    std::cout << "Credits Received: +"
+        << dailyResourceChanges.creditsReceived << '\n';
+
+    std::cout << "Power: "
+        << dailyResourceChanges.powerRestored
+        - dailyResourceChanges.powerConsumed << '\n';
+
+    std::cout << "Facility Stability: "
+        << dailyResourceChanges.stabilityRestored
+        - dailyResourceChanges.stabilityPenalties << '\n';
+
+    std::cout << "Research Generated: +"
+        << dailyResourceChanges.researchGenerated << '\n';
+
+    // Display anomaly monitoring totals.
+    std::cout << "\n"
+        << Helper::CYAN
+        << "ANOMALY MONITORING\n"
+        << Helper::RESET;
+
+    int totalStabilityLost = 0;
+
+    for (const DailyAnomalyStability& report : dailyAnomalyStability)
+    {
+        totalStabilityLost += report.stabilityLost;
+    }
+
+    std::cout << "Anomalies Monitored: "
+        << dailyAnomalyStability.size() << '\n';
+
+    std::cout << "Total Anomaly Stability Lost: "
+        << totalStabilityLost << "%\n";
+
+    // Display project activity totals.
+    std::cout << "\n"
+        << Helper::CYAN
+        << "PROJECT ACTIVITY\n"
+        << Helper::RESET;
+
+    int completedUpgrades = 0;
+    int completedDepartments = 0;
+
+    for (const DailyProjectProgress& progress : dailyUpgradeProgress)
+    {
+        if (progress.completed)
+            completedUpgrades++;
+    }
+
+    for (const DailyProjectProgress& progress : dailyDepartmentProgress)
+    {
+        if (progress.completed)
+            completedDepartments++;
+    }
+
+    std::cout << "Upgrade Completions: "
+        << completedUpgrades << '\n';
+
+    std::cout << "Department Completions: "
+        << completedDepartments << '\n';
+
+    std::cout << "\n"
+        << Helper::EMERALD
+        << "============================================\n"
+        << "       DAILY OPERATIONS COMPLETE\n"
+        << "============================================\n"
+        << Helper::RESET;
 }
 
 // ================= Anomaly Maintenance =======================

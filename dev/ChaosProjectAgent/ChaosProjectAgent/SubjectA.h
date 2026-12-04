@@ -210,88 +210,46 @@ whoever opens them next.
     inline void AX002()
     {
         std::cout << R"(
-        <<                                                                                <<        
-       @]          *=                                                          ->          )%       
-      @]          @                                                              %          )@      
-     @[         +@                                                                @*         ]@     
-    %#         )%         =                                              =         #)         }@    
-   +@         )@        :}                                                [-        @]         @+   
-   @*        -@        *)                                                  )>        @=        +@:  
-  %@         @<       -}       }                                    #       [=       >@:        @@  
- :@=        [%       -@       <                                      <       @=       %#        -@- 
- )@         @        @-      #      >                          *      #      :@        @         @) 
- @]        )@       }#      @     =*                            *=     @      [#       #)        ]@ 
- @=        @<      :@      ))    :>    *                    *    >:    )]      @-      *@        -@ 
-:@        -@:      =%      %     <    ]      +]=:   -<-      [    <     %      %+       @-        @-
->@        %@       []     -[     ]   -=    -  -      :       -+   )     ]+     <}       @@        @<
-[@        [@       [)     +>    =<   +      @@+}*  -}+@@=     <   >+    +>     <}       @}        @]
-<@        )@       })     +>    +<   *     =@@@=#))%>@@@+     )   >*    *>     <#       @]        @)
--@        >@       <#     :}     [    =      <#@>: >@%<      =-   ]     [-     #]       @<        @-
-:@-        @>      :@      @     ]    )          ==          [    ]     @      @=      +@        :@:
- @)        @[       @+     *}     )    *         *>         *    )     #>     +@       )@        <@ 
- [@         @       +@      #+    :]             [)             [-    =%      @*       @-        %} 
- -@-        @>       @}      [-     <         - :#}::-         <     :[      [@       >@        :@= 
-  @%        +@        @*      <               )<:  :>)               )      +@        @>        %@  
-  -@*        #@        %-      :=              :-<:                =:      :@        @#        +@-  
-   }@         @}        }*                     :*[ --                     +%        [@         @#   
-    @}         %}        -)                     <# :                     )=        [@         ]@    
-     @*         [[         +                    <@                      *         [}         =@     
-     -@=         *@                            -<}: -                            @>         =@=     
-       @+          #                           <*%  =                           #          =@       
-        @+          =>                         ):#  >                         *+          -@        
-         #*                                    < #  -                                    >%         
-          >%                                   ) *   :                                  #<          
-            ):                                :  }   <                                 ]           
-              +                               ]*:]   <                               +           
-                                              @@})   }                                           
-                                              @]<> ==+=                                           
-                                              %*>>    *                                            
-                                             + -**    -                                            
-                                             >> *+  : =                                             
-                                             =  ])   =>:                                            
-                                             +)[)-+]>:=+                                            
-                                            :@@}@+    =<                                            
-                                            +@> [      *                                            
-                                            <]  }  :   )                         [AX-002]     The Forgotten Signal                   
-                                            -  +#*   - -                                            
-                                            * - }      ):                                           
-                                            [}) )   *[*><                        The transmission began in 1974 from a tower                            
-                                           **  +} :    :<                        that was taken down in 1971.                   
-                                           )  <+#    :  }                        It broadcasts on a frequency no facility equipment                   
-                                           } :  #   :   @                        is tuned to, and every receiver picks it up anyway.                   
-                                          :%    )       >=                                          
-                                          :=   *}-     ==)                       The signal sounds like static until                    
-                                          %  <<>]-:     -@                       you've heard it three times.                    
-                                          @@%- []       :#                       After that, it sounds like someone                   
-                                          @@*  <>      < *                       calling your name from very far away.                   
-                                         *#}   }>   :    #=                                         
-                                         *     %<        +[                      Several staff have tried to answer it,                   
-                                         )     ]  -    -  }                      and the signal has gotten closer.                   
-                                         <     @)       : }                      Unplugged devices still pick it up.                   
-                                        :<   + %: ==-:    # :                    Something has started coming through the speakers.                   
-            + >                         >@]=  =@-        :+                                         
-            =        -                  ::*  : @:      :+ **                                        
-            :[      :                   %   <  <          +)                                        
-       ::    ]    ]:                    ]  :  #@          -}                                        
-         -   <   ]                     @*     )]  :        [                                        
-            +   *                     -}*   *=%}        :+ #-                                       
-          # >   >                     =: :-@@@@@@@@@@[))-=>@@                                       
-           %%  )                :+*-@@@@@@#: >)@@@@@%-= >[#[]@[=)                                   
-            } #             :}]@@@}@@}> =+}>   [>        *         >@@)#<:                          
-            # ]<:<@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+-   }>              -      +   - -               
-      *  )[@< [    [#@@@@[)>[@@@@@@@@@@@@@@@@@@@@@@@%@@%@}%> <@@@=            =    -<<              
-<}>}@@@@@@@+   <@<)[}]@:     #@@@@@@@@@<+)#@@@@@@@@@@@@@@-:#]*[=-:[@%}-                :[           
-@@@@@@#-%@%: >@         #@[:       >@#>@@@@@@@@@@@@@@@@@@@@@@@%}@>=@@@@@#[=:              >)<@@*    
-@@+)}             -}@@@@      ]#*         @@@@<>*< [@@@@@@@*:+=+[@@@@@@@@@@#*   >:)}*<:        -@])@
-       +    : -:+#@@)[          *           =)-      -@@@@@@@@@@@@@@@@#**+@@@@+     <@}*%@-         -<<
-        :}@@@] }@@@       : @-           @@  *<=      -*}}@@@@@@@@@@[    =[@@@@@@]     *      *         *
-   <- @@@*+  =@@@):    -@[                 +    ->  ><    =)@*#@@@@@@@@@@#  [@@@@@@@#>              
-*%@@@@@@%      }>   =[[@%**-                   :              -)@@@@@@@@@@@@%[*[@@@@@@})]           
-@@@]  ><    *-<      >@                        >   :%@@@: #@     <%<#@@@@@@@@@@@<*]#@@@@@@#@@@]<    
-@[                 =                    >@@@@@**=>)@@@    ]      : :@@@@@[%@@@@@@@@@@@@@[#@@@@@@@@@=
-                 }]-)              =+#@@@#                       =     -  <]@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@%@}%> <@@@=
-                              +>     -@   *        =       =                :* @#=*@@@@@@@@@@@@@@@@@@@@@@@@@-:#]*[=-:[@%}-
-               :%-          }@@:                 :        *                          --@@@@@@@@@@@@@@@@@@@@@@@@%[*[@@@@@@})]
+                                                                                                    
+     X:         ..                                                                ::         :+     
+    &          &        .                                                  .        $         :&    
+   $:        .&       ::                                                    :.       &.        :$   
+  x+        :$       x.      ;                                        +      :+       $.        ++  
+  &         $       &.     :;      :                            ;      ;      :$       $         &  
+ X;        ++      $;      +     ;                                ;     +      +X      X+        +X 
+ &         &      :&      X     ;     :                      ;     :    .x      &      .&         & 
+;&        :&      X;     .X     +    :   :  :   :...   .  .   :    +     $      +x      &.        &:
++&        +$      &      ++     ;    :   ;     $$ :XX  ;  ;   :    +     x:     .$      $;        $;
+;&        ;&      $:     ;X     +    :   ;  ;  .+.:+   ;  :   :    ;     $.     ;X      &.        &:
+ &         &      ;X      $     ;    .           +                 ;     X      &:      &         & 
+ $;        $;      &      .+     ;     .         ;.         ;     +     +.     :&      +X        +X 
+  $         $       &      ;:     ;             :;.              :     ;:      &       $         $  
+  ;X        ;x       +.      ;                  ++                    +      :+       X.        X:  
+   ;X        .$        ;                        :+ .                        ;        &         &:   
+     &         x.                                ;                                 :+         $     
+       .                                       :X+                                          :       
+                                                :+                                                  
+                                               ..:                                                  
+                                               +x;:::                                               
+                                                .   :                                    :          
+       :                                      ; +:  ;                                    .          
+       . .                                   :X$&X+:;.                                   .          
+      .+..            :              +X&x: ;+.+;X&&X.    X&&x+              :.           $:+        
+       ;+  ::       .+$X++XX+; ;$&&&&&&&&$; +X.       $&&X&&;:;;+;$$$&&&$$::;: .:         x;        
+.;xX$&&&&XX: ..+;$&$XX&&&&&&&&&X+; +&$X&&&&&&&&&&X:;;;:;$&&&&&&&$$&X;  :++x:.  ++;$$X++XX&&$&$xx+;  
+$X; : ;    ;;;   :X     X+    ; ;$+;    .    +&&&&&&&&&&&&&&&+      :+&&&&&&&&$&&x       ;x; .X&X::+
+   :      .         :$                    ;&&&;     $$ : ;&&&&&&&$.     ;  ;&&&&&&&&;  :            
+              +x                                               x&&&&&x       .   ;&&&&&&X:          
+
+
+[AX-002]     The Forgotten Signal                   
+
+The transmission began in 1974 from a tower that was taken down in 1971. It broadcasts on a frequency 
+no facility equipment is tuned to, and every receiver picks it up anyway. The signal sounds like 
+static until you've heard it three times. After that, it sounds like someone calling your name from 
+very far away. Several staff have tried to answer it, and the signal has gotten closer. 
+
+Unplugged devices still pick it up. Something has started coming through the speakers.
 )";
     }
     
@@ -585,61 +543,41 @@ whoever opens them next.
     inline void AX008()
     {
         std::cout << Helper::VIOLET << R"(
-                                                                                                    
-                                              =@@@@@@@-                                             
-                                             >< %-@@@ -)                                            
-                                            -           +                                           
-                                           ]            -                                           
-                                           >            -<                                          
-                                          %              @                             [AX-008]     Asphodel             
-                                         +                }                                         
-                                          +              =)                                         
-                                         +        <:       @                           She was found in the facility's oldest terminal,             
-                                       =@       %}*@)     - <                          dealing cards from a deck that's printed only in ASCII.                        
-                                      [<         =[         <                          Her veiled arcana has 78 cards,             
-                                      >                     >@                         and none of them match any known tarot.             
-                                     ):@                    = >                                     
-                                    @@                       }@@                       Every reading she gives comes true within 72 hours,             
-                                   @                           :-                      and staff have yet to receive a good one.             
-                                  :]                            =                                   
-                                  *              #                                     She doesn't speak. She lays out the cards,             
-                                  *              @+              *                     turns one over, and waits for you to understand.             
-                                 >                               =                     The last card in every spread stays face-down.             
-                                                                 =                                  
-                                                                 -                     Researchers who have tried to flip it             
-                                                                  %                    have not been asked to explain what they saw,             
-                               [                                  =:                   because they no longer can.             
-                              -                                   =                                 
-                                  <-                           ]}=]>                                
-                              :=  :+#[]                      @@<[   )                               
-                      @)     *     [-@                      <@@<+          -@                       
-                     %+):     :  @  @@@[%                   =@@[*>+       :}]%                      
-                            ]* *[    -@@@=               : ]@@}   )<>*=                             
-        @}                  =*>< **    @@@              : }@@}     <=:                    @%        
-        @}         <-    +[@@@}*<]#<-  @@@@              @@@@-  :-%@%#@}])*   +:          @%        
-       )@}@            :@@     =   >   @@@@@            )@@@@   >  =*  }@@@<+            @]]<       
-          >          % :               )+<@@)          <@#%@>                =<          )          
-                   )=                  + <%:#-        =*[@- +                :           :          
-     +<=  =    <]                        *: #          ]:[+                        >      * >[      
-            >-= -   :                     :            > :                    -:-:                  
-      >            +                                                           =  <         -       
-     :@>       - + -                                                           * *   >      @}      
-    =<@<       :  -                                                                        -@[      
-    :%-#@              -                                                                  }@%%      
-       :=                                                                                 ->        
-     :  -                           =          -    :-   -     -                          -         
- =[)    :}}         :@[            -      :              >  :   =            %@         )@-    :@)  
-       <-           =@#           -      :    +      >    <      -           @@             *<@     
-                   }[%][         -=:   :=     )*    +*     -=:-=-*[        -*}#<+                   
-                    #}}}]                                                  ]%)@+-                   
-                       :<                        @)                        >    =                   
-                        )                        @%                        [    *                   
-               >=@:     ]< :                   :>@#+                    :*[      >}:+               
-                  <*  #@< :   :               +>@[@}-                      >@]:+)                   
-                                      --                    *                                       
-                                           :*[:      ]@-                                            
-                                             -:  +[)<>                                              
-                                                                                                    
+                                                ::=:.                                               
+                                               :    :.                                              
+                                              .      -                                              
+                                             :-  =#. :.                                             
+                                            :=        =.                                            
+                                           :-          =.                                           
+                                           :     -      .                                           
+                                           .            .                                           
+                                                        ..                                          
+                                          . .           .:                                          
+                      :         .=.      .:-%-        -%:.       +:          :                      
+            -        .-.        . :      =-.:@+     .=@-.--     . ..         =.        -.           
+     .     :-..     .-::               *-:::.*@=    -@%::-=%*.              ::-.      .=:     .     
+     += . :-:=.                     ...      :=+.   =*:       :                      .=:-:   =+     
+    ...                          .:::.         .    .         ::::.                         .:.     
+   =- :-   *-                     ....                        .:::.                    :*   -:.-=   
+     -    +*+.                             .... .... ....                              +**    :     
+          . :            =+               ...:  .... .....               +=            . : .        
+        -#-:=+:         +%#-              ...   ....  ....              =##=         :+=:-%-        
+             . :        ....                     **                     :...      .. :              
+                     .=#: .==..                 =*#=                   ==. :#-.                     
+                       .                     ..-. ..:..       .             .                       
+
+[AX008]     Asphodel 
+
+She was found in the facility's oldest terminal, dealing cards from a deck that's printed only in ASCII. 
+Her veiled arcana has 78 cards, and none of them match any known tarot. 
+
+Every reading she gives comes true within 72 hours, and staff have yet to receive a good one. 
+
+She doesn't speak. She lays out the cards, turns one over, and waits for you to understand. 
+The last card in every spread stays face-down. 
+
+Researchers who have tried to flip it have not been asked to explain what they saw, 
+because they no longer can.
 )" << Helper::RESET;
     }
 
