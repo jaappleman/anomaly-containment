@@ -3,10 +3,12 @@
 
 // Project dependencies.
 #include "Testing.h"
+#include "TestingUtilities.h"
 #include "Mission.h"
 #include "Facility.h"
 #include "Anomaly.h"
 #include "AnomalyDatabase.h"
+#include "Staff.h"
 #include "Researcher.h"
 #include "Technician.h"
 #include "ContainmentSpecialist.h"
@@ -28,37 +30,15 @@
 namespace Testing
 {
 	// ============================================================
-	//                     TEST RESULT UTILITY
-	// ============================================================
-
-	// Records test results, updates counters, and displays the result.
-	void recordTestResult(
-		bool test_passed,
-		const std::string& test_name,
-		int& tests_passed,
-		int& tests_failed)
-	{
-		if (test_passed)
-		{
-			tests_passed++;
-		}
-		else
-		{
-			tests_failed++;
-		}
-
-		std::cout << test_name << " Test: "
-			<< Helper::PEACH << (test_passed ? "PASS" : "FAIL") << Helper::RESET << '\n';
-	}
-
-	// ============================================================
 	//                  CORE FACILITY SYSTEM TESTS
 	// ============================================================
 
-	void testAnomalyMaintenance(int& tests_passed, int& tests_failed)
+	void testAnomalyMaintenance(TestResults& results)
 	{
-		
-		std::cout << "\n==================" << Helper::TANGERINE << " ANOMALY MAINTENANCE TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"ANOMALY MAINTENANCE TESTS"
+		);
 
 		bool test_passed = false;
 
@@ -75,11 +55,13 @@ namespace Testing
 
 		int credits_before = facility.getCredits();
 		int power_before = facility.getPower();
+
 		int stability_before = anomaly != nullptr
 			? anomaly->getStability()
 			: -1;
 
-		bool maintenance_success = facility.performAnomalyMaintenance(2, 25);
+		bool maintenance_success =
+			facility.performAnomalyMaintenance(2, 25);
 
 		test_passed = maintenance_success
 			&& anomaly != nullptr
@@ -87,29 +69,39 @@ namespace Testing
 			&& facility.getPower() == power_before - 10
 			&& anomaly->getStability() == stability_before + 25;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Successful Maintenance",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Maintenance Successful: "
-			<< maintenance_success << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Maintenance Successful",
+			maintenance_success
+		);
 
-		std::cout << "Credits: "
-			<< credits_before << " -> " << facility.getCredits() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			credits_before,
+			facility.getCredits()
+		);
 
-		std::cout << "Power: "
-			<< power_before << " -> " << facility.getPower() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Power",
+			power_before,
+			facility.getPower()
+		);
 
 		if (anomaly != nullptr)
 		{
-			std::cout << "Anomaly Stability: "
-				<< stability_before << " -> "
-				<< anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Anomaly Stability",
+				stability_before,
+				anomaly->getStability()
+			);
 		}
 
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
@@ -118,8 +110,6 @@ namespace Testing
 		// cannot afford it, without changing any resources
 		// or anomaly stability.
 		// --------------------------------------------------
-
-		std::cout << Helper::CYAN << "\n--- INSUFFICIENT CREDITS TEST ---\n" << Helper::RESET;
 
 		Facility poor_facility;
 
@@ -144,32 +134,39 @@ namespace Testing
 			&& poor_facility.getPower() == poor_power_before
 			&& poor_anomaly->getStability() == poor_stability_before;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Insufficient Credits",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Maintenance Successful: "
-			<< poor_maintenance_success << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Maintenance Successful",
+			poor_maintenance_success
+		);
 
-		std::cout << "Credits: "
-			<< poor_credits_before << " -> "
-			<< poor_facility.getCredits() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			poor_credits_before,
+			poor_facility.getCredits()
+		);
 
-		std::cout << "Power: "
-			<< poor_power_before << " -> "
-			<< poor_facility.getPower() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Power",
+			poor_power_before,
+			poor_facility.getPower()
+		);
 
 		if (poor_anomaly != nullptr)
 		{
-			std::cout << "Anomaly Stability: "
-				<< poor_stability_before << " -> "
-				<< poor_anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Anomaly Stability",
+				poor_stability_before,
+				poor_anomaly->getStability()
+			);
 		}
 
-
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
@@ -177,8 +174,6 @@ namespace Testing
 		// Verify that maintenance fails when the Facility
 		// lacks sufficient power, preserving all values.
 		// --------------------------------------------------
-
-		std::cout << Helper::CYAN << "\n--- INSUFFICIENT POWER TEST ---\n" << Helper::RESET;
 
 		Facility low_power_facility;
 
@@ -188,8 +183,11 @@ namespace Testing
 		Anomaly* low_power_anomaly =
 			low_power_facility.findAnomalyById(2);
 
-		int low_power_credits_before = low_power_facility.getCredits();
-		int low_power_before = low_power_facility.getPower();
+		int low_power_credits_before =
+			low_power_facility.getCredits();
+
+		int low_power_before =
+			low_power_facility.getPower();
 
 		int low_power_stability_before = low_power_anomaly != nullptr
 			? low_power_anomaly->getStability()
@@ -204,31 +202,39 @@ namespace Testing
 			&& low_power_facility.getPower() == low_power_before
 			&& low_power_anomaly->getStability() == low_power_stability_before;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Insufficient Power",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Maintenance Successful: "
-			<< low_power_maintenance_success << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Maintenance Successful",
+			low_power_maintenance_success
+		);
 
-		std::cout << "Credits: "
-			<< low_power_credits_before << " -> "
-			<< low_power_facility.getCredits() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			low_power_credits_before,
+			low_power_facility.getCredits()
+		);
 
-		std::cout << "Power: "
-			<< low_power_before << " -> "
-			<< low_power_facility.getPower() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Power",
+			low_power_before,
+			low_power_facility.getPower()
+		);
 
 		if (low_power_anomaly != nullptr)
 		{
-			std::cout << "Anomaly Stability: "
-				<< low_power_stability_before << " -> "
-				<< low_power_anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Anomaly Stability",
+				low_power_stability_before,
+				low_power_anomaly->getStability()
+			);
 		}
 
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
@@ -237,12 +243,11 @@ namespace Testing
 		// anomaly does not exist, preserving all values.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- INVALID ANOMALY ID TEST ---\n" << Helper::RESET;
-
 		Facility invalid_facility;
 
 		// Retrieve a valid anomaly to verify that it remains unchanged.
-		Anomaly* invalid_anomaly = invalid_facility.findAnomalyById(2);
+		Anomaly* invalid_anomaly =
+			invalid_facility.findAnomalyById(2);
 
 		int invalid_credits_before = invalid_facility.getCredits();
 		int invalid_power_before = invalid_facility.getPower();
@@ -261,30 +266,39 @@ namespace Testing
 			&& invalid_facility.getPower() == invalid_power_before
 			&& invalid_anomaly->getStability() == invalid_stability_before;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Invalid Anomaly ID",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Maintenance Successful: "
-			<< invalid_maintenance_success << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Maintenance Successful",
+			invalid_maintenance_success
+		);
 
-		std::cout << "Credits: "
-			<< invalid_credits_before << " -> "
-			<< invalid_facility.getCredits() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			invalid_credits_before,
+			invalid_facility.getCredits()
+		);
 
-		std::cout << "Power: "
-			<< invalid_power_before << " -> "
-			<< invalid_facility.getPower() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Power",
+			invalid_power_before,
+			invalid_facility.getPower()
+		);
 
 		if (invalid_anomaly != nullptr)
 		{
-			std::cout << "Anomaly Stability: "
-				<< invalid_stability_before << " -> "
-				<< invalid_anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Anomaly Stability",
+				invalid_stability_before,
+				invalid_anomaly->getStability()
+			);
 		}
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
@@ -292,8 +306,6 @@ namespace Testing
 		// Verify that maintenance cannot increase anomaly
 		// stability beyond 100, while still charging resources.
 		// --------------------------------------------------
-
-		std::cout << Helper::CYAN << "\n--- STABILITY CAP TEST ---\n" << Helper::RESET;
 
 		Facility cap_facility;
 
@@ -322,39 +334,45 @@ namespace Testing
 			&& cap_facility.getPower() == cap_power_before - 10
 			&& cap_anomaly->getStability() == 100;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Stability Cap",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Maintenance Successful: "
-			<< cap_maintenance_success << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Maintenance Successful",
+			cap_maintenance_success
+		);
 
-		std::cout << "Credits: "
-			<< cap_credits_before << " -> "
-			<< cap_facility.getCredits() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			cap_credits_before,
+			cap_facility.getCredits()
+		);
 
-		std::cout << "Power: "
-			<< cap_power_before << " -> "
-			<< cap_facility.getPower() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Power",
+			cap_power_before,
+			cap_facility.getPower()
+		);
 
 		if (cap_anomaly != nullptr)
 		{
-			std::cout << "Anomaly Stability: "
-				<< cap_stability_before << " -> "
-				<< cap_anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Anomaly Stability",
+				cap_stability_before,
+				cap_anomaly->getStability()
+			);
 		}
 
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
 		// STABILITY FLOOR
 		// Verify that anomaly stability cannot fall below 0.
 		// --------------------------------------------------
-
-		std::cout << Helper::CYAN << "\n--- STABILITY FLOOR TEST ---\n" << Helper::RESET;
 
 		Facility floor_facility;
 
@@ -373,20 +391,20 @@ namespace Testing
 		test_passed = floor_anomaly != nullptr
 			&& floor_anomaly->getStability() == 0;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Stability Floor",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		if (floor_anomaly != nullptr)
 		{
-			std::cout << "Anomaly Stability: "
-				<< floor_stability_before << " -> "
-				<< floor_anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Anomaly Stability",
+				floor_stability_before,
+				floor_anomaly->getStability()
+			);
 		}
-
 	}
     
 
@@ -394,11 +412,15 @@ namespace Testing
 	//                  ANOMALY REGISTRATION TESTS
 	// ============================================================
 
-	void testAnomalyRegistration(int& tests_passed, int& tests_failed)
+	void testAnomalyRegistration(TestResults& results)
 	{
-		std::cout << "\n=================" << Helper::TANGERINE << " ANOMALY REGISTRATION TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"ANOMALY REGISTRATION TESTS"
+		);
 
 		bool test_passed = false;
+
 
 		// --------------------------------------------------
 		// SUCCESSFUL ANOMALY REGISTRATION
@@ -407,29 +429,47 @@ namespace Testing
 
 		Facility facility;
 
-		Anomaly new_anomaly(8, "Asphodel", "A mysterious woman discovered inside the facility's oldest terminal, dealing cards from a unique 78-card ASCII deck. Her readings always come true within 72 hours, and none have been favorable. She never speaks. The final card in every reading remains face-down, and researchers who have attempted to reveal it can no longer explain what they saw.", 75);
+		Anomaly new_anomaly(
+			8,
+			"Asphodel",
+			"A mysterious woman discovered inside the facility's "
+			"oldest terminal, dealing cards from a unique 78-card "
+			"ASCII deck. Her readings always come true within "
+			"72 hours, and none have been favorable. She never "
+			"speaks. The final card in every reading remains "
+			"face-down, and researchers who have attempted to "
+			"reveal it can no longer explain what they saw.",
+			75
+		);
 
-		bool registration_success = facility.addAnomaly(new_anomaly);
+		bool registration_success =
+			facility.addAnomaly(new_anomaly);
 
-		Anomaly* registered_anomaly = facility.findAnomalyById(8);
+		Anomaly* registered_anomaly =
+			facility.findAnomalyById(8);
 
 		test_passed = registration_success
 			&& registered_anomaly != nullptr
 			&& registered_anomaly->getAnomalyName() == "Asphodel"
 			&& registered_anomaly->getStability() == 75;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Successful Anomaly Registration",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Registration Successful: "
-			<< registration_success << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Registration Successful",
+			registration_success
+		);
 
-		std::cout << "Anomaly Found: "
-			<< (registered_anomaly != nullptr) << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Anomaly Found",
+			registered_anomaly != nullptr
+		);
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
@@ -437,11 +477,21 @@ namespace Testing
 		// Verify that an existing anomaly ID cannot be added again.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- DUPLICATE ANOMALY ID TEST ---\n" << Helper::RESET;
+		Anomaly duplicate_anomaly(
+			8,
+			"Duplicate Asphodel",
+			"A mysterious woman discovered inside the facility's "
+			"oldest terminal, dealing cards from a unique 78-card "
+			"ASCII deck. Her readings always come true within "
+			"72 hours, and none have been favorable. She never "
+			"speaks. The final card in every reading remains "
+			"face-down, and researchers who have attempted to "
+			"reveal it can no longer explain what they saw.",
+			50
+		);
 
-		Anomaly duplicate_anomaly(8, "Duplicate Asphodel", "A mysterious woman discovered inside the facility's oldest terminal, dealing cards from a unique 78-card ASCII deck. Her readings always come true within 72 hours, and none have been favorable. She never speaks. The final card in every reading remains face-down, and researchers who have attempted to reveal it can no longer explain what they saw.", 50);
-
-		bool duplicate_success = facility.addAnomaly(duplicate_anomaly);
+		bool duplicate_success =
+			facility.addAnomaly(duplicate_anomaly);
 
 		registered_anomaly = facility.findAnomalyById(8);
 
@@ -450,110 +500,83 @@ namespace Testing
 			&& registered_anomaly->getAnomalyName() == "Asphodel"
 			&& registered_anomaly->getStability() == 75;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Duplicate Anomaly ID",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Duplicate Registration Successful: "
-			<< duplicate_success << '\n';
+		TestingUtilities::displayBooleanDiagnostic(
+			"Duplicate Registration Successful",
+			duplicate_success
+		);
 
-		std::cout << "Original Anomaly Preserved: "
-			<< (registered_anomaly != nullptr
-				&& registered_anomaly->getAnomalyName() == "Asphodel")
-			<< '\n';
-
-
-		
-
+		TestingUtilities::displayBooleanDiagnostic(
+			"Original Anomaly Preserved",
+			registered_anomaly != nullptr
+			&& registered_anomaly->getAnomalyName() == "Asphodel"
+			&& registered_anomaly->getStability() == 75
+		);
 	}
 
-	// Test the master anomaly catalog.
-	void testAnomalyCatalog(int& tests_passed, int& tests_failed)
+	// Test anomaly catalog initialization and retrieval.
+	void testAnomalyCatalog(TestResults& results)
 	{
-		std::cout << "\n======================" << Helper::TANGERINE << " ANOMALY CATALOG TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"ANOMALY CATALOG TESTS"
+		);
 
+		// Construct the anomaly database.
 		AnomalyDatabase database;
 
-		// Initialize the master catalog.
+		// Populate the master anomaly catalog.
 		database.initializeCatalog();
 
-		// Verify catalog initialization.
-		if (database.getCatalogSize() == 41)
-		{
-			tests_passed++;
-			std::cout << Helper::EMERALD << "[PASS] Catalog initialization and size.\n" << Helper::RESET;
-		}
-		else
-		{
-			tests_failed++;
-			std::cout << Helper::SCARLET << "[FAIL] Catalog initialization and size.\n" << Helper::RESET;
-		}
+		// Verify catalog initialization and size.
+		TestingUtilities::recordTestResult(
+			database.getCatalogSize() == 41,
+			"Catalog Initialization and Size",
+			results
+		);
 
-		// Verify AX001 exists.
-		if (database.containsAnomaly(1))
-		{
-			tests_passed++;
-			std::cout << Helper::EMERALD << "[PASS] AX001 exists in catalog.\n" << Helper::RESET;
-		}
-		else
-		{
-			tests_failed++;
-			std::cout << Helper::SCARLET << "[FAIL] AX001 exists in catalog.\n" << Helper::RESET;
-		}
+		// Verify that AX001 exists.
+		TestingUtilities::recordTestResult(
+			database.containsAnomaly(1),
+			"AX001 Exists in Catalog",
+			results
+		);
 
-		// Verify AX000 exists in the master catalog.
-		if (database.containsAnomaly(0))
-		{
-			tests_passed++;
-			std::cout << Helper::EMERALD << "[PASS] AX000 exists in catalog.\n" << Helper::RESET;
-		}
-		else
-		{
-			tests_failed++;
-			std::cout << Helper::SCARLET << "[FAIL] AX000 exists in catalog.\n" << Helper::RESET;
-		}
+		// Verify that AX000 exists.
+		TestingUtilities::recordTestResult(
+			database.containsAnomaly(0),
+			"AX000 Exists in Catalog",
+			results
+		);
 
-		// Verify AX040 exists in the master catalog.
-		if (database.containsAnomaly(40))
-		{
-			tests_passed++;
-			std::cout << Helper::EMERALD << "[PASS] AX040 exists in catalog.\n" << Helper::RESET;
-		}
-		else
-		{
-			tests_failed++;
-			std::cout << Helper::SCARLET << "[FAIL] AX040 exists in catalog.\n" << Helper::RESET;
-		}
+		// Verify that AX040 exists.
+		TestingUtilities::recordTestResult(
+			database.containsAnomaly(40),
+			"AX040 Exists in Catalog",
+			results
+		);
 
-		// Verify anomaly descriptions can be retrieved.
+		// Retrieve and verify an anomaly description.
 		const Anomaly* anomaly = database.getAnomalyById(1);
 
-		if (anomaly != nullptr &&
-			!anomaly->getAnomalyDescription().empty())
-		{
-			tests_passed++;
-			std::cout << Helper::EMERALD << "[PASS] Anomaly description retrieval.\n" << Helper::RESET;
-		}
-		else
-		{
-			tests_failed++;
-			std::cout << Helper::SCARLET << "[FAIL] Anomaly description retrieval.\n" << Helper::RESET;
-		}
+		TestingUtilities::recordTestResult(
+			anomaly != nullptr &&
+			!anomaly->getAnomalyDescription().empty(),
+			"Anomaly Description Retrieval",
+			results
+		);
 
-		// Verify AX999 does not exist.
-		if (!database.containsAnomaly(999))
-		{
-			tests_passed++;
-			std::cout << Helper::EMERALD << "[PASS] Invalid anomaly ID rejected.\n" << Helper::RESET;
-		}
-		else
-		{
-			tests_failed++;
-			std::cout << Helper::SCARLET << "[FAIL] Invalid anomaly ID rejected.\n" << Helper::RESET;
-		}
+		// Verify that an invalid anomaly ID is rejected.
+		TestingUtilities::recordTestResult(
+			!database.containsAnomaly(999),
+			"Invalid Anomaly ID Rejected",
+			results
+		);
 	}
 
 
@@ -562,12 +585,12 @@ namespace Testing
 	// ============================================================
 
 	// Test daily anomaly stability decay across all status levels.
-	void testAnomalyStabilityDecay(int& tests_passed, int& tests_failed)
+	void testAnomalyStabilityDecay(TestResults& results)
 	{
-		std::cout << "\n=================="
-			<< Helper::TANGERINE
-			<< " ANOMALY STABILITY DECAY TESTS "
-			<< Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"ANOMALY STABILITY DECAY TESTS"
+		);
 
 		bool test_passed = false;
 
@@ -582,11 +605,10 @@ namespace Testing
 
 		test_passed = stable_anomaly.getStability() == 84;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Stable Anomaly Decay",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		// --------------------------------------------------
@@ -600,11 +622,10 @@ namespace Testing
 
 		test_passed = unstable_anomaly.getStability() == 47;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Unstable Anomaly Decay",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		// --------------------------------------------------
@@ -618,11 +639,10 @@ namespace Testing
 
 		test_passed = critical_anomaly.getStability() == 15;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Critical Anomaly Decay",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		// --------------------------------------------------
@@ -637,11 +657,10 @@ namespace Testing
 		test_passed = transition_anomaly.getStability() == 28
 			&& transition_anomaly.getStatus() == "Critical";
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Unstable to Critical Transition",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		// --------------------------------------------------
@@ -655,11 +674,10 @@ namespace Testing
 
 		test_passed = floor_anomaly.getStability() == 0;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Stability Floor",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		// --------------------------------------------------
@@ -673,22 +691,26 @@ namespace Testing
 
 		test_passed = zero_anomaly.getStability() == 0;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Zero Stability Preservation",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		// --------------------------------------------------
-// DAILY ANOMALY STABILITY REPORT
-// Verify daily decay records capture before-and-after
-// stability values and updated anomaly status.
-// --------------------------------------------------
+		// DAILY ANOMALY STABILITY REPORT
+		// Verify daily decay records capture before-and-after
+		// stability values and updated anomaly status.
+		// --------------------------------------------------
 
 		Facility report_facility;
 
-		report_facility.advanceDay();
+		// Advance the facility without displaying gameplay output.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+
+			report_facility.advanceDay();
+		}
 
 		const auto& daily_report =
 			report_facility.getDailyAnomalyStability();
@@ -709,11 +731,10 @@ namespace Testing
 				&& daily_report[1].currentStatus == "Critical";
 		}
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Daily Anomaly Stability Report",
-			tests_passed,
-			tests_failed
+			results
 		);
 	}
 
@@ -722,144 +743,175 @@ namespace Testing
 	//                     RESEARCH SYSTEM TESTS
 	// ============================================================
 
-	void testResearchSystem(int& tests_passed, int& tests_failed)
+	void testResearchSystem(TestResults& results)
 	{
-		
-		std::cout << "\n======================" << Helper::TANGERINE << " RESEARCH SYSTEM TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"RESEARCH SYSTEM TESTS"
+		);
 
 		// Create a Facility to test the shared research point pool.
 		Facility research_facility;
 
 		bool test_passed = false;
 
+		// Tracks the research balance before each operation.
+		int research_before = 0;
+
+
 		// --------------------------------------------------
 		// INITIAL RESEARCH BALANCE
-		// Verify that a newly created Facility starts with 0 research points.
+		// Verify that a newly created Facility starts with
+		// zero research points.
 		// --------------------------------------------------
 
 		test_passed = research_facility.getResearchPoints() == 0;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Initial Research Balance",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Initial Research Points: "
-			<< research_facility.getResearchPoints() << '\n';
+		TestingUtilities::displayNumericDiagnostic(
+			"Initial Research Points",
+			research_facility.getResearchPoints()
+		);
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
 		// ADD RESEARCH POINTS
-		// Verify that valid research contributions increase the balance.
+		// Verify that valid research contributions increase
+		// the balance.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- ADD RESEARCH POINTS TEST ---\n" << Helper::RESET;
+		research_before = research_facility.getResearchPoints();
 
 		research_facility.addResearchPoints(50);
 
 		test_passed = research_facility.getResearchPoints() == 50;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Add Research Points",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Research Points After Addition: "
-			<< research_facility.getResearchPoints() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Research Points",
+			research_before,
+			research_facility.getResearchPoints()
+		);
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
 		// INVALID RESEARCH CONTRIBUTIONS
-		// Verify that zero and negative contributions are rejected.
-		// The existing balance should remain unchanged.
+		// Verify that zero and negative contributions are
+		// rejected without changing the existing balance.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- INVALID RESEARCH CONTRIBUTION TEST ---\n" << Helper::RESET;
+		research_before = research_facility.getResearchPoints();
 
 		research_facility.addResearchPoints(0);
 		research_facility.addResearchPoints(-20);
 
 		test_passed = research_facility.getResearchPoints() == 50;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Invalid Research Contributions",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Research Points After Invalid Contributions: "
-			<< research_facility.getResearchPoints() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Research Points",
+			research_before,
+			research_facility.getResearchPoints()
+		);
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
 		// SPEND RESEARCH POINTS
-		// Verify that a valid purchase deducts the correct amount.
+		// Verify that a valid purchase deducts the correct
+		// amount.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- SPEND RESEARCH POINTS TEST ---\n" << Helper::RESET;
+		research_before = research_facility.getResearchPoints();
 
 		test_passed = research_facility.spendResearchPoints(20)
 			&& research_facility.getResearchPoints() == 30;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Spend Research Points",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Research Points After Spending: "
-			<< research_facility.getResearchPoints() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Research Points",
+			research_before,
+			research_facility.getResearchPoints()
+		);
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
 		// INSUFFICIENT RESEARCH POINTS
-		// Verify that spending more than the available balance fails.
-		// The balance must remain unchanged.
+		// Verify that spending more than the available balance
+		// fails without changing the existing balance.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- INSUFFICIENT RESEARCH POINTS TEST ---\n" << Helper::RESET; 
+		research_before = research_facility.getResearchPoints();
 
 		test_passed = !research_facility.spendResearchPoints(40)
 			&& research_facility.getResearchPoints() == 30;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Insufficient Research Points",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Research Points After Failed Spending: "
-			<< research_facility.getResearchPoints() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Research Points",
+			research_before,
+			research_facility.getResearchPoints()
+		);
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
 		// INVALID RESEARCH SPENDING
-		// Verify that zero and negative spending amounts are rejected.
+		// Verify that zero and negative spending amounts
+		// are rejected.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- INVALID RESEARCH SPENDING TEST ---\n" << Helper::RESET;
+		research_before = research_facility.getResearchPoints();
 
 		research_facility.spendResearchPoints(0);
 		research_facility.spendResearchPoints(-10);
 
 		test_passed = research_facility.getResearchPoints() == 30;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Invalid Research Spending",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Research Points After Invalid Spending: "
-			<< research_facility.getResearchPoints() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Research Points",
+			research_before,
+			research_facility.getResearchPoints()
+		);
 	}
 
 
@@ -867,10 +919,12 @@ namespace Testing
 	//                       STAFF ROSTER TESTS
 	// ============================================================
 
-	void testStaffRoster(int& tests_passed, int& tests_failed)
+	void testStaffRoster(TestResults& results)
 	{
-		
-		std::cout << "\n=========================" << Helper::TANGERINE << " STAFF ROSTER TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"STAFF ROSTER TESTS"
+		);
 
 
 		// --------------------------------------------------
@@ -900,12 +954,24 @@ namespace Testing
 			&& facility.getCredits() == credits_before - 200
 			&& facility.findStaffById(researcher_id) != nullptr;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Successful Staff Hiring",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			credits_before,
+			facility.getCredits()
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Staff Found",
+			facility.findStaffById(researcher_id) != nullptr
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Credits Before: " << credits_before << '\n';
 		std::cout << "Credits After: " << facility.getCredits() << '\n';
@@ -928,22 +994,43 @@ namespace Testing
 
 		int poor_credits_before = poor_facility.getCredits();
 
-		bool poor_hiring_success = poor_facility.hireStaff(
-			std::make_unique<Researcher>(
-				"Dr. Elias Reed", 200, 6, true
-			)
+		// Create a test employee.
+		auto poor_employee = std::make_unique<Researcher>(
+			"Dr. Elias Reed", 200, 6, true
 		);
 
+		// Capture the automatically generated staff ID.
+		const int poor_staff_id = poor_employee->getStaffId();
+
+		// Capture the original staff count.
+		const auto poor_staff_count_before =
+			poor_facility.getStaffCount();
+
+		// Attempt to hire the employee.
+		bool poor_hiring_success = poor_facility.hireStaff(
+			std::move(poor_employee)
+		);
+
+		// Verify that the hiring attempt was rejected
+		// without modifying the facility's credits or roster.
 		test_passed = !poor_hiring_success
 			&& poor_facility.getCredits() == poor_credits_before
-			&& poor_facility.findStaffById(502) == nullptr;
+			&& poor_facility.findStaffById(poor_staff_id) == nullptr
+			&& poor_facility.getStaffCount() == poor_staff_count_before;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Insufficient Hiring Credits",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			poor_credits_before,
+			poor_facility.getCredits()
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Credits Before: "
 			<< poor_credits_before << '\n';
@@ -958,12 +1045,6 @@ namespace Testing
 		// --------------------------------------------------
 
 		std::cout << Helper::CYAN << "\n--- DUPLICATE STAFF ID TEST ---\n" << Helper::RESET;
-
-		// --------------------------------------------------
-		// DUPLICATE STAFF ID
-		// Verify that the Facility rejects a second employee
-		// with an ID that already exists in the roster.
-		// --------------------------------------------------
 
 		Facility duplicate_facility;
 
@@ -980,24 +1061,34 @@ namespace Testing
 			std::move(original_employee)
 		);
 
-		// Retrieve the original employee.
-		Staff* original_staff =
-			duplicate_facility.findStaffById(original_staff_id);
+		// Retrieve and verify the original employee's specialization.
+		Researcher* original_staff = dynamic_cast<Researcher*>(
+			duplicate_facility.findStaffById(original_staff_id)
+			);
 
-		// Create a copy with the same staff ID.
-		auto duplicate_employee = std::make_unique<Researcher>(
-			*static_cast<Researcher*>(original_staff)
-		);
-
+		// Capture the credit balance before attempting duplicate hiring.
 		int duplicate_credits_before = duplicate_facility.getCredits();
 
-		// Attempt to hire the duplicate.
-		bool duplicate_hiring_success = duplicate_facility.hireStaff(
-			std::move(duplicate_employee)
-		);
+		// Track whether the duplicate hiring attempt succeeds.
+		bool duplicate_hiring_success = false;
+
+		// Only create a duplicate when the original employee is valid.
+		if (first_hiring_success && original_staff != nullptr)
+		{
+			// Create a copy with the same staff ID.
+			auto duplicate_employee = std::make_unique<Researcher>(
+				*original_staff
+			);
+
+			// Attempt to hire the duplicate.
+			duplicate_hiring_success = duplicate_facility.hireStaff(
+				std::move(duplicate_employee)
+			);
+		}
 
 		// Verify that the original remains and the duplicate was rejected.
 		test_passed = first_hiring_success
+			&& original_staff != nullptr
 			&& !duplicate_hiring_success
 			&& duplicate_facility.getCredits() == duplicate_credits_before
 			&& duplicate_facility.getStaffCount() == 1
@@ -1005,12 +1096,19 @@ namespace Testing
 			&& duplicate_facility.findStaffById(original_staff_id)->getStaffName()
 			== "Dr. Helena Voss";
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Duplicate Staff ID",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			duplicate_credits_before,
+			duplicate_facility.getCredits()
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Credits Before Duplicate Attempt: "
 			<< duplicate_credits_before << '\n';
@@ -1035,12 +1133,19 @@ namespace Testing
 		test_passed = !invalid_hiring_success
 			&& invalid_facility.getCredits() == invalid_credits_before;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Invalid Staff Pointer",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			invalid_credits_before,
+			invalid_facility.getCredits()
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Credits Before: "
 			<< invalid_credits_before << '\n';
@@ -1078,12 +1183,20 @@ namespace Testing
 			&& dismissal_success
 			&& dismissal_facility.findStaffById(dismissal_staff_id) == nullptr;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Successful Staff Dismissal",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Staff Found After Dismissal",
+			dismissal_facility.findStaffById(
+				dismissal_staff_id
+			) != nullptr
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Staff Found After Dismissal: "
 			<< (dismissal_facility.findStaffById(dismissal_staff_id) != nullptr)
@@ -1119,12 +1232,20 @@ namespace Testing
 			&& !invalid_dismissal_success
 			&& invalid_dismissal_facility.findStaffById(existing_staff_id) != nullptr;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Invalid Staff Dismissal",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Existing Staff Still Found",
+			invalid_dismissal_facility.findStaffById(
+				existing_staff_id
+			) != nullptr
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Existing Staff Still Found: "
 			<< (invalid_dismissal_facility.findStaffById(existing_staff_id) != nullptr)
@@ -1135,8 +1256,6 @@ namespace Testing
 		// Verify that the Facility accurately tracks the
 		// number of employees in its roster.
 		// --------------------------------------------------
-
-		std::cout << Helper::CYAN << "\n--- STAFF COUNT TEST ---\n" << Helper::RESET;
 
 		Facility count_facility;
 
@@ -1162,8 +1281,12 @@ namespace Testing
 		bool second_hire =
 			count_facility.hireStaff(std::move(second_staff));
 
-		// Verify the roster count increases after hiring.
-		bool hiring_count_correct = count_facility.getStaffCount() == 2;
+		// Capture and verify the roster count after hiring.
+		const int staff_count_after_hiring =
+			static_cast<int>(count_facility.getStaffCount());
+
+		bool hiring_count_correct =
+			staff_count_after_hiring == 2;
 
 		// Dismiss the first employee using their generated ID.
 		bool count_dismissal_success =
@@ -1179,16 +1302,19 @@ namespace Testing
 			&& count_dismissal_success
 			&& dismissal_count_correct;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Staff Count",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Staff Count After Hiring: 2\n";
-		std::cout << "Staff Count After Dismissal: "
-			<< count_facility.getStaffCount() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Staff Count (Hiring to Dismissal)",
+			staff_count_after_hiring,
+			static_cast<int>(count_facility.getStaffCount())
+		);
+
+		std::cout << '\n';
 
 		// --------------------------------------------------
 		// SUCCESSFUL STAFF ASSIGNMENT
@@ -1228,12 +1354,23 @@ namespace Testing
 			&& assignment_success
 			&& unavailable_after_assignment;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Successful Staff Assignment",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Available Before Assignment",
+			initially_available
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Available After Assignment",
+			!unavailable_after_assignment
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Available Before Assignment: "
 			<< initially_available << '\n';
@@ -1285,12 +1422,23 @@ namespace Testing
 				duplicate_assignment_staff_id
 			);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Duplicate Staff Assignment",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"First Assignment",
+			first_assignment
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Second Assignment",
+			second_assignment
+		);
+
+		std::cout << '\n';
 
 		std::cout << "First Assignment: " << first_assignment << '\n';
 		std::cout << "Second Assignment: " << second_assignment << '\n';
@@ -1348,12 +1496,23 @@ namespace Testing
 			&& unassignment_success
 			&& available_after_unassignment;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Successful Staff Unassignment",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Available Before Unassignment",
+			!unavailable_before_unassignment
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Available After Unassignment",
+			available_after_unassignment
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Available Before Unassignment: "
 			<< !unavailable_before_unassignment << '\n';
@@ -1401,12 +1560,23 @@ namespace Testing
 			&& !invalid_unassignment
 			&& employee_still_available;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Invalid Staff Unassignment",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Unassignment Successful",
+			invalid_unassignment
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Employee Still Available",
+			employee_still_available
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Unassignment Successful: "
 			<< invalid_unassignment << '\n';
@@ -1461,12 +1631,23 @@ namespace Testing
 			&& !assigned_dismissal_result
 			&& employee_still_exists;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Dismissal While Assigned",
-			tests_passed,
-			tests_failed
+			results
 		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Dismissal Successful",
+			assigned_dismissal_result
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Employee Still Exists",
+			employee_still_exists
+		);
+
+		std::cout << '\n';
 
 		std::cout << "Dismissal Successful: "
 			<< assigned_dismissal_result << '\n';
@@ -1527,11 +1708,25 @@ namespace Testing
 			&& released_dismissal
 			&& employee_removed;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Dismissal After Unassignment",
-			tests_passed,
-			tests_failed
+			results
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Unassignment Successful",
+			released_unassignment
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Dismissal Successful",
+			released_dismissal
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Employee Removed",
+			employee_removed
 		);
 
 		std::cout << "Unassignment Successful: "
@@ -1544,12 +1739,15 @@ namespace Testing
 			<< employee_removed << '\n';
 
 		// --------------------------------------------------
-		// STAFF CONDITION DISPLAY
-		// Verify that staff information and condition
-		// are displayed correctly.
-		// --------------------------------------------------
+// STAFF CONDITION DISPLAY
+// Visually verify employee information, availability,
+// and condition-bar rendering.
+// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- STAFF CONDITION DISPLAY TEST ---\n" << Helper::RESET;
+		std::cout << '\n'
+			<< Helper::CYAN
+			<< "--- STAFF CONDITION DISPLAY DIAGNOSTICS ---\n"
+			<< Helper::RESET;
 
 		Facility display_facility;
 
@@ -1563,74 +1761,84 @@ namespace Testing
 		// Hire the employee.
 		display_facility.hireStaff(std::move(display_employee));
 
-		// Assign the employee to an upgrade.
-		display_facility.assignStaffToUpgrade(display_staff_id);
-
-		std::cout << "\n--- ASSIGNED STAFF DISPLAY ---\n";
-		display_facility.displayStaffRoster();
-
-		// Release the employee from the upgrade.
-		display_facility.unassignStaffFromUpgrade(display_staff_id);
-
-		std::cout << "\n--- AVAILABLE STAFF DISPLAY ---\n";
-		display_facility.displayStaffRoster();
-
-		// Display the employee at full condition.
-		std::cout << "\n--- FULL CONDITION ---\n";
-		display_facility.displayStaffRoster();
-
 		// Retrieve the employee using their generated ID.
 		Staff* display_staff =
 			display_facility.findStaffById(display_staff_id);
 
-		// Reduce condition to 75%.
+		// Verify that the employee exists before displaying information.
 		if (display_staff != nullptr)
 		{
+			// Display employee information and initial condition.
+			display_staff->displayInfo();
+
+			// ---------------- Assignment Status ----------------
+
+			std::cout << '\n'
+				<< Helper::CYAN
+				<< "Assignment Status\n"
+				<< Helper::RESET;
+
+			// Assign the employee to an upgrade.
+			display_facility.assignStaffToUpgrade(display_staff_id);
+
+			TestingUtilities::displayBooleanDiagnostic(
+				"Available While Assigned",
+				display_facility.isStaffAvailable(display_staff_id)
+			);
+
+			// Release the employee from the upgrade.
+			display_facility.unassignStaffFromUpgrade(display_staff_id);
+
+			TestingUtilities::displayBooleanDiagnostic(
+				"Available After Unassignment",
+				display_facility.isStaffAvailable(display_staff_id)
+			);
+
+			// ---------------- Condition Display ----------------
+
+			std::cout << '\n'
+				<< Helper::CYAN
+				<< "Condition Display\n"
+				<< Helper::RESET;
+
+			// Display full condition (100%).
+			display_staff->displayCondition();
+
+			// Display good condition (75%).
 			display_staff->adjustStaffCondition(-25);
-		}
+			display_staff->displayCondition();
 
-		std::cout << "\n--- GOOD CONDITION ---\n";
-		display_facility.displayStaffRoster();
-
-		// Reduce condition to 40%.
-		if (display_staff != nullptr)
-		{
+			// Display moderate condition (40%).
 			display_staff->adjustStaffCondition(-35);
-		}
+			display_staff->displayCondition();
 
-		std::cout << "\n--- MODERATE CONDITION ---\n";
-		display_facility.displayStaffRoster();
-
-		// Reduce condition to 15%.
-		if (display_staff != nullptr)
-		{
+			// Display low condition (15%).
 			display_staff->adjustStaffCondition(-25);
+			display_staff->displayCondition();
 		}
-
-		std::cout << "\n--- LOW CONDITION ---\n";
-		display_facility.displayStaffRoster();
-	}
+		else
+		{
+			std::cout << Helper::SCARLET
+				<< "Unable to retrieve staff for visual diagnostics.\n"
+				<< Helper::RESET;
+		}
+}
 
 	// ============================================================
 	//                DEPARTMENT CONSTRUCTION TESTS
 	// ============================================================
 
 	// Test department construction functionality.
-	void testDepartmentConstruction(
-		int& tests_passed,
-		int& tests_failed
-	)
+	void testDepartmentConstruction(TestResults& results)
 	{
-		std::cout << "\n======================== "
-			<< Helper::TANGERINE
-			<< " DEPARTMENT CONSTRUCTION TESTS "
-			<< Helper::RESET << "=====\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"DEPARTMENT CONSTRUCTION TESTS"
+		);
 
-		// --------------------------------------------------
+		// ==================================================
 		// SUCCESSFUL DEPARTMENT CONSTRUCTION
-		// Verify that construction starts when all
-		// requirements are satisfied.
-		// --------------------------------------------------
+		// ==================================================
 
 		Facility facility;
 
@@ -1658,7 +1866,7 @@ namespace Testing
 			project_created &&
 			projects[0]->getAssignedStaffIds().size() == 2;
 
-		// Capture staff IDs only when both conditions are satisfied.
+		// Capture the assigned staff IDs.
 		int staff_id_1 = -1;
 		int staff_id_2 = -1;
 
@@ -1668,21 +1876,26 @@ namespace Testing
 			staff_id_2 = projects[0]->getAssignedStaffIds()[1];
 		}
 
+		// Verify the project duration.
 		bool correct_duration =
 			project_created &&
 			projects[0]->getDaysRemaining() == 3;
 
+		// Verify the department type.
 		bool correct_department_type =
 			project_created &&
 			projects[0]->getDepartmentType() == 0;
 
+		// Verify the remaining facility credits.
 		bool correct_credit_balance =
 			facility.getCredits() == 700;
 
+		// Verify that construction is not already complete.
 		bool correct_department_status =
 			!facility.isDepartmentBuilt(0);
 
-		if (hired1 &&
+		TestingUtilities::recordTestResult(
+			hired1 &&
 			hired2 &&
 			construction_started &&
 			project_created &&
@@ -1690,86 +1903,50 @@ namespace Testing
 			correct_department_type &&
 			correct_staff_assignment &&
 			correct_credit_balance &&
-			correct_department_status)
-		{
-			tests_passed++;
-			std::cout << Helper::EMERALD
-				<< "[PASS] Successful department construction."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Successful department construction."
-				<< Helper::RESET << '\n';
-		}
+			correct_department_status,
+			"Successful Department Construction",
+			results
+		);
 
 
-		// --------------------------------------------------
+		// ==================================================
 		// COMPLETE DEPARTMENT CONSTRUCTION
-		// Verify construction completes after three days.
-		// --------------------------------------------------
+		// ==================================================
 
-		facility.advanceDay();
-		facility.advanceDay();
-		facility.advanceDay();
+		// Advance the facility without displaying gameplay output.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
 
-		// Verify that both staff members were released.
-		bool staff_released =
-			staff_id_1 != -1 &&
-			staff_id_2 != -1 &&
-			facility.isStaffAvailable(staff_id_1) &&
-			facility.isStaffAvailable(staff_id_2);
+			facility.advanceDay();
+			facility.advanceDay();
+			facility.advanceDay();
+		}
 
+		// Verify that the department was completed.
 		bool department_completed =
 			facility.isDepartmentBuilt(0);
 
+		// Verify that the completed project was removed.
 		bool project_removed =
 			facility.getActiveDepartmentProjects().empty();
 
-		if (department_completed && project_removed)
-		{
-			tests_passed++;
+		TestingUtilities::recordTestResult(
+			department_completed && project_removed,
+			"Department Construction Completion",
+			results
+		);
 
-			std::cout << Helper::EMERALD
-				<< "[PASS] Department construction completes successfully."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Department construction completes successfully."
-				<< Helper::RESET << '\n';
-		}
-
-		// Verify that both staff members were released.
-		staff_released =
-			staff_id_1 != -1 &&
-			staff_id_2 != -1 &&
+		// Verify that both assigned staff members were released.
+		bool staff_released =
+			correct_staff_assignment &&
 			facility.isStaffAvailable(staff_id_1) &&
 			facility.isStaffAvailable(staff_id_2);
 
-		
-
-		if (staff_released)
-		{
-			tests_passed++;
-
-			std::cout << Helper::EMERALD
-				<< "[PASS] Department staff released after construction."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Department staff released after construction."
-				<< Helper::RESET << '\n';
-		}
+		TestingUtilities::recordTestResult(
+			staff_released,
+			"Department Staff Released",
+			results
+		);
 
 
 		// ==================================================
@@ -1778,6 +1955,7 @@ namespace Testing
 
 		Facility reportFacility;
 
+		// Create the required construction personnel.
 		auto reportResearcher1 = std::make_unique<Researcher>(
 			"Report Researcher 1", 200, 5, true);
 
@@ -1793,79 +1971,64 @@ namespace Testing
 		bool reportConstructionStarted =
 			reportFacility.startDepartmentConstruction(0);
 
-		// Advance one day.
-		reportFacility.advanceDay();
+		// Advance through the three-day construction period.
+		// Advance the facility without displaying gameplay output.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
 
+			reportFacility.advanceDay();
+		}
 		// Retrieve the recorded construction progress.
 		const auto& dailyProgress =
 			reportFacility.getDailyDepartmentProgress();
 
-		// Verify that the report contains one project.
-		bool reportContainsProject =
-			dailyProgress.size() == 1;
-
-		// Verify the recorded progress.
+		// Verify the first day's progress.
 		bool correctDailyProgress =
-			reportContainsProject &&
+			dailyProgress.size() == 1 &&
 			dailyProgress[0].totalDuration == 3 &&
 			dailyProgress[0].daysRemaining == 2 &&
 			!dailyProgress[0].completed;
 
-		if (reportHire1 &&
+		TestingUtilities::recordTestResult(
+			reportHire1 &&
 			reportHire2 &&
 			reportConstructionStarted &&
-			correctDailyProgress)
+			correctDailyProgress,
+			"Daily Department Construction Progress",
+			results
+		);
+
+		// Advance the second construction day.
 		{
-			tests_passed++;
+			TestingUtilities::ScopedOutputCapture capture;
 
-			std::cout << Helper::EMERALD
-				<< "[PASS] Daily department construction progress recorded."
-				<< Helper::RESET << '\n';
+			reportFacility.advanceDay();
 		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Daily department construction progress recorded."
-				<< Helper::RESET << '\n';
-		}
-
-		// Advance another day.
-		reportFacility.advanceDay();
-
 		// Retrieve the updated daily report.
 		const auto& secondDayProgress =
 			reportFacility.getDailyDepartmentProgress();
 
-		// Verify the report reflects the second day.
+		// Verify the second day's progress.
 		bool correctSecondDayProgress =
 			secondDayProgress.size() == 1 &&
 			secondDayProgress[0].totalDuration == 3 &&
 			secondDayProgress[0].daysRemaining == 1 &&
 			!secondDayProgress[0].completed;
 
-		if (correctSecondDayProgress)
-		{
-			tests_passed++;
-
-			std::cout << Helper::EMERALD
-				<< "[PASS] Daily construction progress updates correctly."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Daily construction progress updates correctly."
-				<< Helper::RESET << '\n';
-		}
+		TestingUtilities::recordTestResult(
+			correctSecondDayProgress,
+			"Daily Construction Progress Updates",
+			results
+		);
 
 		// Advance the final construction day.
-		reportFacility.advanceDay();
+		{
+			TestingUtilities::ScopedOutputCapture capture;
 
-		// Retrieve the final daily report.
+			reportFacility.advanceDay();
+		}
+
+		// Retrieve the completed construction report.
 		const auto& thirdDayProgress =
 			reportFacility.getDailyDepartmentProgress();
 
@@ -1876,22 +2039,12 @@ namespace Testing
 			thirdDayProgress[0].daysRemaining == 0 &&
 			thirdDayProgress[0].completed;
 
-		if (correctThirdDayProgress)
-		{
-			tests_passed++;
+		TestingUtilities::recordTestResult(
+			correctThirdDayProgress,
+			"Completed Department Construction Report",
+			results
+		);
 
-			std::cout << Helper::GREEN
-				<< "[PASS] Completed department construction recorded in daily report."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Completed department construction recorded in daily report."
-				<< Helper::RESET << '\n';
-		}
 
 		// ==================================================
 		// DAILY FACILITY UPGRADE PROGRESS REPORT
@@ -1899,6 +2052,7 @@ namespace Testing
 
 		Facility upgradeReportFacility;
 
+		// Create the required upgrade personnel.
 		auto upgradeResearcher1 = std::make_unique<Researcher>(
 			"Upgrade Researcher 1", 200, 5, true);
 
@@ -1906,17 +2060,23 @@ namespace Testing
 			"Upgrade Researcher 2", 200, 5, true);
 
 		bool upgradeHire1 =
-			upgradeReportFacility.hireStaff(std::move(upgradeResearcher1));
+			upgradeReportFacility.hireStaff(
+				std::move(upgradeResearcher1));
 
 		bool upgradeHire2 =
-			upgradeReportFacility.hireStaff(std::move(upgradeResearcher2));
+			upgradeReportFacility.hireStaff(
+				std::move(upgradeResearcher2));
 
-		// Start Power Infrastructure upgrade.
+		// Start the Power Infrastructure upgrade.
 		UpgradeStartResult upgradeStarted =
 			upgradeReportFacility.startFacilityUpgrade(0);
 
-		// Advance one day.
-		upgradeReportFacility.advanceDay();
+		// Advance the first upgrade day.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+
+			upgradeReportFacility.advanceDay();
+		}
 
 		// Retrieve the daily upgrade report.
 		const auto& upgradeProgress =
@@ -1929,28 +2089,21 @@ namespace Testing
 			upgradeProgress[0].daysRemaining == 2 &&
 			!upgradeProgress[0].completed;
 
-		if (upgradeHire1 &&
+		TestingUtilities::recordTestResult(
+			upgradeHire1 &&
 			upgradeHire2 &&
 			upgradeStarted == UpgradeStartResult::Success &&
-			correctUpgradeProgress)
+			correctUpgradeProgress,
+			"Daily Facility Upgrade Progress",
+			results
+		);
+
+		// Advance the second upgrade day.
 		{
-			tests_passed++;
+			TestingUtilities::ScopedOutputCapture capture;
 
-			std::cout << Helper::GREEN
-				<< "[PASS] Daily facility upgrade progress recorded."
-				<< Helper::RESET << '\n';
+			upgradeReportFacility.advanceDay();
 		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Daily facility upgrade progress recorded."
-				<< Helper::RESET << '\n';
-		}
-
-		// Advance another day.
-		upgradeReportFacility.advanceDay();
 
 		// Retrieve the updated upgrade report.
 		const auto& secondDayUpgradeProgress =
@@ -1963,27 +2116,20 @@ namespace Testing
 			secondDayUpgradeProgress[0].daysRemaining == 1 &&
 			!secondDayUpgradeProgress[0].completed;
 
-		if (correctSecondDayUpgradeProgress)
-		{
-			tests_passed++;
-
-			std::cout << Helper::GREEN
-				<< "[PASS] Daily facility upgrade progress updates correctly."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Daily facility upgrade progress updates correctly."
-				<< Helper::RESET << '\n';
-		}
+		TestingUtilities::recordTestResult(
+			correctSecondDayUpgradeProgress,
+			"Daily Facility Upgrade Progress Updates",
+			results
+		);
 
 		// Advance the final upgrade day.
-		upgradeReportFacility.advanceDay();
+		{
+			TestingUtilities::ScopedOutputCapture capture;
 
-		// Retrieve the final daily upgrade report.
+			upgradeReportFacility.advanceDay();
+		}
+
+		// Retrieve the completed upgrade report.
 		const auto& thirdDayUpgradeProgress =
 			upgradeReportFacility.getDailyUpgradeProgress();
 
@@ -1994,22 +2140,12 @@ namespace Testing
 			thirdDayUpgradeProgress[0].daysRemaining == 0 &&
 			thirdDayUpgradeProgress[0].completed;
 
-		if (correctThirdDayUpgradeProgress)
-		{
-			tests_passed++;
+		TestingUtilities::recordTestResult(
+			correctThirdDayUpgradeProgress,
+			"Completed Facility Upgrade Report",
+			results
+		);
 
-			std::cout << Helper::GREEN
-				<< "[PASS] Completed facility upgrade recorded in daily report."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Completed facility upgrade recorded in daily report."
-				<< Helper::RESET << '\n';
-		}
 
 		// ==================================================
 		// DAILY STAFF CONTRIBUTION REPORT
@@ -2029,16 +2165,23 @@ namespace Testing
 
 		// Hire all three staff members.
 		bool researcherHired =
-			staffReportFacility.hireStaff(std::move(reportResearcher));
+			staffReportFacility.hireStaff(
+				std::move(reportResearcher));
 
 		bool technicianHired =
-			staffReportFacility.hireStaff(std::move(reportTechnician));
+			staffReportFacility.hireStaff(
+				std::move(reportTechnician));
 
 		bool securityOfficerHired =
-			staffReportFacility.hireStaff(std::move(reportSecurityOfficer));
+			staffReportFacility.hireStaff(
+				std::move(reportSecurityOfficer));
 
 		// Advance one day to process staff contributions.
-		staffReportFacility.advanceDay();
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+
+			staffReportFacility.advanceDay();
+		}
 
 		// Retrieve the daily contribution report.
 		const auto& staffContributions =
@@ -2048,11 +2191,12 @@ namespace Testing
 		bool allContributionsRecorded =
 			staffContributions.size() == 3;
 
-		// Verify individual contribution records.
+		// Track individual contribution verification.
 		bool correctResearchContribution = false;
 		bool correctPowerContribution = false;
 		bool correctStabilityContribution = false;
 
+		// Verify each recorded staff contribution.
 		for (const auto& contribution : staffContributions)
 		{
 			if (contribution.specialization == "Researcher")
@@ -2075,29 +2219,17 @@ namespace Testing
 			}
 		}
 
-		if (researcherHired &&
+		TestingUtilities::recordTestResult(
+			researcherHired &&
 			technicianHired &&
 			securityOfficerHired &&
 			allContributionsRecorded &&
 			correctResearchContribution &&
 			correctPowerContribution &&
-			correctStabilityContribution)
-		{
-			tests_passed++;
-
-			std::cout << Helper::GREEN
-				<< "[PASS] Daily staff contributions recorded correctly."
-				<< Helper::RESET << '\n';
-		}
-		else
-		{
-			tests_failed++;
-
-			std::cout << Helper::SCARLET
-				<< "[FAIL] Daily staff contributions recorded correctly."
-				<< Helper::RESET << '\n';
-		}
-
+			correctStabilityContribution,
+			"Daily Staff Contributions",
+			results
+		);
 	}
 
 
@@ -2105,96 +2237,128 @@ namespace Testing
 	//                  STAFF SPECIALIZATION TESTS
 	// ============================================================
 
-	void testResearcher(int& tests_passed, int& tests_failed)
+	void testResearcher(TestResults& results)
 	{
-		
-		std::cout << "\n===========================" << Helper::TANGERINE << " RESEARCHER TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"RESEARCHER TESTS"
+		);
 
 		// Create a Facility and a Researcher.
 		Facility facility;
 		Researcher researcher("Dr. Voss", 200, 5, true);
 
-		// Test polymorphism through a base-class pointer.
+		// Exercise polymorphism through a base-class pointer
+		// while suppressing gameplay duty messages.
 		Staff* staff_ptr = &researcher;
-		staff_ptr->performDuty();
+
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+			staff_ptr->performDuty();
+		}
 
 		// Record the initial research balance.
-		int research_before = facility.getResearchPoints();
+		const int research_before = facility.getResearchPoints();
 
 		// Have the Researcher conduct research.
 		researcher.conductResearch(facility);
 
-		// Verify that research points increased by the Researcher's skill level.
+		// Verify that research points increased by the
+		// Researcher's skill level.
 		bool test_passed = facility.getResearchPoints()
 			== research_before + researcher.getSkillLevel();
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Researcher Contribution",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Research Points Before: "
-			<< research_before << '\n';
-
-		std::cout << "Research Points After: "
-			<< facility.getResearchPoints() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Research Points",
+			research_before,
+			facility.getResearchPoints()
+		);
 	}
 
 
 
-	void testTechnician(int& tests_passed, int& tests_failed)
+	void testTechnician(TestResults& results)
 	{
-		
-		std::cout << "\n===========================" << Helper::TANGERINE << " TECHNICIAN TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"TECHNICIAN TESTS"
+		);
 
 		// Create a Facility and a Technician.
 		Facility facility;
 		Technician technician("Morgan Hale", 150, 8, true);
 
-		// Test polymorphism through a base-class pointer.
+		// Exercise polymorphism through a base-class pointer
+		// while suppressing gameplay duty messages.
 		Staff* staff_ptr = &technician;
-		staff_ptr->performDuty();
+
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+			staff_ptr->performDuty();
+		}
 
 		// Record the Facility's original power level.
-		int power_before = facility.getPower();
+		const int power_before = facility.getPower();
 
 		// Have the Technician restore power.
 		technician.restorePower(facility);
 
-		// Verify that power increased by the Technician's skill level.
+		// Verify that power increased by the
+		// Technician's skill level.
 		bool test_passed = facility.getPower()
 			== power_before + technician.getSkillLevel();
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Technician Power Restoration",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Power Before: " << power_before << '\n';
-		std::cout << "Power After: " << facility.getPower() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Power",
+			power_before,
+			facility.getPower()
+		);
 	}
 
 
 
-	void testContainmentSpecialist(int& tests_passed, int& tests_failed)
+	void testContainmentSpecialist(TestResults& results)
 	{
-		
-		std::cout << "\n===============" << Helper::TANGERINE << " CONTAINMENT SPECIALIST TESTS " << Helper::RESET  << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"CONTAINMENT SPECIALIST TESTS"
+		);
+
+		// --------------------------------------------------
+		// CONTAINMENT SPECIALIST STABILIZATION
+		// Verify that stabilization increases anomaly stability
+		// by the specialist's skill level.
+		// --------------------------------------------------
 
 		// Create a Facility and a ContainmentSpecialist.
 		Facility facility;
 
-		ContainmentSpecialist specialist("Morgan Hale", 200, 8, true);
+		ContainmentSpecialist specialist(
+			"Morgan Hale", 200, 8, true
+		);
 
-		// Test the specialist's assigned duty.
-		specialist.performDuty();
+		// Exercise the specialist's assigned duty while
+		// suppressing gameplay output.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+			specialist.performDuty();
+		}
 
 		// Retrieve the anomaly that will receive maintenance.
 		Anomaly* anomaly = facility.findAnomalyById(2);
+
 		bool test_passed = false;
 		int stability_before = -1;
 
@@ -2202,67 +2366,95 @@ namespace Testing
 		{
 			// Record its original stability.
 			stability_before = anomaly->getStability();
+
 			// Apply the specialist's maintenance ability.
 			specialist.stabilizeAnomaly(facility, 2);
-			// Verify that stability increased by the specialist's skill level.
-			test_passed = anomaly->getStability() == stability_before + 8;
+
+			// Verify the expected stability increase.
+			test_passed = anomaly->getStability()
+				== stability_before + specialist.getSkillLevel();
 		}
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Containment Specialist Stabilization",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		if (anomaly != nullptr)
 		{
-			std::cout << "Stability Before: " << stability_before << '\n';
-			std::cout << "Stability After: " << anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Stability",
+				stability_before,
+				anomaly->getStability()
+			);
 		}
 		else
 		{
-			std::cout << "Anomaly not found. Stability test could not run.\n";
+			TestingUtilities::displayBooleanDiagnostic(
+				"Anomaly Found",
+				false
+			);
 		}
+
+		std::cout << '\n';
+
 
 		// --------------------------------------------------
 		// STABILITY CAP TEST
-		// Verify that specialist maintenance cannot exceed 100% stability.
+		// Verify that specialist maintenance cannot exceed
+		// 100% stability.
 		// --------------------------------------------------
-
-		std::cout << Helper::CYAN << "\n--- CONTAINMENT STABILITY CAP TEST ---\n" << Helper::RESET;
 
 		Facility cap_facility;
 
-		ContainmentSpecialist cap_specialist("Elena Cross", 200, 20, true);
+		ContainmentSpecialist cap_specialist(
+			"Elena Cross", 200, 20, true
+		);
 
 		Anomaly* cap_anomaly = cap_facility.findAnomalyById(2);
+
+		int cap_stability_before = -1;
 
 		// Set stability to 85 before testing the specialist.
 		if (cap_anomaly != nullptr)
 		{
 			cap_anomaly->adjustStability(75);
+
+			// Capture stability immediately before stabilization.
+			cap_stability_before = cap_anomaly->getStability();
 		}
 
-		// Apply 20 points of stabilization.
+		// Apply the specialist's stabilization ability.
 		cap_specialist.stabilizeAnomaly(cap_facility, 2);
 
 		// Verify stability reaches the maximum of 100.
 		test_passed = cap_anomaly != nullptr
 			&& cap_anomaly->getStability() == 100;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Containment Stability Cap",
-			tests_passed,
-			tests_failed
+			results
 		);
 
 		if (cap_anomaly != nullptr)
 		{
-			std::cout << "Final Stability: "
-				<< cap_anomaly->getStability() << '\n';
+			TestingUtilities::displayTransitionDiagnostic(
+				"Stability",
+				cap_stability_before,
+				cap_anomaly->getStability()
+			);
 		}
+		else
+		{
+			TestingUtilities::displayBooleanDiagnostic(
+				"Anomaly Found",
+				false
+			);
+		}
+
+		std::cout << '\n';
 
 
 		// --------------------------------------------------
@@ -2271,40 +2463,27 @@ namespace Testing
 		// anomaly does not exist, preserving all values.
 		// --------------------------------------------------
 
-		std::cout << Helper::CYAN << "\n--- INVALID ANOMALY ID TEST ---\n" << Helper::RESET;
-
 		Facility invalid_facility;
 
 		// Retrieve a valid anomaly to verify that it remains unchanged.
-		Anomaly* invalid_anomaly = invalid_facility.findAnomalyById(2);
+		Anomaly* invalid_anomaly =
+			invalid_facility.findAnomalyById(2);
 
-		int invalid_credits_before = invalid_facility.getCredits();
-		int invalid_power_before = invalid_facility.getPower();
+		// Capture the original facility resources.
+		const int invalid_credits_before =
+			invalid_facility.getCredits();
 
-		int invalid_stability_before = invalid_anomaly != nullptr
+		const int invalid_power_before =
+			invalid_facility.getPower();
+
+		const int invalid_stability_before =
+			invalid_anomaly != nullptr
 			? invalid_anomaly->getStability()
 			: -1;
 
 		// Attempt maintenance using a nonexistent anomaly ID.
 		bool invalid_maintenance_success =
 			invalid_facility.performAnomalyMaintenance(99, 25);
-
-		// Diagnostic output.
-		std::cout << "Maintenance Result: "
-			<< invalid_maintenance_success << '\n';
-
-		std::cout << "Valid Anomaly Found: "
-			<< (invalid_anomaly != nullptr) << '\n';
-
-		std::cout << "Credits Unchanged: "
-			<< (invalid_facility.getCredits() == invalid_credits_before) << '\n';
-
-		std::cout << "Power Unchanged: "
-			<< (invalid_facility.getPower() == invalid_power_before) << '\n';
-
-		std::cout << "Stability Unchanged: "
-			<< (invalid_anomaly != nullptr
-				&& invalid_anomaly->getStability() == invalid_stability_before) << '\n';
 
 		// Evaluate test results.
 		test_passed = !invalid_maintenance_success
@@ -2313,131 +2492,223 @@ namespace Testing
 			&& invalid_facility.getPower() == invalid_power_before
 			&& invalid_anomaly->getStability() == invalid_stability_before;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Invalid Anomaly ID",
-			tests_passed,
-			tests_failed
+			results
 		);
 
+		// Display standardized diagnostic information.
+		TestingUtilities::displayBooleanDiagnostic(
+			"Maintenance Successful",
+			invalid_maintenance_success
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Valid Anomaly Found",
+			invalid_anomaly != nullptr
+		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Credits",
+			invalid_credits_before,
+			invalid_facility.getCredits()
+		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Power",
+			invalid_power_before,
+			invalid_facility.getPower()
+		);
+
+		if (invalid_anomaly != nullptr)
+		{
+			TestingUtilities::displayTransitionDiagnostic(
+				"Stability",
+				invalid_stability_before,
+				invalid_anomaly->getStability()
+			);
+		}
 	}
 
 
-	void testSecurityOfficer(int& tests_passed, int& tests_failed)
+	void testSecurityOfficer(TestResults& results)
 	{
-		std::cout << "\n=====================" << Helper::TANGERINE << " SECURITY OFFICER TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"SECURITY OFFICER TESTS"
+		);
+
+		// --------------------------------------------------
+		// SECURITY THREAT RESPONSE
+		// Verify that the officer restores facility stability
+		// according to their skill level.
+		// --------------------------------------------------
 
 		// Create a Facility and a SecurityOfficer.
 		Facility facility;
 
-		SecurityOfficer officer("Alex Mercer", 200, 8, true);
+		SecurityOfficer officer(
+			"Alex Mercer", 200, 8, true
+		);
 
-		// Display the officer's assigned duty.
-		officer.performDuty();
+		// Exercise the officer's assigned duty while
+		// suppressing gameplay output.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+			officer.performDuty();
+		}
 
 		// Lower stability to create room for the security response.
 		facility.adjustFacilityStability(-35);
+
 		// Record the Facility's original stability.
-		int stability_before = facility.getFacilityStability();
+		const int stability_before =
+			facility.getFacilityStability();
 
 		// Respond to a security threat.
 		officer.respondToSecurityThreat(facility);
 
-		// Verify that stability increased by the officer's skill level.
+		// Verify the expected stability increase.
 		bool test_passed = facility.getFacilityStability()
-			== stability_before + 8;
+			== stability_before + officer.getSkillLevel();
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Security Threat Response",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Stability Before: " << stability_before << '\n';
-		std::cout << "Stability After: "
-			<< facility.getFacilityStability() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Stability",
+			stability_before,
+			facility.getFacilityStability()
+		);
 
-		// ==========================================
-		//          SECURITY STABILITY CAP TEST
-		// ==========================================
+		std::cout << '\n';
 
-		std::cout << Helper::CYAN << "\n--- SECURITY STABILITY CAP TEST ---\n" << Helper::RESET;
+
+		// --------------------------------------------------
+		// SECURITY STABILITY CAP
+		// Verify that security responses cannot increase
+		// facility stability beyond 100%.
+		// --------------------------------------------------
 
 		// Create a separate Facility for this test.
 		Facility cap_facility;
 
 		// Create an officer with a skill level of 20.
-		SecurityOfficer cap_officer("Elena Cross", 200, 20, true);
+		SecurityOfficer cap_officer(
+			"Elena Cross", 200, 20, true
+		);
 
 		// Set Facility Stability to 95.
 		cap_facility.adjustFacilityStability(-5);
+
+		// Capture stability immediately before restoration.
+		const int cap_stability_before =
+			cap_facility.getFacilityStability();
 
 		// Attempt to restore another 20 stability points.
 		cap_officer.respondToSecurityThreat(cap_facility);
 
 		// Verify that stability never exceeds 100.
-		test_passed = cap_facility.getFacilityStability() == 100;
+		test_passed =
+			cap_facility.getFacilityStability() == 100;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Security Stability Cap",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Final Stability: "
-			<< cap_facility.getFacilityStability() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Stability",
+			cap_stability_before,
+			cap_facility.getFacilityStability()
+		);
 	}
 
 
-	void testMedicalOfficer(int& tests_passed, int& tests_failed)
+	void testMedicalOfficer(TestResults& results)
 	{
-		std::cout << "\n======================" << Helper::TANGERINE << " MEDICAL OFFICER TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"MEDICAL OFFICER TESTS"
+		);
+
+		// --------------------------------------------------
+		// MEDICAL TREATMENT
+		// Verify that medical treatment restores employee
+		// condition according to the officer's skill level.
+		// --------------------------------------------------
 
 		// Create a MedicalOfficer and a Researcher.
-		MedicalOfficer medical_officer("Dr. Evelyn Hart", 250, 12, true);
-		Researcher researcher("Dr. Voss", 200, 5, true);
+		MedicalOfficer medical_officer(
+			"Dr. Evelyn Hart", 250, 12, true
+		);
+
+		Researcher researcher(
+			"Dr. Voss", 200, 5, true
+		);
 
 		// Reduce the researcher's condition to simulate fatigue.
 		researcher.adjustStaffCondition(-40);
 
 		// Record the researcher's original condition.
-		int condition_before = researcher.getStaffCondition();
+		const int condition_before =
+			researcher.getStaffCondition();
 
-		// Display the MedicalOfficer's assigned duty.
-		medical_officer.performDuty();
+		// Exercise the MedicalOfficer's assigned duty while
+		// suppressing gameplay output.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+			medical_officer.performDuty();
+		}
 
 		// Treat the researcher.
 		medical_officer.treatStaff(researcher);
 
-		// Verify that condition increased by the MedicalOfficer's skill level.
+		// Verify the expected condition increase.
 		bool test_passed = researcher.getStaffCondition()
-			== condition_before + 12;
+			== condition_before + medical_officer.getSkillLevel();
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Medical Treatment",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Condition Before: " << condition_before << '\n';
-		std::cout << "Condition After: "
-			<< researcher.getStaffCondition() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Condition",
+			condition_before,
+			researcher.getStaffCondition()
+		);
 
-		// ==========================================
-		//           MEDICAL CONDITION CAP TEST
-		// ==========================================
+		std::cout << '\n';
 
-		std::cout << Helper::CYAN << "\n--- MEDICAL CONDITION CAP TEST ---\n" << Helper::RESET;
+
+		// --------------------------------------------------
+		// MEDICAL CONDITION CAP
+		// Verify that medical treatment cannot increase
+		// employee condition beyond 100%.
+		// --------------------------------------------------
 
 		// Create a separate MedicalOfficer and Technician.
-		MedicalOfficer cap_medical_officer("Dr. Sarah Chen", 250, 20, true);
-		Technician technician("Morgan Hale", 200, 8, true);
+		MedicalOfficer cap_medical_officer(
+			"Dr. Sarah Chen", 250, 20, true
+		);
+
+		Technician technician(
+			"Morgan Hale", 150, 8, true
+		);
 
 		// Set the Technician's condition to 95.
 		technician.adjustStaffCondition(-5);
+
+		// Capture condition immediately before treatment.
+		const int cap_condition_before =
+			technician.getStaffCondition();
 
 		// Treat the Technician.
 		cap_medical_officer.treatStaff(technician);
@@ -2445,15 +2716,17 @@ namespace Testing
 		// Verify that condition does not exceed 100.
 		test_passed = technician.getStaffCondition() == 100;
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			test_passed,
 			"Medical Condition Cap",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		std::cout << "Final Condition: "
-			<< technician.getStaffCondition() << '\n';
+		TestingUtilities::displayTransitionDiagnostic(
+			"Condition",
+			cap_condition_before,
+			technician.getStaffCondition()
+		);
 	}
 
 
@@ -2461,84 +2734,192 @@ namespace Testing
 	//                  MISSION SPECIALIST TESTS
 	// ============================================================
 
-	void testMissionSpecialist(int& tests_passed, int& tests_failed)
+	void testMissionSpecialist(TestResults& results)
 	{
-		std::cout << "\n===================" << Helper::TANGERINE << " MISSION SPECIALIST TESTS " << Helper::RESET << "======\n";
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"MISSION SPECIALIST TESTS"
+		);
 
-		MissionSpecialist specialist("Field Operative", 300, 12, 75, true);
+		// Create a Mission Specialist with 75% proficiency.
+		MissionSpecialist specialist(
+			"Field Operative", 300, 12, 75, true
+		);
 
-		// Test initial mission proficiency
-		recordTestResult(
+		// Track proficiency before each adjustment.
+		int proficiency_before = 0;
+
+
+		// --------------------------------------------------
+		// INITIAL MISSION PROFICIENCY
+		// --------------------------------------------------
+
+		TestingUtilities::recordTestResult(
 			specialist.getMissionProficiency() == 75,
 			"Mission Specialist Initial Proficiency",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Test increasing mission proficiency
+		TestingUtilities::displayNumericDiagnostic(
+			"Initial Proficiency",
+			specialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// PROFICIENCY INCREASE
+		// --------------------------------------------------
+
+		proficiency_before = specialist.getMissionProficiency();
+
 		specialist.adjustMissionProficiency(10);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			specialist.getMissionProficiency() == 85,
 			"Mission Specialist Proficiency Increase",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Test decreasing mission proficiency
+		TestingUtilities::displayTransitionDiagnostic(
+			"Proficiency",
+			proficiency_before,
+			specialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// PROFICIENCY DECREASE
+		// --------------------------------------------------
+
+		proficiency_before = specialist.getMissionProficiency();
+
 		specialist.adjustMissionProficiency(-15);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			specialist.getMissionProficiency() == 70,
 			"Mission Specialist Proficiency Decrease",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Test maximum proficiency limit
+		TestingUtilities::displayTransitionDiagnostic(
+			"Proficiency",
+			proficiency_before,
+			specialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// MAXIMUM PROFICIENCY LIMIT
+		// Verify that proficiency cannot exceed 100%.
+		// --------------------------------------------------
+
+		proficiency_before = specialist.getMissionProficiency();
+
 		specialist.adjustMissionProficiency(50);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			specialist.getMissionProficiency() == 100,
 			"Mission Specialist Maximum Proficiency Limit",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Test minimum proficiency limit
+		TestingUtilities::displayTransitionDiagnostic(
+			"Proficiency",
+			proficiency_before,
+			specialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// MINIMUM PROFICIENCY LIMIT
+		// Verify that proficiency cannot fall below 0%.
+		// --------------------------------------------------
+
+		proficiency_before = specialist.getMissionProficiency();
+
 		specialist.adjustMissionProficiency(-150);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			specialist.getMissionProficiency() == 0,
 			"Mission Specialist Minimum Proficiency Limit",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Test polymorphic behavior
+		TestingUtilities::displayTransitionDiagnostic(
+			"Proficiency",
+			proficiency_before,
+			specialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// POLYMORPHIC CONSTRUCTION
+		// Verify construction through a base-class pointer.
+		// --------------------------------------------------
+
 		std::unique_ptr<Staff> polymorphicSpecialist =
-			std::make_unique<MissionSpecialist>("Test Operative", 300, 10, 60, true);
+			std::make_unique<MissionSpecialist>(
+				"Test Operative", 300, 10, 60, true
+			);
 
-		recordTestResult(
-			polymorphicSpecialist != nullptr,
+		const bool construction_success =
+			polymorphicSpecialist != nullptr;
+
+		TestingUtilities::recordTestResult(
+			construction_success,
 			"Mission Specialist Polymorphic Construction",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Test performDuty output
-		std::ostringstream output;
-		std::streambuf* originalOutput = std::cout.rdbuf(output.rdbuf());
+		TestingUtilities::displayBooleanDiagnostic(
+			"Construction Successful",
+			construction_success
+		);
 
-		specialist.performDuty();
+		std::cout << '\n';
 
-		std::cout.rdbuf(originalOutput);
 
-		recordTestResult(
-			output.str().find("preparing for field operations") != std::string::npos,
+		// --------------------------------------------------
+		// FIELD OPERATIONS DUTY
+		// Verify the Mission Specialist's assigned duty.
+		// --------------------------------------------------
+
+		// Store the captured field operations output.
+		std::string dutyOutput;
+
+		// Capture gameplay output without displaying it.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+
+			specialist.performDuty();
+
+			dutyOutput = capture.getOutput();
+		}
+
+		// Verify that the expected duty message was generated.
+		const bool duty_verified =
+			dutyOutput.find("preparing for field operations")
+			!= std::string::npos;
+
+		TestingUtilities::recordTestResult(
+			duty_verified,
 			"Mission Specialist Field Operations Duty",
-			tests_passed,
-			tests_failed
+			results
+		);
+
+		TestingUtilities::displayBooleanDiagnostic(
+			"Duty Output Verified",
+			duty_verified
 		);
 	}
 
@@ -2547,25 +2928,18 @@ namespace Testing
 	//                STAFF SKILL GENERATION TESTS
 	// ============================================================
 
-	// Test automatic skill generation for all staff specializations.
-	void Testing::testStaffSkillGeneration(
-		int& tests_passed,
-		int& tests_failed,
-		int& scenario_simulations)
+	// Test baseline staff skill generation.
+	void Testing::testStaffSkillGeneration(TestResults& results)
 	{
-		// Create a fresh facility with no upgrades or departments.
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"STAFF SKILL GENERATION TESTS"
+		);
+
 		Facility testFacility;
 
-		// Staff specialization IDs.
-		const int specializations[] =
-		{
-			1, // Researcher
-			2, // Technician
-			3, // Containment Specialist
-			4, // Security Officer
-			5, // Medical Officer
-			6  // Mission Specialist
-		};
+		// Define the available staff specializations.
+		const int specializations[] = { 1, 2, 3, 4, 5, 6 };
 
 		const std::string specializationNames[] =
 		{
@@ -2577,15 +2951,15 @@ namespace Testing
 			"Mission Specialist"
 		};
 
-		std::cout << '\n';
-
-		// Test 1,000 generated recruits for each specialization.
+		// Define the number of simulations per specialization.
 		constexpr int SIMULATION_COUNT = 1000;
 
+		// Test each staff specialization.
 		for (int i = 0; i < 6; i++)
 		{
 			bool testPassed = true;
 
+			// Generate and verify randomized skill values.
 			for (int roll = 0; roll < SIMULATION_COUNT; roll++)
 			{
 				int skill = StaffSkillGenerator::generateSkill(
@@ -2593,34 +2967,23 @@ namespace Testing
 					specializations[i]
 				);
 
-				// Count this skill-generation simulation.
-				scenario_simulations++;
+				// Record the completed simulation.
+				results.scenario_simulations++;
 
-				// A fresh facility should produce skills from 3 to 8.
+				// Verify the baseline skill range.
 				if (skill < 3 || skill > 8)
 				{
 					testPassed = false;
 					break;
 				}
-
 			}
 
-			if (testPassed)
-			{
-				tests_passed++;
-
-				std::cout << Helper::EMERALD << "[PASS] " << Helper::CYAN
-					<< specializationNames[i] << Helper::RESET
-					<< " baseline skill generation\n";
-			}
-			else
-			{
-				tests_failed++;
-
-				std::cout << Helper::SCARLET << "[FAIL] " << Helper::CYAN
-					<< specializationNames[i] << Helper::RESET
-					<< " baseline skill generation\n";
-			}
+			// Record the specialization test result.
+			TestingUtilities::recordTestResult(
+				testPassed,
+				specializationNames[i] + " Baseline Skill Generation",
+				results
+			);
 		}
 	}
 
@@ -2629,14 +2992,15 @@ namespace Testing
 	//                    MISSION OUTCOME TESTS
 	// ============================================================
 
-	void testMissionOutcomes(
-		int& tests_passed,
-		int& tests_failed,
-		int& scenario_simulations)
-	{		
-		std::cout << "\n======================" << Helper::TANGERINE << " MISSION OUTCOME TESTS " << Helper::RESET << "======\n";
-		std::cout << "\n====================" << Helper::ELECTRIC_BLUE << " 20,000 SIMULATED TESTS! " << Helper::RESET << "======\n";
+	// Test randomized mission outcomes and proficiency bonuses.
+	void testMissionOutcomes(TestResults& results)
+	{
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"MISSION OUTCOME TESTS"
+		);
 
+		// Initialize the test mission.
 		Mission testMission(
 			1,
 			"Probability Test",
@@ -2649,15 +3013,23 @@ namespace Testing
 			5
 		);
 
+		// Track the occurrence of each possible mission outcome.
 		int successCount = 0;
 		int partialSuccessCount = 0;
 		int failureCount = 0;
 		int criticalIncidentCount = 0;
 
-		const int simulationCount = 10000;
-		scenario_simulations += simulationCount * 2;
+		// Define the number of simulations per scenario.
+		constexpr int simulationCount = 10000;
 
-		// Test outcome distribution without Mission Specialist proficiency.
+		// Record the total number of scenario simulations.
+		results.scenario_simulations += simulationCount * 2;
+
+		// ==================================================
+		// BASELINE MISSION OUTCOME DISTRIBUTION
+		// ==================================================
+
+		// Test outcomes without Mission Specialist proficiency.
 		for (int i = 0; i < simulationCount; i++)
 		{
 			testMission.calculateOutcome(0);
@@ -2686,48 +3058,49 @@ namespace Testing
 		}
 
 		// Verify all four outcomes can occur.
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			successCount > 0 &&
 			partialSuccessCount > 0 &&
 			failureCount > 0 &&
 			criticalIncidentCount > 0,
 			"All Four Mission Outcomes Possible",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Verify the approximate probability distribution.
-		recordTestResult(
+		// Verify the approximate probability distributions.
+		TestingUtilities::recordTestResult(
 			successCount >= 2000 && successCount <= 3000,
 			"Mission Success Probability Distribution",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			partialSuccessCount >= 4000 && partialSuccessCount <= 5000,
 			"Partial Success Probability Distribution",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			failureCount >= 1700 && failureCount <= 2700,
 			"Mission Failure Probability Distribution",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		recordTestResult(
+		TestingUtilities::recordTestResult(
 			criticalIncidentCount >= 400 && criticalIncidentCount <= 1200,
 			"Critical Incident Probability Distribution",
-			tests_passed,
-			tests_failed
+			results
 		);
 
-		// Test the effect of maximum Mission Specialist proficiency.
+
+		// ==================================================
+		// MISSION SPECIALIST PROFICIENCY BONUS
+		// ==================================================
+
+		// Track successful outcomes with maximum proficiency.
 		int improvedSuccessCount = 0;
 
+		// Test the effect of maximum Mission Specialist proficiency.
 		for (int i = 0; i < simulationCount; i++)
 		{
 			testMission.calculateOutcome(100);
@@ -2738,12 +3111,12 @@ namespace Testing
 			}
 		}
 
-		recordTestResult(
+		// Verify the expected proficiency success bonus.
+		TestingUtilities::recordTestResult(
 			improvedSuccessCount >= 3500 &&
 			improvedSuccessCount <= 4500,
 			"Mission Specialist Proficiency Success Bonus",
-			tests_passed,
-			tests_failed
+			results
 		);
 	}
 
@@ -2753,46 +3126,43 @@ namespace Testing
 	//                     RUN ALL TESTS IN MAIN
 	// ============================================================
 
-	// Run all automated tests and display the summary.
+	// Execute all automated test suites and return their results.
 	TestResults runAllTests()
 	{
+		// Initialize the centralized test results.
 		TestResults results;
 
-		int& tests_passed = results.tests_passed;
-		int& tests_failed = results.tests_failed;
+		// ================= Facility System Tests =================
 
-		// Facility system tests
-		testAnomalyMaintenance(tests_passed, tests_failed);
-		testAnomalyStabilityDecay(tests_passed, tests_failed);
-		testAnomalyRegistration(tests_passed, tests_failed);
-		testAnomalyCatalog(tests_passed, tests_failed);
-		testResearchSystem(tests_passed, tests_failed);
-		testStaffRoster(tests_passed, tests_failed);
+		TestingUtilities::executeTestSuite(testAnomalyMaintenance, results);
+		TestingUtilities::executeTestSuite(testAnomalyStabilityDecay, results);
+		TestingUtilities::executeTestSuite(testAnomalyRegistration, results);
+		TestingUtilities::executeTestSuite(testAnomalyCatalog, results);
+		TestingUtilities::executeTestSuite(testResearchSystem, results);
+		TestingUtilities::executeTestSuite(testStaffRoster, results);
 
-		// Staff specialization tests
-		testResearcher(tests_passed, tests_failed);
-		testTechnician(tests_passed, tests_failed);
-		testContainmentSpecialist(tests_passed, tests_failed);
-		testSecurityOfficer(tests_passed, tests_failed);
-		testMedicalOfficer(tests_passed, tests_failed);
-		testMissionSpecialist(tests_passed, tests_failed);
+		// ================= Staff Specialization Tests ============
 
-		// Staff skill bonus and randomization tests
-		testStaffSkillGeneration(tests_passed, tests_failed, results.scenario_simulations);
+		TestingUtilities::executeTestSuite(testResearcher, results);
+		TestingUtilities::executeTestSuite(testTechnician, results);
+		TestingUtilities::executeTestSuite(testContainmentSpecialist, results);
+		TestingUtilities::executeTestSuite(testSecurityOfficer, results);
+		TestingUtilities::executeTestSuite(testMedicalOfficer, results);
+		TestingUtilities::executeTestSuite(testMissionSpecialist, results);
 
-		// Mission success outcome tests
-		testMissionOutcomes(
-			tests_passed,
-			tests_failed,
-			results.scenario_simulations
-		);
+		// ================= Staff Generation Tests ================
 
-		// Department construction tests
-		testDepartmentConstruction(
-			tests_passed,
-			tests_failed
-		);
+		TestingUtilities::executeTestSuite(testStaffSkillGeneration, results);
 
+		// ================= Mission Outcome Tests =================
+
+		TestingUtilities::executeTestSuite(testMissionOutcomes, results);
+
+		// ================= Department Construction Tests =========
+
+		TestingUtilities::executeTestSuite(testDepartmentConstruction, results);
+
+		// Return the accumulated test results.
 		return results;
 	}
 }

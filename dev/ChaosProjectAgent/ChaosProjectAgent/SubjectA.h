@@ -45,7 +45,7 @@ namespace Subject
  @   ::@   #+*  @   @               #+ :@@%: ..-:%@@@@@@@-:%@+ @@   % @      .  * .%:  @   +@:#:  =.
 .@ . - +   #++  @    @              %=#@@@@@@@@+-@@@@@=--=-@@@@@     @ *        +  @- -@ :.=@:-  +  
 :@  %-     #==  @ .  @              +.@@. +@@@@--:--====== -@@ -     -:.        +  %-  @-  =@:  @   
- @   +-@   *=:  @    @             %+**===-*+----=-====--.=@@ + : + : . :       +  #=   =@-=@:  *               [AX-000]     Appleman
+ @   +-@   *=:  @    @             %+**===-*+----=-====--.=@@ + : + : . :       +  #=   =@-=@:  *               
 =@   @-@   #=.  @    @             @**===+=--=.-:===:=:: .@@@:      =:  @       =  *=  %  -@:. --   
  @   @-@ -**=   @    @             =+:=---===--::.: :.  *@@@=  .    .% -=       =  *+  =   -@  @                
  .@ *.-@   *= . %    %               -. ...          -=%@@@@. ::     @  %       -  ++   #:  -%-@                
@@ -103,11 +103,15 @@ namespace Subject
 @@@@@@% *@@@@@@@@: .@@@@@@@@@%*@@@@@@@@@@@@@@@@@@@@@  +*@@@+:@@@@@@@@@@@ .@@@@@  +@@@@@@@@@@:.+=    
 @@@@@@@@@@@@@@@@@@+  .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  *@@@@@@@@@@@@@@@@@@@@  -+@ @@@@@@@@@@@@@@@@@@@#
 *@@@@@@@@@@@@@@@@+- @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ @@@@@@@@@@@@@@@@@@@@@@@  +@@@ *@@@@@@@@@@@@@@@@@
-)" << Helper::RESET << "\n[AX - 000]     Appleman\n\n"
-<< "A bearded man in a plaid shirt is found standing in server rooms, smiling, his hands \n"
-<< "held in a heart shape. He wears a headset that is not connected to anything. Every screen \n"
-<< "in the room shows his face. He insists the facility is a simulation he built for a class.\n\n"
-<< "The Developer - The Simulation Engineer - The Friendly Face - The Alpha Anomaly - Subject Zero\n";
+
+[AX - 000]     Appleman
+
+A bearded man in a plaid shirt is found standing in server rooms, smiling, his hands
+held in a heart shape. He wears a headset that is not connected to anything. Every screen
+in the room shows his face. He insists the facility is a simulation he built for a class.
+
+The Developer - The Simulation Engineer - The Friendly Face - The Alpha Anomaly - Subject Zero
+)";
     }
     
     inline void AX001()
@@ -272,15 +276,15 @@ Unplugged devices still pick it up. Something has started coming through the spe
                                        @@@  @@@@@@@@:@@@]                                           
                                        @@@  @@@@@@@@ [@@[                                           
                                        @@@ ]@@@@@@@@@+@@]                                           
-                                       @@@ @@@@@@@@@@ @@[                       [AX-003]    The Still Tenant                    
+                                       @@@ @@@@@@@@@@ @@[                                           
                                        @@=+@@@@@@@@@@ @@[                                           
                                       -@@ )@@@@@@@@@@ @@[                                           
-                                      *@@  @@@@@@@@@@ @@}                       It is always in the corner of the room,                    
-                                      [@@  @@@@@@@@@@ @@}                       no matter how the room is built.                    
+                                      *@@  @@@@@@@@@@ @@}                                           
+                                      [@@  @@@@@@@@@@ @@}                                           
                                       %@@  @@@@@@@@@@ #@@                                           
-                                      @@@  @@@@=@@@@@ ]@@                       It has never moved while being observed.                    
+                                      @@@  @@@@=@@@@@ ]@@                                           
                                       @@@  @@@@ ]@@@@ >@@                                           
-                                      @@<  @@@@ =@@@@ *@@                       The cameras say otherwise.                    
+                                      @@<  @@@@ =@@@@ *@@                                           
                                      *@@]  @@@}  @@@% *@@=                                          
                                      }@@*  @@@=  @@@) >@@@                                          
                                      %@@   @@@   @@@*  @@@                                          
@@ -311,6 +315,9 @@ Unplugged devices still pick it up. Something has started coming through the spe
                                                                                                     
                                                                                                     
                                                                                                     
+[AX-003]    The Still Tenant                    
+It is always in the corner of the room, no matter how the room is built. 
+It has never moved while being observed. The cameras say otherwise.
 )";
 	}
 
@@ -325,24 +332,24 @@ Unplugged devices still pick it up. Something has started coming through the spe
      @@@@@@ -@@@           :    @+ })                        * =      +                 :@@@@@#     
      =@@)@@@@# }@          ]     %@  *[            =>]#@@@@@@          >             :@@@@- =@@               
       @@-@@@@@@@@#         :  ]    @) *<)@@@@@@@@@@@@@@@@@@@@=  =      %           @@@@ <@@@@@@               
-      @@>@@@@@@@ @             @>   %@-=  @@@@@@@@@@@@@})+<)%<  -                @@]*@@@@@@@@#@               [AX-004]     The Shifting Corridor
+      @@>@@@@@@@ @             @>   %@-=  @@@@@@@@@@@@@})+<)%<  -                @@]*@@@@@@@@#@               
       @@@@@@@@@@}@          *  %#@   :@}  <@<    @@)     = *]# +        =        @ @@@@@@@@@@=@)              
       }@@@@@@@@@@#@            @@@@    }@  @  @@@@@}@@@@@@  ]@ #      } )        @]@@@@@@@@@@ @@              
-      -@@#@@@@@@@ @            -@@@=     @ @  @<   =: :] %[ )@ @    @@@          +@@@@@@@@@@@ @@              Corridor 7-East is never the same length twice.           
-       @@]@@@@@@@)@          -  @@@[      :-  @ [@@%]<@@-]*  [ @   @@@@  =        @>@@@@@@@@@<@@              Doors trade places when nobody is watching.
+      -@@#@@@@@@@ @            -@@@=     @ @  @<   =: :] %[ )@ @    @@@          +@@@@@@@@@@@ @@                         
+       @@]@@@@@@@)@          -  @@@[      :-  @ [@@%]<@@-]*  [ @   @@@@  =        @>@@@@@@@@@<@@              
        @@]@@@@@@@@@}         :  #@@@    @>  [ % <@) # @@  <    @   @@@@  *        @<@@@@@@@@@@@@              
-       @@%@@@@@@@@]@            @@@@    @@  :   =@[ ) @@ [ @   @   *@@@           -@%@@@@@@@@@@@              Room numbers repeat, skip,
-       @@@@@@@@@@@ @            +@@%+   +@] =) >:@@><)@@* ) @  @    @@@-  =        @]@@@@@@@@@@@:             and sometimes count backward.
+       @@%@@@@@@@@]@            @@@@    @@  :   =@[ ) @@ [ @   @   *@@@           -@%@@@@@@@@@@@              
+       @@@@@@@@@@@ @            +@@%+   +@] =) >:@@><)@@* ) @  @    @@@-  =        @]@@@@@@@@@@@:             
        @@@@@@@@@@@-@=         =  @@@}    @@   @  =   +[)[   ]@ @:   @@@#  +        #]@@@@@@@@@@@)             
-       @@@@@@@@@@ }@}            #@@@    @@   @> @+[:=])@@@@@@@#    @%@@            @%@@@@@@@@[@@             Maintenance has measured the hallway at 40 meters,
-       [@@@@@@@@@@@@@            }@@@-   )@) ]@@@@@#>          %    +@@@   +        @}@@@@@@@@*@@             112 meters, and once at "ongoing."
+       @@@@@@@@@@ }@}            #@@@    @@   @> @+[:=])@@@@@@@#    @%@@            @%@@@@@@@@[@@             
+       [@@@@@@@@@@@@@            }@@@-   )@) ]@@@@@#>          %    +@@@   +        @}@@@@@@@@*@@             
        >@@@@@@@@@@@@@            }@@@)    @@             =)%@@@@@    @@@*  =        :#}:@@@@@@=@@             
-       :@@@@@@@@@@@@@      *   - -@@@@<@@@@@@@@@@@@)>*=%@@@@@@@@@@   @@@#            @%@@@@@@@>@@:            Lately the walls have been moving closer together.
-        @@@@@@@@@@@%@    }@@@    :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  @@@@   >        <#@@@@@@@%@@<            Staff say the hall feels like it is swallowing.
+       :@@@@@@@@@@@@@      *   - -@@@@<@@@@@@@@@@@@)>*=%@@@@@@@@@@   @@@#            @%@@@@@@@>@@:            
+        @@@@@@@@@@@%@    }@@@    :@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  @@@@   >        <#@@@@@@@%@@<            
         @@@@@@@@@@@}@     @@   ]@%                                 %@@@@@   *         @@@@@@@@@@@%            
-        @@%@@@@@@@@[@   @@@@@@@]                                     @@@@+  -         #@@@@@@@@@@@            Walk through it quickly,
-        @@#@@@@@@@@]@   @@@@@@                                        %@@)   :        -@@@@@@@@@@@            and never stop to check a door
-        @@#@@@@@@@@]@]@@@@@@@@*                                         @@@> ]         @@@@@@@@[@@            that wasn't there yesterday.
+        @@%@@@@@@@@[@   @@@@@@@]                                     @@@@+  -         #@@@@@@@@@@@            
+        @@#@@@@@@@@]@   @@@@@@                                        %@@)   :        -@@@@@@@@@@@            
+        @@#@@@@@@@@]@]@@@@@@@@*                                         @@@> ]         @@@@@@@@[@@            
         @@}@@@@@@@@[@@[]@@@@@@+                                           [@@@-        }@@@@@@@)@@-           
         @@#@@@@@@@@=    @@@@@@@                                             :@@@@      +@@@@@@@]@@*           
         @@#@@@@@@@@@}*  <@@@@@                                                 @@@@]    @@@@@@@#@@)           
@@ -353,6 +360,13 @@ Unplugged devices still pick it up. Something has started coming through the spe
                      @@} @@>                        -*]%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@[@@@@@@@@ 
                   @@@@@@@]                                         =]@@@@@@@@@@@@@@@@@@@@@@@*@@@@@@@
                }@@@@@@@@                                                            =>]%@@@@@@[@@@@@
+[AX004]     The Shifting Corridor
+
+Corridor 7-East constantly changes length and configuration. Doors exchange positions, room numbers 
+repeat or disappear, and measurements vary wildly. 
+
+The walls have begun moving closer together, creating the impression that the corridor is swallowing 
+its occupants.
 )";
     }
 
@@ -367,18 +381,18 @@ Unplugged devices still pick it up. Something has started coming through the spe
                                          :@@@@%#@#%@%<               } )                            
                                         :@@@@@#@@@@@@#               @                              
                                         ]@@@@@@@@@@%@@[                                             
-                                        :@@@@@@@@@@#@#<                                    [AX-005]     The Unwound         
+                                        :@@@@@@@@@@#@#<                                             
                                          -@@@@@@@@@@@[                 =                            
                                            >@@@@@@@@          +<                                    
-                                           ]@@@@@@@@)+    )        *-                      A figure made of tangled black wire,             
-                                         @@@@@@@@@@@@@@+%        *                         still unraveling from the bottom up.         
+                                           ]@@@@@@@@)+    )        *-                                   
+                                         @@@@@@@@@@@@@@+%        *                                  
                                      <@@@@@@@@@@@@@@@@%@%%#)                                        
-                                   -@@@@@@@@@@@@@@@@%#@@@@%@@)                             The loose strands have been found          
-                                   )@@@@@@@@@@@%#@@@@@@@@@@@@%                             inside facility walls,          
-                                   +@@@@@@@@@@%@@@@@}@@@@@@@@*:                            inside sealed cables,         
-                                   >@@@@@@@@@@@@@@@@#@@@@@@@@%+                            and once inside a researcher's sleeve.         
+                                   -@@@@@@@@@@@@@@@@%#@@@@%@@)                                       
+                                   )@@@@@@@@@@@%#@@@@@@@@@@@@%                                       
+                                   +@@@@@@@@@@%@@@@@}@@@@@@@@*:                                     
+                                   >@@@@@@@@@@@@@@@@#@@@@@@@@%+                                     
                                    :@@@@@@@@@@@#%@@@@@@@%@@@@@>                                     
-                                   %@@@@@@@@@@@@@@@@@@@@+@@@@@  +                          It is not shrinking. It is spreading.         
+                                   %@@@@@@@@@@@@@@@@@@@@+@@@@@  +                                   
                            -       @@@@@ <@@@@@@%@@@@@@@ >@@@@@  <                                  
                                   [@@@@<) @@@@@@@@@@@@#  [ @@@@)::                                  
                                   @@@@% ] @@@@%@@@@@@>): - @@@@@) }                                 
@@ -414,6 +428,14 @@ Unplugged devices still pick it up. Something has started coming through the spe
           =@@]>)%[>+*     -}:    *}+     =*>- **        #    -><#@%@*    )}      >-*}:*[%@}@[}#     
                    +%[<<%#}<**+=-<]}%+      [+    :[][[%}+*]>*}}<                                   
                 <=               }[#=       :@ *<                                                   
+
+[AX005]     The Unwound
+
+A humanoid figure composed of tangled black wire, continuously unraveling from the bottom upward. 
+Its strands have appeared inside facility walls, sealed cables, and even a researcher's sleeve. 
+
+It is spreading rather than shrinking.
+
 )";
     }
 
@@ -429,25 +451,25 @@ Unplugged devices still pick it up. Something has started coming through the spe
                 =   @@#: *@@ >  @@@@@@@:                    =@@@@@@@  :   -  @@>   +                
                 =   @@#: *@@ >  @@@@@@@:                    =@@@@@@@  :   -  @@>   +               
                 -   @@#: #@@@> =@@@@@@@@@+                *@@@@@@@@@: :   -  @@<   +                
-                -   @@#  :@@@> }@@@@@@@@@@@]             @@@@@@@@@@@- :   -  @@>   +                           [AX-006]     The Folded Passenger
+                -   @@#  :@@@> }@@@@@@@@@@@]             @@@@@@@@@@@- :   -  @@>   +                           
                 -   @@%  :@@@> @@@@@@@@@@@@@@@         @@@@@@@@@@@@@  : %:@  @@<   =:                          
                 -   @@%  : @@@ <@@@@@@)=@@@@@@@@=    @@@@@@@@@@@@@@@  -[@@-  @@>   =:                          
-                =   @@%     %@@ @@@@@@@@] @@@@@@@@}@@@@@@@@@@@@@@@@@  -@@*-  @@<   =:                          It is waiting in Elevator 2,
-                =   @@%     <@@  @@@@@@@@@  [@@@@@@@@@@@@@@@@@@@@@@@  -@@=@  @@<   =:                          and Elevator 2
-                =   @@%     ]]@@  @@@@@@@@}   #@@@@@@@@@@@@@@#@@@@@@  -@@@]  @@<   =:                          is always the one that arrives.
+                =   @@%     %@@ @@@@@@@@] @@@@@@@@}@@@@@@@@@@@@@@@@@  -@@*-  @@<   =:                          
+                =   @@%     <@@  @@@@@@@@@  [@@@@@@@@@@@@@@@@@@@@@@@  -@@=@  @@<   =:                          
+                =   @@%     ]]@@  @@@@@@@@}   #@@@@@@@@@@@@@@#@@@@@@  -@@@]  @@<   =:                          
                 =   @@@     +)@@  *@@@@@@@@ @@@@@@@@@@@@@@@@  @@@@@}  =@@@-  @@<   =:               
-                =   @@@     -<@@@  [@@@@@@@@@@@@@@@@@@@@@@@   )@@@@   @@@#:  @@<   =:                          It takes up the whole car,   
-                =   @@@      < @@< *@@@@@@@@@@@@@@@@@@@@@@:   +@@@@   @@@<:  @@<   =:                          bent at joints a person doesn't have.
+                =   @@@     -<@@@  [@@@@@@@@@@@@@@@@@@@@@@@   )@@@@   @@@#:  @@<   =:                             
+                =   @@@      < @@< *@@@@@@@@@@@@@@@@@@@@@@:   +@@@@   @@@<:  @@<   =:                          
                 =   @@@      < @@@ ]@@@@@@@@@@@@@@@@@@@@@@@@   @@@@ =@@@} :  @@>   =-               
-                =   @@@      < ]@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  @@@} %@@ = :  @@<   =-                          It never gets off and it never attacks.
+                =   @@@      < ]@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  @@@} %@@ = :  @@<   =-                          
                 =   @@@      <  @@@@@@@@@@@@@@@@@@@@@@@@ @@@@@ @@@# @@}   :  @@<   =-               
                 =   @@@      <  @@@@@@@@@@@@@@@@@@@@@@@@@ @@@@}@@@% @@]   :  @@<   =-  ]@@@@@%      
-                =   @@@      <  ]@@@@>@@@@@@@@@@@@@@@@@@@  #@@@@@@@ @@}   :  @@<   =-  [@@@@@%                 It just keeps its eyes on you
-                =   @@@      <   @@@@ >@@@@@@@@@@@@@@@@@@   ]@@@@@% @@@   :  @@<   =-  [@@ @@%                 for the entire ride.
+                =   @@@      <  ]@@@@>@@@@@@@@@@@@@@@@@@@  #@@@@@@@ @@}   :  @@<   =-  [@@@@@%                 
+                =   @@@      <   @@@@ >@@@@@@@@@@@@@@@@@@   ]@@@@@% @@@   :  @@<   =-  [@@ @@%                 
                 =   @@@      <   +@@   @@@@@@@@@@@@@@@@@     *@@@@ <@@@   :  @@<   =-  ]@@@@@%                 
                 =   @@@  @<- <          @@@@@@@@@@@@@@@@@     +@@@ @@@@ -]@  @@<   --  ]@@@@@%                 
-                =   @@@  @=   *          @@@@@@@@@@@@@@@@@         @@@@  >@  @@<   --  [@@ @@%                 Elevator 2 has started stopping  
-                =   @@@  @@@) }  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<@@@  @@<   =-  ]@@@@@%                 at a floor between B3 and B4.
+                =   @@@  @=   *          @@@@@@@@@@@@@@@@@         @@@@  >@  @@<   --  [@@ @@%                   
+                =   @@@  @@@) }  @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<@@@  @@<   =-  ]@@@@@%                 
                 =   @@@      [            #@@@@@@@@@@@@@@@@#      ]@@@@   :  @@<   =-  [@@@@@%      
                 +   @@@      ]           ]@@@@@@@@@@@@@@@@@@-     <@@@@   :  @@<   --  [}#}}}%      
                 +   @@@     >@@@        *@@@@@@@@@@@@@@@@@@@@     +@@@#   :  @@<   --               
@@ -476,6 +498,15 @@ Unplugged devices still pick it up. Something has started coming through the spe
                                                                                                     
                                                            :                                        
                                       :                    =                                        
+[AX006]     The Folded Passenger
+
+An entity occupying Elevator 2, which always seems to be the elevator that arrives. It fills the entire 
+car and has joints unlike those of a human. 
+
+It never exits or attacks, but watches passengers throughout the ride. 
+
+The elevator has begun stopping between floors B3 and B4. There is nothing there. Yet.
+
 )";
     }
 
@@ -517,26 +548,35 @@ Unplugged devices still pick it up. Something has started coming through the spe
 @@@@@@@@@@@@@@@@@@@@@@@-@@@ @@@@@    ]%@+#@@ )@    < #   @-                                         
 @@@@@@@@@@@@@@@@@@@@@@@=[@@@@-  >@@@: @ +]@@@@@-* [@]@@ @@@+)                                       
 @@@@@@@@@@@@@@@@@@@@@@@*[@@@@@@@@  @@    +  }:@@ )@@@@@  @@@<@                                      
-@@@@@@@@@@@@@@@@@@@@@@@=%@@]<]<><  @@< -:     @ @@@@@@@:@  *#@@                            [AX-007]     The New Hire         
-@@@@@@@@@@@@@@@@@@@@@@@+>)@@<@@@@@% @@= :    =]  =@@@@@#@  @@@@@                                    
+@@@@@@@@@@@@@@@@@@@@@@@=%@@]<]<><  @@< -:     @ @@@@@@@:@  *#@@                                     
+@@@@@@@@@@@@@@@@@@@@@@@+>)@@<@@@@@% @@= :    =]  =@@@@@#@  @@@@@                                   
 @@@@@@@@@@@@@@@@@@@@@@@=<:    >  <@@%<@<    :     <+<#*@@@@@@@@@@                                   
-@@@@@@@@@@@@@@@@@@@@@@@+}#@@@@@@@< =@@@#              %@@@<@@*@@@*                         A small figure with a sack over its head                 
-@@@@@@@@@@@@@@@@@@@@@@@=<%[     #@@@@@<[               @@ @  @@@#@                         and a stitched-on smile.         
-@@@@@@@@@@@@@@@@@@@@@@@+  -@@@%[  =@@@}@             )   @-@@@@@@%                         It showed up for orientation carrying         
-@@@@@@@@@@@@@@@@@@@@@@@=[@@[@@@@@@@@@*@}%              # %@@@@@@@}                         a clipboard and a valid ID badge.         
-@@@@@@@@@@@@@@@@@@@@@@@=}@]@     :)@@=@@@           > @]@@-#@@)@@@                                  
-@@@@@@@@@@@@@@@@@@@@@@@+[@  @@[*   <@@@@@@ @         %+) -@@=]@@@@%                        HR can't find its application.         
-@@@@@@@@@@@@@@@@@@@@%@@=#@@@@@}@@  >@@@@[@# @%         @@)  @@@@))@                        It tells everyone it is "shadowing" them.         
+@@@@@@@@@@@@@@@@@@@@@@@+}#@@@@@@@< =@@@#              %@@@<@@*@@@*                                          
+@@@@@@@@@@@@@@@@@@@@@@@=<%[     #@@@@@<[               @@ @  @@@#@                                  
+@@@@@@@@@@@@@@@@@@@@@@@+  -@@@%[  =@@@}@             )   @-@@@@@@%                                 
+@@@@@@@@@@@@@@@@@@@@@@@=[@@[@@@@@@@@@*@}%              # %@@@@@@@}                                  
+@@@@@@@@@@@@@@@@@@@@@@@=}@]@     :)@@=@@@           > @]@@-#@@)@@@                                 
+@@@@@@@@@@@@@@@@@@@@@@@+[@  @@[*   <@@@@@@ @         %+) -@@=]@@@@%                                 
+@@@@@@@@@@@@@@@@@@@@%@@=#@@@@@}@@  >@@@@[@# @%         @@)  @@@@))@                                 
 @@@@@@@@@@@@@@@@@@@@@@@*@@@@@@[@@   )@@@@@} @@@]@)   @@@+=@@@@@@# @                                 
-@@@@@@@@@@@@@@@@@@@@@@@=@@@@@@@@@      @@@  @@@@@)@*        =@@@@<@                        Staff it has shadowed for more than a week         
-@@@@@@@@@@@@@@@@@@@@@@@=]@@@@@@@@       ]@  @@@@@@@@ @@=@@@@@>@@@@%                        start to forget their own names,         
-@@@@@@@@@@@@@@@@@@@@@@@=#@@@@@@@@    :   +  @@@@@@@@@<=@@%)  @@@@@                         and the clipboard has those names written on it.         
+@@@@@@@@@@@@@@@@@@@@@@@=@@@@@@@@@      @@@  @@@@@)@*        =@@@@<@                                 
+@@@@@@@@@@@@@@@@@@@@@@@=]@@@@@@@@       ]@  @@@@@@@@ @@=@@@@@>@@@@%                                 
+@@@@@@@@@@@@@@@@@@@@@@@=#@@@@@@@@    :   +  @@@@@@@@@<=@@%)  @@@@@                                  
 @@@@@@@@@@@@@@@@@@@@@@@-#@@@@@}@@    ):     @@@@@@@@@=@ +@@@   +@@%                                 
 @@@@@@@@@@@@@@@@@@@@@@@-}@@@@@@@@    })    *@@@@@@@@@]@@%<@@@[ @}+@                                 
 @@@@@@@@@@@@@@@@@@@@@@@:}@@@@@%@@    )@[   %@@@@@@@@@@:@@@@>@@@%@@@@                                
 @@@@@@@@@@@@@@@@@@@@@@@=#%@@@@[@@    >@@-  @@@@@@@@@#@ @@@@@ <*@@@@                                 
 @@@@@@@@@@@@@@@@@@@@@@@:}@@@@@@@@    )@@@  @=@@@@@@@@@)@@@@#]  <@%                                  
 @@@@@@@@@@@@@@@@@@@@#@@:[@@@@@@@@    [@@@ *@@@@@@@@@@@@@ @@}@@  @%                                  
+
+[AX-007]     The New Hire
+         
+A small figure with a sack over its head and a stitched-on smile. It showed up for 
+orientation carrying a clipboard and a valid ID badge. HR can't find its application. 
+
+It tells everyone it is "shadowing" them. Staff it has shadowed for more than a week 
+start to forget their own names, and the clipboard has those names written on it.  
+
 )";
     }
 
@@ -606,28 +646,28 @@ because they no longer can.
      }@@@@@@@@@@@@@@@@@@@@            <@@@@@@@@@@@@@@@@#                                            
      @@@#%@@@@@@@@@@@@@@@@           -@@@@@@@@@@@@@@@@@+                                            
      @@# - *@@@@@@@@@@@@@@[         -@@@@@@@@@@@@@@@@@@                                             
-     @@<   = [@@@@@@@@@@@@@         @@@@@@@@@@@@@@@@@@@<                           [AX-009]     The Orphaned Vigilante                  
+     @@<   = [@@@@@@@@@@@@@         @@@@@@@@@@@@@@@@@@@<                                             
      @@+       ]@@@@@@@@@@@        @@@@@@@@@@@@@@@@<<@@}                                            
      @@:         <@@@@@@@@@       >@@@@@@@@@@@@@@@@@)@@@+                                           
-    @@@@}          = [@@@#        <@@@@@@@@@@@@@@@@@@@@@@@                         It was recovered from a Sublevel 1 maintenance shaft,                 
-  >[ @@@*                         ]@@@@@@@@@@@@@@@@@@@@@@@@%                       wearing a costume made from stolen uniforms                 
- #   @@@+                         @@@@@@@@@@@@@@@@@@@@@@@@@@@@@                    and a lab curtain.                 
+    @@@@}          = [@@@#        <@@@@@@@@@@@@@@@@@@@@@@@                                          
+  >[ @@@*                         ]@@@@@@@@@@@@@@@@@@@@@@@@%                                        
+ #   @@@+                         @@@@@@@@@@@@@@@@@@@@@@@@@@@@@                                     
 @   ]@@@* :                      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@[                                    
-   @@@@@>                       #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                   It firmly believes the facility is its city                
-  %  @@%=  @@@@@@@@@@<           @@@@@@@@@@@@@@@@@@@@@@@@@@@@[@@@                  and that the city is full of criminals.                 
+   @@@@@>                       #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                                   
+  %  @@%=  @@@@@@@@@@<           @@@@@@@@@@@@@@@@@@@@@@@@@@@@[@@@                                   
 =[  -@@%+)@@@@@@@@@@@@@         @@@@@@@@@@@@@@@@@@@@@@@@@[   <@@}                                   
-+   +@@#*}@@@@@@@@@@@@@+       <@@@@@@@@@@@@@@@@@@@@@@@@     +@[                   It patrols at night, watches from the ceilings,                             
-:   >@@%- #@@@@@@@@@@@@       @@@@@@@@@@@@@@@@@@@+   @*                            and "apprehends" staff for crimes nobody committed.                 
++   +@@#*}@@@@@@@@@@@@@+       <@@@@@@@@@@@@@@@@@@@@@@@@     +@[                                                
+:   >@@%- #@@@@@@@@@@@@       @@@@@@@@@@@@@@@@@@@+   @*                                             
    @@@@@%  @@@@@@@@@@@       [@@@@@@@@@@@@@@@@@:     ]                                              
-@[>=@@@@[  @@@@@@@@@@@     =@@@@@@@@@@@@@@@@@@@>                                   Seven researchers have been left zip-tied                 
-@@@@@@@@@@@@@@@@@@@@@@   @@@@@@@@@@@@@@@@@@@@@@@%                                  to light poles in the parking lot                 
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@>                              with handwritten confessions pinned to their coats.                 
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                            Every confession is accurate about something.                 
+@[>=@@@@[  @@@@@@@@@@@     =@@@@@@@@@@@@@@@@@@@>                                                    
+@@@@@@@@@@@@@@@@@@@@@@   @@@@@@@@@@@@@@@@@@@@@@@%                                                   
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@>                                               
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                                             
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%                                             
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#                            It answers to no name except the ones it gave itself.                 
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#                                             
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%                                             
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%                            It has never explained what happened to its parents,                 
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%                            and records show it never had any.                 
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%                                             
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%                                             
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#                                             
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#                                             
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#                                             
@@ -636,6 +676,26 @@ because they no longer can.
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                                         
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                                         
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                                         
+
+[AX009]     The Orphaned Vigilante
+
+It was recovered from a Sublevel 1 maintenance shaft, wearing a costume made from 
+stolen uniforms and a lab curtain. It firmly believes the facility is its city and 
+that the city is full of criminals.                 
+
+It patrols at night, watches from the ceilings, and "apprehends" staff for crimes 
+nobody committed.                 
+
+Seven researchers have been left zip-tied to light poles in the parking lot with 
+handwritten confessions pinned to their coats. 
+
+Every confession is accurate about something.                 
+
+It answers to no name except the ones it gave itself.                 
+
+It has never explained what happened to its parents, 
+and records show it never had any.
+
 )";
     }
 
@@ -653,20 +713,20 @@ because they no longer can.
                                                                                                     
                                                                                                     
                                                  @%  @                                              
-                                             @:  #[ -@                     [AX-010]     The Kneeling Ones                         
+                                             @:  #[ -@                                              
                                              )%  **  <  @                                           
                                               @- :[ }}  @                                           
-                                              +@       @                   Seven staff members walked into Storage Room 12 at 3:14 AM,                         
-                                               @@@@@@)                     knelt down and pressed their foreheads to the wall.                         
-                                         @)    %@@@@@@@                    They haven't moved since.                         
+                                              +@       @                                            
+                                               @@@@@@)                                              
+                                         @)    %@@@@@@@                                             
                                           @]   @@}-@@@@                                                    
-                                             @@@@@:@@@@                    They aren't in pain, and their pulse is normal.                         
+                                             @@@@@:@@@@                                             
                                              :@@@@>@@@                                              
-                                               ]@@=@@)                     On the other side of the wall,                         
-                                           *     +                         something has pressed back with one enormous hand,                         
-                                         -                                 and the cracks around it get a little longer every day.                         
+                                               ]@@=@@)                                              
+                                           *     +                                                  
+                                         -                                                          
                                                                                                     
-                                                                           Each day the number of kneeling staff increases by one.                         
+                                                                                                    
                                                                                                     
                                                                                                     
                                                                                                     
@@ -692,11 +752,23 @@ because they no longer can.
 @@@@@@@@@#:  @@@@@@@@@@@@]  @@@@@@@@@@@@*   @@@@@@@@@@@@    @@@@@@@@@@@%  }@@@@@@@@@@@   +@@@@@@@@@@%
 - @@[        @@@<@@@}        @@@%@@@*         @@@@@@@[         ]@@@%@@@       <@@@@@@@         @@@@@
                                                                                                     
+
+
+[AX010]     The Kneeling Ones
+
+Seven staff members walked into Storage Room 12 at 3:14 AM, 
+knelt down and pressed their foreheads to the wall.                         
+
+They haven't moved since.                         
+                               
+They aren't in pain, and their pulse is normal.                         
+
+On the other side of the wall, 
+something has pressed back with one enormous hand,                         
+and the cracks around it get a little longer every day.                         
                                                                                                     
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
+Each day the number of kneeling staff increases by one.
+ 
 )";
     }
 
@@ -787,6 +859,8 @@ because they no longer can.
   =>)[[}}]*+:          +@@@@@@@@@@@@@@@@}@@@@+ -@@}                                         :       
                         @@%[@@@@@@@@@@@@@@@@[:>]@@[                ->                               
                         -}*@@@@@@@@@@@@@@]++   *@@#=                                                
+
+[AX011]     The Grasping Shroud
 )";
     }
 
@@ -859,6 +933,8 @@ because they no longer can.
         @    :@       #] >[@@       @+ @<]<@@@]%@@@#@}@@@%[@}@} [        @@@@@>  *  =]%             
    <[            *@]      [@#   >  @- =]:@@@%@%@@@@@@}))<+@*=@@  ]   }   :@@]             -    %@=  
           :@  >}[@@*  @#        >  <   )+}++@@#@@%@@@]#@@-]      <}        [>    )@*                
+
+[AX012]     The Screaming Hive
 )";
     }
 
@@ -920,6 +996,8 @@ because they no longer can.
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-#[[])[[@@@###########@@%[[)[[[[#+@@@@@@@@@@@@@@@@@@@@@##%%%%%@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+[AX013]     The Faceless Watcher
 )";
     }
 
@@ -981,6 +1059,8 @@ because they no longer can.
 ][>-=>-=--=]}[[[}#}[[}}[[[[[>                                                              ++[}}[[>=
 ]<+-->--:--+]}[[[[[[[}[[}[[]):                   :                                         **[}}}]+=
 <>*-->---:-=<][[[[[[[[}}}}#[)=                :                                            <>[}}[)*+
+
+[AX014]     The Hungry Shadow
 )";
     }
 
@@ -1042,6 +1122,8 @@ because they no longer can.
                                                                                           =         
        -                                                                                            
       :                                                                                    <        
+
+[AX015]     The Void Well
 )";
     }
 
@@ -1103,6 +1185,8 @@ because they no longer can.
                    -@@@@ .@@@@@@@@@@@#@#@@# @  @@* +@*+@@@@@@@@@  @@@@@@@=    @@@@@@+@@-@@@@@@@. @@@
                 =@@@@     .@@@@@@@@@@*@:@    :+*@%   @@@@* @@@ %@:@@@@@@@@@@#@@+@@@@@#@%%@@@@@ @@@@@
              @@@@@@@@@   @@@@:@@@@@@@@@-@@:@:@@@   .@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@#@@@@-@@@@@@@@@@@
+
+[AX016]     The Unit & Its Supervisor
 )";
     }
 
@@ -1164,6 +1248,8 @@ because they no longer can.
         @@@@@@@@@@@@@@@@@@@@@@@@@@]@@%@@@@@@]@@@@@@@@@@[@%@@@@@@<* @>=- :#>   : @@@%@@@@@@@@@@@@)   
         @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@]@@@@@@@@@@}@%@@@@@@@[>@@@@@@@@@@@@@@@@%@}@@@@@@@@@@:   
         @@@@@@@@@@@@@@@@@@@@@@@@@@@<@@@@@@@@@@@@@@@}@@@<@#@@@@@@[@ @@@@@@@@@@@@@@@@@@<@@@@@@@@@@    
+
+[AX017]     Hinders
 )";
     }
 
@@ -1252,6 +1338,8 @@ because they no longer can.
                                                    * ] [*                                           
                                                      @)                                             
                                                                                                     
+
+[AX-018]     The Spliced Drifter 
 )";
     }
 
@@ -1313,6 +1401,8 @@ because they no longer can.
               } >:    + -@   =)    =  @= @         >@@@@      +<                                    
               }   :<    @#   @  :    -)   -   +)                                                    
               }         @=  @        *   @                                                          
+
+[AX-019]     The Memory Thief
 )";
     }
 
@@ -1374,6 +1464,8 @@ because they no longer can.
                                                                                                   ::
                                                                                                     
                                                                                                     
+
+[AX-020]     The Submerged
 )";
     }
 

@@ -29,6 +29,12 @@ int AnomalyDatabase::getCatalogSize() const
     return static_cast<int>(anomalyCatalog.size());
 }
 
+// Retrieve the complete master anomaly catalog.
+const std::vector<Anomaly>& AnomalyDatabase::getCatalog() const
+{
+    return anomalyCatalog;
+}
+
 // Initialize the master anomaly catalog.
 void AnomalyDatabase::initializeCatalog()
 {

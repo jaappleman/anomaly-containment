@@ -1,9 +1,15 @@
 #pragma once
 
-#include <string>
+// ============================================================
+// Testing.h
+// Purpose: Declares automated system tests and the structure
+//          used to track test results and scenario simulations.
+// ============================================================
 
 namespace Testing
 {
+    // ===================== Test Results =====================
+
     // Stores the results of the automated system tests.
     struct TestResults
     {
@@ -12,33 +18,47 @@ namespace Testing
         int scenario_simulations = 0;
     };
 
+    // ===================== Test Execution ===================
+
     // Run all automated tests and return the results.
     TestResults runAllTests();
 
-    // Core facility system tests.
-    void testAnomalyMaintenance(int& tests_passed, int& tests_failed);
-    void testAnomalyRegistration(int& tests_passed, int& tests_failed);
-    void testAnomalyCatalog(int& tests_passed, int& tests_failed);
-    void testResearchSystem(int& tests_passed, int& tests_failed);
-    void testStaffRoster(int& tests_passed, int& tests_failed);
-    void testDepartmentConstruction(int& tests_passed, int& tests_failed);
-   
-    // Staff specialization tests.
-    void testResearcher(int& tests_passed, int& tests_failed);
-    void testTechnician(int& tests_passed, int& tests_failed);
-    void testContainmentSpecialist(int& tests_passed, int& tests_failed);
-    void testSecurityOfficer(int& tests_passed, int& tests_failed);
-    void testMedicalOfficer(int& tests_passed, int& tests_failed);
-    void testMissionSpecialist(int& tests_passed, int& tests_failed);
-    void testMissionOutcomes(int& tests_passed, int& tests_failed);
+    // ================= Core Facility Tests ==================
 
-    // Automatic staff skill generation tests.
-    void testStaffSkillGeneration(
-        int& tests_passed,
-        int& tests_failed,
-        int& scenario_simulations
-    );
+    void testAnomalyMaintenance(TestResults& results);
 
-    // Helper function tests
-    void testHelperFunctions(int& tests_passed, int& tests_failed, TestResults& results);
+    void testAnomalyStabilityDecay(TestResults& results);
+
+    void testAnomalyRegistration(TestResults& results);
+
+    void testAnomalyCatalog(TestResults& results);
+
+    void testResearchSystem(TestResults& results);
+
+    void testStaffRoster(TestResults& results);
+
+    void testDepartmentConstruction(TestResults& results);
+
+    // ============== Staff Specialization Tests ==============
+
+    void testResearcher(TestResults& results);
+
+    void testTechnician(TestResults& results);
+
+    void testContainmentSpecialist(TestResults& results);
+
+    void testSecurityOfficer(TestResults& results);
+
+    void testMedicalOfficer(TestResults& results);
+
+    void testMissionSpecialist(TestResults& results);
+
+    // ==================== Mission Tests =====================
+
+    void testMissionOutcomes(TestResults& results);
+
+    // =============== Staff Generation Tests =================
+
+    void testStaffSkillGeneration(TestResults& results);
+
 }

@@ -37,7 +37,6 @@ void Facility::advanceDay()
     processFacilityUpgrades();
     processAnomalyResearch();
     processDepartmentConstruction();
-
 }
 
 // Consume power required for daily facility operations.
@@ -92,10 +91,10 @@ void Facility::displayDailyOperationsReport() const
 {
     std::cout << "\n"
         << Helper::EMERALD
-        << "============================================================\n"
-        << "                 FOUNDATION INTERNAL NETWORK\n"
-        << "                  DAILY OPERATIONS REPORT\n"
-        << "============================================================\n"
+        << "====================================================================\n"
+        << "                    CHAOS INTERNAL NETWORK\n"
+        << "                    DAILY OPERATIONS REPORT\n"
+        << "====================================================================\n"
         << Helper::RESET;
 
     std::cout << "\nFacility Day: " << currentDay << '\n';
@@ -263,9 +262,9 @@ void Facility::displayDailyOperationsReport() const
 
     std::cout << "\n"
         << Helper::EMERALD
-        << "============================================================\n"
-        << "                  END OF DAILY REPORT\n"
-        << "============================================================\n"
+        << "====================================================================\n"
+        << "                        END OF DAILY REPORT\n"
+        << "====================================================================\n"
         << Helper::RESET;
 }
 
@@ -319,9 +318,9 @@ void Facility::displayDailyOperationsSummary() const
 {
     std::cout << "\n"
         << Helper::EMERALD
-        << "============================================\n"
-        << "          DAILY OPERATIONS SUMMARY\n"
-        << "============================================\n"
+        << "====================================================================\n"
+        << "                      DAILY OPERATIONS SUMMARY\n"
+        << "====================================================================\n"
         << Helper::RESET;
 
     std::cout << "\nFacility Day: " << currentDay << '\n';
@@ -394,9 +393,9 @@ void Facility::displayDailyOperationsSummary() const
 
     std::cout << "\n"
         << Helper::EMERALD
-        << "============================================\n"
-        << "       DAILY OPERATIONS COMPLETE\n"
-        << "============================================\n"
+        << "====================================================================\n"
+        << "                     DAILY OPERATIONS COMPLETE\n"
+        << "====================================================================\n"
         << Helper::RESET;
 }
 

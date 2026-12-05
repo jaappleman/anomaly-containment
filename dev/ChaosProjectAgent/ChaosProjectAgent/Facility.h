@@ -232,11 +232,18 @@ public:
 
     void displayStatus() const;
     void displayAnomalies(short startRow = 0) const;
-    void displayStaffRoster() const;
     void displayFacilityUpgrades() const;
     void displayAnomalyResearch() const;
     // Display the daily facility operations report.
     void displayDailyOperationsReport() const;
+
+    // ================= Staff Roster Presentation ================
+
+    // Generate formatted information and assignment status for all staff.
+    std::string generateStaffRoster() const;
+
+    // Display the staff roster in the facility interface.
+    void displayStaffRoster() const;
 
     // ================= Resource Management ===================
 

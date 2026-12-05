@@ -64,5 +64,9 @@ public:
 
     // =================== Display Functions ==================
 
+    // Display employee information and condition.
     virtual void displayInfo() const;
+
+    // Display the employee's current condition bar.
+    void displayCondition() const;
 };

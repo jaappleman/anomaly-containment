@@ -19,6 +19,8 @@
 #include <memory>
 #include <string>
 #include <utility>
+#include <iomanip>
+#include <conio.h>
 
 
 // ============================================================
@@ -35,6 +37,7 @@ namespace
     // Reserved return codes for hidden console commands.
     constexpr int SECRET_CONSOLE_CODE = -20001;
     constexpr int ASPHODEL_UNLOCK_CODE = -20002;
+    constexpr int ARTWORK_DEBUG_CODE = -20003;
 
     // Read and validate an integer menu choice.
     int getMenuChoice()
@@ -56,6 +59,12 @@ namespace
         if (Helper::IsAsphodelCommand(input))
         {
             return ASPHODEL_UNLOCK_CODE;
+        }
+
+        // Check for the secret artwork debug activation phrase.
+        if (Helper::IsArtworkDebugCommand(input))
+        {
+            return ARTWORK_DEBUG_CODE;
         }
 
         try
@@ -115,12 +124,291 @@ bool Game::registerDiscoveredAnomaly(const Anomaly& anomaly)
     return facility.addAnomaly(anomaly);
 }
 
-// ===================== Game Loop ============================
+// ================== Anomaly Debug Mode ========================
 
+// Display artwork from the full master anomaly catalog.
+void Game::displayArtworkDebugConsole()
+{
+    // Initialize the master anomaly catalog.
+    AnomalyDatabase anomalyDatabase;
+    anomalyDatabase.initializeCatalog();
+
+    // Retrieve the complete anomaly catalog.
+    const std::vector<Anomaly>& catalog =
+        anomalyDatabase.getCatalog();
+
+    // Define the number of anomalies displayed per page.
+    constexpr int anomaliesPerPage = 10;
+
+    // Track the current archive page.
+    int currentPage = 0;
+
+    // Calculate the total number of archive pages.
+    int totalPages =
+        (static_cast<int>(catalog.size()) + anomaliesPerPage - 1)
+        / anomaliesPerPage;
+
+    // Ensure at least one page exists.
+    if (totalPages == 0)
+    {
+        totalPages = 1;
+    }
+
+    // Store the input validation message.
+    std::string validationMessage;
+
+    // Keep the debug console open until the player exits.
+    while (true)
+    {
+        // Clear the entire console.
+        Helper::ClearConsoleWindow();
+
+        // Position the cursor at the beginning of the console.
+        Helper::MoveCursor(0, 0);
+
+        // Display the debug console heading.
+        std::cout << Helper::ORANGE
+            << "================ ANOMALY ARTWORK DEBUG CONSOLE ===="
+            << Helper::RESET
+            << "\n\n";
+
+        // Display the archive authorization status.
+        std::cout << Helper::ORANGE
+            << "ACCESS GRANTED // MASTER CATALOG"
+            << Helper::RESET
+            << "\n\n";
+
+        // Display the total number of catalog entries.
+        std::cout << "Registered Archive Entries: "
+            << catalog.size()
+            << "\n";
+
+        // Display the current archive page.
+        std::cout << "Page: "
+            << currentPage + 1
+            << " / "
+            << totalPages
+            << "\n\n";
+
+        // Calculate the first entry on the current page.
+        int startIndex = currentPage * anomaliesPerPage;
+
+        // Calculate the ending entry on the current page.
+        int endIndex = startIndex + anomaliesPerPage;
+
+        // Prevent the ending index from exceeding the catalog.
+        if (endIndex > static_cast<int>(catalog.size()))
+        {
+            endIndex = static_cast<int>(catalog.size());
+        }
+
+        // Display the anomalies on the current page.
+        for (int i = startIndex; i < endIndex; i++)
+        {
+            // Retrieve the current anomaly.
+            const Anomaly& anomaly = catalog[i];
+
+            // Generate the correctly formatted anomaly ID.
+            std::ostringstream archiveId;
+
+            archiveId << "AX"
+                << std::right
+                << std::setfill('0')
+                << std::setw(3)
+                << anomaly.getAnomalyId();
+
+            // Display the anomaly ID and name.
+            std::cout << "[" << archiveId.str() << "] "
+                << anomaly.getAnomalyName()
+                << "\n";
+        }
+
+        // Display the archive navigation options.
+        std::cout << Helper::ORANGE << "\n"
+            << "===================================================\n"
+            << "[P] Previous Page\n"
+            << "[N] Next Page\n"
+            << "[Q] Return to Facility\n"
+            << "===================================================\n\n" << Helper::ORANGE;
+
+        // Display any input validation message.
+        if (!validationMessage.empty())
+        {
+            std::cout << Helper::SCARLET
+                << validationMessage
+                << Helper::RESET
+                << "\n\n";
+
+            // Clear the previous validation message.
+            validationMessage.clear();
+        }
+
+        // Display the anomaly selection prompt.
+        std::cout << "Enter Anomaly ID: ";
+
+        // Retrieve the player's input.
+        std::string input;
+
+        if (!std::getline(std::cin, input))
+        {
+            return;
+        }
+
+        // Return to the main facility menu.
+        if (input == "Q" || input == "q")
+        {
+            return;
+        }
+
+        // Navigate to the previous archive page.
+        if (input == "P" || input == "p")
+        {
+            // Verify that a previous page exists.
+            if (currentPage > 0)
+            {
+                currentPage--;
+            }
+            else
+            {
+                validationMessage =
+                    "Already displaying the first page.";
+            }
+
+            continue;
+        }
+
+        // Navigate to the next archive page.
+        if (input == "N" || input == "n")
+        {
+            // Verify that another page exists.
+            if (currentPage < totalPages - 1)
+            {
+                currentPage++;
+            }
+            else
+            {
+                validationMessage =
+                    "Already displaying the final page.";
+            }
+
+            continue;
+        }
+
+        // Convert the input to uppercase.
+        for (char& character : input)
+        {
+            character = static_cast<char>(
+                std::toupper(
+                    static_cast<unsigned char>(character)));
+        }
+
+        // Remove the AX prefix if one was entered.
+        if (input.substr(0, 2) == "AX")
+        {
+            input.erase(0, 2);
+        }
+
+        // Store the selected numeric anomaly ID.
+        int selectedId = 0;
+
+        // Validate the numeric anomaly ID.
+        try
+        {
+            std::size_t position = 0;
+
+            selectedId = std::stoi(input, &position);
+
+            // Verify that the entire input was numeric.
+            if (position != input.length())
+            {
+                validationMessage = "Invalid anomaly ID.";
+
+                continue;
+            }
+        }
+        catch (...)
+        {
+            validationMessage = "Invalid anomaly ID.";
+
+            continue;
+        }
+
+        // Retrieve the selected anomaly from the master catalog.
+        const Anomaly* selectedAnomaly =
+            anomalyDatabase.getAnomalyById(selectedId);
+
+        // Verify that the selected anomaly exists.
+        if (selectedAnomaly == nullptr)
+        {
+            validationMessage =
+                "Anomaly not found in the master catalog.";
+
+            continue;
+        }
+
+        // Generate the correctly formatted anomaly identifier.
+        std::ostringstream formattedId;
+
+        formattedId << "AX"
+            << std::right
+            << std::setfill('0')
+            << std::setw(3)
+            << selectedId;
+
+        // Clear the entire archive selection interface.
+        Helper::ClearConsoleWindow();
+
+        // Position the cursor at the beginning of the console.
+        Helper::MoveCursor(0, 0);
+
+        // Display the artwork viewer heading.
+        std::cout << Helper::ORANGE
+            << "====================================== DEV ANOMALY ARTWORK VIEWER ===="
+            << Helper::RESET
+            << "\n\n";
+
+        // Display the selected anomaly's identity.
+        std::cout << "[" << formattedId.str() << "] "
+            << selectedAnomaly->getAnomalyName()
+            << "\n\n";
+
+        // Display the original anomaly artwork directly.
+        // Allow the console to handle natural scrolling.
+        Subject::displaySubject(formattedId.str());
+
+        // Restore the default console formatting.
+        std::cout << Helper::RESET;
+
+        // Display the return prompt beneath the artwork.
+        std::cout << "\n\nPress "
+            << Helper::SCARLET
+            << Helper::BLINK
+            << "ANY KEY"
+            << Helper::RESET
+            << " to return to the archive..."
+            << std::flush;
+
+        // Wait for any keypress without displaying it.
+        int key = _getch();
+
+        // Consume the second key code for extended keys.
+        if (key == 0 || key == 224)
+        {
+            _getch();
+        }
+
+        // Return to the beginning of the debug console loop.
+        // The console will be cleared and the archive reloaded.
+    }
+}
+
+// ===================== Game Loop ============================
 
 // Run the main game loop.
 void Game::run()
 {
+    
+    
     // Display the main menu once.
     displayMainMenu();
 
@@ -156,19 +444,53 @@ void Game::run()
             // Only display the announcement on the first unlock.
             if (!asphodelUnlocked)
             {
-                // Unlock Asphodel.
+                // Initialize the master anomaly catalog.
+                AnomalyDatabase anomalyDatabase;
+                anomalyDatabase.initializeCatalog();
+
+                // Retrieve Asphodel's original anomaly definition.
+                const Anomaly* asphodel =
+                    anomalyDatabase.getAnomalyById(8);
+
+                // Verify that Asphodel exists in the master catalog.
+                if (asphodel == nullptr)
+                {
+                    Helper::MoveCursor(60, 4);
+
+                    std::cout << Helper::SCARLET
+                        << "ERROR: AX008 catalog entry not found."
+                        << Helper::RESET;
+
+                    break;
+                }
+
+                // Register Asphodel if she is not already contained.
+                if (facility.findAnomalyById(8) == nullptr)
+                {
+                    if (!registerDiscoveredAnomaly(*asphodel))
+                    {
+                        Helper::MoveCursor(60, 4);
+
+                        std::cout << Helper::SCARLET
+                            << "ERROR: AX008 registration failed."
+                            << Helper::RESET;
+
+                        break;
+                    }
+                }
+
+                // Confirm Asphodel's successful unlock.
                 asphodelUnlocked = true;
 
                 // Clear the right-hand panel.
                 Helper::ClearRightPanel();
 
-                // Three-line header.
                 Helper::MoveCursor(60, 0);
-                std::cout << Helper::VIOLET
-                    << "========================================"
-                    << " RESTRICTED ARCHIVE UNLOCKED "
-                    << "========================================"
-                    << Helper::RESET;
+                std::cout << Helper::VIOLET << "====================================================================";
+                Helper::MoveCursor(60, 1);
+                std::cout << "                    RESTRICTED ARCHIVE UNLOCKED ";
+                Helper::MoveCursor(60, 2);
+                std::cout << "====================================================================" << Helper::RESET;
 
                 // Subject identifier.
                 Helper::MoveCursor(60, 4);
@@ -181,7 +503,39 @@ void Game::run()
                 std::cout << "Access authorization accepted.";
 
                 Helper::MoveCursor(60, 7);
-                std::cout << "New console entry detected.";
+                std::cout << Helper::VIOLET << "New console entry detected." << Helper::RESET;
+
+                // Capture Asphodel's artwork and dossier output.
+                std::ostringstream artworkOutput;
+
+                std::streambuf* originalOutput =
+                    std::cout.rdbuf(artworkOutput.rdbuf());
+
+                // Generate Asphodel's artwork and dossier.
+                Helper::AsphodelUnlock();
+
+                // Restore normal console output.
+                std::cout.rdbuf(originalOutput);
+
+                // Prepare the captured output for line-by-line rendering.
+                std::istringstream artworkInput(artworkOutput.str());
+
+                std::string artworkLine;
+
+                // Define the artwork's starting position.
+                const int panelStart = 60;
+                int artworkRow = 11;
+
+                // Render every line within the right-hand panel.
+                while (std::getline(artworkInput, artworkLine))
+                {
+                    Helper::MoveCursor(panelStart, artworkRow);
+
+                    std::cout << Helper::VIOLET << artworkLine << Helper::RESET;
+
+                    artworkRow++;
+                }
+
 
                 // Display the pause prompt in the right-hand panel.
                 Helper::MoveCursor(60, 9);
@@ -208,6 +562,27 @@ void Game::run()
             menuInputPosition.X = 0;
 
             break;
+
+        case ARTWORK_DEBUG_CODE:
+
+            // Clear the main facility interface.
+            Helper::ClearConsoleWindow();
+
+            // Open the independent artwork debug console.
+            displayArtworkDebugConsole();
+
+            // Clear the debug console upon exiting.
+            Helper::ClearConsoleWindow();
+
+            // Restore the main facility interface.
+            displayMainMenu();
+
+            // Save the restored menu input position.
+            menuInputPosition = Helper::GetCursorPosition();
+            menuInputPosition.X = 0;
+
+            break;
+
         case 1:
             displayFacilityStatus();
             break;
@@ -218,6 +593,17 @@ void Game::run()
 
         case 3:
             displayAnomalyViewer();
+
+            // Clear the console before restoring the main menu.
+            Helper::ClearConsoleWindow();
+
+            // Redraw the main menu.
+            displayMainMenu();
+
+            // Save the restored menu input position.
+            menuInputPosition = Helper::GetCursorPosition();
+            menuInputPosition.X = 0;
+
             break;
 
         case 4:
@@ -253,14 +639,75 @@ void Game::run()
             break;
 
         case 12:
-            std::cout << "\nCampaign functionality is coming soon.\n";
+        {
+            // Clear the right-hand panel.
+            Helper::ClearRightPanel();
+
+            // Capture the campaign banner output.
+            std::ostringstream bannerOutput;
+
+            // Temporarily redirect console output.
+            std::streambuf* originalOutput =
+                std::cout.rdbuf(bannerOutput.rdbuf());
+
+            // Generate the campaign banner.
+            Helper::campaignBanner();
+
+            // Restore normal console output.
+            std::cout.rdbuf(originalOutput);
+
+            // Prepare the captured banner for line-by-line rendering.
+            std::istringstream bannerInput(bannerOutput.str());
+
+            std::string bannerLine;
+
+            // Define the banner's starting position.
+            constexpr short panelStart = 60;
+            short bannerRow = 30;
+
+            // Render each line within the right-hand panel.
+            while (std::getline(bannerInput, bannerLine))
+            {
+                // Remove unnecessary trailing whitespace.
+                const std::size_t lastCharacter =
+                    bannerLine.find_last_not_of(" \t\r");
+
+                if (lastCharacter != std::string::npos)
+                {
+                    bannerLine.erase(lastCharacter + 1);
+                }
+                else
+                {
+                    bannerLine.clear();
+                }
+
+                // Position each line independently.
+                Helper::MoveCursor(panelStart, bannerRow++);
+
+                std::cout << bannerLine;
+            }
+
+            // Restore the default console formatting.
+            std::cout << Helper::RESET;
+
             break;
+        }
 
         case 13:
             isRunning = false;
-            std::cout << "\nShutting down facility systems...\n";
+            // Clear the right-hand panel.
+            Helper::ClearRightPanel();
+            Helper::MoveCursor(60, 0);
+            std::cout << "Shutting down facility systems...";
             break;
 
+        }
+
+        // Exit the loop without restoring the menu prompt
+        // if the facility is shutting down.
+        if (!isRunning)
+        {
+            break;
         }
 
         // Return to the original menu input position.
@@ -281,9 +728,7 @@ void Game::run()
 
         // Display persistent unread communication notifications.
         displayCommunicationMonitor();
-
     }
-
 }
 
 
@@ -343,10 +788,10 @@ void Game::runSecretConsole()
 
         Helper::ClearConsoleWindow();
 
-        std::cout << "\n";
+        std::cout << Helper::CRIMSON << "\n";
         std::cout << "\n=========================== anomaly//containment ==\n";
         std::cout << "===================================================\n";
-        std::cout << "            FOUNDATION INTERNAL TERMINAL              \n";
+        std::cout << "            C.H.A.O.S. INTERNAL TERMINAL              \n";
         std::cout << "                 RESTRICTED ACCESS                  \n";
         std::cout << "===================================================\n";
 
@@ -361,7 +806,7 @@ void Game::runSecretConsole()
         std::cout << "WARNING: UNLISTED INTERFACE DETECTED\n";
         std::cout << "---------------------------------------------------\n";
 
-        std::cout << "\nSelect an option: ";
+        std::cout << "\nSelect an option: " << Helper::RESET;
 
         std::string input;
 
@@ -397,13 +842,13 @@ void Game::runSecretConsole()
         switch (choice)
         {
         case 1:
-            std::cout << "\nSYSTEM DIAGNOSTICS\n";
+            std::cout << Helper::CRIMSON << "\nSYSTEM DIAGNOSTICS\n";
             std::cout << "----------------------------------\n";
             std::cout << "Facility connection: ACTIVE\n";
             std::cout << "Archive connection: ACTIVE\n";
             std::cout << "Security protocols: ACTIVE\n";
             std::cout << "Unresolved discrepancy: 1\n";
-            std::cout << "Terminal status: OPERATIONAL\n";
+            std::cout << "Terminal status: OPERATIONAL\n" << Helper::RESET;
             Helper::PauseConsoleWindow();
             break;
 
@@ -414,7 +859,7 @@ void Game::runSecretConsole()
             }
             else
             {
-                std::cout << "\nERROR: NO NEW COMMUNICATIONS AVAILABLE.\n";
+                std::cout << Helper::CRIMSON << "\nERROR: NO NEW COMMUNICATIONS AVAILABLE.\n" << Helper::RESET;
                 Helper::PauseConsoleWindow();
             }
             break;
@@ -425,11 +870,11 @@ void Game::runSecretConsole()
 
         case 4:
             secretConsoleRunning = false;
-            std::cout << "\nReturning to facility interface...\n";
+            std::cout << Helper::CRIMSON << "\nReturning to facility interface...\n" << Helper::RESET;
             break;
 
         default:
-            std::cout << "\nInvalid selection.\n";
+            std::cout << Helper::CRIMSON << "\nInvalid selection.\n" << Helper::RESET;
             Helper::PauseConsoleWindow();
             break;
         }
@@ -445,14 +890,14 @@ void Game::displayAX000Messages(bool showUnreadMessages)
     {
         if (showUnreadMessages)
         {
-            std::cout << "\nINCOMING TRANSMISSIONS\n";
+            std::cout << Helper::CRIMSON << "\nINCOMING TRANSMISSIONS\n" << Helper::RESET;
         }
         else
         {
-            std::cout << "\nAX000 MESSAGE ARCHIVE\n";
+            std::cout << Helper::CRIMSON << "\nAX000 MESSAGE ARCHIVE\n" << Helper::RESET;
         }
 
-        std::cout << "========================================\n";
+        std::cout << Helper::CRIMSON << "========================================\n" << Helper::RESET;
 
         // Retrieve all stored transmissions.
         const std::vector<AX000Message>& messages =
@@ -503,19 +948,19 @@ void Game::displayAX000Messages(bool showUnreadMessages)
         {
             if (showUnreadMessages)
             {
-                std::cout << "\nNo unread transmissions.\n";
+                std::cout << Helper::CRIMSON << "\nNo unread transmissions.\n" << Helper::RESET;
             }
             else
             {
-                std::cout << "\nNo messages have been archived.\n";
+                std::cout << Helper::CRIMSON << "\nNo messages have been archived.\n" << Helper::RESET;
             }
 
             Helper::PauseConsoleWindow();
             return;
         }
 
-        std::cout << "\n\n[0] Return\n";
-        std::cout << "\nSelect a message: ";
+        std::cout << Helper::CRIMSON << "\n\n[0] Return\n" << Helper::RESET;
+        std::cout << Helper::CRIMSON << "\nSelect a message: " << Helper::RESET;
 
         std::string input;
         std::getline(std::cin, input);
@@ -558,7 +1003,7 @@ void Game::displayAX000Messages(bool showUnreadMessages)
             (showUnreadMessages && message->getHasBeenRead()) ||
             (!showUnreadMessages && !message->getHasBeenRead()))
         {
-            std::cout << "\nInvalid or unavailable message.\n";
+            std::cout << Helper::CRIMSON << "\nInvalid or unavailable message.\n" << Helper::RESET;
             Helper::PauseConsoleWindow();
             continue;
         }
@@ -573,21 +1018,20 @@ void Game::displayAX000Messages(bool showUnreadMessages)
             std::cout << Helper::VIOLET;
         }
 
-        std::cout << "\n" << message->getSenderID()
-            << " // TRANSMISSION "
-            << message->getMessageID()
-            << Helper::RESET << "\n";
+        std::cout << Helper::CRIMSON << "\n" << message->getSenderID()
+            << " // TRANSMISSION " << Helper::RESET
+            << message->getMessageID() << "\n";
 
-        std::cout << "========================================\n";
+        std::cout << Helper::CRIMSON << "========================================\n" << Helper::RESET;
         std::cout << message->getMessageText() << "\n";
-        std::cout << "========================================\n";
+        std::cout << Helper::CRIMSON << "========================================\n" << Helper::RESET;
 
         // Only incoming transmissions become read when opened.
         if (showUnreadMessages)
         {
             message->markAsRead();
 
-            std::cout << "\nTransmission marked as read.\n";
+            std::cout << Helper::CRIMSON << "\nTransmission marked as read.\n" << Helper::RESET;
         }
 
         Helper::PauseConsoleWindow();
@@ -684,7 +1128,7 @@ void Game::displayAnomalyInformation(const std::string& anomalyID)
         return;
     }
     
-    std::cout << "\n==========================" << Helper::ELECTRIC_BLUE << " ANOMALY INFORMATION " << Helper::RESET << "====\n\n";
+    std::cout << "\n============================================" << Helper::STEEL_BLUE << " ANOMALY INFORMATION " << Helper::RESET << "====\n\n";
 
     // Display the compact anomaly artwork.
     Subject::displayIcon(anomalyID);
@@ -695,7 +1139,7 @@ void Game::displayAnomalyInformation(const std::string& anomalyID)
     std::cout << "\nDescription:\n";
     std::cout << anomaly->getAnomalyDescription() << "\n";
 
-    std::cout << "\n==================================================\n";
+    std::cout << "\n====================================================================\n";
     
 }
 
@@ -703,28 +1147,49 @@ void Game::displayAnomalyInformation(const std::string& anomalyID)
 // Display the collected anomaly viewer.
 void Game::displayAnomalyViewer()
 {
-    const std::vector<Anomaly>& anomalies = facility.getAnomalies();
+    // Define the right-hand panel position.
+    constexpr short panelStart = 60;
+    constexpr short panelTop = 14;
 
+    // Retrieve the collected anomalies.
+    const std::vector<Anomaly>& anomalies =
+        facility.getAnomalies();
+
+    // Check whether any anomalies have been collected.
     if (anomalies.empty())
     {
-        std::cout << "\nNo collected anomalies available.\n";
+        Helper::MoveCursor(panelStart, panelTop);
+
+        std::cout << "No collected anomalies available.";
+
         return;
     }
 
-    // Keep the viewer open until the player exits or selects an anomaly.
+    // Store the validation message between selection attempts.
+    bool invalidSelection = false;
+
+    // Keep the viewer open until the player exits
+    // or selects a collected anomaly.
     while (true)
     {
-        std::cout << "\n=========================="
-            << Helper::ELECTRIC_BLUE
+        // Initialize the current display row.
+        short displayRow = panelTop;
+
+        // Display the collected anomalies heading.
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << "==========================================="
+            << Helper::STEEL_BLUE
             << " COLLECTED ANOMALIES "
             << Helper::RESET
-            << "====\n\n";
+            << "====";
+
+        // Leave a blank row beneath the heading.
+        displayRow++;
 
         // Display collected anomalies with selection numbers.
-        for (size_t i = 0; i < anomalies.size(); i++)
+        for (const Anomaly& anomaly : anomalies)
         {
-            const Anomaly& anomaly = anomalies[i];
-
             int numericID = anomaly.getAnomalyId();
 
             std::string anomalyID = "AX";
@@ -740,16 +1205,35 @@ void Game::displayAnomalyViewer()
 
             anomalyID += std::to_string(numericID);
 
+            // Position each anomaly within the right panel.
+            Helper::MoveCursor(panelStart, displayRow++);
+
             std::cout << numericID << " - "
                 << anomalyID << " - "
-                << anomaly.getAnomalyName() << "\n";
+                << anomaly.getAnomalyName();
         }
 
-        std::cout << "\n===================================================\n";
+        // Display the menu divider.
+        Helper::MoveCursor(panelStart, ++displayRow);
+
+        std::cout << "====================================================================";
+
+        // Display the previous validation result, if necessary.
+        if (invalidSelection)
+        {
+            Helper::MoveCursor(panelStart, ++displayRow);
+
+            std::cout << Helper::SCARLET
+                << "Anomaly not found in collected registry."
+                << Helper::RESET;
+        }
+
+        // Position the selection prompt.
+        Helper::MoveCursor(panelStart, displayRow + 2);
+
+        std::cout << "Enter Anomaly ID to view (or 0 to return): ";
 
         std::string selectedID;
-
-        std::cout << "\nEnter Anomaly ID to view (or 0 to return): ";
         std::getline(std::cin, selectedID);
 
         // Return to the main menu.
@@ -762,7 +1246,8 @@ void Game::displayAnomalyViewer()
         for (char& character : selectedID)
         {
             character = static_cast<char>(
-                std::toupper(static_cast<unsigned char>(character)));
+                std::toupper(
+                    static_cast<unsigned char>(character)));
         }
 
         // Allow numeric IDs without the AX prefix.
@@ -777,10 +1262,8 @@ void Game::displayAnomalyViewer()
         // Check whether the selected anomaly is collected.
         bool found = false;
 
-        for (size_t i = 0; i < anomalies.size(); i++)
+        for (const Anomaly& anomaly : anomalies)
         {
-            const Anomaly& anomaly = anomalies[i];
-
             int numericID = anomaly.getAnomalyId();
 
             std::string currentID = "AX";
@@ -796,9 +1279,13 @@ void Game::displayAnomalyViewer()
 
             currentID += std::to_string(numericID);
 
-            // Accept the numbered selection, full AX ID, or numeric ID.
-            std::string numberedSelection = std::to_string(numericID);
-            std::string numericSelection = currentID.substr(2);
+            // Accept the numbered selection, full AX ID,
+            // or numeric ID.
+            std::string numberedSelection =
+                std::to_string(numericID);
+
+            std::string numericSelection =
+                currentID.substr(2);
 
             if (selectedID == numberedSelection ||
                 selectedID == currentID ||
@@ -813,19 +1300,11 @@ void Game::displayAnomalyViewer()
         // Keep the viewer open when the selection is invalid.
         if (!found)
         {
-            std::cout << "\nAnomaly not found in collected registry.\n";
+            invalidSelection = true;
             continue;
         }
 
-        std::cout << "\n==============================="
-            << Helper::ELECTRIC_BLUE
-            << " ANOMALY ARTWORK "
-            << Helper::RESET
-            << "====\n";
-
-        std::cout << "Selected: " << selectedID << "\n\n";
-
-        // Display the selected anomaly's full ASCII artwork.
+        // Launch the full-screen anomaly artwork viewer.
         displayAnomalyArt(selectedID);
 
         return;
@@ -911,91 +1390,43 @@ void Game::performAnomalyMaintenance()
 
 
 
-
 // Display the full artwork for a selected anomaly.
 void Game::displayAnomalyArt(const std::string& anomalyID)
 {
-    // Define the artwork display panel dimensions.
-    const short panelStart = 60;
-    const short panelTop = 2;
-    const short panelWidth = 119;
-    const short panelHeight = 200;
+    // Clear the entire console for full-screen artwork viewing.
+    Helper::ClearConsoleWindow();
 
-    // Retrieve the current console dimensions.
-    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
-    CONSOLE_SCREEN_BUFFER_INFO screenInfo;
+    // Position the cursor at the beginning of the console.
+    Helper::MoveCursor(0, 0);
 
-    if (GetConsoleScreenBufferInfo(console, &screenInfo))
-    {
-        // Display the current console dimensions for diagnostics.
-        std::cout << "\nBuffer Height: " << screenInfo.dwSize.Y;
-        std::cout << "\nWindow Height: "
-            << screenInfo.srWindow.Bottom
-            - screenInfo.srWindow.Top + 1;
-
-        // Preserve the current console width.
-        COORD bufferSize = screenInfo.dwSize;
-
-        // Expand the console buffer to accommodate the artwork.
-        if (bufferSize.Y < 250)
-        {
-            bufferSize.Y = 250;
-        }
-
-        SetConsoleScreenBufferSize(console, bufferSize);
-    }
-
-    // Display the artwork heading.
-    Helper::MoveCursor(60, 0);
-
-    std::cout << "================================"
-        << Helper::ELECTRIC_BLUE
+    // Display the anomaly information heading.
+    std::cout << "=================================================="
+        << Helper::STEEL_BLUE
         << " ANOMALY INFO "
         << Helper::RESET
-        << "====";
+        << "==================================================\n\n";
 
-
-    // Capture the selected anomaly artwork.
-    std::ostringstream artworkOutput;
-
-    std::streambuf* originalOutput = std::cout.rdbuf(
-        artworkOutput.rdbuf());
-
+    // Display the complete anomaly artwork and dossier.
     Subject::displaySubject(anomalyID);
 
-    std::cout.rdbuf(originalOutput);
+    // Restore the default console formatting.
+    std::cout << Helper::RESET;
 
-    // Prepare the captured artwork for display.
-    std::istringstream artworkInput(artworkOutput.str());
+    // Display the return prompt beneath the artwork.
+    std::cout << "\n\nPress "
+        << Helper::SCARLET
+        << Helper::BLINK
+        << "ENTER"
+        << Helper::RESET
+        << " to return to the facility...";
 
-    std::string artworkLine;
-    short displayRow = 2;
+    // Wait for the player to acknowledge the artwork.
+    std::string pauseInput;
+    std::getline(std::cin, pauseInput);
 
-    while (std::getline(artworkInput, artworkLine))
-    {
-        // Stop displaying artwork when the panel reaches its height limit.
-        if (displayRow >= panelTop + panelHeight)
-        {
-            break;
-        }
-
-        // Prevent artwork from wrapping into the left panel.
-        if (artworkLine.length() > panelWidth)
-        {
-            artworkLine.resize(panelWidth);
-        }
-
-        // Display the artwork within the defined panel.
-        Helper::MoveCursor(panelStart, displayRow++);
-        std::cout << artworkLine;
-    }
-
-
+    // Clear the artwork before restoring the main menu.
+    Helper::ClearConsoleWindow();
 }
-
-
-
-
 
 // ================= Facility Upgrades ========================
 
@@ -1025,8 +1456,8 @@ void Game::manageFacilityUpgrades()
     // Position the facility upgrades heading in the right-hand panel.
     Helper::MoveCursor(60, 14);
 
-    std::cout << "==========================="
-        << Helper::ELECTRIC_BLUE
+    std::cout << "============================================="
+        << Helper::STEEL_BLUE
         << " FACILITY UPGRADES "
         << Helper::RESET << "====\n";
 
@@ -1072,8 +1503,8 @@ void Game::manageFacilityUpgrades()
 
     // Display the menu divider.
     Helper::MoveCursor(60, displayRow++);
-
-    std::cout << "==================================================";
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "====================================================================";
     
     
 
@@ -1212,8 +1643,8 @@ void Game::manageFacilityDepartments()
         // Position the department heading in the right-hand panel.
         Helper::MoveCursor(60, 12);
 
-        std::cout << "========================="
-            << Helper::ELECTRIC_BLUE
+        std::cout << "==========================================="
+            << Helper::STEEL_BLUE
             << " FACILITY DEPARTMENTS "
             << Helper::RESET << "====";
 
@@ -1238,8 +1669,8 @@ void Game::manageFacilityDepartments()
 
         // Display the menu divider.
         Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "==================================================";
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "====================================================================";
 
         // Position the selection prompt beneath the menu.
         Helper::MoveCursor(60, displayRow + 1);
@@ -1388,13 +1819,14 @@ void Game::advanceDay()
     // Display the advancing-day heading in the right-hand panel.
     Helper::MoveCursor(60, 0);
 
-    std::cout << "================================"
-        << Helper::ELECTRIC_BLUE
+    std::cout << "=================================================="
+        << Helper::STEEL_BLUE
         << " ADVANCING DAY "
         << Helper::RESET
-        << Helper::EMERALD << ">"
-        << Helper::LEMON << ">"
-        << Helper::TANGERINE << ">"
+        << Helper::GREEN << ">"
+        << Helper::YELLOW << ">"
+        << Helper::ORANGE << ">"
+        << Helper::SCARLET << ">"
         << Helper::RESET;
 
     // Capture output generated by daily facility processing.
@@ -1551,8 +1983,8 @@ void Game::hireStaff()
     // Display the recruitment heading.
     Helper::MoveCursor(60, displayRow++);
 
-    std::cout << "============================"
-        << Helper::ELECTRIC_BLUE
+    std::cout << "============================================="
+        << Helper::STEEL_BLUE
         << " STAFF RECRUITMENT "
         << Helper::RESET
         << "====";
@@ -1577,7 +2009,7 @@ void Game::hireStaff()
     std::cout << "6. Mission Specialist (300 Credits)";
 
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "===================================================";
+    std::cout << "====================================================================";
 
     // Request the specialization selection.
     Helper::MoveCursor(60, displayRow);
@@ -1766,8 +2198,8 @@ void Game::dismissStaff()
     // Display the dismissal heading in the right-hand panel.
     Helper::MoveCursor(60, 0);
 
-    std::cout << "=============================="
-        << Helper::ELECTRIC_BLUE
+    std::cout << "==============================================="
+        << Helper::STEEL_BLUE
         << " STAFF DISMISSAL "
         << Helper::RESET
         << "====";
@@ -1853,8 +2285,8 @@ void Game::manageFieldOperations()
         // Display the Field Operations heading.
         Helper::MoveCursor(60, 0);
 
-        std::cout << "================="
-            << Helper::ELECTRIC_BLUE
+        std::cout << "==================================="
+            << Helper::STEEL_BLUE
             << " FIELD OPERATIONS "
             << Helper::RESET << "====";
 
@@ -1869,12 +2301,12 @@ void Game::manageFieldOperations()
         std::cout << "[3] Return to Main Menu";
 
         // Display the menu divider.
-        Helper::MoveCursor(60, 5);
+        Helper::MoveCursor(60, 6);
 
-        std::cout << "===================================================";
+        std::cout << "====================================================================";
 
         // Position the selection prompt.
-        Helper::MoveCursor(60, 7);
+        Helper::MoveCursor(60, 8);
 
         std::cout << "Enter your choice: ";
 
@@ -1974,8 +2406,8 @@ void Game::displayMissionBoard()
         // Display the Mission Board heading.
         Helper::MoveCursor(60, 0);
 
-        std::cout << "================================"
-            << Helper::ELECTRIC_BLUE
+        std::cout << "=================================================="
+            << Helper::STEEL_BLUE
             << " MISSION BOARD "
             << Helper::RESET << "====";
 
@@ -2074,10 +2506,10 @@ void Game::displayMissionBoard()
         displayRow++;
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[1] Next Page";
+        std::cout << "[1] << Previous Page";
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[2] Previous Page";
+        std::cout << "[2] Next Page >>";
 
         Helper::MoveCursor(60, displayRow++);
         std::cout << "[3] Select a Mission";
@@ -2094,13 +2526,13 @@ void Game::displayMissionBoard()
         switch (choice)
         {
         case 1:
-            if (currentPage < totalPages - 1)
-                currentPage++;
+            if (currentPage > 0)
+                currentPage--;
             break;
 
         case 2:
-            if (currentPage > 0)
-                currentPage--;
+            if (currentPage < totalPages - 1)
+                currentPage++;
             break;
 
         case 3:
@@ -2141,8 +2573,8 @@ void Game::displayActiveMissions() const
     // Display the Active Missions heading.
     Helper::MoveCursor(60, displayRow++);
 
-    std::cout << "============================"
-        << Helper::ELECTRIC_BLUE
+    std::cout << "=============================================="
+        << Helper::STEEL_BLUE
         << " ACTIVE MISSIONS "
         << Helper::RESET << "====";
 
@@ -2231,8 +2663,8 @@ void Game::selectMission()
     // Display the selected mission heading.
     Helper::MoveCursor(60, 0);
 
-    std::cout << "================================"
-        << Helper::ELECTRIC_BLUE
+    std::cout << "=================================================="
+        << Helper::STEEL_BLUE
         << " MISSION SELECTED "
         << Helper::RESET << "====";
 
@@ -2267,8 +2699,8 @@ void Game::selectMission()
     // Display the deployment menu heading.
     Helper::MoveCursor(60, deploymentRow++);
 
-    std::cout << "============================"
-        << Helper::ELECTRIC_BLUE
+    std::cout << "=============================================="
+        << Helper::STEEL_BLUE
         << " MISSION DEPLOYMENT "
         << Helper::RESET << "====";
 
@@ -2284,8 +2716,8 @@ void Game::selectMission()
     // Display the menu divider.
     Helper::MoveCursor(60, deploymentRow++);
 
-    std::cout << Helper::ELECTRIC_BLUE
-        << "==================================================="
+    std::cout << Helper::STEEL_BLUE
+        << "===================================================================="
         << Helper::RESET;
 
     // Position the selection prompt.
@@ -2401,8 +2833,8 @@ void Game::displayAvailableMissionStaff() const
 
     // Display the available mission staff heading.
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "======================"
-        << Helper::ELECTRIC_BLUE
+    std::cout << "========================================"
+        << Helper::STEEL_BLUE
         << " AVAILABLE MISSION STAFF "
         << Helper::RESET << "====";
 
@@ -2470,8 +2902,8 @@ void Game::assignMissionStaff(Mission* mission)
 
     // Display the mission staff assignment heading.
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "====================="
-        << Helper::ELECTRIC_BLUE
+    std::cout << "======================================="
+        << Helper::STEEL_BLUE
         << " MISSION STAFF ASSIGNMENT "
         << Helper::RESET << "====";
 
@@ -2635,11 +3067,6 @@ void Game::processMissionProgress()
 // ============================================================
 
 
-// ============================================================
-// Completed Mission Processing
-// ============================================================
-
-
 void Game::processCompletedMissions()
 {
     for (Mission& mission : missionDatabase.getMissions())
@@ -2736,7 +3163,7 @@ void Game::processCompletedMissions()
         std::cout << "Assigned staff have returned to the facility.\n";
 
         std::cout << Helper::EMERALD
-            << "==================================================="
+            << "===================================================================="
             << Helper::RESET << '\n';
     }
 }

@@ -38,6 +38,11 @@ private:
     bool asphodelUnlocked = false;
     // Tracks whether the player has accessed the Secret Console.
     bool secretConsoleAccessed = false;
+    
+    // ================= Developer Debug Tools =================
+
+    // Display artwork from the full anomaly archive.
+    void displayArtworkDebugConsole();
 
     // ================= Facility Management ==================
 

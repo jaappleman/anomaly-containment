@@ -100,6 +100,8 @@ namespace Helper
 
 
 	// ================= Console Display =========================
+	// Display the campaign banner
+	void campaignBanner();
 
 	// Display the C.H.A.O.S. organization emblem.
 	void ChaosIcon();
@@ -113,6 +115,9 @@ namespace Helper
 	// Display the anomaly containment banner artwork.
 	void AnomalyBanner();
 
+	// Asphodel unlock art
+	void AsphodelUnlock();
+
 	// ================= Secret Console Access ====================
 
 	// Check for the secret console activation phrase.
@@ -120,6 +125,9 @@ namespace Helper
 
 	// Check for the secret Asphodel unlock phrase.
 	bool IsAsphodelCommand(const std::string& input);
+
+	// Check for the secret artwork debug activation phrase.
+	bool IsArtworkDebugCommand(const std::string& input);
 
 
 	// ================= Console Utilities =======================

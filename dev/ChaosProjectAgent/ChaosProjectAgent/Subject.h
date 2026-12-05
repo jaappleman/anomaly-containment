@@ -47,6 +47,7 @@ namespace Subject
         // Route to the corresponding artwork function.
         switch (anomalyNumber)
         {
+        case 0: AX000(); break;
         case 1: AX001(); break;
         case 2: AX002(); break;
         case 3: AX003(); break;

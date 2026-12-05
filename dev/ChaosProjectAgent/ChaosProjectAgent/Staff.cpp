@@ -83,6 +83,7 @@ void Staff::adjustStaffCondition(int change_amount)
         staffCondition + change_amount, 0, 100);
 }
 
+
 // =================== Display Functions ======================
 
 // Display compact employee information and condition.
@@ -108,6 +109,13 @@ void Staff::displayInfo() const
         << Helper::CYAN
         << skillLevel << "\n" << Helper::RESET;
 
+    // Display the employee's current condition.
+    displayCondition();
+}
+
+// Display the employee's current condition bar.
+void Staff::displayCondition() const
+{
     // Calculate the number of filled condition-bar blocks.
     const int bar_width = 20;
     int filled_blocks = staffCondition * bar_width / 100;

@@ -28,7 +28,7 @@ MedicalOfficer::MedicalOfficer(
 void MedicalOfficer::performDuty()
 {
     std::cout << getStaffName()
-        << " is providing medical support to facility personnel. Skill Level: "
+        << " is treating facility personnel. Skill Level: "
         << getSkillLevel() << '\n';
 }
 

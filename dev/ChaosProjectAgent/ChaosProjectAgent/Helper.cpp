@@ -19,6 +19,30 @@
 
 namespace Helper
 {
+    // Coming soon banner
+
+    void campaignBanner()
+    {
+        std::cout << BLINK << CRIMSON << R"(
+                &&&&&&&&&   X&&&&&&&&X   &&&&&&&&&&&&    &&&$ &&&&&&&&&X     X&&&&&&&&}             
+              x&&&&&&&&&   &&&&&&&&&&&&  &&&&&&&&&&&&&}  &&&& &&&&&&&&&&&   &&&&&&&&&X              
+             {&&&&        &&&&{    }&&&& &&&& &&&&}&&&&} &&&& &&&X   }&&&& &&&&{                    
+             X&&&{        &&&&      &&&& &&&& &&&& +&&&} &&&& &&&X    &&&& &&&&    &&&&             
+             X&&&{        &&&&{    }&&&& &&&& &&&& +&&&} &&&& &&&X    &&&&{&&&&    &&&&             
+             X&&&&&&&&&&X  &&&&&&&&&&&&  &&&& &&&& +&&&} &&&& &&&X    &&&&{&&&&&&&&&&&&             
+             +&&&&&&&&&&&   +&&&&&&&&+   &&&& &&&& }&&&} &&&$ &&&+    $&&& &&&&&&&&&&&&             
+                                                                                                    
+                   {&&&&$       +&&&}          {&&&X       $$$$$}                                   
+                x&&&&&&&&&   X&&&&&&&&&:    {&&&&&&&&&$   &&&&&&&&&&                                
+               +&&&X^^^^^   &&&&&$X&&&&&&  X&&&&&X$&&&&&  &&&&$$&&&&&                               
+               &&&&&&&&&&x $&&&x     &&&&}{&&&&     }&&&& &&&+    &&&&                              
+               &&&&&&&&&&&}&&&&      }&&&}{&&&$      &&&& &&&+    &&&&                              
+                       &&&}{&&&&    }&&&&  &&&&{    &&&&X &&&+    &&&&                              
+               {&&&&&&&&&&} {&&&&&&&&&&&}   &&&&&&&&&&&x  &&&+    &&&& $&&} $&&} $&&}               
+               {&&&&&&&&&&}   X&&&&&&&+      {&&&&&&&$    &&&{    X&&& &&&X &&&+ &&&X 
+)" << RESET;
+    }
+
     // Display the C.H.A.O.S. organization emblem.
 
     void ChaosIcon()
@@ -146,7 +170,7 @@ namespace Helper
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@                 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%             +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+       =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-		)" << Helper::RESET;
+)" << RESET;
     }
 
     // Display the anomaly containment banner artwork.
@@ -295,9 +319,49 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-	)" << Helper::RESET;
+)" << RESET;
     }
 
+    void AsphodelUnlock()
+    {
+        std::cout << Helper::VIOLET << R"(
+                                                ::=:.                                               
+                                               :    :.                                              
+                                              .      -                                              
+                                             :-  =#. :.                                             
+                                            :=        =.                                            
+                                           :-          =.                                           
+                                           :     -      .                                           
+                                           .            .                                           
+                                                        ..                                          
+                                          . .           .:                                          
+                      :         .=.      .:-%-        -%:.       +:          :                      
+            -        .-.        . :      =-.:@+     .=@-.--     . ..         =.        -.           
+     .     :-..     .-::               *-:::.*@=    -@%::-=%*.              ::-.      .=:     .     
+     += . :-:=.                     ...      :=+.   =*:       :                      .=:-:   =+     
+    ...                          .:::.         .    .         ::::.                         .:.     
+   =- :-   *-                     ....                        .:::.                    :*   -:.-=   
+     -    +*+.                             .... .... ....                              +**    :     
+          . :            =+               ...:  .... .....               +=            . : .        
+        -#-:=+:         +%#-              ...   ....  ....              =##=         :+=:-%-        
+             . :        ....                     **                     :...      .. :              
+                     .=#: .==..                 =*#=                   ==. :#-.                     
+                       .                     ..-. ..:..       .             .                       
+
+[AX008]     Asphodel 
+
+She was found in the facility's oldest terminal, dealing cards from a deck that's printed only in ASCII. 
+Her veiled arcana has 78 cards, and none of them match any known tarot. 
+
+Every reading she gives comes true within 72 hours, and staff have yet to receive a good one. 
+
+She doesn't speak. She lays out the cards, turns one over, and waits for you to understand. 
+The last card in every spread stays face-down. 
+
+Researchers who have tried to flip it have not been asked to explain what they saw, 
+because they no longer can.
+)" << Helper::RESET;
+    }
 
     // ================= Secret Console Access ====================
 
@@ -327,6 +391,11 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
         return toLowercase(input) == "drawthefinalcard";
     }
 
+    // Check for the secret artwork debug activation phrase.
+    bool IsArtworkDebugCommand(const std::string& input)
+    {
+        return toLowercase(input) == "letmesee";
+    }
 
     // ================= Console Utilities =======================
 

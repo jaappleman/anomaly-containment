@@ -169,6 +169,7 @@
     <ClCompile Include="StartupSequence.cpp" />
     <ClCompile Include="Technician.cpp" />
     <ClCompile Include="Testing.cpp" />
+    <ClCompile Include="TestingUtilities.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Anomaly.h" />
@@ -211,6 +212,7 @@
     <ClInclude Include="TechA.h" />
     <ClInclude Include="Technician.h" />
     <ClInclude Include="Testing.h" />
+    <ClInclude Include="TestingUtilities.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

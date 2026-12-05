@@ -13,6 +13,7 @@
 
 // Project dependencies
 #include "Testing.h"
+#include "TestingUtilities.h"
 #include "Helper.h"
 
 // Standard libraries
@@ -60,6 +61,8 @@ namespace StartupSequence
     // to bypass the remaining loading sequence.
     [[nodiscard]] static bool displayStartupAnimation()
     {
+        
+
         std::cout << "\n";
 
         // Wait before displaying the startup artwork.
@@ -68,9 +71,8 @@ namespace StartupSequence
         if (!skipLoading)
         {
             Helper::AnomalyMenuIcon();
-
             // Allow the player to view the startup artwork.
-            skipLoading = waitWithSkip(1800);
+            skipLoading = waitWithSkip(3000);
         }
 
         // Prepare the console for network initialization.
@@ -87,9 +89,9 @@ namespace StartupSequence
     {
         // Display the internal network banner.
         std::cout << Helper::ICE_BLUE
-            << "============================================================\n"
-            << "              C.H.A.O.S. INTERNAL NETWORK                  \n"
-            << "============================================================\n"
+            << "====================================================================\n"
+            << "                    C.H.A.O.S. INTERNAL NETWORK\n"
+            << "====================================================================\n"
             << Helper::RESET;
 
         // Display the application title.
@@ -100,7 +102,7 @@ namespace StartupSequence
             << "\n";
 
         std::cout << Helper::LIGHT_GRAY
-            << "SECURE FACILITY MANAGEMENT TERMINAL"
+            << "SECURE CHAOS FACILITY MANAGEMENT TERMINAL"
             << Helper::RESET
             << "\n\n";
 
@@ -369,55 +371,10 @@ namespace StartupSequence
             skipLoading = waitWithSkip(1200);
         }
 
-        // Calculate the total number of test executions.
-        const int totalExecutions =
-            results.tests_passed +
-            results.tests_failed +
-            results.scenario_simulations;
+        // Display the centralized automated diagnostic summary.
+        TestingUtilities::displayOverallTestSummary(results);
 
-        // Determine whether all automated tests passed.
-        const bool allTestsPassed = results.tests_failed == 0;
-
-        // Display the diagnostic report heading.
-        std::cout << Helper::CYAN
-            << "========== TEST SUMMARY ==========\n"
-            << Helper::RESET;
-
-        std::cout << Helper::EMERALD
-            << "Tests Passed: " << results.tests_passed << '\n'
-            << Helper::RESET;
-
-        std::cout << Helper::SCARLET
-            << "Tests Failed: " << results.tests_failed << '\n'
-            << Helper::RESET;
-
-        std::cout << Helper::CYAN
-            << "Scenario Simulations: "
-            << results.scenario_simulations << '\n'
-            << Helper::RESET;
-
-        std::cout << Helper::BRIGHT_WHITE
-            << "Total Executions: " << totalExecutions << '\n'
-            << Helper::RESET;
-
-        // Display the overall diagnostic result.
-        std::cout << Helper::BOLD
-            << (allTestsPassed
-                ? Helper::EMERALD
-                : Helper::SCARLET)
-            << "Overall Result: "
-            << (allTestsPassed
-                ? "ALL TESTS PASSED"
-                : "FAILURES DETECTED")
-            << Helper::RESET
-            << '\n';
-
-        // Display the diagnostic report footer.
-        std::cout << Helper::CYAN
-            << "==================================\n"
-            << Helper::RESET
-            << "\n";
-
+        // Preserve the updated startup skip state.
         return skipLoading;
     }
 
@@ -427,6 +384,7 @@ namespace StartupSequence
     // console for the main game interface.
     static void displayFinalStartup(bool skipLoading)
     {
+       
         // Display the C.H.A.O.S. artwork.
         Helper::ChaosIcon();
 
@@ -458,7 +416,7 @@ namespace StartupSequence
                 << " anomaly//containment "
                 << Helper::RESET
                 << Helper::LIGHT_GRAY
-                << "] now...\n\n";
+                << "] now...\n\n" << Helper::RESET;
         }
 
         // Display the console configuration reminder.
@@ -468,6 +426,7 @@ namespace StartupSequence
 
         // Transition to the main game interface.
         Helper::Wipe();
+       
     }
 
     // ===================== Startup Execution ====================

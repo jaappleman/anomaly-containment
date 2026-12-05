@@ -30,10 +30,15 @@ public:
     // Return the number of anomalies in the master catalog.
     int getCatalogSize() const;
 
+    // Retrieve the complete master anomaly catalog.
+    const std::vector<Anomaly>& getCatalog() const;
+
     // Retrieve an anomaly from the master catalog by ID.
     const Anomaly* getAnomalyById(int anomaly_id) const;
 
     // Check whether an anomaly exists in the master catalog.
     bool containsAnomaly(int anomaly_id) const;
+
+    
 
 };

@@ -398,9 +398,8 @@ std::vector<int> Facility::getMissionAssignedStaffIDs(int mission_id) const
 
 // =================== Staff Display ==========================
 
-
-// Display information and assignment status for all staff.
-void Facility::displayStaffRoster() const
+// Generate formatted information and assignment status for all staff.
+std::string Facility::generateStaffRoster() const
 {
     // Capture the complete staff roster output.
     std::ostringstream rosterOutput;
@@ -409,8 +408,8 @@ void Facility::displayStaffRoster() const
     std::streambuf* originalOutput = std::cout.rdbuf(
         rosterOutput.rdbuf());
 
-    std::cout << "===================="
-        << Helper::AMETHYST
+    std::cout << "====================================="
+        << Helper::STEEL_BLUE
         << " FACILITY STAFF ROSTER "
         << Helper::RESET
         << "========\n";
@@ -461,15 +460,22 @@ void Facility::displayStaffRoster() const
         }
     }
 
-    std::cout << Helper::AMETHYST
-        << "\n===================================================\n"
+    std::cout << Helper::STEEL_BLUE
+        << "\n====================================================================\n"
         << Helper::RESET;
 
     // Restore standard output.
     std::cout.rdbuf(originalOutput);
 
-    // Prepare the captured roster for display.
-    std::istringstream rosterInput(rosterOutput.str());
+    // Return the complete formatted staff roster.
+    return rosterOutput.str();
+}
+
+// Display the staff roster in the facility interface.
+void Facility::displayStaffRoster() const
+{
+    // Generate and prepare the roster for display.
+    std::istringstream rosterInput(generateStaffRoster());
 
     std::string rosterLine;
     // Begin the staff roster below the facility status panel.
