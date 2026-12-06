@@ -1,0 +1,917 @@
+
+#include "FieldOperations.h"
+#include "Facility.h"
+#include "Mission.h"
+#include "Staff.h"
+#include "MissionSpecialist.h"
+#include "Helper.h"
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <sstream>
+#include <limits>
+#include <cstddef>
+
+// ============================================================
+// FieldOperations.cpp
+// Purpose: Implements mission selection, personnel assignment,
+//          mission progression, and completed mission rewards.
+// ============================================================
+
+// ===================== Constructor ==========================
+
+// Initialize Field Operations with the existing Facility.
+FieldOperations::FieldOperations(Facility& facility)
+    : facility(facility)
+{
+}
+
+// ================= Field Operations Interface ===============
+
+// Manage the Field Operations interface.
+void FieldOperations::manageFieldOperations()
+{
+    // Verify that the Operations Center has been completed.
+    if (!facility.isDepartmentBuilt(0))
+    {
+        // Display the access restriction in the right-hand panel.
+        Helper::ClearRightPanel();
+        Helper::MoveCursor(60, 0);
+
+        std::cout << Helper::SCARLET
+            << "ACCESS DENIED"
+            << Helper::RESET;
+
+        Helper::MoveCursor(60, 2);
+
+        std::cout << "The Operations Center must be completed "
+            << "to access Field Operations.";
+
+        return;
+    }
+
+    int choice = 0;
+
+    while (choice != 3)
+    {
+        // Clear the previous Field Operations display.
+        Helper::ClearRightPanel();
+
+        // Display the Field Operations heading.
+        Helper::MoveCursor(60, 0);
+
+        std::cout << "==================================="
+            << Helper::STEEL_BLUE
+            << " FIELD OPERATIONS "
+            << Helper::RESET << "====";
+
+        // Display the available Field Operations options.
+        Helper::MoveCursor(60, 2);
+        std::cout << "[1] Mission Board";
+
+        Helper::MoveCursor(60, 3);
+        std::cout << "[2] Active Missions";
+
+        Helper::MoveCursor(60, 4);
+        std::cout << "[3] Return to Main Menu";
+
+        // Display the menu divider.
+        Helper::MoveCursor(60, 6);
+
+        std::cout << "====================================================================";
+
+        // Position the selection prompt.
+        Helper::MoveCursor(60, 8);
+
+        std::cout << "Enter your choice: ";
+
+        // Read and validate the player's selection.
+        choice = Helper::ReadMenuChoice();
+
+        switch (choice)
+        {
+        case 1:
+            displayMissionBoard();
+            break;
+
+        case 2:
+            displayActiveMissions();
+
+            // Wait for the player to review the active missions.
+            {
+                COORD currentPosition = Helper::GetCursorPosition();
+
+                Helper::MoveCursor(60, currentPosition.Y + 2);
+
+                std::cout << "Press Enter to return to Field Operations...";
+
+                std::string pauseInput;
+                std::getline(std::cin, pauseInput);
+            }
+            break;
+
+        case 3:
+            // Return to the main menu.
+            Helper::ClearRightPanel();
+            facility.displayStatus();
+            return;
+
+        default:
+            // Display invalid input feedback.
+            Helper::MoveCursor(60, 9);
+
+            std::cout << Helper::SCARLET
+                << "Invalid selection. Please try again."
+                << Helper::RESET;
+
+            Helper::MoveCursor(60, 11);
+            std::cout << "Press Enter to continue...";
+
+            std::string pauseInput;
+            std::getline(std::cin, pauseInput);
+            break;
+        }
+    }
+}
+
+// ================= Mission Board ============================
+
+// Display the paginated Mission Board.
+void FieldOperations::displayMissionBoard()
+{
+    // Track the current Mission Board page.
+    int currentPage = 0;
+
+    // Display five missions per page.
+    const int missionsPerPage = 5;
+
+    // Continue displaying pages until the player returns.
+    while (true)
+    {
+        // Clear the previous display.
+        Helper::ClearRightPanel();
+
+        // Collect missions that are available for deployment.
+        std::vector<const Mission*> availableMissions;
+
+        for (const Mission& mission : missionDatabase.getMissions())
+        {
+            if (mission.getIsActive() || mission.getIsCompleted())
+                continue;
+
+            availableMissions.push_back(&mission);
+        }
+
+        // Calculate the total number of pages.
+        int totalPages =
+            (static_cast<int>(availableMissions.size()) + missionsPerPage - 1)
+            / missionsPerPage;
+
+        if (totalPages == 0)
+            totalPages = 1;
+
+        // Keep the current page within the valid range.
+        if (currentPage >= totalPages)
+            currentPage = totalPages - 1;
+
+        // Display the Mission Board heading.
+        Helper::MoveCursor(60, 0);
+
+        std::cout << "=================================================="
+            << Helper::STEEL_BLUE
+            << " MISSION BOARD "
+            << Helper::RESET << "====";
+
+        // Display the current page number.
+        Helper::MoveCursor(60, 1);
+
+        std::cout << "Page " << currentPage + 1
+            << " of " << totalPages;
+
+        // Determine which missions belong on this page.
+        int firstMission = currentPage * missionsPerPage;
+        int lastMission = firstMission + missionsPerPage;
+
+        if (lastMission > static_cast<int>(availableMissions.size()))
+            lastMission = static_cast<int>(availableMissions.size());
+
+        // Display the missions for the current page.
+        short displayRow = 3;
+
+        for (int i = firstMission; i < lastMission; i++)
+        {
+            const Mission& mission = *availableMissions[i];
+
+            // Display mission ID and name.
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Mission " << mission.getMissionID()
+                << ": " << mission.getMissionName();
+
+            // Display mission location.
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Location: " << mission.getMissionLocation();
+
+            // Display staffing and mission requirements.
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Staff: " << mission.getRequiredStaff()
+                << " | Difficulty: " << mission.getDifficulty()
+                << "/5 | Duration: " << mission.getDuration()
+                << " days";
+
+            // Display mission rewards.
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Rewards: " << mission.getCreditReward()
+                << " credits | " << mission.getResearchReward()
+                << " research";
+
+            // Display the mission description with automatic word wrapping.
+            std::istringstream descriptionStream(
+                mission.getMissionDescription());
+
+            std::string word;
+            std::string descriptionLine = "Description: ";
+
+            // Limit description lines to prevent console overflow.
+            const std::size_t maxDescriptionWidth = 110;
+
+            // Read the description one word at a time.
+            while (descriptionStream >> word)
+            {
+                // Determine whether a space is needed before the next word.
+                std::size_t separator = descriptionLine.back() == ' ' ? 0 : 1;
+
+                // Check whether the next word exceeds the available width.
+                if (descriptionLine.size() + separator + word.size()
+                    > maxDescriptionWidth)
+                {
+                    // Display the current description line.
+                    Helper::MoveCursor(60, displayRow++);
+                    std::cout << descriptionLine;
+
+                    // Indent the continuation line.
+                    descriptionLine = "             " + word;
+                }
+                else
+                {
+                    // Add the next word to the current line.
+                    if (separator > 0)
+                        descriptionLine += ' ';
+
+                    descriptionLine += word;
+                }
+            }
+
+            // Display the final description line.
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << descriptionLine;
+
+            // Leave a blank row between missions.
+            displayRow++;
+        }
+
+        // Display the available navigation options.
+        displayRow++;
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[1] << Previous Page";
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[2] Next Page >>";
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[3] Select a Mission";
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[4] Return";
+
+        Helper::MoveCursor(60, displayRow + 1);
+        std::cout << "Enter your choice: ";
+
+        // Read and validate the player's selection.
+        int choice = Helper::ReadMenuChoice();
+
+        switch (choice)
+        {
+        case 1:
+            if (currentPage > 0)
+                currentPage--;
+            break;
+
+        case 2:
+            if (currentPage < totalPages - 1)
+                currentPage++;
+            break;
+
+        case 3:
+            selectMission();
+            break;
+
+        case 4:
+            return;
+
+        default:
+            Helper::MoveCursor(60, displayRow + 3);
+            std::cout << Helper::SCARLET
+                << "Invalid selection."
+                << Helper::RESET;
+
+            std::cin.ignore(
+                (std::numeric_limits<std::streamsize>::max)(), '\n');
+            std::cin.get();
+            break;
+        }
+    }
+}
+
+// ================= Active Missions ==========================
+
+// Display all currently active missions.
+void FieldOperations::displayActiveMissions() const
+{
+    // Clear the previous right-panel display.
+    Helper::ClearRightPanel();
+
+    // Track the current output row.
+    short displayRow = 0;
+
+    // Display the Active Missions heading.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "=============================================="
+        << Helper::STEEL_BLUE
+        << " ACTIVE MISSIONS "
+        << Helper::RESET << "====";
+
+    bool activeMissionsFound = false;
+
+    // Display each currently active mission.
+    for (const Mission& mission : missionDatabase.getMissions())
+    {
+        if (!mission.getIsActive())
+        {
+            continue;
+        }
+
+        activeMissionsFound = true;
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Mission ID: " << mission.getMissionID();
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Mission: " << mission.getMissionName();
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Location: " << mission.getMissionLocation();
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Days Remaining: " << mission.getDaysRemaining();
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Assigned Staff: "
+            << facility.getMissionAssignedStaffCount(
+                mission.getMissionID());
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "---------------------------------------------------";
+
+        // Leave spacing between active missions.
+        displayRow++;
+    }
+
+    // Display a message if no missions are currently active.
+    if (!activeMissionsFound)
+    {
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "There are currently no active missions.";
+    }
+}
+
+// ================= Mission Selection ========================
+
+// Manage mission selection and deployment.
+void FieldOperations::selectMission()
+{
+    int missionID;
+
+    // Preserve the Mission Board while displaying the selection prompt.
+    COORD currentPosition = Helper::GetCursorPosition();
+
+    // Position the mission ID prompt beneath the existing menu prompt.
+    Helper::MoveCursor(60, currentPosition.Y + 1);
+
+    std::cout << "Enter the ID of the mission you wish to inspect: ";
+    std::cin >> missionID;
+
+    // Consume the remaining newline before continuing.
+    std::cin.ignore(
+        (std::numeric_limits<std::streamsize>::max)(), '\n');
+
+    Mission* mission = missionDatabase.getMissionByID(missionID);
+
+    if (mission == nullptr)
+    {
+        std::cout << "\nInvalid mission ID.\n";
+        return;
+    }
+
+    if (mission->getIsActive() || mission->getIsCompleted())
+    {
+        std::cout << "\nThis mission is no longer available.\n";
+        return;
+    }
+
+    // Clear the Mission Board before displaying deployment details.
+    Helper::ClearRightPanel();
+
+    // Display the selected mission heading.
+    Helper::MoveCursor(60, 0);
+
+    std::cout << "=================================================="
+        << Helper::STEEL_BLUE
+        << " MISSION SELECTED "
+        << Helper::RESET << "====";
+
+    // Display the selected mission details in the right-hand panel.
+    short displayRow = 2;
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Mission: " << mission->getMissionName();
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Location: " << mission->getMissionLocation();
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Duration: " << mission->getDuration() << " days";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Staff Required: " << mission->getRequiredStaff();
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Difficulty: " << mission->getDifficulty() << "/5";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Credit Reward: " << mission->getCreditReward();
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Research Reward: " << mission->getResearchReward();
+
+    // Track the position of the deployment menu.
+    int choice;
+    short deploymentRow = displayRow + 1;
+
+    // Display the deployment menu heading.
+    Helper::MoveCursor(60, deploymentRow++);
+
+    std::cout << "=============================================="
+        << Helper::STEEL_BLUE
+        << " MISSION DEPLOYMENT "
+        << Helper::RESET << "====";
+
+    // Display the available deployment options.
+    Helper::MoveCursor(60, deploymentRow++);
+
+    std::cout << "[1] Launch Mission";
+
+    Helper::MoveCursor(60, deploymentRow++);
+
+    std::cout << "[2] Cancel";
+
+    // Display the menu divider.
+    Helper::MoveCursor(60, deploymentRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "===================================================================="
+        << Helper::RESET;
+
+    // Position the selection prompt.
+    Helper::MoveCursor(60, deploymentRow + 1);
+
+    std::cout << "Enter your choice: ";
+
+    // Read the player's selection.
+    std::cin >> choice;
+
+    // Consume the remaining newline after reading the choice.
+    std::cin.ignore(
+        (std::numeric_limits<std::streamsize>::max)(), '\n');
+
+    switch (choice)
+    {
+    case 1:
+
+        // Assign the required staff members to the mission.
+        assignMissionStaff(mission);
+
+        // Consume a leftover newline if staff assignment read input.
+        if (std::cin.peek() == '\n')
+            std::cin.ignore();
+
+        // Check whether the assignment was cancelled or abandoned.
+        if (!facility.hasMissionAssignment(mission->getMissionID()))
+        {
+            short resultRow = Helper::GetCursorPosition().Y + 1;
+
+            Helper::MoveCursor(60, resultRow++);
+            std::cout << "Mission deployment cancelled.";
+
+            break;
+        }
+
+        // Verify that all required staff members were assigned.
+        if (!hasRequiredMissionStaff(mission))
+        {
+            short resultRow = Helper::GetCursorPosition().Y + 1;
+
+            Helper::MoveCursor(60, resultRow++);
+            std::cout << "Mission deployment cancelled.";
+
+            Helper::MoveCursor(60, resultRow++);
+            std::cout << "Insufficient staff assigned.";
+
+            break;
+        }
+
+        // Attempt to deploy the mission.
+        if (mission->startMission())
+        {
+            short resultRow = Helper::GetCursorPosition().Y + 1;
+
+            Helper::MoveCursor(60, resultRow++);
+            std::cout << Helper::EMERALD
+                << "Mission successfully deployed!"
+                << Helper::RESET;
+
+            Helper::MoveCursor(60, resultRow++);
+            std::cout << "Mission: "
+                << mission->getMissionName();
+
+            Helper::MoveCursor(60, resultRow++);
+            std::cout << "Duration: "
+                << mission->getDuration() << " days";
+        }
+        else
+        {
+            short resultRow = Helper::GetCursorPosition().Y + 1;
+
+            Helper::MoveCursor(60, resultRow++);
+            std::cout << Helper::SCARLET
+                << "Mission deployment failed."
+                << Helper::RESET;
+        }
+
+        break;
+
+    case 2:
+    {
+        short resultRow = Helper::GetCursorPosition().Y + 1;
+
+        Helper::MoveCursor(60, resultRow++);
+        std::cout << "Mission selection cancelled.";
+
+        break;
+    }
+
+    default:
+    {
+        short resultRow = Helper::GetCursorPosition().Y + 1;
+
+        Helper::MoveCursor(60, resultRow++);
+        std::cout << Helper::SCARLET
+            << "Invalid choice. Returning to Mission Board."
+            << Helper::RESET;
+
+        break;
+    }
+    }
+}
+
+// ================= Available Mission Staff ==================
+
+// Display staff members available for mission assignment.
+void FieldOperations::displayAvailableMissionStaff() const
+{
+    // Track the current output row in the right-hand panel.
+    short displayRow = Helper::GetCursorPosition().Y;
+
+    // Display the available mission staff heading.
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "========================================"
+        << Helper::STEEL_BLUE
+        << " AVAILABLE MISSION STAFF "
+        << Helper::RESET << "====";
+
+    bool availableStaffFound = false;
+
+    // Display each available staff member on a single line.
+    for (const Staff* staff : facility.getStaffRoster())
+    {
+        if (!facility.isStaffAvailable(staff->getStaffId()))
+        {
+            continue;
+        }
+
+        availableStaffFound = true;
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "ID: " << staff->getStaffId()
+            << " | Name: " << staff->getStaffName()
+            << " | Skill: " << staff->getSkillLevel()
+            << " | Condition: " << staff->getStaffCondition();
+    }
+
+    // Display a message if no staff are available.
+    if (!availableStaffFound)
+    {
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "No staff members are currently available.";
+    }
+}
+
+// ================= Mission Staff Assignment =================
+
+// Coordinate personnel assignment for the selected mission.
+void FieldOperations::assignMissionStaff(Mission* mission)
+{
+    // Track the current output row in the right-hand panel.
+    short displayRow = 0;
+
+    if (mission == nullptr)
+    {
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << Helper::SCARLET
+            << "Invalid mission." << Helper::RESET;
+        return;
+    }
+
+    // Register the mission assignment if one does not already exist.
+    if (!facility.hasMissionAssignment(mission->getMissionID()))
+    {
+        if (!facility.registerMissionAssignment(mission->getMissionID()))
+        {
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << Helper::SCARLET
+                << "Unable to register mission assignment."
+                << Helper::RESET;
+            return;
+        }
+    }
+
+    // Clear the previous mission display.
+    Helper::ClearRightPanel();
+
+    // Display the mission staff assignment heading.
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "======================================="
+        << Helper::STEEL_BLUE
+        << " MISSION STAFF ASSIGNMENT "
+        << Helper::RESET << "====";
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Mission: " << mission->getMissionName();
+
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "Staff Required: "
+        << mission->getRequiredStaff();
+
+    // Assign staff until the mission has its required personnel.
+    while (facility.getMissionAssignedStaffCount(mission->getMissionID())
+        < mission->getRequiredStaff())
+    {
+        // Display the current number of assigned staff.
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Currently Assigned: "
+            << facility.getMissionAssignedStaffCount(mission->getMissionID());
+
+        // Display the available staff roster beneath the assignment count.
+        Helper::MoveCursor(60, displayRow);
+        displayAvailableMissionStaff();
+
+        // Continue beneath the available staff roster.
+        displayRow = Helper::GetCursorPosition().Y + 1;
+
+        int staffID;
+
+        // Request the ID of a staff member to assign.
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Enter a Staff ID to assign (0 to finish, -1 to abandon): ";
+
+        std::cin >> staffID;
+
+        if (staffID == -1)
+        {
+            abandonMissionAssignment(mission->getMissionID());
+            return;
+        }
+
+        if (staffID == 0)
+        {
+            if (facility.getMissionAssignedStaffCount(mission->getMissionID()) == 0)
+            {
+                facility.unregisterMissionAssignment(mission->getMissionID());
+            }
+
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Staff assignment finished.";
+            return;
+        }
+
+        if (!facility.assignStaffToMission(mission->getMissionID(), staffID))
+        {
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << Helper::SCARLET
+                << "Unable to assign staff member. Check the ID and availability."
+                << Helper::RESET;
+            continue;
+        }
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << Helper::EMERALD
+            << "Staff member successfully assigned."
+            << Helper::RESET;
+    }
+
+    // Confirm that all required mission staff have been assigned.
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << Helper::EMERALD
+        << "All required mission staff have been assigned."
+        << Helper::RESET;
+}
+
+// ================= Abandon Mission Assignment ===============
+
+// Abandon the mission assignment and release assigned staff.
+void FieldOperations::abandonMissionAssignment(int missionID)
+{
+    if (!facility.hasMissionAssignment(missionID))
+    {
+        std::cout << "\nNo mission assignment exists to abandon.\n";
+        return;
+    }
+
+    if (!facility.unregisterMissionAssignment(missionID))
+    {
+        std::cout << "\nUnable to abandon mission assignment.\n";
+        return;
+    }
+
+    std::cout << "\nMission assignment abandoned.\n";
+    std::cout << "All assigned staff have been released.\n";
+}
+
+// ================= Mission Staffing Validation =============
+
+// Verify that the mission has sufficient assigned personnel.
+bool FieldOperations::hasRequiredMissionStaff(const Mission* mission) const
+{
+    if (mission == nullptr)
+    {
+        return false;
+    }
+
+    return facility.getMissionAssignedStaffCount(mission->getMissionID())
+        >= mission->getRequiredStaff();
+}
+
+// ================= Mission Progression ======================
+
+// Advance all currently active missions.
+void FieldOperations::processMissionProgress()
+{
+    // Track the current output row in the right-hand panel.
+    short displayRow = 1;
+
+    for (Mission& mission : missionDatabase.getMissions())
+    {
+        if (!mission.getIsActive())
+        {
+            continue;
+        }
+
+        mission.advanceMission();
+
+        // Display the mission's progress.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Mission Progress: "
+            << mission.getMissionName()
+            << " | Days Remaining: "
+            << mission.getDaysRemaining();
+
+        // Display a completion message when the mission finishes.
+        if (mission.getIsCompleted())
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "Mission completed: "
+                << mission.getMissionName();
+        }
+
+        // Leave spacing before the next mission.
+        displayRow++;
+    }
+}
+
+// ================= Completed Mission Processing =============
+
+// Resolve completed missions and distribute their rewards.
+void FieldOperations::processCompletedMissions()
+{
+    for (Mission& mission : missionDatabase.getMissions())
+    {
+        if (!mission.getIsCompleted())
+        {
+            continue;
+        }
+
+        if (mission.getOutcome() == MissionOutcome::Pending)
+        {
+            int totalProficiency = 0;
+            int specialistCount = 0;
+
+            std::vector<int> assignedStaffIDs =
+                facility.getMissionAssignedStaffIDs(mission.getMissionID());
+
+            for (int staffID : assignedStaffIDs)
+            {
+                Staff* staff = facility.findStaffById(staffID);
+
+                MissionSpecialist* specialist =
+                    dynamic_cast<MissionSpecialist*>(staff);
+
+                if (specialist != nullptr)
+                {
+                    totalProficiency += specialist->getMissionProficiency();
+                    specialistCount++;
+                }
+            }
+
+            int averageProficiency = 0;
+
+            if (specialistCount > 0)
+            {
+                averageProficiency = totalProficiency / specialistCount;
+            }
+
+            mission.calculateOutcome(averageProficiency);
+        }
+
+        // Release assigned staff and remove the assignment record.
+        if (!facility.unregisterMissionAssignment(mission.getMissionID()))
+        {
+            continue;
+        }
+
+        // Display the mission outcome.
+        std::cout << "Mission Outcome: "
+            << mission.getOutcomeName() << '\n';
+
+        // Calculate mission rewards based on the outcome.
+        int creditsEarned = 0;
+        int researchEarned = 0;
+
+        switch (mission.getOutcome())
+        {
+        case MissionOutcome::Success:
+            creditsEarned = mission.getCreditReward();
+            researchEarned = mission.getResearchReward();
+            break;
+
+        case MissionOutcome::PartialSuccess:
+            creditsEarned = mission.getCreditReward() / 2;
+            researchEarned = mission.getResearchReward() / 2;
+            break;
+
+        case MissionOutcome::Failure:
+        case MissionOutcome::CriticalIncident:
+        case MissionOutcome::Pending:
+            break;
+        }
+
+        // Distribute mission rewards.
+        facility.adjustCredits(creditsEarned);
+        facility.addResearchPoints(researchEarned);
+
+        // Display the mission reward summary.
+        std::cout << "\n"
+            << "=============================="
+            << Helper::EMERALD
+            << " MISSION REWARDS "
+            << Helper::RESET << "====\n";
+
+        std::cout << "Mission: "
+            << mission.getMissionName() << '\n';
+
+        std::cout << "Credits Received: "
+            << creditsEarned << '\n';
+
+        std::cout << "Research Received: "
+            << researchEarned << '\n';
+
+        std::cout << "Assigned staff have returned to the facility.\n";
+
+        std::cout << Helper::EMERALD
+            << "===================================================================="
+            << Helper::RESET << '\n';
+    }
+}

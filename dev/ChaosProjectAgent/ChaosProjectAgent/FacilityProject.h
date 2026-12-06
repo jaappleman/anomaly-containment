@@ -21,6 +21,7 @@ protected:
     // ================= Project Information ==================
 
     std::string projectName;
+    int totalDuration;
     int daysRemaining;
     bool isCompleted;
 
@@ -44,6 +45,7 @@ public:
     // ======================= Getters ========================
 
     std::string getProjectName() const;
+    int getTotalDuration() const;
     int getDaysRemaining() const;
     bool getIsCompleted() const;
 };

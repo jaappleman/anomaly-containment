@@ -1,14 +1,13 @@
+
 // ============================================================
 // main.cpp
-// Purpose: Program entry point and automated system tests.
+// Purpose: Application entry point. Initializes the startup
+//          sequence and launches the main game loop.
 // ============================================================
 
 // ======================== Includes ==========================
 
-// Core game systems
 #include "Game.h"
-
-// Utilities and visual assets
 #include "StartupSequence.h"
 
 // ============================================================
@@ -17,22 +16,13 @@
 
 int main()
 {
-    // ==========================================
-    //              FOUNDATION STARTUP
-    // ==========================================
-
+    // Execute the C.H.A.O.S. startup sequence.
     StartupSequence::run();
 
-    // ==========================================
-    //               PROGRAM RUN
-    // ==========================================
-
+    // Initialize and run the game.
     Game game;
     game.run();
 
-    // ==========================================
-    //              PROGRAM EXIT
-    // ==========================================
-
+    // Exit the application successfully.
     return 0;
 }

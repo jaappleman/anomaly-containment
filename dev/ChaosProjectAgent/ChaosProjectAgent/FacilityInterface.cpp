@@ -1,0 +1,360 @@
+// ============================================================
+// FacilityInterface.cpp
+// Purpose: Implements facility-related player interactions,
+//          status presentation, upgrades, and department
+//          management operations.
+// ============================================================
+
+// ======================== Includes ==========================
+
+#include "FacilityInterface.h"
+#include "Facility.h"
+#include "Helper.h"
+
+#include <iostream>
+#include <string>
+
+// ===================== Constructor ==========================
+
+// Initialize the facility management interface.
+FacilityInterface::FacilityInterface(Facility& facility)
+    : facility(facility)
+{
+}
+
+// ================= Facility Management ======================
+
+// Display current facility statistics.
+void FacilityInterface::displayFacilityStatus()
+{
+    facility.displayStatus();
+}
+
+// ================= Facility Upgrades ========================
+
+// Allow the player to view and initiate facility upgrades.
+void FacilityInterface::manageFacilityUpgrades()
+{
+    const std::string upgradeNames[] =
+    {
+        "Power Infrastructure",
+        "Containment Systems",
+        "Facility Expansion",
+        "Research Laboratories"
+    };
+
+    // Check whether all currently available upgrades are complete.
+    bool allUpgradesComplete = true;
+
+    for (int i = 0; i < 4; i++)
+    {
+        if (facility.getUpgradeLevel(i) < 3)
+        {
+            allUpgradesComplete = false;
+            break;
+        }
+    }
+
+    // Position the facility upgrades heading in the right-hand panel.
+    Helper::MoveCursor(60, 14);
+
+    std::cout << "============================================="
+        << Helper::STEEL_BLUE
+        << " FACILITY UPGRADES "
+        << Helper::RESET << "====\n";
+
+    // Display upgrade options and their requirements in the right panel.
+    short displayRow = 16;
+
+    for (int i = 0; i < 4; i++)
+    {
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << i + 1 << ". " << upgradeNames[i]
+            << " | Cost: " << facility.getUpgradeCost(i)
+            << " Credits";
+
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "   | Staff: "
+            << facility.getUpgradeRequiredStaff(i)
+            << " | Duration: "
+            << facility.getUpgradeDuration(i)
+            << " Days";
+    }
+
+    // Notify the player when all currently available upgrades are complete.
+    if (allUpgradesComplete)
+    {
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::EMERALD
+            << "All currently available facility upgrades are complete."
+            << Helper::RESET;
+
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Additional upgrades may become available "
+            << "following Facility Expansion.";
+    }
+
+    // Display the return option beneath the upgrade choices.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "5. Return to Main Menu";
+
+    // Display the menu divider.
+    Helper::MoveCursor(60, displayRow++);
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "====================================================================";
+
+    // Display current facility upgrade progress beneath the menu.
+    facility.displayFacilityUpgrades();
+
+    // Position the upgrade selection prompt beneath the upgrade information.
+    Helper::MoveCursor(60, displayRow + 1);
+
+    std::cout << "Select an upgrade: ";
+    int choice = Helper::ReadMenuChoice();
+
+    if (choice == 5)
+    {
+        // Clear the right panel before returning to the main menu.
+        Helper::ClearRightPanel();
+
+        // Restore the facility status display.
+        facility.displayStatus();
+
+        return;
+    }
+
+    if (choice < 1 || choice > 4)
+    {
+        // Display the invalid selection message in the right panel.
+        Helper::MoveCursor(60, 28);
+
+        std::cout << Helper::SCARLET
+            << "Invalid upgrade selection."
+            << Helper::RESET;
+
+        return;
+    }
+
+    int upgradeType = choice - 1;
+
+    // Store the result of the upgrade attempt.
+    UpgradeStartResult upgradeResult =
+        facility.startFacilityUpgrade(upgradeType);
+
+    if (upgradeResult == UpgradeStartResult::Success)
+    {
+        // Display the successful upgrade result.
+        Helper::MoveCursor(60, 28);
+
+        std::cout << Helper::EMERALD
+            << "Facility upgrade project started successfully!"
+            << Helper::RESET;
+    }
+    else
+    {
+        // Position the specific failure message in the right panel.
+        Helper::MoveCursor(60, 28);
+
+        // Identify the reason the upgrade could not start.
+        switch (upgradeResult)
+        {
+        case UpgradeStartResult::InvalidUpgrade:
+            std::cout << Helper::SCARLET
+                << "Invalid facility upgrade selection."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::MaximumLevelReached:
+            std::cout << Helper::SCARLET
+                << "This upgrade has already reached its maximum level."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::ProjectAlreadyActive:
+            std::cout << Helper::SCARLET
+                << "This upgrade is already under construction."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::InsufficientCredits:
+            std::cout << Helper::SCARLET
+                << "Insufficient credits to start this upgrade."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::InsufficientStaff:
+            std::cout << Helper::SCARLET
+                << "Not enough available staff to start this upgrade."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::AssignmentFailed:
+            std::cout << Helper::SCARLET
+                << "Unable to assign the required staff to this upgrade."
+                << Helper::RESET;
+            break;
+
+        default:
+            std::cout << Helper::SCARLET
+                << "An unexpected upgrade error occurred."
+                << Helper::RESET;
+            break;
+        }
+    }
+
+    // Refresh facility statistics after the upgrade attempt.
+    facility.displayStatus();
+
+    // Refresh current upgrade levels and active projects.
+    facility.displayFacilityUpgrades();
+}
+
+// ================= Facility Department Management ============
+
+// Manage facility department construction interactions.
+void FacilityInterface::manageFacilityDepartments()
+{
+    int choice = 0;
+
+    while (choice != 11)
+    {
+        // Clear the previous department display.
+        Helper::ClearRightPanel();
+
+        // Display the current facility status above the department menu.
+        facility.displayStatus();
+
+        // Capture the facility department display output.
+        const std::string departmentOutput =
+            Helper::CaptureOutput([this]()
+                {
+                    facility.displayFacilityDepartments();
+                });
+
+        // Position the department heading in the right-hand panel.
+        Helper::MoveCursor(60, 12);
+
+        std::cout << "==========================================="
+            << Helper::STEEL_BLUE
+            << " FACILITY DEPARTMENTS "
+            << Helper::RESET << "====";
+
+        // Render department information and retrieve the next display row.
+        short displayRow =
+            Helper::RenderPositionedText(
+                departmentOutput,
+                60,
+                14);
+
+        // Display the return option beneath the department information.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[11] Return to Main Menu";
+
+        // Display the menu divider.
+        Helper::MoveCursor(60, displayRow++);
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "====================================================================";
+
+        // Position the selection prompt beneath the menu.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << "Enter your choice: ";
+
+        // Read and validate the player's menu selection.
+        choice = Helper::ReadMenuChoice();
+
+        // Handle invalid menu input.
+        if (choice == -1)
+        {
+            Helper::MoveCursor(60, displayRow + 2);
+
+            std::cout << Helper::SCARLET
+                << "Invalid input. Please enter a valid department number."
+                << Helper::RESET;
+
+            continue;
+        }
+
+        if (choice >= 1 && choice <= 10)
+        {
+            int department_type = choice - 1;
+
+            if (facility.startDepartmentConstruction(department_type))
+            {
+                // Display the updated staff roster.
+                facility.displayStaffRoster();
+
+                // Display the successful construction message beneath the roster.
+                Helper::MoveCursor(60, displayRow + 2);
+
+                std::cout << Helper::EMERALD
+                    << "Department construction started successfully!"
+                    << Helper::RESET;
+
+                // Allow the player to read the construction result.
+                Helper::MoveCursor(60, displayRow + 4);
+
+                std::cout << "Press Enter to continue...";
+
+                std::string pauseInput;
+                std::getline(std::cin, pauseInput);
+            }
+            else
+            {
+                // Display the construction failure message.
+                Helper::MoveCursor(60, displayRow + 2);
+
+                std::cout << Helper::SCARLET
+                    << "Unable to start department construction."
+                    << Helper::RESET;
+
+                Helper::MoveCursor(60, displayRow + 3);
+
+                std::cout << "Check credits, available staff, "
+                    << "and department status.";
+
+                // Allow the player to read the construction failure.
+                Helper::MoveCursor(60, displayRow + 5);
+
+                std::cout << "Press Enter to continue...";
+
+                std::string pauseInput;
+                std::getline(std::cin, pauseInput);
+            }
+        }
+        else if (choice == 11)
+        {
+            // Clear the right panel before returning to the main menu.
+            Helper::ClearRightPanel();
+
+            // Restore the facility status display.
+            facility.displayStatus();
+
+            return;
+        }
+        else
+        {
+            // Display the invalid selection message in the right panel.
+            Helper::MoveCursor(60, displayRow + 2);
+
+            std::cout << Helper::SCARLET
+                << "Invalid department selection."
+                << Helper::RESET;
+
+            // Allow the player to read the validation message.
+            Helper::MoveCursor(60, displayRow + 4);
+
+            std::cout << "Press Enter to continue...";
+
+            std::string pauseInput;
+            std::getline(std::cin, pauseInput);
+        }
+    }
+}

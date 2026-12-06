@@ -14,12 +14,12 @@
 
 // Initialize the shared Staff properties.
 Technician::Technician(
-    int staff_id,
     std::string staff_name,
     int hiring_cost,
-    int skill_level
+    int skill_level,
+    bool is_test_staff
 )
-    : Staff(staff_id, staff_name, hiring_cost, skill_level)
+    : Staff(staff_name, hiring_cost, skill_level, is_test_staff)
 {
 }
 
@@ -36,7 +36,12 @@ void Technician::performDuty()
 // ================= Power Contributions ======================
 
 // Restore facility power based on the Technician's skill level.
-void Technician::restorePower(Facility& facility)
+// Return the actual amount of power restored.
+int Technician::restorePower(Facility& facility)
 {
-    facility.adjustPower(getSkillLevel());
+    int power_restored = getSkillLevel();
+
+    facility.adjustPower(power_restored);
+
+    return power_restored;
 }

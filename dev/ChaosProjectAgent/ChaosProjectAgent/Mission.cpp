@@ -24,12 +24,12 @@ Mission::Mission(
     missionName(std::move(name)),
     missionDescription(std::move(description)),
     missionLocation(std::move(location)),
+    difficulty(mission_difficulty),
+    outcome(MissionOutcome::Pending),
     requiredStaff(staff_required),
     duration(mission_duration),
     creditReward(credit_reward),
     researchReward(research_reward),
-    difficulty(mission_difficulty),
-    outcome(MissionOutcome::Pending),
     daysRemaining(mission_duration),
     isActive(false),
     isCompleted(false)
@@ -122,8 +122,6 @@ void Mission::calculateOutcome(int averageMissionProficiency)
     int remainingChance = 100 - successChance;
     int partialSuccessChance = remainingChance * 60 / 100;
     int failureChance = remainingChance * 30 / 100;
-    int criticalIncidentChance =
-        remainingChance - partialSuccessChance - failureChance;
 
     // Generate a random outcome roll.
     static std::mt19937 generator(std::random_device{}());

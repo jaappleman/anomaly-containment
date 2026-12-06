@@ -25,11 +25,17 @@ public:
 
     // Initialize the shared Staff properties.
     SecurityOfficer(
-        int staff_id,
         std::string staff_name,
         int hiring_cost,
-        int skill_level
+        int skill_level,
+        bool is_test_staff = false
     );
+
+    // Return the employee's specialization.
+    std::string getStaffType() const override
+    {
+        return "Security Officer";
+    }
 
     // ===================== Staff Duties =====================
 
@@ -39,7 +45,7 @@ public:
     // ================= Security Management ===================
 
     // Restore facility stability based on the officer's skill level.
-    void respondToSecurityThreat(Facility& facility);
+    int respondToSecurityThreat(Facility& facility);
 };
 
 

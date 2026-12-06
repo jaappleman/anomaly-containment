@@ -12,6 +12,7 @@
 // ======================== Includes ==========================
 
 #include <string>
+#include "StaffIDGenerator.h"
 
 // ===================== Class Declaration ====================
 
@@ -32,7 +33,12 @@ private:
 public:
     // ===================== Constructor ======================
 
-    Staff(int staff_id, std::string staff_name, int hiring_cost, int skill_level);
+    Staff(
+        std::string staff_name,
+        int hiring_cost,
+        int skill_level,
+        bool is_test_staff = false
+    );
 
     // ====================== Destructor ======================
 
@@ -46,6 +52,8 @@ public:
 
     int getStaffId() const;
     std::string getStaffName() const;
+    // Return the employee's specialization.
+    virtual std::string getStaffType() const = 0;
     int getHiringCost() const;
     int getSkillLevel() const;
     int getStaffCondition() const;
@@ -56,5 +64,9 @@ public:
 
     // =================== Display Functions ==================
 
+    // Display employee information and condition.
     virtual void displayInfo() const;
+
+    // Display the employee's current condition bar.
+    void displayCondition() const;
 };

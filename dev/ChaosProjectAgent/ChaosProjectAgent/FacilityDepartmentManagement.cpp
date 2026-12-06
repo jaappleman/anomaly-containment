@@ -1,5 +1,15 @@
-#include <iostream>
+
 #include "Facility.h"
+
+#include "FacilityDepartmentProject.h"
+#include "Staff.h"
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <memory>
+#include <utility>
+#include <cstddef>
 
 // ============================================================
 // FacilityDepartmentManagement.cpp
@@ -8,14 +18,34 @@
 //          and permanent department unlocks.
 // ============================================================
 
+
 // ================= Department Specifications ================
 
 struct DepartmentSpecification
 {
+    std::string departmentName;
     int creditCost;
     int requiredStaff;
     int duration;
 };
+
+
+// ================= Specification Registry ==================
+
+const DepartmentSpecification departmentSpecifications[] =
+{
+    { "Operations Center", 400, 2, 3 },
+    { "Research Laboratory", 450, 2, 4 },
+    { "Engineering Workshop", 500, 2, 4 },
+    { "Personnel Quarters", 600, 3, 5 },
+    { "Medical Wing", 700, 2, 5 },
+    { "Secure Storage", 500, 2, 4 },
+    { "Containment Monitoring", 800, 3, 6 },
+    { "Intelligence Division", 900, 2, 6 },
+    { "Advanced Development Division", 1200, 3, 7 },
+    { "Facility Expansion", 1500, 4, 8 }
+};
+
 
 // ================= Department Prerequisites ================
 
@@ -25,21 +55,6 @@ struct DepartmentPrerequisite
     int prerequisite2;
 };
 
-// ================= Specification Registry ==================
-
-constexpr DepartmentSpecification departmentSpecifications[] =
-{
-    { 400, 2, 3 },   // Operations Center
-    { 450, 2, 4 },   // Research Laboratory
-    { 500, 2, 4 },   // Engineering Workshop
-    { 600, 3, 5 },   // Personnel Quarters
-    { 700, 2, 5 },   // Medical Wing
-    { 500, 2, 4 },   // Secure Storage
-    { 800, 3, 6 },   // Containment Monitoring
-    { 900, 2, 6 },   // Intelligence Division
-    { 1200, 3, 7 },  // Advanced Development Division
-    { 1500, 4, 8 }   // Facility Expansion
-};
 
 // ================= Prerequisite Registry ==================
 
@@ -132,6 +147,41 @@ int Facility::getDepartmentDuration(int department_type) const
     }
 
     return departmentSpecifications[department_type].duration;
+}
+
+// Return the daily department construction progress.
+const std::vector<DailyProjectProgress>&
+Facility::getDailyDepartmentProgress() const
+{
+    return dailyDepartmentProgress;
+}
+
+// Retrieve the facility upgrade progress recorded for the current day.
+const std::vector<DailyProjectProgress>&
+Facility::getDailyUpgradeProgress() const
+{
+    return dailyUpgradeProgress;
+}
+
+// Return a read-only view of active department projects.
+std::vector<const FacilityDepartmentProject*>
+Facility::getActiveDepartmentProjects() const
+{
+    std::vector<const FacilityDepartmentProject*> projects;
+
+    for (const auto& project : activeDepartmentProjects)
+    {
+        projects.push_back(project.get());
+    }
+
+    return projects;
+}
+
+// Retrieve staff contributions recorded during the current day.
+const std::vector<DailyStaffContribution>&
+Facility::getDailyStaffContributions() const
+{
+    return dailyStaffContributions;
 }
 
 
@@ -233,9 +283,13 @@ bool Facility::startDepartmentConstruction(int department_type)
 
     // ================= Construction Requirements ============
 
-    int cost = getDepartmentCost(department_type);
-    int staff_required = getDepartmentRequiredStaff(department_type);
-    int duration = getDepartmentDuration(department_type);
+    // Retrieve the department specifications.
+    const DepartmentSpecification& specification =
+        departmentSpecifications[department_type];
+
+    int cost = specification.creditCost;
+    int staff_required = specification.requiredStaff;
+    int duration = specification.duration;
 
     if (credits < cost)
     {
@@ -286,7 +340,7 @@ bool Facility::startDepartmentConstruction(int department_type)
 
     activeDepartmentProjects.push_back(
         std::make_unique<FacilityDepartmentProject>(
-            "Department Construction",
+            specification.departmentName,
             cost,
             staff_required,
             duration,
@@ -301,10 +355,24 @@ bool Facility::startDepartmentConstruction(int department_type)
 
 void Facility::processDepartmentConstruction()
 {
+    // Clear previous day's construction report.
+    dailyDepartmentProgress.clear();
+
     for (auto project = activeDepartmentProjects.begin();
         project != activeDepartmentProjects.end();)
     {
+        // Advance construction by one day.
         (*project)->advanceProject();
+
+        // Capture the updated project progress.
+        DailyProjectProgress progress;
+
+        progress.projectName = (*project)->getProjectName();
+        progress.totalDuration = (*project)->getTotalDuration();
+        progress.daysRemaining = (*project)->getDaysRemaining();
+        progress.completed = (*project)->getIsCompleted();
+
+        dailyDepartmentProgress.push_back(progress);
 
         if ((*project)->getIsCompleted())
         {
@@ -359,10 +427,10 @@ void Facility::completeDepartmentConstruction(int department_type)
 }
 
 
+
 void Facility::displayFacilityDepartments() const
 {
-    // ================= Department Names =======================
-
+    // Define department names.
     const std::string departmentNames[] =
     {
         "Operations Center",
@@ -377,89 +445,84 @@ void Facility::displayFacilityDepartments() const
         "Facility Expansion"
     };
 
+    // Define department prerequisites.
     const std::string departmentPrerequisiteNames[] =
     {
-        "None",                       // 0: Operations Center
-        "None",                       // 1: Research Laboratory
-        "Research Laboratory",        // 2: Engineering Workshop
-        "None",                       // 3: Personnel Quarters
-        "Personnel Quarters",         // 4: Medical Wing
-        "Operations Center",          // 5: Secure Storage
-        "Research Laboratory",        // 6: Containment Monitoring
-        "Operations Center",          // 7: Intelligence Division
-        "Engineering Workshop \n\t+ Containment Monitoring", // 8
-        "Intelligence Division \n\t+ Advanced Development Division" // 9
+        "None",
+        "None",
+        "Research Laboratory",
+        "None",
+        "Personnel Quarters",
+        "Operations Center",
+        "Research Laboratory",
+        "Operations Center",
+        "Engineering Workshop + Containment Monitoring",
+        "Intelligence Division + Advanced Development Division"
     };
 
-    // ================= Display Header =======================
 
-    std::cout << "\n========== FACILITY DEPARTMENTS ==========\n";
+    // Display each department using a compact two-line layout.
 
-    // ================= Display Departments ================
-
+    // Display each department using a compact two-line layout.
     for (int i = 0; i < 10; i++)
     {
-        std::cout << "\n[" << i + 1 << "] "
-            << departmentNames[i] << "\n";
+        // Display the department name and unlock information.
+        std::cout << "[" << i + 1 << "] "
+            << departmentNames[i];
 
-        std::cout << "    Cost: "
-            << getDepartmentCost(i)
-            << " credits\n";
-
-        std::cout << "    Staff Required: "
-            << getDepartmentRequiredStaff(i)
-            << "\n";
-
-        std::cout << "    Construction Time: "
-            << getDepartmentDuration(i)
-            << " days\n";
-
-        // ================= Department Status ==============
-
-        if (isDepartmentBuilt(i))
+        // Display the department's unlock status.
+        if (areDepartmentPrerequisitesMet(i))
         {
-            std::cout << "    Status: COMPLETED\n";
+            std::cout << " | Unlock: AVAILABLE\n";
         }
         else
         {
-            bool construction_active = false;
+            std::cout << " | Unlock: LOCKED"
+                << " | Requires: "
+                << departmentPrerequisiteNames[i]
+                << "\n";
+        }
 
+        // Display construction requirements on the second line.
+        std::cout << "    Cost: "
+            << getDepartmentCost(i)
+            << " credits | Staff: "
+            << getDepartmentRequiredStaff(i)
+            << " | Duration: "
+            << getDepartmentDuration(i)
+            << " days | Status: ";
+
+        // Display the current construction status.
+        if (isDepartmentBuilt(i))
+        {
+            std::cout << "COMPLETED\n";
+        }
+        else
+        {
+            bool constructionActive = false;
+
+            // Check whether this department is under construction.
             for (const auto& project : activeDepartmentProjects)
             {
                 if (project->getDepartmentType() == i)
                 {
-                    construction_active = true;
+                    constructionActive = true;
 
-                    std::cout << "    Status: UNDER CONSTRUCTION\n";
-                    std::cout << "    Days Remaining: "
-                        << project->getDaysRemaining()
-                        << "\n";
+                    std::cout << "UNDER CONSTRUCTION"
+                        << " (" << project->getDaysRemaining()
+                        << " days remaining)";
 
                     break;
                 }
             }
 
-            if (!construction_active)
+            // Display NOT BUILT when construction has not started.
+            if (!constructionActive)
             {
-                std::cout << "    Status: NOT BUILT\n";
+                std::cout << "NOT BUILT";
             }
 
-            // Display department unlock status.
-            if (!facilityDepartmentsBuilt[i])
-            {
-                if (areDepartmentPrerequisitesMet(i))
-                {
-                    std::cout << "Unlock Status: AVAILABLE\n";
-                }
-                else
-                {
-                    std::cout << "Unlock Status: LOCKED\n";
-                    std::cout << "Requires: "
-                        << departmentPrerequisiteNames[i] << "\n";
-                }
-            }
+            std::cout << "\n";
         }
     }
-
-    std::cout << "\n======================================= \n";
 }

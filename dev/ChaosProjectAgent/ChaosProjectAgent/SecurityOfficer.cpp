@@ -14,12 +14,12 @@
 
 // Initialize the shared Staff properties.
 SecurityOfficer::SecurityOfficer(
-    int staff_id,
     std::string staff_name,
     int hiring_cost,
-    int skill_level
+    int skill_level,
+    bool is_test_staff
 )
-    : Staff(staff_id, staff_name, hiring_cost, skill_level)
+    : Staff(staff_name, hiring_cost, skill_level, is_test_staff)
 {
 }
 
@@ -36,8 +36,18 @@ void SecurityOfficer::performDuty()
 // ================= Security Management ======================
 
 // Restore facility stability based on the officer's skill level.
-void SecurityOfficer::respondToSecurityThreat(Facility& facility)
+// Return the actual amount of stability restored.
+int SecurityOfficer::respondToSecurityThreat(Facility& facility)
 {
-    facility.adjustFacilityStability(getSkillLevel());
-}
+    // Record stability before the contribution.
+    int previous_stability = facility.getFacilityStability();
 
+    // Apply the officer's contribution.
+    facility.adjustFacilityStability(getSkillLevel());
+
+    // Calculate the actual stability restored.
+    int stability_restored =
+        facility.getFacilityStability() - previous_stability;
+
+    return stability_restored;
+}

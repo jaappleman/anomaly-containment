@@ -6,13 +6,13 @@
 // ===================== Constructor ======================
 
 MissionSpecialist::MissionSpecialist(
-    int staff_id,
     std::string staff_name,
     int hiring_cost,
     int skill_level,
-    int mission_proficiency
+    int mission_proficiency,
+    bool is_test_staff
 )
-    : Staff(staff_id, staff_name, hiring_cost, skill_level),
+    : Staff(staff_name, hiring_cost, skill_level, is_test_staff),
     missionProficiency(mission_proficiency)
 {
 }

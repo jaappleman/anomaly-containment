@@ -14,12 +14,12 @@
 
 // Initialize the shared Staff properties.
 Researcher::Researcher(
-    int staff_id,
     std::string staff_name,
     int hiring_cost,
-    int skill_level
+    int skill_level,
+    bool is_test_staff
 )
-    : Staff(staff_id, staff_name, hiring_cost, skill_level)
+    : Staff(staff_name, hiring_cost, skill_level, is_test_staff)
 {
 }
 
@@ -36,7 +36,12 @@ void Researcher::performDuty()
 // ================= Research Contributions ===================
 
 // Accumulate facility research points based on the Researcher's skill level.
-void Researcher::conductResearch(Facility& facility)
+// Return the actual number of research points generated.
+int Researcher::conductResearch(Facility& facility)
 {
-    facility.addResearchPoints(getSkillLevel());
+    int research_generated = getSkillLevel();
+
+    facility.addResearchPoints(research_generated);
+
+    return research_generated;
 }

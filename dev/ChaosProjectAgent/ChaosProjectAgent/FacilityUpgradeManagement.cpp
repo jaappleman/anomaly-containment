@@ -1,8 +1,15 @@
-
 #include "Facility.h"
+
+#include "FacilityProject.h"
+#include "FacilityUpgrade.h"
+#include "Staff.h"
+#include "Helper.h"
+
 #include <iostream>
 #include <string>
 #include <utility>
+#include <memory>
+#include <vector>
 
 // ============================================================
 // FacilityUpgradeManagement.cpp
@@ -15,29 +22,30 @@
 
 struct UpgradeSpecification
 {
+    std::string upgradeName;
     int creditCost;
     int requiredStaff;
     int duration;
 };
 
-constexpr UpgradeSpecification upgradeSpecifications[] =
+const UpgradeSpecification upgradeSpecifications[] =
 {
-    { 300, 2, 3 }, // Power Infrastructure
-    { 350, 2, 4 }, // Containment Systems
-    { 500, 3, 5 }, // Facility Expansion
-    { 400, 2, 4 }  // Research Laboratories
+    { "Power Infrastructure", 300, 2, 3 },
+    { "Containment Systems", 350, 2, 4 },
+    { "Facility Expansion", 500, 3, 5 },
+    { "Research Laboratories", 400, 2, 4 }
 };
 
 // ================= Upgrade Project Management ===============
 
 // Start a new facility upgrade project.
-bool Facility::startFacilityUpgrade(int upgrade_type)
+UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
 {
     // Validate the upgrade type.
     if (upgrade_type < 0 ||
         upgrade_type >= static_cast<int>(facilityUpgradeLevels.size()))
     {
-        return false;
+        return UpgradeStartResult::InvalidUpgrade;
     }
 
     // Prevent starting an upgrade that is already at its maximum level.
@@ -45,7 +53,7 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
 
     if (facilityUpgradeLevels[upgrade_type] >= maximum_upgrade_level)
     {
-        return false;
+        return UpgradeStartResult::MaximumLevelReached;
     }
 
     // Prevent duplicate active upgrades of the same type.
@@ -58,7 +66,7 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
         if (upgrade != nullptr &&
             upgrade->getUpgradeType() == upgrade_type)
         {
-            return false;
+            return UpgradeStartResult::ProjectAlreadyActive;
         }
     }
 
@@ -69,7 +77,7 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
     // Check whether the facility can afford the upgrade.
     if (credits < specification.creditCost)
     {
-        return false;
+        return UpgradeStartResult::InsufficientCredits;
     }
 
     // Check whether enough staff are available for the upgrade.
@@ -85,7 +93,7 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
 
     if (availableStaff < specification.requiredStaff)
     {
-        return false;
+        return UpgradeStartResult::InsufficientStaff;
     }
 
     std::vector<int> newlyAssignedStaff;
@@ -120,13 +128,13 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
             unassignStaffFromUpgrade(staff_id);
         }
 
-        return false;
+        return UpgradeStartResult::AssignmentFailed;
     }
 
     // Create the facility upgrade project.
     std::unique_ptr<FacilityUpgrade> newUpgrade =
         std::make_unique<FacilityUpgrade>(
-            "Facility Upgrade",
+            specification.upgradeName,
             facilityUpgradeLevels[upgrade_type],
             specification.creditCost,
             specification.requiredStaff,
@@ -141,12 +149,16 @@ bool Facility::startFacilityUpgrade(int upgrade_type)
     // Store the active project.
     activeProjects.push_back(std::move(newUpgrade));
 
-    return true;
+    return UpgradeStartResult::Success;
 }
 
-// Advance active upgrades and remove completed projects.
+// Advance active upgrades, record daily progress,
+// and remove completed projects.
 void Facility::processFacilityUpgrades()
 {
+    // Clear the previous day's upgrade report.
+    dailyUpgradeProgress.clear();
+
     for (auto it = activeProjects.begin();
         it != activeProjects.end(); )
     {
@@ -154,7 +166,7 @@ void Facility::processFacilityUpgrades()
         FacilityUpgrade* upgrade =
             dynamic_cast<FacilityUpgrade*>(it->get());
 
-        // Skip anomaly research projects.
+        // Skip projects that are not facility upgrades.
         if (upgrade == nullptr)
         {
             ++it;
@@ -163,6 +175,16 @@ void Facility::processFacilityUpgrades()
 
         // Advance the upgrade project.
         upgrade->advanceProject();
+
+        // Capture the updated upgrade progress.
+        DailyProjectProgress progress;
+
+        progress.projectName = upgrade->getProjectName();
+        progress.totalDuration = upgrade->getTotalDuration();
+        progress.daysRemaining = upgrade->getDaysRemaining();
+        progress.completed = upgrade->getIsCompleted();
+
+        dailyUpgradeProgress.push_back(progress);
 
         // Process completed upgrades.
         if (upgrade->getIsCompleted())
@@ -292,18 +314,27 @@ void Facility::displayFacilityUpgrades() const
         "Research Laboratories"
     };
 
-    std::cout << "\n========== FACILITY UPGRADES ==========\n";
+    // Position the upgrade information beneath the selection menu.
+    Helper::MoveCursor(60, 29);
+
+    std::cout << "========= COMPLETED UPGRADE LEVELS ========";
 
     // Display current upgrade levels.
+    short displayRow = 31;
+
     for (int i = 0; i < static_cast<int>(facilityUpgradeLevels.size()); i++)
     {
+        Helper::MoveCursor(60, displayRow++);
+
         std::cout << upgradeNames[i]
             << " | Level: " << facilityUpgradeLevels[i]
-            << "/3\n";
+            << "/3";
     }
 
-    // Display active construction projects.
-    std::cout << "\n--- ACTIVE CONSTRUCTION ---\n";
+    // Display the active construction section.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "---------- ACTIVE CONSTRUCTION ----------";
 
     bool hasActiveUpgrades = false;
 
@@ -319,10 +350,17 @@ void Facility::displayFacilityUpgrades() const
 
         int upgradeType = upgrade->getUpgradeType();
 
-        std::cout << "\n" << upgradeNames[upgradeType]
+        // Display the active upgrade project.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << upgradeNames[upgradeType]
             << " | Target Level: " << upgrade->getUpgradeLevel()
-            << " | Days Remaining: " << upgrade->getDaysRemaining()
-            << "\nAssigned Staff: ";
+            << " | Days Remaining: " << upgrade->getDaysRemaining();
+
+        // Display the staff assigned to the project.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Assigned Staff: ";
 
         const std::vector<int>& staffIds =
             upgrade->getAssignedStaffIds();
@@ -332,13 +370,20 @@ void Facility::displayFacilityUpgrades() const
             std::cout << staffId << " ";
         }
 
-        std::cout << "\n";
+        // Advance the display position beyond the assigned staff.
+        displayRow++;
     }
 
     if (!hasActiveUpgrades)
     {
-        std::cout << "No active upgrade projects.\n";
+        // Display the absence of active upgrade projects.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "No active upgrade projects.";
     }
 
-    std::cout << "====================================\n";
+    // Display the closing divider beneath the upgrade information.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "==========================================";
 }

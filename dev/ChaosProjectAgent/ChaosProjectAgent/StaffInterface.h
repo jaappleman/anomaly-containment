@@ -1,0 +1,38 @@
+#pragma once
+
+// ============================================================
+// StaffInterface.h
+// Purpose: Defines the StaffInterface class, which manages
+//          staff-related player interactions, recruitment,
+//          dismissal, and roster presentation.
+// ============================================================
+
+// ================= Forward Declarations =====================
+
+class Facility;
+
+// ===================== Class Declaration ====================
+
+class StaffInterface
+{
+private:
+    // Reference the existing facility instance.
+    Facility& facility;
+
+public:
+    // ===================== Constructor ======================
+
+    // Initialize the staff management interface.
+    explicit StaffInterface(Facility& facility);
+
+    // ================= Staff Management =====================
+
+    // Display the registered facility personnel.
+    void displayStaffRoster();
+
+    // Manage the recruitment of new staff members.
+    void hireStaff();
+
+    // Manage the dismissal of existing staff members.
+    void dismissStaff();
+};

@@ -1,12 +1,21 @@
-
 #include "Facility.h"
-#include <iostream>
-#include <utility>
+
+#include "Staff.h"
 #include "Researcher.h"
 #include "Technician.h"
 #include "SecurityOfficer.h"
 #include "MissionSpecialist.h"
 #include "Helper.h"
+
+#include <sstream>
+#include <iostream>
+#include <utility>
+#include <memory>
+#include <vector>
+#include <string>
+#include <streambuf>
+
+#include <Windows.h>
 
 // ============================================================
 // FacilityStaff.cpp
@@ -396,77 +405,191 @@ std::vector<int> Facility::getMissionAssignedStaffIDs(int mission_id) const
 
 // =================== Staff Display ==========================
 
-
-// Display information and assignment status for all staff.
-void Facility::displayStaffRoster() const
+// Generate formatted information and assignment status for all staff.
+std::string Facility::generateStaffRoster() const
 {
-    
-    std::cout << "\n====================" << Helper::AMETHYST << " FACILITY STAFF ROSTER " << Helper::RESET << "========\n";
+    // Capture the complete staff roster output.
+    std::ostringstream rosterOutput;
+
+    // Temporarily redirect standard output.
+    std::streambuf* originalOutput = std::cout.rdbuf(
+        rosterOutput.rdbuf());
+
+    std::cout << "====================================="
+        << Helper::STEEL_BLUE
+        << " FACILITY STAFF ROSTER "
+        << Helper::RESET
+        << "========\n";
 
     // Handle an empty staff roster.
     if (staffRoster.empty())
     {
-        std::cout << "No staff members currently employed.\n";
-        return;
+        std::cout << Helper::SCARLET
+            << "No staff members currently employed.\n"
+            << Helper::RESET;
+    }
+    else
+    {
+        // Display information for every staff member.
+        for (const auto& staff : staffRoster)
+        {
+            staff->displayInfo();
+
+            // Display the employee's current assignment status.
+            if (isStaffAssignedToUpgrade(staff->getStaffId()))
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::CYAN
+                    << "Assigned to Upgrade\n\n"
+                    << Helper::RESET;
+            }
+            else if (isStaffAssignedToDepartment(staff->getStaffId()))
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::CYAN
+                    << "Assigned to Department Construction\n\n"
+                    << Helper::RESET;
+            }
+            else if (isStaffAssignedToMission(staff->getStaffId()))
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::CYAN
+                    << "Assigned to Mission\n\n"
+                    << Helper::RESET;
+            }
+            else
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::CYAN
+                    << "Available\n"
+                    << Helper::RESET;
+            }
+        }
     }
 
-    // Display information for every staff member.
-    for (const auto& staff : staffRoster)
+    std::cout << Helper::STEEL_BLUE
+        << "\n====================================================================\n"
+        << Helper::RESET;
+
+    // Restore standard output.
+    std::cout.rdbuf(originalOutput);
+
+    // Return the complete formatted staff roster.
+    return rosterOutput.str();
+}
+
+// Display the staff roster in the facility interface.
+void Facility::displayStaffRoster() const
+{
+    // Generate and prepare the roster for display.
+    std::istringstream rosterInput(generateStaffRoster());
+
+    std::string rosterLine;
+    // Begin the staff roster below the facility status panel.
+    short displayRow = 14;
+
+    // Clear the previous roster contents before displaying the updated roster.
+    HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_SCREEN_BUFFER_INFO screenInfo;
+
+    if (GetConsoleScreenBufferInfo(console, &screenInfo))
     {
-        staff->displayInfo();
+        // Determine the available width of the right-hand panel.
+        int panelWidth = screenInfo.dwSize.X - 60;
 
-        // Display the employee's current assignment status.
-        if (isStaffAssignedToUpgrade(staff->getStaffId()))
+        // Clear the roster area without disturbing facility status.
+        for (short row = 14; row < screenInfo.dwSize.Y; row++)
         {
-            std::cout << "Assignment Status: Assigned to Upgrade\n";
+            Helper::MoveCursor(60, row);
+            std::cout << std::string(panelWidth, ' ');
         }
-        else if (isStaffAssignedToDepartment(staff->getStaffId()))
-        {
-            std::cout << "Assignment Status: Assigned to Department Construction\n";
-        }
-        else if (isStaffAssignedToMission(staff->getStaffId()))
-        {
-            std::cout << "Assignment Status: Assigned to Mission\n";
-        }
-        else
-        {
-            std::cout << "Assignment Status: Available\n";
-        }
+    }
 
-        std::cout << "------------------------------------------\n";
+    // Display each roster line in the right panel.
+    while (std::getline(rosterInput, rosterLine))
+    {
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << rosterLine;
     }
 }
 
 
 // ================= Daily Staff Contributions ================
 
-// Process daily contributions from available staff members.
+// Process daily contributions from available staff members
+// and record their contributions in the daily operations report.
 void Facility::processStaffContributions()
 {
+    // Clear the previous day's contribution report.
+    dailyStaffContributions.clear();
+
     for (const auto& staff : staffRoster)
     {
-        // Skip staff members assigned to an active facility upgrade.
+        // Skip staff members assigned to an active project.
         if (!isStaffAvailable(staff->getStaffId()))
         {
             continue;
         }
 
+        // Store the employee's contribution.
+        DailyStaffContribution contribution;
+
+        contribution.staffId = staff->getStaffId();
+        contribution.staffName = staff->getStaffName();
+
         // Researchers generate research points.
-        if (Researcher* researcher = dynamic_cast<Researcher*>(staff.get()))
+        if (Researcher* researcher =
+            dynamic_cast<Researcher*>(staff.get()))
         {
-            researcher->conductResearch(*this);
+            contribution.specialization = "Researcher";
+
+            contribution.contributionAmount =
+                researcher->conductResearch(*this);
         }
 
         // Technicians restore facility power.
-        else if (Technician* technician = dynamic_cast<Technician*>(staff.get()))
+        else if (Technician* technician =
+            dynamic_cast<Technician*>(staff.get()))
         {
-            technician->restorePower(*this);
+            contribution.specialization = "Technician";
+
+            contribution.contributionAmount =
+                technician->restorePower(*this);
         }
 
         // Security Officers restore facility stability.
-        else if (SecurityOfficer* officer = dynamic_cast<SecurityOfficer*>(staff.get()))
+        else if (SecurityOfficer* officer =
+            dynamic_cast<SecurityOfficer*>(staff.get()))
         {
-            officer->respondToSecurityThreat(*this);
+            contribution.specialization = "Security Officer";
+
+            contribution.contributionAmount =
+                officer->respondToSecurityThreat(*this);
+        }
+        else
+        {
+            // Skip staff specializations without daily contributions.
+            continue;
+        }
+
+        // Store the completed contribution record.
+        dailyStaffContributions.push_back(contribution);
+
+        // Record the resource generated by this staff member.
+        if (contribution.specialization == "Researcher")
+        {
+            dailyResourceChanges.researchGenerated +=
+                contribution.contributionAmount;
+        }
+        else if (contribution.specialization == "Technician")
+        {
+            dailyResourceChanges.powerRestored +=
+                contribution.contributionAmount;
+        }
+        else if (contribution.specialization == "Security Officer")
+        {
+            dailyResourceChanges.stabilityRestored +=
+                contribution.contributionAmount;
         }
     }
 }

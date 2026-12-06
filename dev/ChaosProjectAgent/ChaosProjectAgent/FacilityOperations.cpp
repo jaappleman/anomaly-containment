@@ -1,6 +1,13 @@
-
 #include "Facility.h"
+
+#include "Helper.h"
+#include "Anomaly.h"
+
 #include <iostream>
+#include <iomanip>
+#include <vector>
+#include <ios>
+#include <string>
 
 // ============================================================
 // FacilityOperations.cpp
@@ -14,38 +21,280 @@
 // Advance the facility by one in-game day.
 void Facility::advanceDay()
 {
+    // Reset resource tracking for the new in-game day.
+    dailyResourceChanges = DailyResourceChanges{};
     currentDay++;
 
     // Receive government funding based on anomaly stability.
     int governmentFunding = calculateGovernmentFunding();
     adjustCredits(governmentFunding);
+    // Record government funding received during the current day.
+    dailyResourceChanges.creditsReceived = governmentFunding;
 
     std::cout << "\nGovernment funding received: "
         << governmentFunding << " credits.\n";
 
     // Process the facility's daily operations.
     consumeDailyPower();
+    processAnomalyStabilityDecay();
     monitorAnomalyStability();
     processStaffContributions();
     processFacilityUpgrades();
-    processAnomalyResearch();
     processDepartmentConstruction();
 }
 
 // Consume power required for daily facility operations.
 void Facility::consumeDailyPower()
 {
+    // Apply daily facility power consumption.
     adjustPower(-10);
+
+    // Record the power consumed during the current day.
+    dailyResourceChanges.powerConsumed = 10;
+}
+
+// Apply daily stability decay to all registered anomalies.
+// Apply daily stability decay and record anomaly changes.
+void Facility::processAnomalyStabilityDecay()
+{
+    // Clear the previous day's anomaly report.
+    dailyAnomalyStability.clear();
+
+    // Process every registered anomaly.
+    for (Anomaly& anomaly : anomalies)
+    {
+        // Capture the anomaly's previous stability.
+        int previous_stability = anomaly.getStability();
+
+        // Apply daily stability decay.
+        anomaly.applyDailyStabilityDecay();
+
+        // Capture the updated stability.
+        int current_stability = anomaly.getStability();
+
+        // Create the daily anomaly report.
+        DailyAnomalyStability report;
+
+        report.anomalyId = anomaly.getAnomalyId();
+        report.anomalyName = anomaly.getAnomalyName();
+
+        report.previousStability = previous_stability;
+        report.stabilityLost =
+            previous_stability - current_stability;
+
+        report.currentStability = current_stability;
+        report.currentStatus = anomaly.getStatus();
+
+        // Store the completed report.
+        dailyAnomalyStability.push_back(report);
+    }
+}
+
+// Display the daily facility operations report.
+void Facility::displayDailyOperationsReport() const
+{
+    std::cout << "\n"
+        << Helper::EMERALD
+        << "====================================================================\n"
+        << "                    CHAOS INTERNAL NETWORK\n"
+        << "                    DAILY OPERATIONS REPORT\n"
+        << "====================================================================\n"
+        << Helper::RESET;
+
+    std::cout << "\nFacility Day: " << currentDay << '\n';
+
+    // ==================================================
+    // ANOMALY STABILITY MONITORING
+    // ==================================================
+
+    std::cout << "\n"
+        << Helper::CYAN
+        << "--------------- ANOMALY STABILITY MONITORING ---------------\n"
+        << Helper::RESET;
+
+    if (dailyAnomalyStability.empty())
+    {
+        std::cout << "No anomaly stability records available.\n";
+    }
+    else
+    {
+        for (const DailyAnomalyStability& report : dailyAnomalyStability)
+        {
+            std::cout << "\nAnomaly ID: AX"
+                << std::right
+                << std::setfill('0')
+                << std::setw(3)
+                << report.anomalyId
+                << std::setfill(' ');
+
+            std::cout << "\nName: "
+                << report.anomalyName;
+
+            std::cout << "\nStability: "
+                << report.previousStability << "% -> "
+                << report.currentStability << "%";
+
+            std::cout << "\nStability Lost: "
+                << report.stabilityLost << "%";
+
+            std::cout << "\nCurrent Status: "
+                << report.currentStatus << '\n';
+        }
+    }
+
+    // ==================================================
+    // DAILY STAFF CONTRIBUTIONS
+    // ==================================================
+
+    std::cout << "\n"
+        << Helper::CYAN
+        << "---------------- DAILY STAFF CONTRIBUTIONS ----------------\n"
+        << Helper::RESET;
+
+    if (dailyStaffContributions.empty())
+    {
+        std::cout << "No staff contributions recorded today.\n";
+    }
+    else
+    {
+        for (const DailyStaffContribution& contribution :
+            dailyStaffContributions)
+        {
+            std::cout << "\n"
+                << Helper::CYAN << "Staff ID: STF-"
+                << std::right
+                << std::setfill('0')
+                << std::setw(3)
+                << contribution.staffId
+                << std::setfill(' ')
+                << Helper::RESET;
+
+            std::cout << "\nName: "
+                << contribution.staffName;
+
+            std::cout << "\nSpecialization: "
+                << contribution.specialization;
+
+            std::cout << "\nContribution: +"
+                << contribution.contributionAmount;
+
+            // Identify the resource affected by the contribution.
+            if (contribution.specialization == "Researcher")
+            {
+                std::cout << " Research Points\n";
+            }
+            else if (contribution.specialization == "Technician")
+            {
+                std::cout << " Power\n";
+            }
+            else if (contribution.specialization == "Security Officer")
+            {
+                std::cout << " Facility Stability\n";
+            }
+        }
+    }
+
+    // ==================================================
+    // FACILITY UPGRADE PROGRESS
+    // ==================================================
+
+    std::cout << "\n"
+        << Helper::CYAN
+        << "---------------- FACILITY UPGRADE PROGRESS -----------------\n"
+        << Helper::RESET;
+
+    if (dailyUpgradeProgress.empty())
+    {
+        std::cout << "No facility upgrade activity recorded today.\n";
+    }
+    else
+    {
+        for (const DailyProjectProgress& progress : dailyUpgradeProgress)
+        {
+            std::cout << "\nUpgrade: "
+                << progress.projectName;
+
+            std::cout << "\nProgress: "
+                << progress.totalDuration - progress.daysRemaining
+                << "/" << progress.totalDuration << " days";
+
+            std::cout << "\nDays Remaining: "
+                << progress.daysRemaining;
+
+            std::cout << "\nStatus: "
+                << (progress.completed ? "Completed" : "In Progress")
+                << '\n';
+        }
+    }
+
+    // ==================================================
+    // DEPARTMENT CONSTRUCTION PROGRESS
+    // ==================================================
+
+    std::cout << "\n"
+        << Helper::CYAN
+        << "------------- DEPARTMENT CONSTRUCTION PROGRESS -------------\n"
+        << Helper::RESET;
+
+    if (dailyDepartmentProgress.empty())
+    {
+        std::cout << "No department construction activity recorded today.\n";
+    }
+    else
+    {
+        for (const DailyProjectProgress& progress : dailyDepartmentProgress)
+        {
+            std::cout << "\nDepartment: "
+                << progress.projectName;
+
+            std::cout << "\nProgress: "
+                << progress.totalDuration - progress.daysRemaining
+                << "/" << progress.totalDuration << " days";
+
+            std::cout << "\nDays Remaining: "
+                << progress.daysRemaining;
+
+            std::cout << "\nStatus: "
+                << (progress.completed ? "Completed" : "In Progress")
+                << '\n';
+        }
+    }
+
+    // ==================================================
+    // DAILY REPORT FOOTER
+    // ==================================================
+
+    std::cout << "\n"
+        << Helper::EMERALD
+        << "====================================================================\n"
+        << "                        END OF DAILY REPORT\n"
+        << "====================================================================\n"
+        << Helper::RESET;
+}
+
+
+// Retrieve daily anomaly stability changes.
+const std::vector<DailyAnomalyStability>&
+Facility::getDailyAnomalyStability() const
+{
+    return dailyAnomalyStability;
 }
 
 // Monitor anomaly stability and apply facility penalties.
 void Facility::monitorAnomalyStability()
 {
+    // Reset the daily monitoring penalty.
+    dailyResourceChanges.stabilityPenalties = 0;
+
     for (const Anomaly& anomaly : anomalies)
     {
         if (anomaly.getStability() <= 30)
         {
+            // Apply the facility stability penalty.
             adjustFacilityStability(-5);
+
+            // Record the penalty applied during the current day.
+            dailyResourceChanges.stabilityPenalties += 5;
         }
     }
 }
@@ -66,6 +315,92 @@ int Facility::calculateGovernmentFunding() const
     }
 
     return total_funding;
+}
+
+// Display a concise summary of the current day's operations.
+void Facility::displayDailyOperationsSummary() const
+{
+    std::cout << "\n"
+        << Helper::EMERALD
+        << "====================================================================\n"
+        << "                      DAILY OPERATIONS SUMMARY\n"
+        << "====================================================================\n"
+        << Helper::RESET;
+
+    std::cout << "\nFacility Day: " << currentDay << '\n';
+
+    // Display daily resource changes.
+    std::cout << "\n"
+        << Helper::CYAN
+        << "RESOURCE CHANGES\n"
+        << Helper::RESET;
+
+    std::cout << "Credits Received: +"
+        << dailyResourceChanges.creditsReceived << '\n';
+
+    std::cout << "Power: "
+        << dailyResourceChanges.powerRestored
+        - dailyResourceChanges.powerConsumed << '\n';
+
+    std::cout << "Facility Stability: "
+        << dailyResourceChanges.stabilityRestored
+        - dailyResourceChanges.stabilityPenalties << '\n';
+
+    std::cout << "Research Generated: +"
+        << dailyResourceChanges.researchGenerated << '\n';
+
+    // Display anomaly monitoring totals.
+    std::cout << "\n"
+        << Helper::CYAN
+        << "ANOMALY MONITORING\n"
+        << Helper::RESET;
+
+    int totalStabilityLost = 0;
+
+    for (const DailyAnomalyStability& report : dailyAnomalyStability)
+    {
+        totalStabilityLost += report.stabilityLost;
+    }
+
+    std::cout << "Anomalies Monitored: "
+        << dailyAnomalyStability.size() << '\n';
+
+    std::cout << "Total Anomaly Stability Lost: "
+        << totalStabilityLost << "%\n";
+
+    // Display project activity totals.
+    std::cout << "\n"
+        << Helper::CYAN
+        << "PROJECT ACTIVITY\n"
+        << Helper::RESET;
+
+    int completedUpgrades = 0;
+    int completedDepartments = 0;
+
+    for (const DailyProjectProgress& progress : dailyUpgradeProgress)
+    {
+        if (progress.completed)
+            completedUpgrades++;
+    }
+
+    for (const DailyProjectProgress& progress : dailyDepartmentProgress)
+    {
+        if (progress.completed)
+            completedDepartments++;
+    }
+
+    std::cout << "Upgrade Completions: "
+        << completedUpgrades << '\n';
+
+    std::cout << "Department Completions: "
+        << completedDepartments << '\n';
+
+    std::cout << "\n"
+        << Helper::EMERALD
+        << "====================================================================\n"
+        << "                     DAILY OPERATIONS COMPLETE\n"
+        << "====================================================================\n"
+        << Helper::RESET;
 }
 
 // ================= Anomaly Maintenance =======================
