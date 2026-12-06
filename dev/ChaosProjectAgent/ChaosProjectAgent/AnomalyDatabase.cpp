@@ -41,12 +41,6 @@ void AnomalyDatabase::initializeCatalog()
     // Clear any existing catalog entries.
     anomalyCatalog.clear();
 
-    // Prevent duplicate catalog entries.
-    if (containsAnomaly(1) || containsAnomaly(2))
-    {
-        return;
-    }
-
     // ========================================================
     //                      AX000
     // ========================================================

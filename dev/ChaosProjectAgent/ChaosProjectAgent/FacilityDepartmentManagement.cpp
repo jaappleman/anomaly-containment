@@ -1,7 +1,15 @@
-#include "Facility.h"
-#include "Helper.h"
-#include <iostream>
 
+#include "Facility.h"
+
+#include "FacilityDepartmentProject.h"
+#include "Staff.h"
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <memory>
+#include <utility>
+#include <cstddef>
 
 // ============================================================
 // FacilityDepartmentManagement.cpp

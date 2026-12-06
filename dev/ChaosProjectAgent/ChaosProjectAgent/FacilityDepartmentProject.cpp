@@ -1,5 +1,15 @@
-#include <utility>
+// ============================================================
+// FacilityDepartmentProject.cpp
+// Purpose: Implements department construction projects,
+//          including project initialization, progression,
+//          staffing information, and information retrieval.
+// ============================================================
+
+// ======================== Includes ==========================
+
 #include "FacilityDepartmentProject.h"
+
+#include <utility>
 
 // ===================== Constructor ==========================
 

@@ -155,17 +155,18 @@ namespace StartupSequence
             "main.cpp",
             "Anomaly.cpp",
             "AnomalyDatabase.cpp",
-            "AnomalyResearch.cpp",
+            "AnomalyInterface.cpp",
             "ContainmentSpecialist.cpp",
             "Facility.cpp",
-            "FacilityAnomalyResearch.cpp",
             "FacilityDepartmentManagement.cpp",
             "FacilityDepartmentProject.cpp",
+            "FacilityInterface.cpp",
             "FacilityOperations.cpp",
             "FacilityProject.cpp",
             "FacilityStaff.cpp",
             "FacilityUpgrade.cpp",
             "FacilityUpgradeManagement.cpp",
+            "FieldOperations.cpp",
             "Game.cpp",
             "MedicalOfficer.cpp",
             "Mission.cpp",
@@ -174,9 +175,11 @@ namespace StartupSequence
             "Researcher.cpp",
             "SecurityOfficer.cpp",
             "Staff.cpp",
+            "StaffInterface.cpp",
             "StartupSequence.cpp",
             "Technician.cpp",
-            "Testing.cpp"
+            "Testing.cpp",
+            "TestingUtilities.cpp"
         };
 
         std::cout << "\nLoading system files...\n\n";

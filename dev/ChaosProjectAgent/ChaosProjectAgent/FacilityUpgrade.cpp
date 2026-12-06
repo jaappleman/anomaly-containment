@@ -1,6 +1,11 @@
 
 #include "FacilityUpgrade.h"
+
+#include "FacilityProject.h"
+
 #include <utility>
+#include <string>
+#include <vector>
 
 // ============================================================
 // FacilityUpgrade.cpp
@@ -8,8 +13,6 @@
 //          initialization of upgrade-specific information and
 //          retrieval of upgrade details.
 // ============================================================
-
-
 
 // ===================== Constructor ==========================
 

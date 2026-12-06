@@ -1,6 +1,7 @@
 #include "StaffSkillGenerator.h"
 #include <algorithm>
 #include "Facility.h"
+#include <random>
 
 // ============================================================
 // StaffSkillGenerator.cpp

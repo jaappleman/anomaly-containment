@@ -221,7 +221,52 @@ Create Issues, update Project board, commit work progressively, document the pro
 
 ### Week 2
 
-My next stand up will go here...
+## ☠️ anomaly//containment | Week 2 Stand-Up
+
+### ⚙️ Overview – What I worked on this past week
+
+Since my mid-week check-in, I've continued developing and integrating the core gameplay systems. I've expanded anomaly discovery and collection, anomaly research, facility upgrades, department construction, staff assignments, and Field Operations. These systems now interact with one another through the daily operations cycle, creating a more cohesive facility management experience.
+
+I've also significantly improved the console interface, including a persistent main menu, dedicated right-hand display panel, compact Daily Operations Summary, and improved menu navigation.
+
+Toward the end of the week, I shifted my focus from feature development to an extensive review and refactoring of my existing code. I've been examining class responsibilities, dependencies, header files, redundant code, and overall project organization to establish a more maintainable foundation.
+
+### 🌵 Challenges – What obstacles I encountered and how I'm addressing them
+
+Scope creep continues to be one of my biggest challenges. As the individual systems become functional, I keep discovering opportunities to connect them and introduce additional gameplay mechanics. I'm addressing this by documenting future features and separating immediate development priorities from long-term goals.
+
+Another challenge has been managing the increasing complexity of my codebase. During refactoring, I encountered issues involving dependencies, function declarations, and linker errors. I'm addressing these through an incremental review process, compiling and performing regression testing after each set of changes to ensure existing functionality is preserved.
+
+### 🏆 Accomplishments – What I leveled up on this week
+
+My level-up goal this week was to strengthen my understanding of C++ object-oriented architecture, particularly pointers, references, smart pointers, object ownership, and class relationships.
+
+I've made significant progress toward that goal. I'm becoming more comfortable understanding not only how these concepts work, but why certain approaches are appropriate in different situations. I've also developed a better understanding of header dependencies, forward declarations, internal and external linkage, and separation of responsibilities.
+
+My testing process has become considerably more structured. My latest regression checkpoint successfully completed 78 automated tests with zero failures and 26,000 scenario simulations. I've also performed live gameplay testing to verify that interconnected systems behave as intended.
+
+One of my biggest accomplishments this week has been recognizing the importance of maintaining the code behind the application, rather than focusing exclusively on adding new functionality.
+
+### 🔮 Next Steps – What I plan to prioritize before Week 3
+
+My immediate priority is to continue the architectural review and refactoring process while preserving existing functionality.
+
+My upcoming development priorities include:
+
+- Completing the Random Events system.
+    
+- Expanding interactions between anomaly discovery, research, staff, and facility operations.
+    
+- Refining gameplay balance, progression, and resource management.
+    
+- Addressing documented structural improvements and outstanding issues.
+    
+- Continuing automated regression testing and live gameplay testing.
+    
+- Preparing the application architecture for eventual save and load functionality.
+    
+
+My overall goal heading into Week 3 is to build upon a stable, organized, and maintainable foundation. I want to ensure that the systems I've already developed work reliably together before introducing additional layers of complexity.
 
 ### Week 3
 

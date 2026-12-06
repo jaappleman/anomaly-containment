@@ -1,0 +1,61 @@
+
+#pragma once
+
+// ============================================================
+// FieldOperations.h
+// Purpose: Manages mission selection, personnel assignment,
+//          mission progression, and completed mission rewards.
+// ============================================================
+
+// ======================== Includes ==========================
+
+#include "MissionDatabase.h"
+
+// ================= Forward Declarations =====================
+
+class Facility;
+class Mission;
+
+// ===================== Class Declaration ====================
+
+class FieldOperations
+{
+private:
+    // ================= Facility Integration =================
+
+    // Reference to the existing Facility instance.
+    Facility& facility;
+
+    // ================= Mission Management ===================
+
+    // Owns the mission catalog and individual mission states.
+    MissionDatabase missionDatabase;
+
+    // ================= Mission Interface ====================
+
+    void displayMissionBoard();
+    void displayActiveMissions() const;
+    void selectMission();
+
+    // ================= Mission Staff Management =============
+
+    void displayAvailableMissionStaff() const;
+    void assignMissionStaff(Mission* mission);
+    void abandonMissionAssignment(int missionID);
+    bool hasRequiredMissionStaff(const Mission* mission) const;
+
+public:
+    // ===================== Constructor ======================
+
+    explicit FieldOperations(Facility& facility);
+
+    // ================= Field Operations =====================
+
+    void manageFieldOperations();
+
+    // ================= Daily Mission Processing =============
+
+    void processMissionProgress();
+    void processCompletedMissions();
+};
+

@@ -1,9 +1,16 @@
 
 #include "Facility.h"
+
 #include "Staff.h"
 #include "Helper.h"
+#include "Anomaly.h"
+#include "FacilityProject.h"
+#include "FacilityDepartmentProject.h"
+
 #include <algorithm>
 #include <iostream>
+#include <vector>
+#include <memory>
 
 // ============================================================
 // Facility.cpp

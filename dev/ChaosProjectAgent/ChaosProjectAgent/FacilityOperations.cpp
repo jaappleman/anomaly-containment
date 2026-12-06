@@ -1,8 +1,13 @@
-#include "Helper.h"
 #include "Facility.h"
+
+#include "Helper.h"
 #include "Anomaly.h"
+
 #include <iostream>
 #include <iomanip>
+#include <vector>
+#include <ios>
+#include <string>
 
 // ============================================================
 // FacilityOperations.cpp
@@ -35,7 +40,6 @@ void Facility::advanceDay()
     monitorAnomalyStability();
     processStaffContributions();
     processFacilityUpgrades();
-    processAnomalyResearch();
     processDepartmentConstruction();
 }
 

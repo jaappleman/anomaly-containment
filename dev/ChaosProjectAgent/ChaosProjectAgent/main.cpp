@@ -16,7 +16,7 @@
 
 int main()
 {
-    // Execute the Foundation startup sequence.
+    // Execute the C.H.A.O.S. startup sequence.
     StartupSequence::run();
 
     // Initialize and run the game.

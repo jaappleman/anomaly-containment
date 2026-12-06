@@ -3,17 +3,17 @@
 
 // ============================================================
 // FacilityDepartmentProject.h
-// Purpose: Defines FacilityDepartmentProject, a derived project
-//          class that manages one-time department construction
-//          projects and their associated staffing requirements.
+// Purpose: Implements department construction projects,
+//          including project initialization, progression,
+//          staffing information, and information retrieval.
 // ============================================================
 
 // ======================== Includes ==========================
 
+#include "FacilityProject.h"
+
 #include <string>
 #include <vector>
-
-#include "FacilityProject.h"
 
 // ===================== Class Declaration ====================
 

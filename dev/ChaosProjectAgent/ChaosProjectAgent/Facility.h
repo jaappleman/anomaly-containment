@@ -4,8 +4,9 @@
 // ============================================================
 // Facility.h
 // Purpose: Defines the Facility class, which manages facility
-//          resources, anomalies, staff, upgrades, and daily
-//          operations.
+//          resources, anomalies, personnel, upgrades,
+//          departments, mission staff assignments, and
+//          daily operations.
 // ============================================================
 
 // ======================== Includes ==========================
@@ -13,12 +14,13 @@
 #include <vector>
 #include <memory>
 #include <string>
+
 #include "Anomaly.h"
 #include "Staff.h"
 #include "FacilityUpgrade.h"
 #include "FacilityDepartmentProject.h"
-#include "AnomalyResearch.h"
 
+// Forward declaration of the MissionSpecialist class.
 class MissionSpecialist;
 
 // ================= Mission Assignment ======================
@@ -38,6 +40,8 @@ struct DailyProjectProgress
     int daysRemaining;
     bool completed;
 };
+
+// ================= Daily Anomaly Stability =================
 
 // Records daily anomaly stability changes.
 struct DailyAnomalyStability
@@ -61,6 +65,8 @@ struct DailyStaffContribution
     std::string specialization;
     int contributionAmount;
 };
+
+// ================= Upgrade Start Result ====================
 
 // Identify the result of attempting to start a facility upgrade.
 enum class UpgradeStartResult
@@ -115,17 +121,21 @@ private:
     std::vector<int> staffAssignedToUpgrade;
     std::vector<int> facilityUpgradeLevels;
     std::vector<std::unique_ptr<FacilityProject>> activeProjects;
-    std::vector<std::string> registeredResearchIDs;
 
     // ================= Daily Operations Report =================
 
+    // Stores department construction progress recorded during the current day.
     std::vector<DailyProjectProgress> dailyDepartmentProgress;
+
     // Stores facility upgrade progress recorded during the current day.
     std::vector<DailyProjectProgress> dailyUpgradeProgress;
+
     // Stores individual staff contributions recorded during the current day.
     std::vector<DailyStaffContribution> dailyStaffContributions;
+
     // Stores daily anomaly stability changes.
     std::vector<DailyAnomalyStability> dailyAnomalyStability;
+
     // Stores resource changes recorded during the current day.
     DailyResourceChanges dailyResourceChanges;
 
@@ -134,14 +144,13 @@ private:
     std::vector<bool> facilityDepartmentsBuilt;
     std::vector<std::unique_ptr<FacilityDepartmentProject>> activeDepartmentProjects;
     std::vector<int> staffAssignedToDepartment;
+
+    // ================= Mission Staff Management =================
+
     std::vector<MissionAssignment> missionAssignments;
     std::vector<int> staffAssignedToMission;
-    
-    
 
 public:
-    
-
     // ===================== Constructor ======================
 
     Facility();
@@ -155,6 +164,9 @@ public:
     Staff* findStaffById(int staff_id) const;
     MissionSpecialist* findMissionSpecialistById(int staff_id) const;
 
+    // Return a read-only view of the staff roster.
+    std::vector<const Staff*> getStaffRoster() const;
+
     // ================= Project Management ===================
 
     bool assignStaffToUpgrade(int staff_id);
@@ -165,6 +177,9 @@ public:
     int getUpgradeCost(int upgrade_type) const;
     int getUpgradeRequiredStaff(int upgrade_type) const;
     int getUpgradeDuration(int upgrade_type) const;
+
+    // Return a read-only view of active facility projects.
+    std::vector<const FacilityProject*> getActiveProjects() const;
 
     // ================== Facility Upgrade ====================
 
@@ -191,67 +206,50 @@ public:
     void displayFacilityDepartments() const;
     bool areDepartmentPrerequisitesMet(int department_type) const;
 
-    const std::vector<DailyProjectProgress>&
-        getDailyDepartmentProgress() const;
-    const std::vector<DailyProjectProgress>&
-        getDailyUpgradeProgress() const;
     // Return a read-only view of active department projects.
     std::vector<const FacilityDepartmentProject*>
         getActiveDepartmentProjects() const;
-    const std::vector<DailyStaffContribution>&
-        getDailyStaffContributions() const;
-    // Retrieve daily anomaly stability changes.
-    const std::vector<DailyAnomalyStability>&
-        getDailyAnomalyStability() const;
 
     // ================= Mission Staff Management =================
 
     bool assignStaffToMission(int staff_id);
     bool unassignStaffFromMission(int staff_id);
     bool isStaffAssignedToMission(int staff_id) const;
+
     MissionAssignment* findMissionAssignment(int mission_id);
     bool registerMissionAssignment(int mission_id);
     bool unregisterMissionAssignment(int mission_id);
     bool hasMissionAssignment(int mission_id) const;
+
     bool assignStaffToMission(int mission_id, int staff_id);
     bool unassignStaffFromMission(int mission_id, int staff_id);
+
     int getMissionAssignedStaffCount(int mission_id) const;
     std::vector<int> getMissionAssignedStaffIDs(int mission_id) const;
-    
-    // ================== Anomaly Research ====================
 
-    bool startAnomalyResearch(const AnomalyResearch& research_project);
-    void processAnomalyResearch();
-    void completeAnomalyResearch(const std::string& research_id);
-    bool researchIdExists(const std::string& research_id) const;
-    const AnomalyResearch* findResearchById(
-        const std::string& research_id) const;
-    const std::vector<std::string>& getRegisteredResearchIDs() const;
+    // ================= Anomaly Management ====================
 
-    // ================== Display Functions ====================
+    Anomaly* findAnomalyById(int anomaly_id);
+    bool performAnomalyMaintenance(int anomaly_id, int repair_amount);
+    bool addAnomaly(const Anomaly& new_anomaly);
 
-    void displayStatus() const;
-    void displayAnomalies(short startRow = 0) const;
-    void displayFacilityUpgrades() const;
-    void displayAnomalyResearch() const;
-    // Display the daily facility operations report.
-    void displayDailyOperationsReport() const;
+    // Retrieve the registered anomalies.
+    const std::vector<Anomaly>& getAnomalies() const;
 
-    // ================= Staff Roster Presentation ================
+    // Apply daily stability decay to all anomalies.
+    void processAnomalyStabilityDecay();
 
-    // Generate formatted information and assignment status for all staff.
-    std::string generateStaffRoster() const;
+    // Apply daily stability decay based on anomaly status.
+    void applyDailyStabilityDecay();
 
-    // Display the staff roster in the facility interface.
-    void displayStaffRoster() const;
+    void monitorAnomalyStability();
 
     // ================= Resource Management ===================
 
     void adjustPower(int change_amount);
     void adjustCredits(int change_amount);
     void adjustFacilityStability(int change_amount);
-    // Apply daily stability decay to all anomalies.
-    void processAnomalyStabilityDecay();
+
     void addResearchPoints(int research_amount);
     bool spendResearchPoints(int research_cost);
 
@@ -263,27 +261,48 @@ public:
     int getCurrentDay() const;
     int getResearchPoints() const;
 
-    // =================== User Interface ======================
+    // ================== Display Functions ====================
 
-    std::vector<const Staff*> getStaffRoster() const;
-    const std::vector<Anomaly>& getAnomalies() const;
-    std::vector<const FacilityProject*> getActiveProjects() const;
+    void displayStatus() const;
+    void displayAnomalies(short startRow = 0) const;
+    void displayFacilityUpgrades() const;
 
-    // ================= Anomaly Management ====================
+    // ================= Staff Roster Presentation ================
 
-    Anomaly* findAnomalyById(int anomaly_id);
-    bool performAnomalyMaintenance(int anomaly_id, int repair_amount);
-    bool addAnomaly(const Anomaly& new_anomaly);
+    // Generate formatted information and assignment status for all staff.
+    std::string generateStaffRoster() const;
+
+    // Display the staff roster in the facility interface.
+    void displayStaffRoster() const;
 
     // ================= Daily Operations ======================
 
     void advanceDay();
     void consumeDailyPower();
-    // Apply daily stability decay based on anomaly status.
-    void applyDailyStabilityDecay();
-    void monitorAnomalyStability();
     void processStaffContributions();
     int calculateGovernmentFunding() const;
+
+    // ================= Daily Operations Reporting ===============
+
+    // Retrieve daily department construction progress.
+    const std::vector<DailyProjectProgress>&
+        getDailyDepartmentProgress() const;
+
+    // Retrieve daily facility upgrade progress.
+    const std::vector<DailyProjectProgress>&
+        getDailyUpgradeProgress() const;
+
+    // Retrieve daily staff contributions.
+    const std::vector<DailyStaffContribution>&
+        getDailyStaffContributions() const;
+
+    // Retrieve daily anomaly stability changes.
+    const std::vector<DailyAnomalyStability>&
+        getDailyAnomalyStability() const;
+
+    // Display the daily facility operations report.
+    void displayDailyOperationsReport() const;
+
     // Display a concise summary of the current day's operations.
     void displayDailyOperationsSummary() const;
 };

@@ -1,26 +1,17 @@
 #pragma once
 
 // ============================================================
-// Subject.h
-// Purpose: Stores anomaly artwork and visual descriptions
-//          displayed throughout the facility.
+// Tech.h
+// Purpose: Provides the dispatcher for anomaly technology
+//          artwork resources.
 // ============================================================
 
 // ======================== Includes ==========================
 
-#include <algorithm>
-#include <cctype>
-#include <iostream>
-#include <string>
-
 #include "Helper.h"
-#include "SubjectA.h"
-#include "SubjectB.h"
-#include "SubjectC.h"
-#include "SubjectD.h"
-#include "SubjectE.h"
+#include "TechA.h"
 
-// ===================== Subject Namespace ====================
+// ====================== Tech Namespace ======================
 
 namespace Tech
 {
@@ -29,7 +20,7 @@ namespace Tech
 
     inline void displaySubject(const std::string& techID)
     {
-        // Validate the anomaly ID format.
+        // Validate the Tech ID format.
         if (techID.length() != 5 ||
             techID.substr(0, 2) != "AT" ||
             !std::all_of(techID.begin() + 2, techID.end(),

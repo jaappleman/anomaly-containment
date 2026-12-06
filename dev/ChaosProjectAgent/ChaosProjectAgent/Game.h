@@ -10,23 +10,21 @@
 
 // ======================== Includes ==========================
 
-#include <string>
 #include "Facility.h"
-#include "MissionDatabase.h"
-#include "AX000MessageDatabase.h"
+#include "SecretConsole.h"
+#include "StaffInterface.h"
+#include "AnomalyInterface.h"
+#include "FacilityInterface.h"
+#include "FieldOperations.h"
 
-// ===================== Testing Namespace ====================
+#include <Windows.h>
 
-namespace Testing
-{
-    void testDiscoveredAnomalyRegistration(
-        int& tests_passed, int& tests_failed);
-    void testAnomalyResearchRewards(
-        int& tests_passed, int& tests_failed);
-}
+// ================= Forward Declarations =====================
+
+// Forward declaration of the Anomaly class.
+class Anomaly;
 
 // ===================== Class Declaration ====================
-
 
 class Game
 {
@@ -34,97 +32,51 @@ private:
     // =================== Game State =========================
 
     bool isRunning;
+
     // Tracks whether AX008 has been secretly unlocked.
     bool asphodelUnlocked = false;
-    // Tracks whether the player has accessed the Secret Console.
-    bool secretConsoleAccessed = false;
-    
-    // ================= Developer Debug Tools =================
 
-    // Display artwork from the full anomaly archive.
-    void displayArtworkDebugConsole();
+    // ================= Console Management ===================
+
+    void restoreMainMenu(COORD& promptPosition);
+    void clearMainMenuPrompt(const COORD& promptPosition);
+    void restoreMainMenuPrompt(const COORD& promptPosition);
+
+    // ================= Menu Management ======================
+
+    void processMenuAction(int choice, COORD& promptPosition);
+    void displayCampaignBanner();
 
     // ================= Facility Management ==================
 
     Facility facility;
 
-    // ===================== Mission Management =====================
+    StaffInterface staffInterface;
+    AnomalyInterface anomalyInterface;
+    FacilityInterface facilityInterface;
 
-    MissionDatabase missionDatabase;
+    // ================= Field Operations ======================
+
+    // Manages mission selection, staffing, and daily mission processing.
+    FieldOperations fieldOperations;
+
+    // ================= Secret Console =======================
+
+    SecretConsole secretConsole;
 
     // ================= Discovery Management ==================
 
     bool registerDiscoveredAnomaly(const Anomaly& anomaly);
-    
-    // ================== Discovery Testing ====================
-    
-    friend void Testing::testDiscoveredAnomalyRegistration(
-        int& tests_passed, int& tests_failed);
-    friend void Testing::testAnomalyResearchRewards(
-        int& tests_passed, int& tests_failed);
+    void unlockAsphodel();
 
 public:
     // ===================== Constructor ======================
 
     Game();
 
-    // ===================== Game Loop ========================
+    // ===================== Game Interface ===================
 
     void run();
-
-    // ===================== Menu Functions =====================
-
     void displayMainMenu();
-    void runSecretConsole();
-    // Display unread transmissions or previously read messages.
-    void displayAX000Messages(bool showUnreadMessages);
-    // Display persistent unread communication notifications.
-    void displayCommunicationMonitor() const;
-    
-    // Display the collected anomaly viewer.
-    void displayAnomalyViewer();
-
-    // ================= Facility Displays ====================
-
-    void displayFacilityStatus();
-    void displayAnomalyRegistry();
-    void displayStaffRoster();
-
-    // Display anomaly information with smaller artwork.
-    void displayAnomalyInformation(const std::string& anomalyID);
-    // Display large anomaly artwork.
-    void displayAnomalyArt(const std::string& anomalyID);
-
-    // ================= Player Actions =======================
-
-    void performAnomalyMaintenance();
-    void manageFacilityUpgrades();
-    void manageAnomalyResearch();
-    void manageFacilityDepartments();
-    void manageFieldOperations();
-    void processCompletedAnomalyResearch();
     void advanceDay();
-    void hireStaff();
-    void dismissStaff();
-
-    // ===================== Mission Board =====================
-
-    void displayMissionBoard();
-    void displayActiveMissions() const;
-    void selectMission();
-    void processMissionProgress();
-    void processCompletedMissions();
-
-    // ================= Mission Staff Selection =================
-
-    void displayAvailableMissionStaff() const;
-    void assignMissionStaff(Mission* mission);
-    void abandonMissionAssignment(int missionID);
-    bool hasRequiredMissionStaff(const Mission* mission) const;
-
-    // ================= AX000 Communication ==================
-
-    AX000MessageDatabase ax000MessageDatabase;
-
-    
 };

@@ -1,9 +1,15 @@
-
 #include "Facility.h"
+
+#include "FacilityProject.h"
+#include "FacilityUpgrade.h"
+#include "Staff.h"
+#include "Helper.h"
+
 #include <iostream>
 #include <string>
 #include <utility>
-#include "Helper.h"
+#include <memory>
+#include <vector>
 
 // ============================================================
 // FacilityUpgradeManagement.cpp
@@ -160,7 +166,7 @@ void Facility::processFacilityUpgrades()
         FacilityUpgrade* upgrade =
             dynamic_cast<FacilityUpgrade*>(it->get());
 
-        // Skip anomaly research projects.
+        // Skip projects that are not facility upgrades.
         if (upgrade == nullptr)
         {
             ++it;

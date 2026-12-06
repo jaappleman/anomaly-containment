@@ -1,4 +1,4 @@
-
+#pragma once
 // ============================================================
 // SubjectIcon.h
 // Purpose: Stores anomaly artwork icons for the dossier files.

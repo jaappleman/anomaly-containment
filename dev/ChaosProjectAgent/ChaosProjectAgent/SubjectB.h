@@ -22,61 +22,65 @@ namespace Subject
     inline void AX021()
     {
         std::cout << R"(
-                              #@. ..                                                                
-                              @  @@-                                                                
-                             -@    @@@@@.    :                                                      
-                             *@ .    *@@@#  #@@*+-+%@+                                              
-                              @@ @    +* .@@@*@@@@@@@.@@@:                                          
-                             #@@+   *@@@@@@:#@@-    @@@@ %@@*                                       
-                          .-%@@.  *@@.  =  @@@@@  @%   %.@*=*%%#*@@@#=                              
-                        @@@@@. -@@: +@@@@@@@@@@@@@= *@@@@@@%@@@@@  @..-=#                           
-                      * *@@   %@@.    :@-   =@: #@@@@@*@@@@@@@@@@@       .                          
-                      :@@@:   @@% # -@@@%@    +@@@@=:@@@@@@@@@@@@@@    .:                           
-                     + @@@@  =@@@@   @@@@+@=@@@@+       :*+   %@@@+   -@@                           
-                    -@# .@ +@@@@@@  #@@@@@@*=-      %   .: @@ :@%*#  #@@                            
-                  @@@@   =@@  @@@=@@@%@@@*    :  :   =.*@# @*      @@  #            .               
-                  @@@    +@@@@+   @@%@@     +-   : %@@@@%@:*@@@+ :  @@  @.   :@@@@@@@@@.            
-                @@ @@@* . @@  @ +=@@@+     *   @*     @@@@@@@@@@  . @   @+    . @@@@@@@@@@@.                    [AX-021]     SHIELDBITER
-               @@# :@@   -@@@@@@@@@    .    %=@@*@@*-   %@@@@@@@@:   @ %@-       :: .*@@@@@@@*      
-              # @#@@@@.#*@@@@@@*#-   +     @@@@@@@# =#     :=:@%       %@*        @    @@@@@@@@     
-             -@@@@++@@# * @@@#   ..  ..-  @+-         *@@@@@@    @     .@@=       :.      @@@@@@                Nobody admits to bringing the comic into the staff 
-            @@ @@.    @@@ =@         .-   @   @ :@@@@* %@@@@@@      =   @@+       -      @  :@@@@..             living quarters. SHIELDBITER #7 was the final issue                
-           @@ =@=@@ *@@@@@@    -. =% @*  +  @= .@@@:@@+.-*#@..*  : :   .@@*       @     +     @@@* .            of a series cancelled decades ago.
-           @@@=@@@@ *@@@@  - .    @@@%    @@. %@@@           -*@.   *   @@@@-    @     .      *@@@*             It turned up in a bunk-room footlocker on Sublevel 2,
-          @@* %@@@=  @@+-    . -   @@*    # :@@@:      -       @@*   :  = @@%   @    -        %@@@%             and its last page was blank where the hero should 
-         %@@  %*@@@@ @ ..  .  @=             @@    .@@*@@@@@   +@   @   @.=@@+ * . =%          :@@@             have been. The roar started that night.
-       =@@@.-#@@@@% *#. .::-. -:  -@         %      =*@@@+ #   .:  :  -.  @@@ --= +=            @@@             AX021 is the berserker from those pages.
-     @@@@@*#+@@.@ @   *+    @     @+     .    . .%..-%@%: @* .    =       *@@@  %  =            =@@.
-    .@@@-  @@@-*  .    ::     .-.-@:  .   .     @@@@.    +@@ :    =   . .= -@@.  *@   .   #@+=#@@@@             He's a massive bearded warrior in fur and war paint,
-    @@@@@  @@    .      +   @@   .@#     :  +  =@@@@@      .@    -  %@@     @@=  +* @@  *     .. @@             and he holds a battle axe that has never left his hand.
-   =*@@@@ =-:   +-         %    + @@        :    :        +@@        @ +@@+ -:   %@%..+#                        He is always aggressive, and his threat level is RED.
-     @@@-  @@@-% -      -   :#  -%+@@       =       # :+    *       . #@@ @#-%      @:@             
-  -@@@@+  @@@@..        #   @@  *@%@@@         :      *  .-           -*-@ =@+*=-: - -     ...                  Even so, he has never physically attacked an unarmed 
- *+@@@@@  @   %@@@@@ -.  %:  :   @@@@@@@        .            - .   : -  #.@=* *@@@@- @@@.@@@@@@                 person. Anyone who approaches him with a weapon or a 
- @@* *@@    +@@@@@   *     .   .@  @+@@@@      :  .    :       -   *-   + + .%@@@# @@@-@@@-@@@@@@@=             shield is issuing a challenge, and he has never turned
- @@  =@. :@@@@@@=.    .  = . -  =.@%#-@@@@@=                      =  % . . # @%+@   #@@@@:@@@ @@@@@@            one down. 
-@@@ =@+ @@@ :@@@ @@:  . -   @.    @@- @@@#@@@*                      *    =   .-.+@@=-@@@*@@@@@@@@@@@
-=@% = *@@@-*@@@+  @  +    ++      @=  @@@@ @@@@ *         #@*   :-       .     @@@@..@@-@@@%@@@@@.-@            His battle cry goes through steel and concrete. 
-.-   . :@@@@@@@@@@@@=  @ -  .-  @@   -@@@@@ @@@.%@     @@@@@    *@  :-. -  #*  #@%      @%@ @@@@   .            Staff on the levels above and below hear it, 
- :@@@@%+@@@@@@@@ @@@.: @  @   @ -.@@@@@@@@@: @@@ @  @@@@@+@@   =           @@   -@@@-@      *+@@ %@@            and so does staff at the far end of the facility.
-@@@@@@ @@@@@@@@ @@@@@     #@@%  #+- =%% .@@@ =@@.  @@@@@ @@@    -  =  .     +@@@  @@@@@@@=     .:%@@
-@@@@@@ .*#@@@@-@@@@@ -  @% -@@@ .@@@@@@@@@.:  *@@  @@@* @@@#@    ..+  :@  @. +@@*   @@@@@@@@@.  ..#+            In his first encounter with security, AX021 bit
-@@:@@@@   @@@@@@@@ @   %@@ @@@#  @@#.-:*=@@@@@@*=@ @@  #@@@::#  .+ .   =  +  .  @    @@@#@@@@@@@@  =            straight through an officer's riot shield.
-@ @@@@@@ *@@@@@@%#     @@@@@+-@ @@@=@@*@.@ @+@@=@@@   @@  :=: .  .  =%   =    *@ @.       @@ @@@@@              The officer wasn't hurt. The shield is still in 
--@@@@@@@ #@@@@#- ::- =*@@@@@%:@@@*:=@%=@:+ *  @@:=.@@@@@@@@@@@@@@.  :    =-. .- @@@%      :=@    -@@            evidence storage with a jaw-shaped piece missing.
-@@@@@@@@- @@@   @@@@ *@ +@@@@-@@#@*==@:: #=-@ :-:.  .**%=%@=@**@@@@@@@@  +     --%@@@@%    #@ @@# =@
-@@@@@@@@  @@+ -@@@@@   @%*@@@@@@@#*@-*. .: * .+::+    .+ -.===+@=@@@@# .  @@@* %@+  +@@:  +@@@@@- :.
-@@@@.@@@% .# @@@@@@: =@@+#@@@@@@@@#: +=:-  = *:#      . %  -# #*= @@.@@@*@=@* @@@@@@. @%:   +  .  .@
-@@: @@@@@: *@@#@@+  =@@@@@@@@@@@@@@@@++::= =  %   .   . *  *-.=*#@+*++*@@@@@@@*@@@@@@@ #@   :@* #  :
-#  -@@@@@@+@+:@%   @@@@@@@@@@#+@@%*%=-*@:=  %. + *     * :-- % @:...=:+@@@@@=@@@#@@@@@@@+.  - =  #  
- -@@@@@@@@% :*   =@@.@@@@@@@@@@+@@:: *@==#   # :  .      = =  .+=-.==@@@@@@@@@ @@#.@@@@@@@    .-#@@:
-@@@@@@@-         @@ @@.@@@@@@@@@@@@@*+@==+.+  -:         .+=  .*=@-@=#@@+@@@@@=+ @:#@@@@@@@  .   ** 
-@@+@:    -      @@  @. @@@@@@@@@@@@@@+@-=-@:= .          .. - -::@.#@.#@@@@@@@=@# @ @ :@*=+   %@- % 
-@@@ .@ @@@@@#       @= =@@@@@@@@@@@@@*+@@@% -            -   - -=  %@.+@@@@@@@@=@    @@@@@@*  ::. +-
-@==@@@ @@@@@@@-      @.  :@@#@@@@@@@#@@*@=* :       @#          =%.# :##=@@@@@@%@@ %@@@@@@@@:     **
-@@@@@@:@@@@@@@@        .       +@@@@%@*#:=       -@@@@@        :=-:%-%=@#@@@@@@ @+ @@@@@@@@@@#:@%.  
-@@@@@+@@@@@@@@@  =@@@ *%                .#@@@@@@@=-+. %@@-      #=@#*@*@@@@@@@+ @  @@:@@@@@@@. #    
-@@@@@@@@@@@@@@.  @@.@@@@@@   +   *@@@@@@@@@@:--=-:.    ..-*@@#   :*@*#@@@@@:.  =   @@@ #@@@@@ @@@@*@
+          .; X$x$$$$$$XX$$$$$$$$$$XX$$x+;+;X$XX$$XxXXXxxxXXXxXXXXXXXXxXXXxxxXXXXXxXXxX+             
+           ; Xx::&$$X&&$X&&&X;++$&$:.X&X&$x$ :x$$$&&&&X:;x&&&&$; :xx$X:;X$:XX. ;&&$;:$X:            
+          .: .:;:.  . :+x;XXX$+xXXx;XXXX+;+X+xXx+;;::..;;;;+xXXx;;;::::::;+++;     ;+. :            
+         .;$;;:&:$&&Xx :. :;:; .;:...:..::. :  ::++::::  .:;:::.  .;;:;;;: .+.XX&x;$$::             
+        :+&x:&+&;$&&&$ +X.             ;      ..    :.     .:            .;$+.X$:+X$$++             
+        :+&&:&+&Xx&X&$ $$:.;          :.::     :.  :.     ; ::         :: X&X X+ :;X$+x;;           
+          +X;&;&x&;.&$ $&.:  +:   ..;    .+.  .:;  ;;.  ;+    ::.   .;.   XXX.X$  $$$ XX            
+          +X&x:&X$ $&X &&..   +::        ;  +: ;;:::;:++  :       .:+     X&X.$&$.$$$;$$X.:         
+        :: :&X:&+X: &x:$&  :  +   +.  .;  .: ;+;.;; +.: +   ;  .;   +     X&X $&$x$$&:+$&X          
+        :X;$&x:&x:$;&+; $  :  +     ;:;;:.  ; :+ : .+: ;.:X;:.:     :     X:::$&.X$$& X&&X+         
+        .;&&$ :&x+&&&+;.X   x x     :  :   ; :+: .  :.;   :   :           X::;$&  &$&:&+&:+         
+       .$&&;+&:&+X&&&+:.X  ..+;    :.   ;  .  ;+:;:;;: ;  .   :           X:::$$ .$$&:&&;X          
+      .;:X&$&&:X+;.+&x.&&  : .+    ;    ;   ;  x::.;+.   ..   :         .:x&X $&: $$&.$&:;X:        
+:: +:..; +&$&$:&+;;:&x:&&  :  +;   ;    :   X:;: ;: :;;+ ;.   :        ;  x&$ $&+ $X&:;;x+X         
+        : :&&$:&+;:&&+:&&.:   + ;:.:    +:X..;:  ::  ;:.;+;;  :.     ;+   xXx X$xX$X&:$&&$ ;        
+        +$&.:$;&;&&X&+:&$::   ;   +:+::+;;  :x;. ;: .;+X  ;:+::+;;:.  .   +&$ $&&$&X&:$&&$$x: .     
+        .:$&+X:$;&&+x+:&$ :       ;  .X :  :+   :+:: :..:  ::X   :   ;    +&$ X&&&&X&:X&&&&$ ++:    
+          +$&;;+;&&&&+:&$  ;      ;   ;:;:: :   ;+.+&; + ;:;::   ;   +    +&& X&&&&X&::$&&&x;.      
+        :+$&&;;&;&&&$+;&$  ;:     :   ;;;.X;:.. ::::+:.:.$:;::   :   :    +&& X&$$&X&:XX&&&+:       
+      ;.$X&&&+:+;&&X$+;&$ ... +      ::;;+ ::+  :;;:  :;; +;+:            +&& x&X:xx+;X&;&&&$:      
+       .&&&&+X:&;&$;++;&$.: .   :; .x:+;:  :;:x+ :. ;x.    :;;:      .    +&$ x&X:xx&;X&X+.+.       
+      .:;&+;&X;$:&+.X;;&$   .:     :::::x:: :;:; ::.;:+;:;;+;::;    ..    +&& x&+X+++;XX&&&& :.     
+       :&&+&&X;$;&&&$;;&X   .:     ;;:;+;+  ;;  :+x:. ++  ;+::; .+. +.    ;&&.+&&X++&;:x&&&&xX      
+   .  X$;x&&&++&+&&&$:++X    :     :+;:;   ++;;. :. :::++   ;;+;;   ;x.   ;X+:;XX;;+&; x$&&&&X:     
+     :&$+&&&$X+&+::&$:+ X         +;:::    X ;   ++  .: +   ::;:     ;:   ;+ X;$&$;+&+ X&&;;; ;:    
+    .;X&&&&&&X+&;.+&X:+ X     :::  :x+.   ;;: :;.:..;: :;.   ;++    :;    ;+ X;$&&$;$++&&&&&&.;:    
+   .: ;X&&&&x:+&+  &X:;.x ;        ;:;  .++  ++. +; .;+  +    +;   ; .    ;+ +;$&&&;$+ ;&&$&&+&.    
+      ;::X&X$X+&+$.&X:+&X  ;       +++:   ;  .  ;++;  : ;+ ::;;x::        ;&&:+$&x:;&x;;++&&X +     
+       ;. +&++xX+&$XX:x&x   ;:   ;:+.:+:  $;.:+  $X  +. +;  :::;+         ;&X:;X&x+;&x &&&:;$XX     
+    ;  +;X&&. x$X&:$X:x$+    ;.;:  ;;+x   ;; .  +:;+  . ..  ;+;X;         ;x+:;X&:&;&X;&&&&& Xx+:.:.
+   .   $&&&&&.+$X&$&X:x$x    +    ;;x;  ;: X.:;:; ::::;.$    ;X::         :$&:;X&&&;$X;&&&&&+x      
+;::  .&.X&&&X X$XX$&x:X$x   .;      :::;:  x ; ;+ .x: +.:  .;.:  ;        :&&:;X&.+;&X.&&&&;;:      
+  . :X&X;&&$; X$XX+xX:X&x    ;       ;   .$:+x ;:  ;;.+x;+    :  .$       :&&:;X&;;;&X.&&+$:  .     
+      ;&$:$&+:X$X: Xx:X$+    +      .:    ; ;+.:;  ;:.:X      :  .+;      :&&:;xx&+:&$:$&&&;XX      
+       :$$XX&;$$X:. x:x&+    ;       :     x ;:.:  ;:..;      :  .;  ;    :&&;:x&&$:&$.&&&+.&$ .    
+      +&&x$&&+$$X. X+:X$+                 :; ; +   .+ + ;     ;   :   .;. :&$;:x&&X;X$ .++ ::;:.    
+     :. &x&&&:$$X  x+:X$+                 $. :::    + + ;;    ;   :     ..:&&;:x&x++$X.&&&+X;::     
+      $&X$;$&;$$$X.+x:$&+                +X+:;:;    +;x:;; ;: :         : .&&;:+&&x+X& X;&&&+ x     
+    :x$&&&X;X:&X$  x+.$+;               +.;; : +   :+ + ;;    ;;        : .$x+:+&&++x$ ;$&&&+; ;    
+      &:&&xx  $+&+.Xx:X$;             +:  .:;+ :    ;.x;+;     ;        ; .$&+:+$$:;$&.&x&&:&;  ;::.
+     x+&&&+;$ &$&: +x: +;           ;.;.   +:;+.    :.+;...             ; .$:.:;&:.xX$. $$$X; . +   
+  : ::X&&$;$$ &$& ;xx::;;        .;   :;    ;+;     .:+;  ;             ;  $.;::&+.Xx&. &$&X.:.     
+    X:$&x $&$ &$X.x&x::+;      ;.     :.    ++;      ;:x; .:            :  $.::;&$;x+X:$&x$.   .    
+  :.  X$:+ ...$X;:+$x:$&; :::         :    .+xx     .++X   +:              &&x:+$; :;$:X+:X: +      
+ .:;;;;;;:.;:.$+;&&:x:$&:                  $;xX     :;x+:  ; :+.          .&&x:;&:;x;+..:::.:.      
+   .:   ++&$x.&$&&&&x.$$;                 X+;:+      +..;; ;  .;:;.      ..&$x:X$&$$XX:;$$&$        
+   .+:: +&&$::X&&&;&;.$$;;          .;;.;++..::      + : ::.::.;    :+;..: $+x:x&&;X:+::.:x         
+   .    :.x+::+:x&&&+.X$:.+::::.         :+   ;      +   +:       .:;;:;;;:$$+.x&&X:;;:  x:.        
+      :+ :;$&&+:.&$&+.X: +X$$$$XX&X$X$$$x++X&$;x$&&&$$$$x;XxX&$$$&&$$&$+X:::X+.+&x&x ::  :$&x       
+  .+;;  :.:&&+X&:   .;x+;::   XX::..::  .: :..:.::::. . .:::::::. .:.:::.:.;:;::. .   +$&&;x:  ::x: 
+;+.:;+::$:  +$;.: +::::+:$&$;.;&&&&&XX.&&&&$&X$$&X$&$&&X$&$&X$&&&&XX+$X&$$:;+;x$$+$x;+:: :;  + :;: ;
+:X.  :+$XX&+: x$&x$&++x&+:;.:X&&&&&$&;X&$ :;&&+&&&X:;&&&;&&X&&&x&&&&&&&.X$&&&&&&&+;.:;.;X.  . :   . 
+   ;.X+:+$;.  ;$$$;.X;;:$$++&$&&&&$+;&$&&&+$$$+;&&&&&&&&&.:+X$$&$&&&&&&&$:Xx&&&&&&$&x;$&&$&::+..    
+:X.   .;;X:  :$: +&&+ ;:;X:;.$x+;&+;:.X;:$+XX;  :&$&&X&x&:$$&&$x+$X;+;.+:.;XX;  :x; ;+X:X$;XX$::.:. 
+          ::       :;. :+..:+:  : +  . ;;:.;X    + .$X+X&$;&&&;XX$&&&$&$&&x X&$$+ ..      ::        
+
+[AX-021]     The Spliced Drifter
+
+
 )";
     }
     
@@ -104,10 +108,10 @@ namespace Subject
            #@@@@%%+  :%*=:+:       #@@    @@@     =#*  @@.          +@@**+@@% =  %*                 
            % #@@@@@@ @@@@@:% @@@@@*=@@-+*-@@ :##+=-.  ..*   .:=#%@@%-     =  .*  *%                 
            * :@@@@@@@@@@@@@@ @@@@@@--%:=-@#@ =@@*=@@@@ #  :@.:  =      .   .   %# @                 
-           @@@@.      .:=+#%@@@@@@@@ * @%%+@ .@@@@@@@@ #@@@@+   =     +#@@@#-   @ @                         [AX-022]     POP GOES
+           @@@@.      .:=+#%@@@@@@@@ * @%%+@ .@@@@@@@@ #@@@@+   =     +#@@@#-   @ @                         
            @@@@ =@@  @@@@@%=:            :@:  -+@@@@@@@@@@  =  %@@@@:         @*@-@                 
            @%@@  -  %@          .-+*#@@@@ @  @#*+   :  @@@+ + :=        -   .@  @ @                 
-           = @@. @@@+                     *     @. @@@ @@@+=* =-@+-    @@   @@  @ @                         A wooden jack-in-the-box with a star on the front and a crank on the side. Staff hear its tune playing at night. The crank doesn't turn. The lid has been opened just a crack, and a clawed hand reaches out through it. Each night the tune plays a few notes further than the night before. It has never reached the end of the song.
+           = @@. @@@+                     *     @. @@@ @@@+=* =-@+-    @@   @@  @ @                         
            + @@  @                %              @=    @#@@@- -:  @%   @@= :@@% @ @                 
            @@@@  @               #@-              :@@% @@@@@* *. *@@  @@@@ @@@@ @ #                 
            @@@@  @               @@@                *# @@@@@: *. @@@% @@@@#@@@: @.#                 
@@ -138,6 +142,18 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-022]     The Surprise Box
+
+A wooden jack-in-the-box with a star on the front and a crank on the side. 
+Staff hear its tune playing at night. 
+
+The crank doesn't turn. The lid has been opened just a crack, 
+and a clawed hand reaches out through it. 
+
+Each night the tune plays a few notes further than the night before. 
+It has never reached the end of the song.
+
 )";
     }
 
@@ -167,10 +183,10 @@ namespace Subject
                                           @           *@@*               @@@@                       
                                           @           @@@                @@@@                       
                                           @           @@@                @@@@                       
-                                          @          @@@+                @@@@                AX023: NOBODY'S IT       
+                                          @          @@@+                @@@@                       
                                           @          @@@                 @@@@                       
                                           @          @@@                 @@@@                       
-                                          =          @@*                 @@@@                       A girl stands in a corner with her hands over her eyes and counts out loud to ten. She is harmless. The tall thing that shows up in the nearest doorway while she counts is not. Containment staff have one job: never let her reach ten. She has started counting faster.
+                                          =          @@*                 @@@@                       
                                                  :   @@                  @@@@                       
                                          @.-      .  @@                  @@@@                       
                                         :+@*@        @@                  @@@@                       
@@ -198,6 +214,14 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-023]     The Nobody isn't It
+
+A girl stands in a corner with her hands over her eyes and counts out loud to ten. She is harmless. 
+The tall thing that shows up in the nearest doorway while she counts is not. 
+
+Containment staff have one job: never let her reach ten. She has started counting faster recently.
+
 )";
     }
 
@@ -233,10 +257,10 @@ namespace Subject
                    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:@@@@@@@@@@@@@                   
                    *@@@@@@@@@@@@@@@@@@@@@@@@@@#@@@@@@@@@@@@@@@@@@@@@ @@@@@@@@@@@%                   
                     @@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@+@=@@@@@@@@@=                   
-                   *%@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%-               AX024: LOANER    
+                   *%@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%-                   
                    : =@@@@@@@@@@@@@@@@@@@@:@@#@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@#.=                   
                     : %@@@@@@@@@@@@@@@@@@ @@@*@@@@@@@@@@@@+@@@@@@@@@@@@@@@@@@@.                     
-                    : @@*@.%@@@@@@@@@@@@%:@@@@%@@@@@@@@@@@ @@@@@@@@@@@@@@ .@.@+-                A white porcelain mask with hollow eyes, a smile that's too wide and a crack on its left cheek. Anyone who wears it is recognized by everyone they meet as someone those people loved and lost. Wearers stop taking it off, and after the ninth day they no longer can. The crack appeared on the cheek of its most recent wearer first.    
+                    : @@*@.%@@@@@@@@@@@@%:@@@@%@@@@@@@@@@@ @@@@@@@@@@@@@@ .@.@+-                
                      @@@+  -@#@@@@@@@@@@@*#    #   :=    -*@@@@@@@@@@@@*-  %=@%                     
                       @@+*@: @@@@@@@@@@@@@@@@@@:=  @@@@@@@@@@@@@@@@@@@@ =@-@@@                      
                       %@@#@@+ #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@: @@@@@@@                      
@@ -259,6 +283,16 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-024]     The Familiar Face
+
+A white porcelain mask with hollow eyes, a smile that's too wide and a crack on its left cheek. 
+Anyone who wears it is recognized by everyone they meet as someone those people loved and lost. 
+
+Wearers stop taking it off, and after the ninth day they no longer can. 
+
+The crack appeared on the cheek of its most recent wearer first.
+    
 )";
     }
 
@@ -292,10 +326,10 @@ namespace Subject
                                *@=*@@-     .* **+@*=#= =     --@@*=@@                               
                                *@ +@@:     *: @@+%*%@@ :+     :@@+ @#                               
                                 @ +@@:     - #@@@+@@@@* -     :@@+ @                                
-                               %@ +@@:     : @@@@@@@@@@ :     :@@+ @@                               AX025: THE LATE REFLECTION
+                               %@ +@@:     : @@@@@@@@@@ :     :@@+ @@                               
                                *@ *@@:     # @@#@@@@@@@ +     :@@* @*                               
                                %@ #@@.     @ @@+@@*@++@ #     :@@% @%                               
-                               *@ =@@.     ==@@%=@-@  + -     :@@+ @*                               An antique floor mirror that shows a woman in a long dress standing with her back to the room. No one stands in front of the mirror. Each night she takes one step deeper into the glass. Staff who check the mirror alone say that when she finally reaches the back wall, she'll have to turn around.
+                               *@ =@@.     ==@@%=@-@  + -     :@@+ @*                               
                                #@ #@@.      @@-@:#*:  .:      .@@% @%                               
                                +@ +@@.      @@ @ *%.  -%      .@@# @*                               
                                -% =@@.      @@ % #%:  -@      .@@* %=                               
@@ -320,6 +354,14 @@ namespace Subject
                            *%@ @@                                  @@ @#+                           
                             #@@                                      @@#                            
                                                                                                     
+
+[AX-025]     The Late Reflection
+
+An antique floor mirror that shows a woman in a long dress standing with her back to the room. 
+No one stands in front of the mirror. Each night she takes one step deeper into the glass. 
+
+Staff who check the mirror alone say that when she finally reaches the back wall, she'll have to turn around.
+
 )";
     }
 
@@ -346,10 +388,10 @@ namespace Subject
                                  #*@  @ :   .@%.@@@@%@%.@    :@   -  #+ %# %-                       
                                  @@@@-    --@@   @@    @%+   @* : = @-%@  @%                        
                                @-   :*@.* %  #  -@   : @@@@  @  @ + @=  @=*=                        
-                              @@   @-.@+  + @@  @-  @ @#@@@ *@ .% @.:  * .+@                        AX026: THE KEYMONGER
+                              @@   @-.@+  + @@  @-  @ @#@@@ *@ .% @.:  * .+@                        
                             .#  @     @*#@#@@@ @%  +% %  :  @-#+  % @@ @- @@#                       
                            @@. @% *  %%   @@+ =@-   @@  :: .@#@@  *+@@ @.   @                       
-                         .@@  *#% . #% .@   : @@  .  @  @@ . =@= %@:@  *# -+                        A crow whose whole body is made of old iron keys, with one more held in its beak. Every key on it has opened something in the facility. Whenever a key goes missing, a new feather grows. Last month it grew a key that fits the main containment vault. It hasn't used it yet. It has been seen near the door.
+                         .@@  *#% . #% .@   : @@  .  @  @@ . =@= %@:@  *# -+                        
                         ++   .@@@@ +@ .@+   :%@  @@@%= @@= :    .@@*# @@@ -@                        
                         := =.@#@* :@  -@@@ #*    @:   @+ @.  *-.:@@# +#@@. @                        
                        *: @+@:    @:  @@%= @ %  %@  @@   @@@:.@   -- *    ..                        
@@ -381,6 +423,17 @@ namespace Subject
       @ +@@   @= =@@=@.                                                                             
              .                                                                                      
                                                                                                     
+
+[AX-026]     The Keymonger
+
+A crow whose whole body is made of old iron keys, with one more held in its beak. 
+Every key on it has opened something in the facility. 
+Whenever a key goes missing, a new feather grows. 
+
+Last month it grew a key that fits the main containment vault. 
+
+It hasn't used it yet, but it has been observed several times near the door.
+
 )";
     }
 
@@ -401,10 +454,10 @@ namespace Subject
                                         @@@#           .%@@                                         
                                        @*@@@ +#%%@@%*=%=@#@                                         
                                      -@+@@@@@%=@@@@@ :@@@@@@-                                       
-                                 :@@@@:@=@ @@@  +@+  +@+@ @:@@@@                               AX027: HEADCOUNT     
+                                 :@@@@:@=@ @@@  +@+  +@+@ @:@@@@                                    
                                +@.@@@=@@%@@@#@=.  @*%@ **@@ @@@@@@@                                 
                               @@@ %@@+@@@@@@@ @@@@@@@@@@@@@@@@@@ @@@                                
-                            #=@@@=@#@@@@@@@@@@  @@@:%@@@@@@@@@@@%@@ @=                         A figure in a hazmat suit with a solid black visor walks the facility at shift change, taking a headcount on its clipboard. Its total is always one higher than the number of staff on site. It has never explained the extra name. Last Tuesday its count matched the roster exactly, and nobody on that shift has been able to sleep since.     
+                            #=@@@=@#@@@@@@@@@@  @@@:%@@@@@@@@@@@%@@ @=                         
                            -@-@.@@%*@@@@ +@@@@@@@@@@@@@@@@@  @@%@@@@@@.                             
                           :@@@@@ -@=@@@@@==@@@@@@@@@-          .  :@@ @:                            
                          =@-@@@@@@+*@*@@:.    @@@#@+              %@@ @@=                           
@@ -442,6 +495,16 @@ namespace Subject
                               : @:=@@@%.=@@@   @    @@@@  @@@@@@@  % *                              
                               @@ @@@:==:   @@@:*    - @@@@@:.@@@-@@.@@                              
                               @@#+@@: @@@   @ @=    .@    @@@@*    @@@                              
+
+[AX-027]     The Headcount
+
+A figure in a hazmat suit with a solid black visor walks the facility at shift change, 
+taking a headcount on its clipboard. Its total is always one higher than the number of staff on site. 
+
+It has never explained the extra name. 
+
+Last Tuesday its count matched the roster exactly, and nobody on that shift has been able to sleep since. 
+    
 )";
     }
 
@@ -503,6 +566,8 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-018]     The Spliced Drifter
 )";
     }
 
@@ -523,10 +588,10 @@ namespace Subject
                                              @@@@@@@@@@@@@@@@@                                      
                                             +@@@@@@@@@@@@@@@@%                                      
                                           @@@+@@@  @@@@@@@@@@                                       
-                                        .@@@@@@@@@@@@@@@@ @@%                       AX029: THE NEIGHBOR                
+                                        .@@@@@@@@@@@@@@@@ @@%                                       
                                         @@@@@@*@@@@@@@@@@%@%                                        
                                        @@@@@@  @@@@@@@@@@@                                          
-                                      %@@@@%    @@@@@@@@.                           It's only ever seen in open-plan offices, looking over cubicle walls on a neck far too long to fit behind them. It has never spoken or come any closer. Staff who look up from their desks find it already watching, and they say it has been watching for a long time. The cubicle it hangs over is always the one assigned to the next new hire.                
+                                      %@@@@%    @@@@@@@@.                           
                                      :@@@@@      @@@@@.                                             
                                      @@@@@:                                                             
                                     @@@@@@                                                          
@@ -546,24 +611,34 @@ namespace Subject
                          @@@@@@@@@@@@@@@+                        .=#@@@@@%@@@@ *@@@@@*              
                        %@@@@@@@@@@@@@@@@@      .:=*%@@@@@@@@@%#+-.  .:-+# @@@@  @@@@+:  :*@@@@@+:   
                       @@@@@#=:-*@@@@@@@@@@@@+-     -*%@@@@@@@@@@@@@@@@@@@.@@@@  @@@@@@@@@@@@@@%-   -
-           .-+#@@@@@@@@@@%*=:...:-+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@
-@@@@@@%+:     -*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.#@@@. @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.#@@@. @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.#@@@. @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.*@@@. @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.*@@@. @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.*@@@: @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:+@@@. @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:+@@@. @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:+@@@: @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:=@@@: @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:=@@@: @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-=@@@: @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-=@@@- @@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@--@@@- @@@@@@@@@@@@@@@@@@@@
+           .-+#@@@@@@@@@@%*=:...:-+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@*
+@@@@@@%+:     -*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@@@@@@+-
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.%@@@  @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.#@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.#@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.#@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.*@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.*@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.*@@@: @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:+@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:+@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:+@@@: @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:=@@@: @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:=@@@: @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-=@@@: @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-=@@@- @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@--@@@- @@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+[AX-029]     The Neighbor
+
+It's only ever seen in open-plan offices, looking over cubicle walls on a neck far too long to fit behind them. 
+
+It has never spoken or come any closer. Staff who look up from their desks find it already watching, 
+and they say it has been watching for a long time. 
+
+The cubicle it hangs over is always the one assigned to the next new hire.
+                
 )";
     }
 
@@ -590,10 +665,10 @@ namespace Subject
                      @@ :+  - :+    :@#@      :-    @%@  - -==#  +  @:@  .. #:@                     
                      @@ :=   #@   =  @ + -: :  = =  @ @  =  #%.  =  @:@=.  -@:@                     
                      @@ :- : :. -  :    .  .    :. .    :-. := . =  @:@@#**#@:@                     
-                     %@ :-@%%@%%####%%%%#%@@@@@%#%%%*@%@@%##%%%@@+  %:@*++++@:@                         AX030: EXACT CHANGE
+                     %@ :-@%%@%%####%%%%#%@@@@@%#%%%*@%@@%##%%%@@+  %:@*++++@:@                         
                      @@ :                                           %:@     *:@                     
                      @@ :      :     @-             + -             @:@     *:@                     
-                     @@ :  %@@@@    *@#    @@@@+   +@@@=   @@@+     @-@@@@@@@:@                         A vending machine in the Sublevel 4 break room, stocked with human teeth, wristwatches and wedding rings. The coin slot is shaped like a mouth, and it won't take coins. Staff who are hungry enough to use it remember making a purchase, but not what they paid. Every ring in the machine has been claimed by a staff member who doesn't remember being married.
+                     @@ :  %@@@@    *@#    @@@@+   +@@@=   @@@+     @-@@@@@@@:@                         
                      @@ :=  @@@@     @#     @@@     @@@    -@@   =  @-@@@*%@@:@                     
                      %@ :=  :@:* .:  @=  :. @ @  .  @ @  .  @%   =  %-@%@@ *@:@                     
                      %@ :-   %   .=  .: ::=   : ... . : =.      --  @-@@* =@@:@                     
@@ -625,6 +700,15 @@ namespace Subject
                       .@+**                                              @@#@                       
                                                                                                     
                                                                                                     
+
+[AX-030]     The Loose Change
+
+A vending machine in the Sublevel 4 break room, stocked with human teeth, wristwatches and wedding rings. 
+The coin slot is shaped like a mouth, and it won't take coins. 
+
+Staff who are hungry enough to use it remember making a purchase, but not what they paid. 
+Every ring in the machine has been claimed by a staff member who doesn't remember being married.
+
 )";
     }
 
@@ -658,10 +742,10 @@ namespace Subject
                          -:@ @@@@* .%@@@@+@@@%# ++  :@%@@@@@@+@@  @@@@@@@+                          
                        %@@+@:#%@@@ +@@*@@@@@@@+:-  =+@@@@@@@@@@@  @ @@@@@@@                         
                      -@@@@@@@#@@@  @@@@@@@@@@.=#    +@@@@%@@@@@@@  +@@@@@@@@@                       
-                    @@@@@@@@@= @  #@@@%@@@@@:%=      =@:@@@@@@@@#@  @@@@@@@@@@                              [AX - 031]     The Comfort Object
+                    @@@@@@@@@= @  #@@@%@@@@@:%=      =@:@@@@@@@@#@  @@@@@@@@@@                              
                    @%@@@@@@@@@@  *@@@@@@@@@@@     -@  -@=@@@@@@@@@= + @@@@@@@@@=                    
                  :@@@@@@@@@@@%  *@@@@@@@@@.@=   %@@@+.. @:@@@@@@@@@  =@@@@@@@@@@@                   
-                .@@@@@@@@%@@@@  @@@@@@@@@@%-   @# @@ # @-#@@@@@@@@@@ # @@@@@@@@@@@                          A worn teddy bear with one missing eye and a zipper down its belly. Anyone who holds it sleeps deeply and without nightmares. In the morning, the teeth behind the zipper have one more row. Staff are not allowed to hold it. Staff keep asking to.
+                .@@@@@@@@%@@@@  @@@@@@@@@@%-   @# @@ # @-#@@@@@@@@@@ # @@@@@@@@@@@                          
                @@@@@@@@@@@@+-  @@@@@@@@@@@*= @*@@%@@@@@ :@@@@@@@@@@@. ++@@@@@@@@%@@                 
               +@@@@@@@@@@@@:  -@@@@@@@@@*@ @ = @@-#-    :@@%@@@@@@@@%  @@%@@@@@@@@@@                
              .@+@ * *@+@@@@=  #@@@@@@@@@@@:=  ..===@=*- +@@@@@@@@@@-@  . @-*@@@@@@@#@               
@@ -686,6 +770,16 @@ namespace Subject
                      = *:                                               =@@%=+@@:                   
                                                                                                     
                                                                                                     
+
+[AX-031]     The Comfort Object
+
+A worn teddy bear with one missing eye and a zipper down its belly. 
+Anyone who holds it sleeps deeply and without nightmares. 
+
+In the morning, the teeth behind the zipper have one more row. 
+
+Staff are not allowed to hold it. Staff keep asking to.
+
 )";
     }
 
@@ -718,10 +812,10 @@ namespace Subject
                          =%* @@@  :*        --@@@  #@   @@=   @=* .+    =%:                         
                          +*# @@@   -    = @ @ %@@:  =*@@@@@@.:#  :*     %#:                         
                          =** @@@   -=   -%@@. *=%.@@@@@@ %-#@   @+      %#:                         
-                         +#% @@@        *+@@ :  @:@@@@      %.*=       .%#:                                 [AX - 032]     The Donated Organ
+                         +#% @@@        *+@@ :  @:@@@@      %.*=       .%#:                                 
                          +#@ @@@        @*@*-  *#@@@@  +#@@@@@@@@#+    -##:                         
                          +*# @@@      - @@@@#% #@@@#  .#@@@@@@+*+%+    -@#:                         
-                         +*% @@@    .@=@@@@@.@ :@@@: @@@@@:    +::     -@#:                                 A human heart floats in Specimen Jar SJ-0 in the Biology Archive. There is no donor record. It beats in exact time with the most recently hired staff member, and switches the moment a new hire badges in. On 2024-08-11 at 09:14 it stopped for 40 seconds. Every staff member was found alive, HR has no record of hiring anyone that morning, and the heart has kept the new rhythm ever since.
+                         +*% @@@    .@=@@@@@.@ :@@@: @@@@@:    +::     -@#:                                 
                          +%@ @+@   .*@@%@@@=. @ -@@ -@@@@= @+:-=@*- *  .@#:                         
                          +#@ %=@   %@%@@@   @%:.   #@@@=. @@#@@   .*   :=#:                         
                          +#@ *-@   + %+   -:+@@-%@@%@@@%  @+@@@@         %:                         
@@ -747,6 +841,22 @@ namespace Subject
                                  =@@@@#*=:              . ++=@@@@@*.                                
                                                                                                     
                                                                                                     
+
+[AX-032]     The Donated Organ
+
+A human heart floats in Specimen Jar SJ-0 in the Biology Archive. 
+
+There is no donor record. 
+
+It beats in exact time with the most recently hired staff member, 
+and switches the moment a new hire badges in. 
+
+On 2024-08-11 at 09:14 it stopped for 40 seconds. 
+
+Every staff member was found alive, 
+HR has no record of hiring anyone that morning, 
+and the heart has kept the new rhythm ever since.
+
 )";
     }
 
@@ -775,10 +885,10 @@ namespace Subject
                               @      -*-                    =+.    - @                              
                               @      -*-                    =+.    - @                              
                               @      -*-                    =+.    : @                              
-                              @ *+   :*-                    =+.    - @                                      [AX - 033]     Wipe Your Feet
+                              @ *+   :*-                    =+.    - @                                      
                               @ #=   :*-                    =*.    : @                              
                               @ *+   :*-                    =*.    - @                              
-                              @      .*=                    =+.    - @                                      A plain door at the end of the Sublevel 6 corridor. It has no handle on this side, and nobody has ever opened it. The row of shoes outside it gets one pair longer whenever a staff member goes missing, and every pair is lined up neatly with the laces tied. This morning's pair was child-sized. The facility has no children on staff.
+                              @      .*=                    =+.    - @                                      
                               @      .*********************###.    - @                              
                               @                                    - @                              
                               @                                    : @                              
@@ -808,6 +918,16 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-033]     The Welcome Mat
+
+A plain door at the end of the Sublevel 6 corridor. It has no handle on this side, and nobody has ever opened it. 
+
+The row of shoes outside it gets one pair longer whenever a staff member goes missing, 
+and every pair is lined up neatly with the laces tied. 
+
+This morning's pair was child-sized. The facility has no children on staff.
+
 )";
     }
 
@@ -840,10 +960,10 @@ namespace Subject
                            @  @   *. . :@.+.::@::::=:#      @ :   @   +%@= = .  # + =@              
                            @  @   *. :  @ #   @    : +   .  @ :   @   ++@. + .  % + =@              
                            %  @   *. :  @ #   @    : +   .  @ :   @   *%@. + .  @ + -@              
-                           @  @   *. :  @ # .  %%  . +   .  @ :   @   *%@. +    @ + -@                      [AX - 034]     The Aviary
+                           @  @   *. :  @ # .  %%  . +   .  @ :   @   *%@. +    @ + -@                      
                            %  @   *  :  @ :   #@@* . +   .  @ :   @   *%@. +    @ * -@              
                            @  %   *  :  @     *@@  . +   .  @ :   @   #%@. +    @ # -@              
-                           @  %   *  :  @  @@@+@=@@- *   .  @ :   @   #%@. +    @ # -@                      An ornate birdcage with a researcher inside, sitting on the perch and hugging their knees. The door has been open for six years and they haven't left. Their staff file says they're still on active duty, still sending emails and still at their desk. Nobody wants to be the one who asks which of them is real.
+                           @  %   *  :  @  @@@+@=@@- *   .  @ :   @   #%@. +    @ # -@                      
                            @  %   *  :  @ @@@=@ -@#@ *      @ :   @   #%@: +    @ # *%@@            
                            @  %   *  :  @ @@@@+     .@   .  @ :   @   #%@: +   .@#@@##.             
                            @  %   *  :  @:@@@%@@@@@@@@      @ :   @   #%@@@*    @ # :%              
@@ -869,6 +989,15 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-034]     The Aviary
+
+An ornate birdcage with a researcher inside, sitting on the perch and hugging their knees. 
+The door has been open for six years and they haven't left. 
+
+Their staff file says they're still on active duty, still sending emails and still at their desk. 
+Nobody wants to be the one who asks which of them is real.
+
 )";
     }
 
@@ -897,10 +1026,10 @@ namespace Subject
       +#@@:@*-@@@@@%@@@@@@@@@@@@@+@@@@@@.:+@@@@@@@@@@@@@@%@@#@@@@@@@@@@@@@@@@@@@@@@@#++-@@-@@@      
       =+@%#%:@@@@@@#@@@@@@@@@@@@#@@@*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:@@=@@@      
       @@+=@% :                                                                        : @-@@=@      
-      @@ #@@#                                                                       .  %@@@@+@                  [AX - 035]     The Air Handler
+      @@ #@@#                                                                       .  %@@@@+@                  
       #@ %@@*  :                                                                    :  %@@@ .#      
       =@@%@@#  .#    *##- @@*@@@@=:=-@@@@@@@#@@#%@@@%@%=%@@@.@@#=-@@@@@:= @@@@%+@- @*  %@@. *@      
-      =@@@%.* :* :% -+@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+@@@@@@@@@@@@@%%:.:--=-@+ %@@ * @                  Whenever the corridor lights are off, a pair of eyes can be seen through a ventilation grate on Sublevel 4. The duct behind the grate was filled with concrete in 2011 and leads nowhere. For fourteen years every grate on the sublevel has breathed out together, once every six seconds, at body temperature. None of them ever breathed in. At 02:40 on 2026-10-30, every grate on the sublevel breathed in.
+      =@@@%.* :* :% -+@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+@@@@@@@@@@@@@%%:.:--=-@+ %@@ * @                  
       +@@@@%*.@@@@@@@@@@@@@@@   =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ @@@* *=+@. = @      
       @#@@@@ @::=#@@@@*#@@@=*=@@@@#@@#+#@@%+%@++@@%*+%@@+*%+@+#%@+#-@@**%+@%*@@++%--+.@ @-@@@@      
       @+@+@@                     .                               ..                    :@-@@@@      
@@ -930,6 +1059,19 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-035]     The Intake Vent
+
+Whenever the corridor lights are off, a pair of eyes can be seen through a ventilation grate on Sublevel 4. 
+The duct behind the grate was filled with concrete in 2011 and leads nowhere. 
+
+For fourteen years every grate on the sublevel has breathed out together, 
+once every six seconds, at body temperature. 
+
+None of them ever breathed in. 
+
+At 02:40 on 2026-10-30, every grate on the sublevel breathed in.
+
 )";
     }
 
@@ -957,10 +1099,10 @@ namespace Subject
      @@@@--  +                     = .%@+ +       :    -- # :@@  .                    =-  +@@@@     
      #@@@==  =                     -  %@+ +     -.    *   # :@@. :                    =- :*@@%*     
      @%@@   .     : .. .....  .    = .@%+ *     +:  =:    % :@@.         ...... .          @@@@     
-     @@@@.                         - .@@* *     =..+      % :@@. .                       : @@@@                 [AX - 036]     The Scale Model
+     @@@@.                         - .@@* *     =..+      % :@@. .                       : @@@@                 
      @@%@: .                       -  @@+ +     *+        + -@@.                        .. @%@@     
     %*%-*-=++#%%%%%@@@@@@@@@@@%@%@%#*=#*+*#%@@@@@@@@@@@@@@%#+#*=*##%%%#*%%@@@@@@@%%##*++=--#=%++    
-      . .                             :-                     ..                            .  .                 A dollhouse in Archive Room R-7 is an exact model of the facility, correct down to the redacted floors. It has one lit room. A small doll stands in it, and the doll always matches whoever is alone in that room in the real building. A tall, thin figure with no face stands beside it. Staff who have been in the lit room report nothing unusual. The model's figure gets one room closer to the small doll every day, and its arm is now raised. Earlier this week the dollhouse grew a sixth floor that isn't on any blueprint, and its lights are on.
+      . .                             :-                     ..                            .  .                 
      @@@@                             %@ .                   @%                          -.@@@@     
      @@@@:-=.                       =-%@++-                *%%%=-                      -*#=@@@@     
      :#@@+:  :                     .:.%@--.               +=-@@--                     :.  +@@%@     
@@ -991,6 +1133,20 @@ namespace Subject
   -%%##+                                                                                    @@%@%   
                                                                                                     
                                                                                                     
+
+[AX-036]     The Scale Model
+
+A dollhouse in Archive Room R-7 is an exact model of the facility, correct down to the redacted floors. 
+
+It has one lit room. A small doll stands in it, and the doll always matches whoever is alone in that 
+room in the real building. A tall, thin figure with no face stands beside it. 
+
+Staff who have been in the lit room report nothing unusual. 
+
+The model's figure gets one room closer to the small doll every day, and its arm is now raised. 
+
+Earlier this week the dollhouse grew a sixth floor that isn't on any blueprint, and its lights are on.
+
 )";
     }
 
@@ -1010,10 +1166,10 @@ namespace Subject
                          #**#@@@@@@@@@@@@@@@@@@@@@@@@@@..@@-.  *  ##@*                              
                          #+ %@@@@@@*@@@@@@@@@@@@@@@@@@@@@@@%.     **@*                              
                          #@ @@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@%: @+  #*@*                              
-                         *@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*#= -   *@@*                            [AX - 037]     The Door is A Jar  
+                         *@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*#= -   *@@*                              
                          %@ @@@@##@@@@@@@@@@@@@@@@@@@@@@@#*  :@   *@@*                              
                          *@ @@@@*@@%@@@@@@@@@@@@@@@@@@@@@@@=. *   *%@*                              
-                         =@ @@@@#%@@@@@@@@@@@@@@@@@@@@*@+ +@@@    *=@*                            A door has appeared in the north wall of Corridor C-12, which was solid brick until 1999. It is always open exactly four centimetres. Nobody has ever seen it closed, and nobody has ever seen past the gap. On every inspection the fingers around its edge are a little longer and a little more numerous. The current count is nineteen, from knee height to the lintel. Personnel are instructed never to stand where the gap can see them. The door has started trying to open wider, very slowly, like someone being polite.
+                         =@ @@@@#%@@@@@@@@@@@@@@@@@@@@*@+ +@@@    *=@*                            
                          -@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:. @*  #%@*                              
                          *@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@*@=. -.  #@@#                              
                          =@ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@--@@@    *@@#                              
@@ -1052,6 +1208,19 @@ namespace Subject
                                         .=@+::@@@@%@+@   =@+:     *#@=                              
                                                  +@@@.  +-@*                                        
                                                           +                                         
+
+[AX-037]     The Door Ajar
+
+A door has appeared in the north wall of Corridor C-12, which was solid brick until 1999. 
+
+It is always open exactly four centimetres. 
+Nobody has ever seen it closed, and nobody has ever seen past the gap. 
+
+On every inspection the fingers around its edge are a little longer and a little more numerous. The current count is nineteen, 
+from knee height to the lintel. Personnel are instructed never to stand where the gap can see them. 
+
+The door has started trying to open wider, very slowly, like someone being polite.
+
 )";
     }
 
@@ -1082,10 +1251,10 @@ namespace Subject
                                              @*%@@@@                                                
                                              @@@@@@@                                                
                                              @@@@@@%                                                
-                                             @@@@@@%                                                [AX - 038]     The Temper Tape
+                                             @@@@@@%                                                
                                              @#=:.=%                                                
                                              # +@@@#                                                
-                                             +-*%@@#                                                A tape measure in the Facilities toolbox measures how much patience a person has left, in centimetres. Managers check it before giving bad news, and HR schedules hard conversations around it. The staff average is 140 cm on Monday and 12 cm by Friday afternoon. When it was pointed at the occupant of Containment Cell 9, it ran out 400 metres of tape. Then it curled into a question mark, because it doesn't know what that occupant is being patient for.
+                                             +-*%@@#                                                
                                              @@@@@@#                                                
                                              @@@@@@#                                                
                                              @@#: :#                                                
@@ -1113,6 +1282,17 @@ namespace Subject
                                           #@  @. .@                                                 
                                               -.                                                    
                                                                                                     
+
+[AX-038]     The Temper Tape
+
+A tape measure in the Facilities toolbox measures how much patience a person has left, in centimetres. 
+
+Managers check it before giving bad news, and HR schedules hard conversations around it. 
+
+The staff average is 140 cm on Monday and 12 cm by Friday afternoon. When it was pointed at the occupant 
+of Containment Cell 9, it ran out 400 metres of tape. Then it curled into a question mark, because it 
+doesn't know what that occupant is being patient for.
+
 )";
     }
 
@@ -1131,10 +1311,10 @@ namespace Subject
 @*-@@@@     -@@         #:       : :@%: -@:-=  :@@@:.-#@@@@@@@@- @:.    *    +-     :@@@@    *@@@@: 
 @%@@@@@    =@@#   :   @#   =%.  %= #@@@#@@@%@%%@@@@@@@@@@@@@@@@# -@:     @%   @%      @@@##  *@=@@@:
 @@%=-@=   @@@@.    .=@@        .#* %@@@@@@@@@=@@@@@@@@=@@@@@@@@* *+*  .  #@%. *@@@    =@*@@:  + :%@@
-@%  #@- %@@-@#    *@@@:     #  =@::-@@#@@@@%@::=+@@: +@@%@@@@@@: *%:     .@@@= .*@#   *@= @@=    :@@            [AX - 039]     Moore
+@%  #@- %@@-@#    *@@@:     #  =@::-@@#@@@@%@::=+@@: +@@%@@@@@@: *%:     .@@@= .*@#   *@= @@=    :@@            
 @   #@-*@@ -@#   @@ @@:=  =@.   %* :@@@=@@@@-            *@@*@-   @  =@   @@*@:  @@*  @@. #@@=    +@
     %@@@@  -@=  =@+ =@:  @@%  + .@:* *@%@@.               =@-       : @@ :@= @@  .@@  +*   @@% -   @
-    @@@@   :@% =@@  -@% @@%% @=    %  :=@=   =@@@@@@@@@-   =        *% @+#@  *@:  #@#@:-   @@@     @            A broad, bearded man in a dark work shirt with a blank name patch. He says he is not an anomaly. He says he is the building services supervisor. Records show no hire date, no supervisor and no office. When he finds a code violation or unpermitted work, he roars, and the roar can be heard on every level of the facility at once, including sealed sublevels that have no ventilation. Containment cells report their occupants going quiet for hours afterward. Staff are advised to pull their permits. Moore is aware. Moore was always aware.
+    @@@@   :@% =@@  -@% @@%% @=    %  :=@=   =@@@@@@@@@-   =        *% @+#@  *@:  #@#@:-   @@@     @            
  @  %@@%:@@@%* @@=  :@@*@.:@%@.:-  #        .           -          :=@ #@@@  =@.  *@@@@:   #@@:@@@@#
      @@-:*@@-*=@@    @@@@  @@% +:: *-      =             =       - :=@ =@@   #@  @%@@@=    +@@@@*  @
   :- @@@: : :@@@@ *: *@@=  =@@ :**= +      *   %@* +@@ - %      . :=@  @@:   @@ ===@@+    .@@@.:=.=@
@@ -1149,6 +1329,20 @@ namespace Subject
   *    =%@:     #%%     +: :@%          @@@@@#           @@*@@*.            *%*%       *@=: *#     @
    @=     -@+      @@+  :     =+:         #+@@* :@- :%+ @@=+@@           #@#           : =:+     == 
     :@:     %@*      =@@-                   @@@% @@@@+ @@%=@+                          :=      :%.   
+
+[AX-018]     Moore
+
+A broad, bearded man in a dark work shirt with a blank name patch. He says he is not an anomaly. 
+He says he is the building services supervisor. 
+
+Records show no hire date, no supervisor and no office. 
+
+When he finds a building code violation or unpermitted work, he roars, and the roar can be heard 
+on every level of the facility at once, including sealed sublevels that have no ventilation. 
+Containment cells report their occupants going quiet for hours afterward. 
+
+Staff are advised to pull their permits. Moore is aware. Moore was always aware.
+
 )";
     }
 
@@ -1168,10 +1362,10 @@ namespace Subject
                                        -    **@:@%@@@@@+     :   -                                  
                                        =@@@@ @@@ @@% .-    = -   :                                  
                                   .   #% @@@@@@=@=@#*@    -%=@   :                                  
-                                  .   :  #@@=@@:@:         # :   :                                      [AX - 040]     The Handler
+                                  .   :  #@@=@@:@:         # :   :                                      
                                      *@#  @@+@@@:@.*%   -    @*  :                                  
                                      @@@  +@ *@@:@ .@-  . : %@@  :                                  
-                                    .@@%- *%+:*@%   -*:.    #@@  :                                      A wooden marionette in a plain grey suit hangs in Lost Property Room L-2. Its strings run up through the ceiling tiles and keep going past the floor above. No blade has ever cut them. Whenever the marionette moves, someone somewhere in the facility makes the same movement without noticing. Researchers have logged 1,204 matching movements, and affected staff wake up with thin red lines around their wrists. On 2026-11-25 the marionette's strings went slack and it dropped to the floor. Every staff member said they felt lighter afterward. The strings still hang there with nothing attached, and they are still moving.
+                                    .@@%- *%+:*@%   -*:.    #@@  :                                      
                                   . #@@-   @*#-+@.  @@      %@@+ :                                  
                                   . @@@ :  +@@#.-% :*   ..  +@@% :                                  
                                     @@@     *@@@...@     :  =@@% :                                  
@@ -1210,6 +1404,22 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX-040]     The Handler
+
+A wooden marionette in a plain grey suit hangs in Lost Property Room L-2. Its strings run up through 
+the ceiling tiles and keep going past the floor above. No blade has ever cut them. 
+
+Whenever the marionette moves, someone somewhere in the facility makes the same movement without noticing. 
+
+Researchers have logged 1,204 matching movements, and affected staff wake up with thin red lines 
+around their wrists. 
+
+On 2026-11-25 the marionette's strings went slack and it dropped to the floor. 
+Every staff member said they felt lighter afterward. 
+
+The strings still hang there with nothing attached, and they are still moving.
+
 )";
     }
 

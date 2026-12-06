@@ -2,27 +2,71 @@
 
 > **Project type:** C++ text-based facility management and simulation game  
 > **Status:** Active development  
-> **Last updated:** November 29, 2026  
-> **Purpose of this document:** A living record of the project's development, implemented systems, architecture, mechanics, testing, refactoring, and outstanding work.
+> **Current milestone:** Milestone 2  
+> **Last updated:** December 6, 2026  
+> **Purpose of this document:** A living record of the project's development, implemented systems, architecture, mechanics, testing, refactoring, technical decisions, and outstanding work.
 
 ---
 
 ## 1. Project Overview
 
-**Anomaly//Containment** is a text-based facility management and simulation game. The player manages a facility responsible for containing anomalous entities while maintaining resources, personnel, containment stability, research, infrastructure, and field operations.
+**Anomaly//Containment** is a text-based facility management and simulation game in which the player assumes responsibility for operating a facility dedicated to the discovery, research, and containment of anomalous entities.
 
-The project has grown from a foundational console game into a collection of interconnected management systems. Its design emphasizes resource management, progression over time, personnel allocation, containment upkeep, facility expansion, research, and missions.
+The player must maintain facility resources, recruit and manage specialized personnel, preserve containment stability, conduct anomaly research, improve infrastructure, construct departments, and deploy personnel on field operations.
+
+The project combines strategic resource management, interconnected simulation mechanics, environmental storytelling, hidden discoveries, and narrative progression within a persistent console-based interface.
+
+Originally developed as a foundational C++ console game, Anomaly//Containment has evolved into a modular management simulation featuring multiple interacting gameplay systems, object-oriented architecture, dynamically managed objects, automated regression testing, and systematic software refactoring.
 
 ### Core gameplay loop and goals
 
-- Manage facility resources, including credits and power.
+- Manage facility resources, including credits, power, and research points.
+    
 - Maintain facility stability and anomaly containment.
-- Hire, manage, and assign personnel.
-- Research anomalous subjects and unlock information/progression.
-- Upgrade facility capabilities.
-- Construct departments with prerequisites, staffing, costs, and time requirements.
-- Assign personnel to field missions and progress operations over in-game days.
-- Advance time and handle daily systems such as government funding, project construction, and mission progression.
+    
+- Recruit, manage, and assign specialized personnel.
+    
+- Research anomalous entities and reveal restricted information.
+    
+- Discover and register additional anomalies.
+    
+- Upgrade facility infrastructure and operational capabilities.
+    
+- Construct departments with prerequisites, staffing requirements, costs, and construction durations.
+    
+- Deploy personnel on field missions.
+    
+- Manage mission progression, outcomes, and rewards.
+    
+- Advance time and process daily facility operations.
+    
+- Investigate hidden communications and restricted archives.
+    
+- Balance immediate operational requirements against long-term facility development.
+    
+
+### Development philosophy
+
+The project is being developed through incremental implementation, controlled testing, and systematic architectural improvement.
+
+Development priorities include:
+
+- Clear separation of responsibilities.
+    
+- Modular and maintainable source code.
+    
+- Reliable interaction between gameplay systems.
+    
+- Appropriate object ownership and memory management.
+    
+- Consistent input validation.
+    
+- Regression testing following implementation changes.
+    
+- Documentation of technical decisions and unresolved findings.
+    
+- Preservation of existing functionality during refactoring.
+    
 
 ---
 
@@ -30,324 +74,1138 @@ The project has grown from a foundational console game into a collection of inte
 
 ### Facility management
 
-The `Facility` class acts as the central management layer for the game. It tracks and coordinates important facility state, including:
+The `Facility` class serves as the central gameplay management layer. It maintains facility state and coordinates interactions between the major simulation systems.
+
+Its responsibilities include:
 
 - Current day and day progression.
-- Credits and power.
-- Government funding.
+    
+- Credits and power management.
+    
+- Government funding calculations.
+    
 - Facility stability.
-- Research points and progression.
-- Facility upgrades and upgrade levels.
-- Staff roster and availability.
-- Anomaly registry and anomaly access.
-- Department construction projects.
-- Mission data, active missions, and staff assignment records.
-- Facility status and management operations.
+    
+- Research points.
+    
+- Anomaly registration and containment.
+    
+- Staff recruitment and roster management.
+    
+- Personnel availability and assignments.
+    
+- Facility upgrade levels.
+    
+- Department construction and completion.
+    
+- Active facility projects.
+    
+- Anomaly research progression.
+    
+- Mission assignments and progression.
+    
+- Mission completion and reward processing.
+    
+- Daily operational reporting.
+    
 
-Facility initialization has been confirmed to include three starter anomalies, initial resources, and a starting day:
+### Recorded starting facility configuration
 
-- **AX001 – The Whispering Archive** (stability initialized at 85)
-- **AX002 – The Shifting Corridor** (stability initialized at 55)
-- **AX003 – The Forgotten Signal** (stability initialized at 20)
+|Resource|Starting value|
+|---|---|
+|Current Day|1|
+|Credits|1,500|
+|Power|100|
+|Facility Stability|100%|
+|Research Points|0|
+|Registered Staff|0|
+|Facility Upgrade Levels|0|
+|Completed Departments|0|
 
-> Note: Official anomaly naming and registry details are logged in the project's current Master Anomaly Registry. There are currently 60 total Anomaly.
+A more recent recorded initialization checkpoint includes two starter anomalies:
+
+|ID|Anomaly|Initial Stability|
+|---|---|---|
+|AX001|Whispering Archive|45%|
+|AX002|Forgotten Signal|10%|
+
+The starter anomaly configuration has changed during development. Earlier configurations remain historical records and should not be treated as the current authoritative configuration without source verification.
 
 ### Anomaly management and containment
 
-Anomaly management includes a registry of anomalous entities, stable identifiers, containment/stability tracking, anomaly lookup, display, and maintenance operations.
+The anomaly management system maintains registered anomalous entities, permanent identifiers, containment stability, descriptive information, and maintenance operations.
 
-Confirmed design and behavior:
+Implemented functionality includes:
 
-- Anomalies use permanent identifiers (AX-series IDs).
-- Anomaly lookup uses identifiers rather than a separate ID-mapping subsystem.
-- Stability is constrained/clamped to valid limits.
-- Maintenance checks for invalid anomaly IDs and preserves resources when a request is invalid.
-- Anomaly maintenance and containment operations are integrated with facility resources.
-- Anomaly display and stability information are part of the management interface.
-- The facility begins with three collected starter anomalies and their dossiers available for study and containment.
+- Permanent AX-series anomaly identifiers.
+    
+- Anomaly registration and lookup.
+    
+- Anomaly descriptions and identifying information.
+    
+- Stability tracking.
+    
+- Stability range validation and clamping.
+    
+- Daily anomaly stability decay.
+    
+- Containment status classification.
+    
+- Resource-based maintenance operations.
+    
+- Validation of invalid anomaly selections.
+    
+- Preservation of resources when maintenance requests are rejected.
+    
+- Integration with government funding.
+    
+- Integration with anomaly research.
+    
+- Registration of newly discovered anomalies.
+    
+- Anomaly artwork viewing.
+    
+
+### Anomaly stability classification
+
+|Stability Range|Classification|
+|---|---|
+|70–100%|Stable|
+|31–69%|Unstable|
+|0–30%|Critical|
+
+Anomaly stability influences the facility's operational condition and government funding, establishing a direct relationship between containment performance and economic sustainability.
 
 ### Dossier and archive research
 
-The dossier system provides information about anomalies that can be revealed through research.
+The dossier system provides access to information concerning registered anomalies.
+
+Information can be progressively revealed through research, encouraging players to investigate anomalies rather than immediately receiving all available information.
 
 Implemented behavior includes:
 
-- Dossier displays hide unrevealed sections.
-- Unlocked/revealed sections become visible.
-- Dossier title and footer persist in the display.
-- Dossier artwork is retained in the presentation.
-- The research/dossier display checks were reported passing.
-- The archive/dossier navigation is part of the broader interface.
+- Anomaly-specific dossiers.
+    
+- Hidden and unrevealed information sections.
+    
+- Research-based information unlocking.
+    
+- Persistent dossier titles and footers.
+    
+- Anomaly artwork integration.
+    
+- Archive navigation.
+    
+- Research point requirements.
+    
+- Research progression and completion.
+    
+- Research reward processing.
+    
 
-A deferred integration item is to ensure the archive's collected-dossier information stays synchronized with the Facility's live anomaly roster as new anomalies are discovered.
+Research categories include:
+
+|Research Category|Purpose|
+|---|---|
+|Dossier|Reveals additional anomaly information.|
+|Facility Benefit|Provides benefits associated with facility operations.|
+|Anomaly Power|Represents research into anomalous properties and capabilities.|
+
+The research framework is operational, although additional rewards, gameplay effects, and anomaly-specific research content remain areas of continued development.
+
+Synchronization between newly discovered anomalies and available archive entries remains an integration verification item.
 
 ### Staff management
 
-Staff management includes hiring, roster display, availability, assignment, and personnel condition.
+The staff management system supports personnel recruitment, specialization, condition, availability, assignment, and operational contributions.
 
-Confirmed functionality:
+Implemented functionality includes:
 
-- Hiring staff and adding them to the roster.
-- Tracking staff condition.
-- Displaying staff information and roster data.
-- Managing availability.
-- Assigning staff to facility projects and missions.
-- Releasing staff back to the available pool when assignments/projects finish.
-- Preventing staff from being dismissed while assigned, where applicable.
-- Preventing double-booking across facility upgrades, department construction, and active missions.
+- Staff recruitment.
+    
+- Hiring costs.
+    
+- Permanent personnel identifiers.
+    
+- Personnel names and skill levels.
+    
+- Personnel condition tracking.
+    
+- Specialized staff behavior.
+    
+- Daily staff contributions.
+    
+- Staff roster display.
+    
+- Personnel availability tracking.
+    
+- Facility upgrade assignments.
+    
+- Department construction assignments.
+    
+- Field mission assignments.
+    
+- Personnel release following project completion.
+    
+- Prevention of conflicting assignments.
+    
+- Prevention of invalid personnel dismissal.
+    
 
-A staff display enhancement was completed to show personnel condition in `Staff::displayInfo()`.
+### Personnel specializations
 
-The project includes staff role/specialization types, including examples such as `Researcher`, `Technician`, `SecurityOfficer`, `MedicalOfficer`, and `ContainmentSpecialist`. 
-Planned Staff roles: `Mission Specialist`, `Engineer`
+|Specialization|Hiring Cost|Primary Responsibility|
+|---|---|---|
+|Researcher|200|Generates research points.|
+|Technician|150|Supports facility power production.|
+|Containment Specialist|200|Improves anomaly containment stability.|
+|Security Officer|200|Supports facility stability.|
+|Medical Officer|250|Restores personnel condition.|
+|Mission Specialist|300|Supports field mission performance.|
+
+The `Staff` class provides the common foundation for specialized personnel classes.
+
+Specialized behavior is implemented through inheritance and polymorphism, allowing personnel to perform different duties while being managed through a common staff collection.
+
+An Engineer specialization remains a planned development possibility.
+
+### Personnel assignment management
+
+Personnel availability is shared across multiple gameplay systems.
+
+A staff member assigned to one operation cannot simultaneously participate in another incompatible assignment.
+
+Assignment tracking currently includes:
+
+- Facility upgrades.
+    
+- Department construction.
+    
+- Field operations.
+    
+
+Completed projects release assigned personnel back into the available staff pool.
+
+Personnel assignment interfaces have also been improved to provide condensed, single-line staff listings containing relevant selection information.
 
 ### Research and progression
 
-The research system tracks research points and progression, including the ability to spend points toward unlocks or improvements.
+The research system supports the generation, expenditure, and application of research points.
 
-Confirmed elements:
+Implemented functionality includes:
 
-- Research points are tracked by the facility.
-- Research progression and point-spending functionality has been implemented.
-- Research tests were reported passing (12/12 in a prior test run).
-- Dossier information is revealed through the research flow.
-- Research is connected to facility progression and unlockable capabilities.
+- Research point generation through personnel contributions.
+    
+- Research point tracking.
+    
+- Research requirement validation.
+    
+- Anomaly research registration.
+    
+- Research project progression.
+    
+- Research completion.
+    
+- Dossier information unlocking.
+    
+- Research reward processing.
+    
+- Integration with daily facility operations.
+    
+
+Additional research benefits and technology development remain planned areas of expansion.
 
 ### Facility upgrades
 
-Facility upgrades use timed projects, resource requirements, staff requirements, and persistent upgrade levels.
+Facility upgrades improve operational capabilities through timed construction projects.
 
-Confirmed upgrade types and specifications from a prior implementation checkpoint:
+Each upgrade category supports three levels of progression.
 
-|Upgrade|Credit Cost|Construction Time|Staff Required|
-|---|--:|--:|--:|
-|Power Infrastructure|300|3 days|2|
-|Containment Systems|350|4 days|2|
-|Facility Expansion|500|5 days|3|
-|Research Laboratories|400|4 days|2|
+|Upgrade|Base Credit Cost|Staff Required|Base Construction Time|Maximum Level|
+|---|---|---|---|---|
+|Power Infrastructure|300|2|3 days|3|
+|Containment Systems|350|2|4 days|3|
+|Facility Expansion|500|3|5 days|3|
+|Research Laboratories|400|2|4 days|3|
 
-Confirmed functionality from upgrade testing:
+Implemented functionality includes:
 
-- Concurrent projects can be active.
-- Credits are checked and charged.
-- Staff are assigned to projects and released when projects finish.
-- Invalid project starts are rejected.
-- Assigned staff cannot be dismissed when dismissal would violate assignment rules.
-- Project completion permanently updates upgrade levels.
-- Power Infrastructure and Research Laboratories reached Level 1 of 3 during a recorded checkpoint.
-- Project completion and staff release behavior were tested.
+- Four upgrade categories.
+    
+- Twelve total available upgrade levels.
+    
+- Resource requirement validation.
+    
+- Personnel requirement validation.
+    
+- Concurrent project management.
+    
+- Prevention of duplicate active upgrade requests.
+    
+- Target upgrade level tracking.
+    
+- Construction duration tracking.
+    
+- Daily project progression.
+    
+- Permanent upgrade level progression.
+    
+- Maximum upgrade level enforcement.
+    
+- Personnel release following completion.
+    
+- Invalid project request handling.
+    
+
+Live gameplay testing has verified upgrade construction, target-level progression, staff assignment, completion, and personnel release.
 
 ### Facility department construction
 
-A separate department construction system was implemented, using department project objects and construction progression.
+The department construction system allows the player to expand the facility through specialized infrastructure projects.
 
-Confirmed mechanics:
+Departments have individual costs, staffing requirements, construction durations, and prerequisite conditions.
 
-- Ten department construction projects are defined.
-- Departments have credit costs, staff requirements, construction durations, and prerequisite conditions.
-- Departments can be constructed over time rather than instantly.
-- Staff are assigned during construction and released upon completion.
-- Construction prerequisites control which departments can be built.
-- Invalid construction attempts are rejected when requirements are not met.
-- Credits and staffing requirements are validated.
-- Completion unlocks additional department availability and functionality.
-- Construction timers advance through day progression.
-- Department projects are stored polymorphically using `std::unique_ptr<FacilityDepartmentProject>` in a vector.
+|Department|Credit Cost|Staff|Construction Time|Prerequisites|
+|---|---|---|---|---|
+|Operations Center|400|2|3 days|None|
+|Research Laboratory|450|2|4 days|None|
+|Engineering Workshop|500|2|4 days|Research Laboratory|
+|Personnel Quarters|600|3|5 days|None|
+|Medical Wing|700|2|5 days|Personnel Quarters|
+|Secure Storage|500|2|4 days|Operations Center|
+|Containment Monitoring|800|3|6 days|Research Laboratory|
+|Intelligence Division|900|2|6 days|Operations Center|
+|Advanced Development Division|1,200|3|7 days|Engineering Workshop and Containment Monitoring|
+|Facility Expansion|1,500|4|8 days|Intelligence Division and Advanced Development Division|
 
-Confirmed department specifications (available information; incomplete list):
+Implemented functionality includes:
 
-| Department                    |  Cost | Staff | Construction Time | Prerequisite                                         |
-| ----------------------------- | ----: | ----: | ----------------: | ---------------------------------------------------- |
-| Operations Center             |   400 |     2 |            3 days | None confirmed                                       |
-| Research Laboratory           |   450 |     2 |            4 days | None confirmed                                       |
-| Engineering Workshop          |   500 |     2 |            4 days | Research Laboratory                                  |
-| Personnel Quarters            |   600 |     3 |            5 days | None confirmed                                       |
-| Medical Wing                  |   700 |     2 |            5 days | Personnel Quarters                                   |
-| Secure Storage                |   500 |     2 |            4 days | Operations Center                                    |
-| Containment Monitoring        |   800 |     3 |            6 days | Research Laboratory                                  |
-| Intelligence Division         |   900 |     2 |            6 days | Operations Center                                    |
-| Advanced Development Division | 1,200 |     3 |            7 days | Engineering Workshop, Containment Monitoring         |
-| Facility Expansion            |  1500 |     4 |            8 days | Intelligence Division, Advanced Development Division |
+- Ten department construction projects.
+    
+- Department prerequisite validation.
+    
+- Credit requirement validation.
+    
+- Personnel requirement validation.
+    
+- Staff assignment.
+    
+- Timed construction progression.
+    
+- Concurrent project management.
+    
+- Department completion tracking.
+    
+- Personnel release following completion.
+    
+- Prevention of duplicate construction.
+    
+- Department-based progression gates.
+    
 
-The Operations Center completion is a confirmed progression gate for Field Operations access. It also unlockes Secure Storage and Intelligence Division in the department prerequisite system.
+Completed departments are displayed using a condensed presentation to reduce unnecessary console output.
 
-> Facility Expansion can unlock additional Departments in future development.
+The Operations Center serves as the confirmed progression gate for Field Operations.
+
+Additional department-specific gameplay benefits and expansion opportunities remain areas of future development.
 
 ### Field Operations and missions
 
-Field Operations is an expanding system for sending personnel on missions outside the facility.
+Field Operations allows the player to deploy personnel on missions outside the facility.
 
-Confirmed functionality:
+The system has progressed from mission selection and assignment into an operational mission lifecycle.
 
-- Field Operations access is gated by Operations Center completion.
-- Field Operations menu includes a Mission Board and Active Missions.
-- Missions can be selected and viewed by ID.
-- Mission data includes mission identity, description, location, staff requirements, duration, rewards, remaining time, and active/completed state.
-- Mission assignments track assigned staff.
-- Staff availability is integrated with mission assignment.
-- Mission assignments prevent double-booking staff already committed to upgrades, construction, or other missions.
-- Mission progression is intended to advance over in-game days.
-- Mission deployment and reward completion are still in development.
+The current documented mission database contains 20 missions distributed across four Mission Board pages, with five missions displayed per page.
+
+Implemented functionality includes:
+
+- Operations Center access requirement.
+    
+- Field Operations menu.
+    
+- Paginated Mission Board.
+    
+- Active Missions interface.
+    
+- Mission selection by permanent identifier.
+    
+- Mission descriptions and locations.
+    
+- Mission difficulty levels.
+    
+- Personnel requirements.
+    
+- Mission duration.
+    
+- Credit and research rewards.
+    
+- Personnel assignment.
+    
+- Mission Specialist integration.
+    
+- Prevention of conflicting staff assignments.
+    
+- Mission deployment.
+    
+- Daily mission progression.
+    
+- Mission completion.
+    
+- Mission outcome processing.
+    
+- Reward distribution.
+    
+- Personnel release.
+    
+
+### Recorded mission examples
+
+|Mission|Staff Required|Duration|Credit Reward|Research Reward|Difficulty|
+|---|---|---|---|---|---|
+|Echoes of the Past|2|3 days|250|40|2|
+|Silent Observatory|2|4 days|350|60|3|
+|Lost Research Logs|3|5 days|500|100|4|
+
+### Mission outcomes
+
+The mission system supports multiple possible completion outcomes.
+
+|Outcome|Reward Behavior|
+|---|---|
+|Success|Full mission rewards.|
+|Partial Success|Reduced mission rewards.|
+|Failure|No mission rewards.|
+|Critical Failure|No mission rewards.|
+
+Live gameplay testing has demonstrated successful, partially successful, and failed mission outcomes.
+
+Mission proficiency currently contributes to mission outcome determination through Mission Specialist personnel.
+
+A planned refinement will derive Mission Specialist proficiency directly from personnel skill level rather than maintaining an independently entered proficiency value.
 
 ### Mission data and assignment architecture
 
-`Mission` represents the mission definition and progression state. Confirmed fields/behaviors include:
+The `Mission` class represents mission definitions and runtime progression state.
 
-- Mission ID and identifying information.
-- Description and location.
-- Personnel requirements.
-- Duration.
-- Credit and research-point rewards.
-- Days remaining.
-- Active/completed status.
-- `startMission()`.
-- `advanceMission()`.
-- Accessors for mission information/state.
+Its responsibilities include:
 
-`MissionAssignment` is a value-based record that stores:
+- Mission identifier.
+    
+- Mission name.
+    
+- Mission description.
+    
+- Mission location.
+    
+- Required personnel.
+    
+- Mission duration.
+    
+- Credit rewards.
+    
+- Research rewards.
+    
+- Difficulty.
+    
+- Remaining duration.
+    
+- Active status.
+    
+- Completion status.
+    
+- Mission outcome.
+    
+- Mission lifecycle operations.
+    
+
+The `MissionDatabase` component maintains registered mission definitions and provides access to the mission catalog.
+
+The `MissionAssignment` structure stores:
 
 - Mission ID.
-- Assigned staff IDs.
+    
+- Assigned personnel IDs.
+    
 
-Facility stores assignment records and includes a lookup function `findMissionAssignment(int)` that returns the matching record or `nullptr` when no matching assignment exists.
-
-Mission assignments are stored as ordinary objects, while polymorphic department project objects are stored using `std::unique_ptr`. This reflects the different ownership/design needs of the two systems.
+Mission assignments are stored as value-based records because they do not require polymorphic ownership.
 
 ### Government funding and day advancement
 
-The facility has a daily advancement system that progresses timed systems and delivers government funding.
+Government funding is calculated using registered anomaly stability rather than relying exclusively on a fixed daily payment.
 
-Confirmed behavior:
+This establishes an economic relationship between anomaly containment and facility income.
 
-- Day advances through the game's progression function.
-- Government funding is received daily.
-- Government funding was confirmed at 200 credits/day in a recent checkpoint.
-- Facility construction timers advance.
-- Upgrade project progression is supported.
-- Mission progression is intended to advance through day advancement.
-- Mission rewards were confirmed in a recent checkpoint.
+A recorded starting configuration with anomaly stability values of 45% and 10% produces government funding of 55 credits per day.
+
+Funding changes as anomaly stability changes.
+
+Daily facility operations include:
+
+1. Advance the current day.
+    
+2. Calculate and receive government funding.
+    
+3. Process daily power consumption.
+    
+4. Process anomaly stability decay.
+    
+5. Monitor anomaly stability.
+    
+6. Process personnel contributions.
+    
+7. Advance facility upgrade projects.
+    
+8. Advance anomaly research.
+    
+9. Advance department construction.
+    
+10. Advance active field missions.
+    
+11. Process completed missions.
+    
+12. Generate daily operational reporting.
+    
+
+### Daily Operations Report
+
+The Daily Operations Report provides detailed information about the facility's daily simulation processes.
+
+Recorded report categories include:
+
+- Government funding.
+    
+- Resource changes.
+    
+- Anomaly stability monitoring.
+    
+- Personnel contributions.
+    
+- Facility upgrade progression.
+    
+- Department construction progression.
+    
+- Research progression.
+    
+- Mission progression and completion processing.
+    
+
+A compact Daily Operations Summary has also been implemented to display essential information without overwhelming the persistent facility interface.
+
+The compact summary includes resource changes and relevant facility totals.
+
+Future refinements will expand completion notifications for upgrades, departments, missions, anomaly research, and technology development as appropriate.
+
+### Secret Console and narrative communications
+
+A hidden Secret Console has been implemented to support narrative progression and restricted content.
+
+The console is accessed through a hidden command rather than through ordinary menu navigation.
+
+Implemented functionality includes:
+
+- Hidden console access.
+    
+- System diagnostics interface.
+    
+- Incoming communications.
+    
+- Message archives.
+    
+- Read and unread message tracking.
+    
+- Conditional message delivery.
+    
+- Narrative progression based on previous interactions.
+    
+- Main menu communication notifications.
+    
+- Color-coded communication indicators.
+    
+- Return to the facility management interface.
+    
+
+Narrative communications currently involve AX000 and AX008.
+
+Message delivery is controlled through progression conditions, including previous console access, prior message interactions, and anomaly discovery.
+
+Incoming Communications displays unread messages, while the Message Archive maintains previously read communications.
+
+The system has been live tested for message delivery, notification behavior, message reading, and archive access.
+
+### Hidden anomaly discovery
+
+The anomaly discovery framework supports registering additional anomalies beyond the initial facility configuration.
+
+A restricted discovery mechanism has been implemented for AX008, Asphodel.
+
+The discovery process includes:
+
+- Hidden command recognition.
+    
+- Restricted archive presentation.
+    
+- Anomaly registration.
+    
+- Anomaly artwork presentation.
+    
+- Unlock-state tracking.
+    
+- Narrative communication integration.
+    
+
+The exact discovery commands are intentionally omitted from general project documentation to preserve the intended player experience.
+
+### Anomaly artwork and development tools
+
+Anomaly artwork is incorporated into the console presentation.
+
+Implemented features include:
+
+- Anomaly-specific ASCII artwork.
+    
+- Collected anomaly artwork viewer.
+    
+- Restricted anomaly discovery presentations.
+    
+- Startup artwork and title presentation.
+    
+- Color-coded console output.
+    
+- Dedicated Artwork Debug Console.
+    
+
+The Artwork Debug Console provides a development-oriented interface for inspecting anomaly artwork independently of normal gameplay progression.
 
 ---
 
 ## 3. Classes and Architecture
 
-The following is a class inventory based on known implementation and project checkpoints. It is not guaranteed to be a complete source-tree listing; verify class declarations against the current repository.
+The following inventory represents documented gameplay classes, supporting components, and data structures.
+
+It is not intended to replace an authoritative source-tree inventory.
 
 ### Core gameplay classes
 
-| Class                       | Responsibility                                                                                                                         |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `Facility`                  | Central state and management of resources, staff, anomalies, research, day progression, upgrades, departments, and mission operations. |
-| `Anomaly`                   | Represents an anomalous entity, its identity/data, containment condition, stability, and maintenance behavior.                         |
-| `Staff`                     | Represents personnel information, condition, availability, and staff-related behavior.                                                 |
-| `Research`                  | Research progression and research-point spending/unlock logic.                                                                         |
-| `Mission`                   | Mission definitions, requirements, rewards, duration, and progression/status.                                                          |
-| `MissionAssignment`         | Value record tracking mission ID and assigned staff IDs.                                                                               |
-| `FacilityProject`           | Base/general facility project structure for timed upgrade work.                                                                        |
-| `FacilityUpgrade`           | Specific facility upgrade project and upgrade progression.                                                                             |
-| `FacilityDepartmentProject` | Department construction project, requirements, prerequisites, duration, and completion.                                                |
+|Class|Responsibility|
+|---|---|
+|`Game`|Manages the main game loop, player interaction, menus, interface presentation, and gameplay coordination.|
+|`Facility`|Maintains facility resources, personnel, anomalies, research, projects, and daily operations.|
+|`Anomaly`|Represents an anomalous entity, its identity, description, and containment stability.|
+|`Staff`|Provides the common personnel foundation and specialized duty interface.|
+|`FacilityProject`|Provides the common foundation for timed facility projects.|
+|`FacilityUpgrade`|Represents infrastructure upgrade projects.|
+|`FacilityDepartmentProject`|Represents department construction projects.|
+|`AnomalyResearch`|Represents anomaly-related research projects and progression.|
+|`Mission`|Represents mission definitions, requirements, progression, and outcomes.|
+|`MissionDatabase`|Maintains the registered mission catalog.|
+|`AX000MessageDatabase`|Supports narrative communications and message records.|
 
 ### Personnel specialization classes
 
-Known examples of personnel subclasses/specializations:
+The personnel system includes the following documented specializations:
 
 - `Researcher`
+    
 - `Technician`
-- `SecurityOfficer`
-- `MedicalOfficer`
+    
 - `ContainmentSpecialist`
+    
+- `SecurityOfficer`
+    
+- `MedicalOfficer`
+    
+- `MissionSpecialist`
+    
 
-Planned personnel subclasses/specializations: `Mission Specialist`, `Engineer`
+The specialized personnel classes inherit common behavior and data from `Staff` while providing individual duty implementations.
 
-### Interface and support classes/modules
+An Engineer specialization remains planned rather than confirmed as implemented.
 
-| Class / module              | Responsibility                                                           |
-| --------------------------- | ------------------------------------------------------------------------ |
-| `GameInterface` [POSTPONED] | Interface layer and game presentation/menu handling.                     |
-| `OutputLog`  [POSTPONED]    | Stores and renders recent game messages; confirmed 100-message capacity. |
-| `Helper` utilities          | Shared console/helper functionality.                                     |
-| `Testing` module            | Automated test functions for gameplay systems.                           |
+### Interface and supporting components
 
-Known supporting files/features include `Subject.h`, `SubjectIcon.h`, Windows console helpers, banner presentation, and console cursor/window management. GameInterface and OutputLog have been postponed and removed from development at this time.
+|Component|Responsibility|Status|
+|---|---|---|
+|`Game` interface functions|Menu navigation and persistent console presentation.|Implemented|
+|`StartupSequence`|Startup presentation and initialization sequence.|Implemented|
+|`ArtworkDebugConsole`|Development-oriented anomaly artwork inspection.|Implemented|
+|`Helper`|Shared console operations, formatting, and utility functions.|Implemented|
+|`Testing`|Automated regression testing and scenario simulations.|Implemented|
+|`GameInterface`|Previously proposed dedicated presentation layer.|Postponed|
+|`OutputLog`|Previously proposed centralized message log.|Postponed|
+
+The current persistent console interface is implemented through the existing game and helper architecture.
+
+The earlier `GameInterface` and `OutputLog` implementations remain postponed and should not be confused with the current operational interface.
+
+### Supporting data structures
+
+|Structure|Responsibility|
+|---|---|
+|`MissionAssignment`|Associates mission identifiers with assigned personnel identifiers.|
+|`DailyProjectProgress`|Records project progression and completion information.|
+|`DailyAnomalyStability`|Records daily anomaly stability changes.|
+|`DailyStaffContribution`|Records personnel contributions during daily operations.|
+
+Additional result types, enumerations, and records support validation, research categories, mission outcomes, and gameplay state.
 
 ### Ownership and data structure decisions
 
-- `Facility` stores department projects as `std::unique_ptr<FacilityDepartmentProject>` in a vector to support polymorphic project types and ownership by the facility.
-- `MissionAssignment` is stored as an ordinary value object in the facility because it is a simple assignment record containing mission ID and staff IDs.
-- A lookup helper `findMissionAssignment(int)` finds the assignment record for a mission.
-- Permanent anomaly IDs are used directly for lookup; a separate ID-mapping subsystem was not added.
+The project uses standard C++ containers and ownership mechanisms.
+
+Documented architectural decisions include:
+
+- `std::vector` for dynamic collections.
+    
+- `std::unique_ptr<Staff>` for polymorphic personnel ownership.
+    
+- `std::unique_ptr<FacilityProject>` for polymorphic facility project ownership.
+    
+- Value-based mission assignment records.
+    
+- Value-based anomaly and mission collections where appropriate.
+    
+- Permanent identifiers for entity lookup.
+    
+- References for controlled access to existing objects.
+    
+- Pointer-based lookup results where an object may not exist.
+    
+- Enumerations for structured result and state categories.
+    
+- Separate header and implementation files.
+    
+
+The distinction between value-based objects and dynamically owned polymorphic objects reflects the different lifetime and ownership requirements of the gameplay systems.
+
+### Object-oriented programming principles
+
+The project demonstrates practical use of:
+
+- Encapsulation.
+    
+- Inheritance.
+    
+- Polymorphism.
+    
+- Abstraction.
+    
+- Composition.
+    
+- Object ownership.
+    
+- Dynamic memory management.
+    
+- Virtual functions.
+    
+- Class constructors.
+    
+- Accessor functions.
+    
+- Const-correctness.
+    
+- Separation of declarations and implementations.
+    
 
 ---
 
 ## 4. Console Interface Progress
 
-A persistent console interface foundation has been developed.
+The console interface has undergone substantial refinement.
 
-Confirmed work:
+The current implementation uses a persistent two-panel layout that separates primary navigation from facility information and interactive gameplay output.
 
-- `GameInterface` interface foundation.
-- Read-only access to Facility information for rendering.
-- Fixed-panel layout.
-- Facility dashboard.
-- Staff summary.
-- Active Projects display.
-- Anomaly Registry display.
-- Operations Log renderer.
-- 11-option main menu.
-- Integration with the game loop.
-- Windows console cursor positioning.
-- Console window maximize helper.
-- Persistent dashboard refresh after actions rather than repeatedly pausing/clearing the screen.
-- Output log capacity of 100 messages.
+### Left-hand panel
 
-Known menu navigation includes Field Operations at option 11, with the Mission Board and Active Missions routes. Field Operations is gated by the Operations Center completion.
+The left-hand panel provides:
 
-Runtime testing of layout, panel alignment, and output routing was still a follow-up at the last interface checkpoint. This feature has been removed from development and postponed until I verify it will not conflict with course requirements and rubrics.
+- Main menu navigation.
+    
+- Anomaly//Containment branding.
+    
+- ASCII artwork.
+    
+- Primary selection prompts.
+    
+- Communication notifications.
+    
+- Persistent navigation context.
+    
+
+### Right-hand panel
+
+The right-hand panel provides:
+
+- Facility status.
+    
+- Anomaly management.
+    
+- Staff management.
+    
+- Research interfaces.
+    
+- Facility upgrade interfaces.
+    
+- Department construction.
+    
+- Field Operations.
+    
+- Mission Board.
+    
+- Active Missions.
+    
+- Anomaly artwork.
+    
+- Daily Operations Summary.
+    
+- Gameplay feedback and validation messages.
+    
+
+### Facility status dashboard
+
+The persistent dashboard displays:
+
+- Current day.
+    
+- Available power.
+    
+- Available credits.
+    
+- Government funding per day.
+    
+- Research points.
+    
+- Facility stability.
+    
+- Registered anomalies.
+    
+- Registered personnel.
+    
+
+### Implemented interface improvements
+
+- Persistent main menu.
+    
+- Fixed-position facility dashboard.
+    
+- Controlled cursor positioning.
+    
+- Right-panel clearing and refresh.
+    
+- Consistent menu headings.
+    
+- Improved selection prompts.
+    
+- Condensed personnel assignment listings.
+    
+- Personnel availability indicators.
+    
+- Condensed completed department listings.
+    
+- Paginated Mission Board.
+    
+- Active mission presentation.
+    
+- Anomaly artwork navigation.
+    
+- Secret Console navigation.
+    
+- Color-coded narrative notifications.
+    
+- Improved input validation.
+    
+- Improved output routing.
+    
+- Reduced unnecessary console clearing.
+    
+- Correction of duplicated or overlapping prompts.
+    
+
+### Historical interface architecture
+
+An earlier interface development phase introduced a proposed `GameInterface` class and centralized `OutputLog` with a documented 100-message capacity.
+
+Those components were subsequently postponed while course requirements and implementation complexity were evaluated.
+
+The current persistent interface represents a separate, operational implementation using the existing `Game` and `Helper` components.
+
+### Remaining interface refinements
+
+- Staff roster pagination.
+    
+- Additional project completion notifications.
+    
+- More descriptive project failure messages.
+    
+- Continued consistency improvements across menu layouts.
+    
+- Additional testing of console alignment and output behavior.
+    
 
 ---
 
 ## 5. Testing History
 
-Automated testing has been used throughout development to validate features and reduce regressions.
+Automated testing has been used throughout development to validate gameplay behavior and reduce regressions.
 
-Recorded checkpoints:
+Testing is supported by a dedicated `Testing` module.
 
-| Test Area                          | Reported Result                                              | Notes                                                                                        |
-| ---------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Earlier overall project test suite | 61/61 passed                                                 | At an earlier checkpoint                                                                     |
-| Research tests                     | 12/12 passed                                                 | Research progression/dossier work                                                            |
-| Dossier display tests              | Passed                                                       | Unrevealed sections hidden; unlocked sections visible; title/footer/artwork retained         |
-| Later overall suite                | 70 passed, 0 failed                                          | Includes research/dossier display checkpoint                                                 |
-| Department construction tests      | Working, play tested                                         | Construction requirements, timers, prerequisites, staffing, completion, rejection conditions |
-| Mission selection                  | Working, play tested                                         | Mission ID 1, “Echoes of the Past,” was selected and displayed correctly                     |
-| Staff hiring tests                 | Working, play tested                                         | Hiring, credit deduction, staff discovery/roster behavior                                    |
-| Compilation checkpoints            | Zero errors, debugging resolved any errors as they presented | Project compiled successfully at multiple checkpoints                                        |
+The development process combines:
 
-> Automated tests were later commented out in `main.cpp` so that tests do not run or display during normal game startup. The testing module remains available for re-enabling tests during development.
+- Compilation verification.
+    
+- Automated regression testing.
+    
+- Individual gameplay system tests.
+    
+- Scenario simulations.
+    
+- Live gameplay testing.
+    
+- Interface verification.
+    
+- Dependency verification.
+    
+- Refactoring checkpoint validation.
+    
+
+### Historical testing checkpoints
+
+|Test Area|Reported Result|Notes|
+|---|---|---|
+|Earlier overall regression suite|61/61 passed|Historical development checkpoint.|
+|Research tests|12/12 passed|Research progression and dossier behavior.|
+|Dossier display tests|Passed|Hidden and revealed information presentation.|
+|Later overall regression suite|70 passed, 0 failed|Historical dossier/research checkpoint.|
+|Department construction|Passed live testing|Requirements, prerequisites, progression, and completion.|
+|Staff recruitment|Passed live testing|Hiring, resource deduction, and roster behavior.|
+|Mission selection|Passed live testing|Mission selection and information display.|
+|Mission deployment|Passed live testing|Personnel assignment and active mission registration.|
+|Mission completion|Passed live testing|Outcomes and reward processing.|
+|Secret Console|Passed live testing|Access, navigation, and message delivery.|
+|Hidden anomaly discovery|Passed live testing|Registration and narrative integration.|
+
+### Latest documented regression checkpoint
+
+**Checkpoint:** 7I.3.2H
+
+|Verification|Result|
+|---|---|
+|Automated regression tests passed|78|
+|Automated regression tests failed|0|
+|Scenario simulations executed|26,000|
+|Facility upgrade implementation dependency checks|78 completed|
+|Compilation errors|0|
+
+The latest documented checkpoint included dependency verification of `FacilityUpgrade.cpp`.
+
+Direct dependencies were corrected while preserving existing implementation behavior.
+
+Live gameplay verification confirmed:
+
+- Upgrade construction.
+    
+- Target upgrade level tracking.
+    
+- Personnel assignment.
+    
+- Daily project progression.
+    
+- Upgrade completion.
+    
+- Personnel release.
+    
+
+### Testing methodology
+
+Following implementation or refactoring changes, the development process includes:
+
+1. Identify the affected source files and dependencies.
+    
+2. Document the intended modification.
+    
+3. Apply the smallest practical change.
+    
+4. Compile the project.
+    
+5. Execute the applicable regression tests.
+    
+6. Perform live gameplay verification where necessary.
+    
+7. Record the results.
+    
+8. Document unresolved or deferred findings.
+    
+9. Proceed to the next controlled checkpoint.
+    
+
+Test totals are recorded as individual checkpoint results rather than combined into a cumulative total.
+
+Historical regression suites may differ in organization, scope, and test count.
 
 ---
 
 ## 6. Refactoring and Quality Improvements
 
-Development has included architectural cleanup and improvements beyond adding gameplay.
+Development has expanded beyond feature implementation into a systematic review of the project's architecture and source code quality.
 
-Confirmed work:
+The refactoring process is intended to improve maintainability without introducing unnecessary gameplay changes.
 
-- Refactoring gameplay into separate classes and header/source files.
-- Improving class responsibilities and file organization.
-- Working with object ownership and `std::unique_ptr`.
-- Keeping mission assignment records as simple value objects.
-- Integrating staff availability across multiple assignment systems.
-- Preventing personnel double-booking.
-- Improving validation for invalid IDs and project starts.
-- Preserving resource values when invalid maintenance operations are attempted.
-- Stability range validation/clamping.
-- Moving tests into a separate testing module.
-- Keeping automated tests out of normal gameplay startup.
-- Improving staff condition display.
-- Integrating an output log and persistent dashboard interface.
+### Refactoring objectives
 
-The project has been used to explore C++ class design, encapsulation, inheritance, object ownership, vectors, pointers, `unique_ptr`, modular file organization, debugging, testing, and how to coordinate systems that share resources.
+- Eliminate redundant code.
+    
+- Remove unnecessary dependencies.
+    
+- Identify missing direct dependencies.
+    
+- Reduce reliance on transitive includes.
+    
+- Improve class responsibilities.
+    
+- Improve source file organization.
+    
+- Separate independent functionality.
+    
+- Consolidate repeated formatting logic.
+    
+- Improve readability.
+    
+- Preserve existing gameplay behavior.
+    
+- Reduce future implementation complexity.
+    
+- Document architectural findings.
+    
+
+### Completed architectural improvements
+
+- Separation of startup functionality from `main.cpp`.
+    
+- Creation of the `StartupSequence` component.
+    
+- Separation of artwork debugging functionality.
+    
+- Consolidation of shared utility functionality.
+    
+- Centralization of anomaly identifier formatting.
+    
+- Improved console presentation helpers.
+    
+- Improved personnel assignment integration.
+    
+- Improved project lifecycle coordination.
+    
+- Separation of testing functionality.
+    
+- Improved input validation.
+    
+- Improved resource preservation during rejected operations.
+    
+- Improved ownership management.
+    
+- Continued direct dependency auditing.
+    
+
+### Startup architecture
+
+The program entry point has been simplified so that startup presentation and gameplay execution are handled through separate components.
+
+The startup sequence is responsible for presentation and initialization-related behavior, while the `Game` class manages normal gameplay execution.
+
+This reduces the responsibilities of `main.cpp` and provides a clearer separation between initialization and the persistent game loop.
+
+### Dependency auditing
+
+A systematic dependency review is being conducted across the project.
+
+The review identifies:
+
+- Required direct includes.
+    
+- Unnecessary includes.
+    
+- Transitive dependency reliance.
+    
+- Forward declaration opportunities.
+    
+- Declaration and implementation inconsistencies.
+    
+- Potential architectural improvements.
+    
+- Redundant functionality.
+    
+- Deferred structural concerns.
+    
+
+Individual findings are assigned reference identifiers to maintain traceability.
+
+### Latest documented dependency checkpoint
+
+**Checkpoint:** 7I.3.2H  
+**File reviewed:** `FacilityUpgrade.cpp`
+
+Completed changes:
+
+- Added the direct dependency on `FacilityProject.h`.
+    
+- Added the direct dependency on `<string>`.
+    
+- Added the direct dependency on `<vector>`.
+    
+- Preserved both original includes.
+    
+- Established five direct includes.
+    
+- Resolved findings REF-795 through REF-797.
+    
+- Recorded and deferred findings REF-798 through REF-810.
+    
+
+Preserved implementation characteristics:
+
+- All seven implementation function definitions.
+    
+- Existing private data members.
+    
+- Constructor initialization.
+    
+- Inheritance behavior.
+    
+- Move semantics.
+    
+- Project lifecycle delegation.
+    
+- Getter behavior.
+    
+- Existing gameplay functionality.
+    
+
+`FacilityUpgrade.h` and `FacilityProject.h` remained unchanged during this implementation checkpoint.
+
+Previously deferred structural findings remain documented, and REF-077 remains open.
+
+### Refactoring principles
+
+The current refactoring process follows several guiding principles:
+
+- Do not modify unrelated functionality.
+    
+- Do not introduce speculative architectural changes.
+    
+- Preserve existing public behavior.
+    
+- Resolve dependency issues independently where practical.
+    
+- Separate immediate corrections from larger structural proposals.
+    
+- Verify changes before proceeding.
+    
+- Maintain a record of deferred findings.
+    
+- Avoid treating successful compilation as the sole indicator of correctness.
+    
+
+This approach allows the codebase to remain operational while undergoing continued architectural improvement.
 
 ---
 
@@ -355,154 +1213,663 @@ The project has been used to explore C++ class design, encapsulation, inheritanc
 
 Project development is managed using Git and GitHub.
 
-Confirmed workflow practices:
+The project workflow supports incremental development, source control, issue tracking, milestone documentation, and controlled integration.
 
-- Development work is performed on the `dev` branch.
-- Changes are tracked through meaningful commits with informative descriptions.
-- A GitHub Project board has been created.
-- Issues are linked to the project board and moved through workflow stages.
-- Week 2 and Week 3 issues have been assigned/planned.
-- The instructor has been granted access to the Project board.
-- Latest development work was pushed to `dev` at the last milestone checkpoint.
-- README contains a weekly check-in and a final stand-up.
-- README in /docs contains a full project progress summary.
-- A Version Control & Markdown document was completed for the project documentation.
+### Established workflow practices
 
-### Milestone 1 submission workflow remaining at last update
+- Development through the `dev` branch.
+    
+- Meaningful commits describing implementation changes.
+    
+- GitHub Project board organization.
+    
+- Issue-based development planning.
+    
+- Task tracking through workflow stages.
+    
+- Weekly development check-ins.
+    
+- Milestone documentation.
+    
+- Instructor access to the Project board.
+    
+- Repository documentation.
+    
+- Development progress summaries.
+    
+- Version control and Markdown documentation.
+    
 
-- Verify the proposal and `/docs` contents.
-- Create a Pull Request from `dev` into `main`.
-- Link the PR to the project board.
-- Review the PR.
-- Merge the PR and verify it is closed.
-- Confirm the `main` branch contains the intended milestone version.
-- Submit the repository link and project proposal.
+### Development documentation
+
+Project documentation includes:
+
+- Project proposal.
+    
+- README documentation.
+    
+- Weekly development check-ins.
+    
+- Stand-up reports.
+    
+- Project Progression Summary.
+    
+- Milestone planning worksheets.
+    
+- Version control documentation.
+    
+- Master Anomaly Registry.
+    
+- Refactoring findings.
+    
+- Dependency audit records.
+    
+- Testing and verification records.
+    
+
+### Milestone 2 development tracking
+
+The current milestone includes documented progress in:
+
+- Facility management expansion.
+    
+- Personnel specialization.
+    
+- Department construction.
+    
+- Field Operations.
+    
+- Mission completion and rewards.
+    
+- Anomaly research.
+    
+- Narrative communications.
+    
+- Hidden anomaly discovery.
+    
+- Console interface refinement.
+    
+- Startup architecture.
+    
+- Automated testing.
+    
+- Systematic code refactoring.
+    
+
+### Repository verification items
+
+Before milestone submission, the following repository activities should be verified:
+
+- Current development changes are committed.
+    
+- Development changes are pushed to the intended branch.
+    
+- GitHub issues reflect actual development status.
+    
+- Documentation reflects current functionality.
+    
+- Relevant project board tasks are updated.
+    
+- Pull requests are reviewed and merged as required.
+    
+- The intended milestone version is present on the submission branch.
+    
+
+Repository operations are not considered complete solely because their corresponding gameplay features have been implemented.
 
 ---
 
 ## 8. Current Focus
 
-At the latest checkpoint, development focus was expanding **Field Operations**.
+The current development focus has shifted from initial feature implementation toward architectural stabilization, system integration, and preparation for future gameplay expansion.
 
-Implemented/working portions include mission selection and assignment, mission data display, staff assignment records, and staff availability integration.
+### Primary focus: systematic refactoring
 
-The next development areas include:
+Current work includes:
 
-- Mission deployment.
-- Mission day progression.
-- Mission completion.
-- Reward distribution.
-- Fixing the outstanding mission-reward issue.
-- Continuing facility/department progression.
-- Verifying the persistent dashboard and Operations Log behavior in runtime.
+- Reviewing header and implementation dependencies.
+    
+- Identifying unnecessary includes.
+    
+- Adding missing direct dependencies.
+    
+- Documenting structural findings.
+    
+- Resolving isolated implementation issues.
+    
+- Preserving existing behavior.
+    
+- Performing regression testing.
+    
+- Verifying gameplay after modifications.
+    
+
+### Secondary focus: gameplay refinements
+
+Identified refinements include:
+
+- Additional upgrade completion notifications.
+    
+- Additional department completion notifications.
+    
+- Skill-based Mission Specialist proficiency.
+    
+- Staff roster pagination.
+    
+- More descriptive project failure messages.
+    
+- Continued interface consistency improvements.
+    
+- Additional research reward integration.
+    
+
+### Upcoming feature development
+
+Planned major systems include:
+
+- Random facility events.
+    
+- Narrative-driven incidents.
+    
+- Technology development.
+    
+- Additional anomaly research effects.
+    
+- Additional department functionality.
+    
+- Persistent save and load functionality.
+    
+- Expanded anomaly discovery.
+    
+- Gameplay balancing.
+    
+
+New feature development will continue alongside controlled architectural improvements.
 
 ---
 
 ## 9. Known Bugs, Deferred Work, and Verification Items
 
-### Outstanding bug
+### Current known bug status
 
-- **None** 
+No unresolved compilation errors were reported at the latest documented regression checkpoint.
 
-### Deferred integration/verification
+All 78 regression tests passed with zero failures.
 
-- Ensure archive/dossier collection stays synchronized with the Facility's live anomaly roster when anomalies are discovered.
-- Runtime verify persistent console panels, spacing, and alignment.
-- Verify gameplay messages are routed into the Operations Log.
-- Confirm current interface behavior and menu navigation.
-- Verify the complete current anomaly registry and all official descriptions.
-- Verify complete list of staff subclasses.
+This does not establish that the entire project is free of defects. Additional integration testing, live gameplay testing, and architectural review remain necessary.
+
+### Open refactoring findings
+
+- REF-077 remains open.
+    
+- REF-798 through REF-810 have been recorded and deferred.
+    
+- Previously documented structural findings remain deferred.
+    
+- Additional dependency reviews remain in progress.
+    
+
+Deferred findings are retained for future review rather than being treated as completed work.
+
+### Gameplay refinements
+
+- Derive Mission Specialist proficiency from personnel skill level.
+    
+- Determine the final proficiency mapping between skill levels 1 and 20.
+    
+- Improve project completion notifications.
+    
+- Improve project failure explanations.
+    
+- Implement staff roster pagination.
+    
+- Expand anomaly research benefits.
+    
+- Verify archive synchronization following anomaly discovery.
+    
+- Continue mission balancing.
+    
+- Continue facility economic balancing.
+    
+
+### Planned major features
+
+|Feature|Status|
+|---|---|
+|Random facility events|Planned|
+|Narrative-driven events|Planned|
+|Technology development|Planned|
+|Persistent save functionality|Planned|
+|Persistent load functionality|Planned|
+|Engineer personnel specialization|Planned|
+|Additional department benefits|Planned|
+|Expanded anomaly research effects|Incomplete / expanding|
+|Additional anomaly discovery methods|Planned|
+|Dedicated `GameInterface` architecture|Postponed|
+|Centralized `OutputLog`|Postponed|
+
+### Random event system concept
+
+The proposed random event system will introduce additional variation into daily facility operations.
+
+Potential event categories include:
+
+- Beneficial events, such as anomaly discoveries or resource gains.
+    
+- Adverse events, such as resource losses or operational disruptions.
+    
+- Benign events, including unusual observations and atmospheric incidents.
+    
+- Narrative events connected to established anomalous entities.
+    
+
+AX000 and AX008 may participate in future narrative event progression.
+
+These concepts remain planned and should not be described as implemented gameplay.
+
+### Persistence requirements
+
+Persistent save and load functionality remains an important outstanding course requirement.
+
+Future implementation will need to account for:
+
+- Facility resources.
+    
+- Current day.
+    
+- Registered anomalies.
+    
+- Anomaly stability.
+    
+- Staff roster.
+    
+- Personnel condition.
+    
+- Personnel assignments.
+    
+- Facility upgrade levels.
+    
+- Completed departments.
+    
+- Active construction projects.
+    
+- Research progression.
+    
+- Mission progression.
+    
+- Narrative unlock states.
+    
+- Read and unread communications.
+    
+
+The final persistence design and serialization format remain to be determined.
 
 ---
 
 ## 10. Anomaly Registry Reference
 
-The project uses AX-series permanent anomaly identifiers. The following starter anomalies are confirmed from the Facility initialization checkpoint:
+Anomaly//Containment uses permanent AX-series identifiers to represent anomalous entities.
 
-|ID|Name at confirmed checkpoint|Initial stability|
-|---|---|--:|
-|AX001|The Whispering Archive|85|
-|AX002|The Shifting Corridor|55|
-|AX003|The Forgotten Signal|20|
+The Master Anomaly Registry serves as the authoritative reference for anomaly names, descriptions, identifiers, artwork, and related narrative information.
 
-The project has a larger Master Anomaly Registry, but the complete authoritative AX001–AX020 list and descriptions should be copied from the latest user-confirmed registry/source file before this section is finalized. Do not reconstruct titles or descriptions from older, superseded lists.
+The previous progression summary recorded a planned registry containing 60 anomalies. This should not be interpreted as confirmation that all 60 are currently implemented, discoverable, or available during normal gameplay.
+
+### Recorded anomaly references
+
+|Identifier|Recorded Name|Notes|
+|---|---|---|
+|AX000|Restricted narrative entity|Associated with Secret Console communications.|
+|AX001|Whispering Archive|Recorded starter anomaly.|
+|AX002|Forgotten Signal|Recorded starter anomaly.|
+|AX008|Asphodel|Hidden discovery and narrative communications.|
+
+Additional anomaly entries are maintained separately in the Master Anomaly Registry.
+
+### Registry design principles
+
+- Anomaly identifiers remain permanent.
+    
+- Anomaly names and descriptions are maintained in authoritative records.
+    
+- Registered anomalies are distinguished from planned anomalies.
+    
+- Hidden anomalies require appropriate discovery conditions.
+    
+- Anomaly artwork is associated with individual registry entries.
+    
+- Narrative information may be restricted through progression.
+    
+- Research may reveal additional anomaly information.
+    
+
+The complete registry should be updated directly from the current authoritative source rather than reconstructed from historical summaries.
 
 ---
 
 ## 11. Progression Timeline
 
-### Foundation and core gameplay
+### Phase 1: Foundation and core gameplay
 
-- Established the C++ project and organized gameplay into classes and separate source/header files.
-- Created the Facility foundation and initial resources/day state.
-- Added the starter anomaly registry and anomaly lookup/display.
-- Implemented containment stability and maintenance mechanics.
-- Added staff classes and roster/hiring mechanics.
-- Added research points, progression, and dossier access.
-- Added facility upgrades with resource/staff costs and construction durations.
-- Added day advancement and daily government funding.
+- Established the C++ project.
+    
+- Organized gameplay into classes.
+    
+- Separated header and implementation files.
+    
+- Implemented facility resources.
+    
+- Implemented day progression.
+    
+- Implemented anomaly registration.
+    
+- Implemented anomaly stability and maintenance.
+    
+- Implemented staff recruitment.
+    
+- Implemented research points.
+    
+- Established basic menu navigation.
+    
+- Implemented input validation.
+    
 
-### Facility management expansion
+### Phase 2: Facility management expansion
 
-- Added multiple facility upgrade types and concurrent project handling.
-- Implemented project requirement validation, staffing assignment, completion, and staff release.
-- Added facility departments with prerequisites, costs, staff requirements, and construction durations.
-- Implemented construction progression through days.
-- Added validation/rejection behavior for unmet requirements.
-- Integrated completed departments with facility progression and menu access.
+- Added specialized personnel.
+    
+- Implemented daily personnel contributions.
+    
+- Added facility upgrade projects.
+    
+- Implemented concurrent project management.
+    
+- Implemented upgrade progression.
+    
+- Added department construction.
+    
+- Implemented department prerequisites.
+    
+- Integrated personnel assignment tracking.
+    
+- Implemented project completion and staff release.
+    
+- Expanded daily facility operations.
+    
 
-### Field Operations expansion
+### Phase 3: Research and progression
 
-- Created mission data and mission selection.
-- Implemented Mission Board and Active Missions menu pathways.
-- Added mission requirements, durations, rewards, and statuses.
-- Implemented mission staff assignment tracking.
-- Integrated assigned staff with availability and double-booking prevention.
-- Began mission deployment and progression work.
-- Identified reward application as an outstanding issue.
+- Expanded anomaly dossiers.
+    
+- Implemented restricted information sections.
+    
+- Integrated research point requirements.
+    
+- Implemented research progression.
+    
+- Added research completion and rewards.
+    
+- Expanded anomaly artwork integration.
+    
+- Established anomaly discovery mechanisms.
+    
 
-### Testing and architecture
+### Phase 4: Field Operations expansion
 
-- Built automated testing modules and recorded multiple successful test checkpoints.
-- Separated tests from normal startup.
-- Refined object ownership and value-vs-pointer design.
-- Improved personnel condition display.
-- Developed persistent console UI, dashboard panels, and Operations Log foundation.
+- Implemented Operations Center access requirements.
+    
+- Created mission definitions.
+    
+- Implemented Mission Database.
+    
+- Added Mission Board navigation.
+    
+- Added mission selection.
+    
+- Implemented personnel assignment.
+    
+- Added Mission Specialist personnel.
+    
+- Implemented mission deployment.
+    
+- Implemented active mission tracking.
+    
+- Integrated daily mission progression.
+    
+- Implemented mission outcomes.
+    
+- Implemented mission rewards.
+    
+- Verified mission completion through live gameplay.
+    
+
+### Phase 5: Interface and narrative expansion
+
+- Implemented persistent two-panel console presentation.
+    
+- Improved cursor positioning.
+    
+- Improved menu navigation.
+    
+- Improved personnel selection interfaces.
+    
+- Added compact Daily Operations Summary.
+    
+- Added anomaly artwork viewing.
+    
+- Implemented Secret Console access.
+    
+- Implemented incoming communications.
+    
+- Implemented message archives.
+    
+- Implemented narrative notification behavior.
+    
+- Added hidden anomaly discovery.
+    
+- Integrated AX000 and AX008 communications.
+    
+
+### Phase 6: Architectural stabilization and refactoring
+
+- Simplified the program entry point.
+    
+- Separated startup presentation.
+    
+- Separated artwork debugging functionality.
+    
+- Improved shared utility organization.
+    
+- Began systematic dependency auditing.
+    
+- Documented refactoring findings.
+    
+- Distinguished immediate corrections from deferred structural work.
+    
+- Expanded regression verification.
+    
+- Executed large-scale scenario simulations.
+    
+- Preserved existing gameplay behavior throughout controlled refactoring checkpoints.
+    
+
+### Phase 7: Future expansion
+
+Planned development includes:
+
+- Continued architectural refinement.
+    
+- Random facility events.
+    
+- Narrative-driven incidents.
+    
+- Technology development.
+    
+- Expanded anomaly research.
+    
+- Additional personnel and department functionality.
+    
+- Persistent save and load functionality.
+    
+- Gameplay balancing.
+    
+- Final integration and course requirement verification.
+    
 
 ---
 
 ## 12. Overall Assessment
 
-Anomaly//Containment has progressed from a basic text-based C++ project into a modular facility-management simulation with multiple interconnected systems. Its implemented foundation includes anomaly containment, facility resources and stability, personnel management, research, timed facility upgrades, department construction, day advancement, mission selection, and staff assignment.
+Anomaly//Containment has progressed from a foundational text-based C++ project into a modular facility management simulation containing numerous interconnected gameplay systems.
 
-The most significant architectural challenge has been coordinating systems that depend on shared resources and personnel while keeping their responsibilities separated. This has provided practical experience with class design, encapsulation, inheritance, object ownership, `unique_ptr`, value objects, modular file organization, validation, automated testing, and debugging.
+The project currently demonstrates operational anomaly containment, facility resource management, specialized personnel, research progression, infrastructure upgrades, department construction, field operations, mission outcomes, narrative communications, hidden discoveries, and persistent console presentation.
 
-Development is ongoing. The project is not considered finished, and Field Operations, mission completion/rewards, interface verification, and further expansion remain active areas of work.
+A significant achievement of this development phase has been the integration of systems that share resources, personnel, progression conditions, and operational state.
+
+Personnel assignments, for example, must remain consistent across construction projects and field operations. Anomaly stability affects government funding, while facility resources influence maintenance, construction, and operational capabilities.
+
+These relationships establish a more cohesive simulation rather than a collection of isolated features.
+
+Development has also expanded into software quality and architectural maintenance. The systematic refactoring process demonstrates the importance of direct dependency management, clear class responsibilities, appropriate object ownership, regression testing, and documented implementation decisions.
+
+The project provides practical experience with:
+
+- C++ programming.
+    
+- Object-oriented software design.
+    
+- Inheritance and polymorphism.
+    
+- Encapsulation and abstraction.
+    
+- Dynamic memory management.
+    
+- Smart pointers.
+    
+- Standard library containers.
+    
+- Modular source organization.
+    
+- Input validation.
+    
+- Debugging.
+    
+- Automated regression testing.
+    
+- Scenario simulation.
+    
+- Software architecture.
+    
+- Dependency management.
+    
+- Git and GitHub workflows.
+    
+- Technical documentation.
+    
+- Incremental software development.
+    
+
+The project remains under active development.
+
+Its current priority is maintaining a reliable foundation while preparing for additional gameplay systems, persistent data storage, expanded narrative content, and final course requirement verification.
 
 ---
 
 ## 13. Update Log
 
-Use this section to append future milestones as development continues.
+This section preserves historical milestones and records subsequent development progress.
 
-|Date|Progress / Change|Testing / Notes|
+|Date / Development Period|Progress / Change|Testing / Notes|
 |---|---|---|
-|Nov. 26, 2026|Facility upgrade project mechanics verified; Power Infrastructure and Research Laboratories reached Level 1/3.|Concurrent projects, resource/staff validation, completion and staff release tested.|
-|Nov. 27, 2026|Refactoring, staff condition display, and testing-module cleanup checkpoints.|Earlier overall test checkpoint: 61/61 passed; tests disabled from normal startup.|
-|Nov. 28, 2026|Dossier display and interface foundation developed; persistent dashboard and output log groundwork.|Dossier/research checkpoint: 70 passed, 0 failed. Runtime interface verification remained.|
-|Nov. 29, 2026|Department construction, Field Operations, mission selection and assignment, staff availability integration, project tracker and documentation updates.|Construction and assignment testing reported successful; mission reward issue identified; latest work pushed to `dev`.|
+|Nov. 26, 2026|Facility upgrade mechanics verified. Power Infrastructure and Research Laboratories reached Level 1/3.|Concurrent projects, requirements, progression, and personnel release tested.|
+|Nov. 27, 2026|Refactoring, personnel condition display, and testing-module cleanup.|Historical regression checkpoint: 61/61 passed.|
+|Nov. 28, 2026|Dossier display and initial interface architecture developed.|Historical regression checkpoint: 70 passed, 0 failed.|
+|Nov. 29, 2026|Department construction, mission selection, personnel assignments, project tracking, and documentation expanded.|Construction and assignment testing successful. Mission reward integration remained an outstanding item at that checkpoint.|
+|Nov. 30 – Dec. 6, 2026|Facility management, department construction, research, and personnel assignment integration expanded.|Live gameplay verification performed across multiple systems.|
+|Nov. 30 – Dec. 6, 2026|Field Operations expanded into a complete mission lifecycle.|Mission deployment, progression, outcomes, rewards, and personnel release verified.|
+|Nov. 30 – Dec. 6, 2026|Persistent console interface and Daily Operations Summary implemented and refined.|Menu navigation, cursor positioning, panel output, and assignment displays tested.|
+|Nov. 30 – Dec. 6, 2026|Secret Console, hidden anomaly discovery, and AX000/AX008 narrative communications implemented.|Message delivery, notification behavior, archive access, and hidden registration verified.|
+|Nov. 30 – Dec. 6, 2026|Startup and artwork debugging responsibilities separated into dedicated components.|Compilation and functionality verified during development checkpoints.|
+|Nov. 30 – Dec. 6, 2026|Systematic dependency auditing and refactoring initiated.|Findings documented, isolated corrections implemented, and structural concerns deferred.|
+|Dec. 5, 2026|Checkpoint 7I.3.2H completed for `FacilityUpgrade.cpp`.|78 dependency checks completed; REF-795–REF-797 resolved; REF-798–REF-810 deferred.|
+|Dec. 5, 2026|Latest documented regression and scenario verification completed.|78 tests passed, 0 failed, 26,000 scenario simulations, zero compilation errors.|
+|Dec. 6, 2026|Milestone 2 development documentation and Project Progression Summary updated.|Implemented systems, planned features, testing history, and refactoring findings consolidated.|
 
 ---
 
 ## 14. Accuracy Notes for Future Updates
 
-This is a living summary, not a substitute for reviewing the source code. When adding to it:
+This document is a living development summary rather than a replacement for reviewing the current source code.
 
-- Mark features as **implemented**, **tested**, or **planned** distinctly.
-- Record test counts with the date/checkpoint where they were run.
-- Update the anomaly registry only from the authoritative current registry.
-- Keep known bugs visible until they are actually resolved and tested.
-- Add new milestones to the Update Log as development continues.
+Future updates should follow these documentation standards:
+
+- Distinguish implemented, tested, planned, postponed, and deferred functionality.
+    
+- Record testing results with their associated dates or checkpoints.
+    
+- Do not combine unrelated regression test totals.
+    
+- Distinguish automated testing from live gameplay verification.
+    
+- Preserve historical milestones even when implementation details change.
+    
+- Update current behavior when earlier mechanics are superseded.
+    
+- Verify class inventories against the current source tree.
+    
+- Verify resource values and gameplay specifications against current implementations.
+    
+- Update anomaly information using the authoritative Master Anomaly Registry.
+    
+- Distinguish planned registry entries from implemented anomalies.
+    
+- Keep known bugs and open findings visible until resolved and verified.
+    
+- Document refactoring decisions and preserved behavior.
+    
+- Do not mark deferred findings as completed.
+    
+- Distinguish gameplay implementation from GitHub issue completion.
+    
+- Verify repository operations before documenting them as completed.
+    
+- Avoid exposing hidden gameplay commands or unnecessary narrative spoilers.
+    
+- Append future development milestones to the Update Log.
+    
+
+### Current documented project snapshot
+
+|Category|Current Recorded Status|
+|---|---|
+|Project status|Active development|
+|Current milestone|Milestone 2|
+|Facility upgrade categories|4|
+|Maximum levels per upgrade|3|
+|Total available upgrade levels|12|
+|Facility departments|10|
+|Implemented personnel specializations|6|
+|Registered mission definitions|20|
+|Mission Board pages|4|
+|Missions per page|5|
+|Persistent console interface|Implemented|
+|Daily Operations Summary|Implemented|
+|Field Operations|Operational|
+|Secret Console|Implemented|
+|Narrative communications|Implemented|
+|Hidden anomaly discovery|Implemented|
+|Startup separation|Implemented|
+|Systematic refactoring|In progress|
+|Latest regression tests passed|78|
+|Latest regression tests failed|0|
+|Latest scenario simulations|26,000|
+|Latest reported compilation errors|0|
+|Save and load functionality|Planned|
+|Technology development|Planned|
+|Random event system|Planned|
+
+---
+
+**Anomaly//Containment remains an evolving software development project. Each implementation checkpoint contributes not only to the expansion of gameplay but also to the improvement of the project's architecture, reliability, maintainability, and long-term development potential.**
 
 
 
