@@ -19,7 +19,7 @@ namespace Subject
 {
     // ================= Anomaly Registry =======================
 
-    inline void AX041()
+    void AX041()
     {
         std::cout << R"(
                                                                                                     
@@ -32,7 +32,7 @@ namespace Subject
                                .     %  =   *#.@*%- *     . +=   . -                                
                                . @    @  =%@=#@@@ -= *@@%@@@   .  @:                                
                                . @     @=%-       :#@*%+@%*+@. .+ @.                                
-                               . @-.    .#@@@@@=            +#@   @                          [AX - 016]     The Unit & Its Supervisor       
+                               . @-.    .#@@@@@=            +#@   @                                 
                                . @#:       *@%@+@@@:#@@%%-@#+.    @                                 
                                : @@:       . =:+@ @-@-@#@..@      @                                 
                                : @@.      +:%  .     :%# *        @ .                               
@@ -77,10 +77,23 @@ namespace Subject
                               @ .@@-@@@#.                      @ @@  @                              
                                .%@@:@@@@@@@@@@@@%##%%@@@@@@@@@@@ @#                                 
                                                                                                     
+
+[AX041]     The Water Cooler
+
+The bubbles in the Sublevel 1 water cooler gather into a pair of lips and gurgle out office gossip. 
+The gossip is always true and almost always petty: who microwaved fish, who is dating whom in Accounting, 
+who keeps "forgetting" their mug. 
+
+HR officially treats it as a confidential informant. 
+
+On 2026-10-31 it gurgled "THEY ARE IN THE WALLS." After a long pause it added "jk." 
+
+It hasn't said "jk" since, and nobody has replaced the jug since 2021.
+
 )";
     }
 
-    inline void AX042()
+    void AX042()
     {
         std::cout << R"(
     ::::    :=:  :=++=:-+=+=**#+*@@@@@@*@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@%@@#*==---++-. .::        
@@ -93,7 +106,7 @@ namespace Subject
 @@*@+-.                =@@%@@% %@%@@@*:      :@@@@@@@=       -@@@@@@@@.#:@@@                -+#-@@@@
 @@#@@:.:              @@@@@@@@@@@#*-         :@*@@@@@#-          ==@@-@@@++@@@              =#:=@@@@
 @@@@@+ :.           %=@@.  @@@@:=            @@@+   *@@+.          :+@@@@@@@@@@.           .=+@+@@@@
-@@@@@#-+.          @%@%#. @@@-@           .*+@@      *@@@* =     =. =@@*@@@@@@@@=          =+@@*@@@@            [AX - 016]     The Unit & Its Supervisor
+@@@@@#-+.          @%@%#. @@@-@           .*+@@      *@@@* =     =. =@@*@@@@@@@@=          =+@@*@@@@            
 @@*@@@+#-         @+@@@@@@@@@# .         *@@@@- .-@+#@@#@@@+ %*   @ .@@@%@@@@@@@@#       . .%@@*@@@@
 @@@@@@@*-        *@@@@@@@@@@#=-:       %@@@@@@@@@@@@@@@@   @@@@%@@@@@@@@@@@@@@-@*@#       .:@@@#+@@@
 @@%@@@@%-       @@@@@@@@* %@@@@%#:+ .*@@+=*@@@** *%.*@@@@@@%@@-#@@+@@##@@@@@@@@@@@@-     :-=%@@*@@@@
@@ -138,10 +151,23 @@ namespace Subject
 #@@@@*@@@@@@@@@@@@*#@@@@%@@@@@@@@@@@@@@@@@@@@@@%+:*#:#@@@@@@@@@@@@@@@@@@@@@@@@@+*@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*=@@@@
 %#*#@@@@@@@@@@#=@@+@@+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@=%@
+
+[AX042]     The Second Moon
+
+A cratered moon, 3 metres across, floats in Storage Room S-11. The room is 3.2 metres tall. 
+
+Tides in the facility's water tanks follow it, and staff have felt a slight pull toward itat night.
+
+The craters on its surface form a face that looks like a skull, with its mouth open. 
+The face is always turned toward the sleeping quarters. 
+
+Every full cycle, the moon rises one more centimetre, and Facilities has stopped asking what it will do 
+when it reaches the ceiling.
+
 )";
     }
 
-    inline void AX043()
+    void AX043()
     {
         std::cout << R"(
                                                                                                     
@@ -155,7 +181,7 @@ namespace Subject
                                   -                          -   -                                  
                                   -                          -   -                                  
                                   :                          -   -                                  
-                                  :                          -   :                               [AX - 016]     The Unit & Its Supervisor   
+                                  :                          -   :                                  
                                   :                          =   .                                  
                                   .                          -                                      
                                   .                          =                                      
@@ -199,10 +225,24 @@ namespace Subject
 .      :+#%%%%@@@@%@@@@@@@@@@@@@@@@@@**@@@@@@@@%%%@@@%@@#-      *@@@@@@@@@@@@#%%*=-%@@@@%#=  @@@@@@%
 *@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@.@@@@@@@@%%@@@@@@@@@@@@@    .- =-*#@@@@@@@@@@@@@@##@@@@#@@@%   
 %%%@@%%%%%.@@@@@@@@@@@@@@@@@@@@@@. @@@@@@@@@@@@@@@@@@@@@@@@@@@+      #@@@@@@@@@@%%@@@@@@@@#@@@@@@@@@
+
+[AX043]     The Vestibule
+
+A seamless black monolith, 31 metres tall, stands in the Lower Atrium, which is only 9 metres high. 
+Measurements show it isn't touching the ceiling. 
+
+There's an ordinary wooden door at its base that opens onto a lit hallway no camera can see down. 
+
+Fourteen staff have gone in to survey it, and all fourteen came back. 
+
+Exit interviews describe the hallway as "familiar" and "kind." 
+
+Their families say the people who came back stand too close, never blink, and have learned their names.
+
 )";
     }
 
-    inline void AX044()
+    void AX044()
     {
         std::cout << R"(
                                                                                                     
@@ -220,7 +260,7 @@ namespace Subject
                                                                                                     
             +##@@@@%.                                                                               
          =%@@@@@@@@@@*@                                                                             
-        +@@: :.- .- +@@:=                                                                                   [AX - 016]     The Unit & Its Supervisor
+        +@@: :.- .- +@@:=                                                                                   
        =.#  + @@@- =  @ +:                                                                          
       @@% +@#@@@@@#%%  @@@            -==.                                                          
       @- @@@+@@@@@@*@@%+ %        *+@@@@@@@%+                                                       
@@ -260,10 +300,21 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX044]     The Innermost
+
+A set of nesting dolls was found on the desk of a researcher who had been reported missing that morning. 
+Each time the set is opened it has one more doll. Every new doll's painted face looks like the researcher, 
+a little more frightened each time, and the smallest ones aren't painted at all: they're bone. 
+
+The set has been opened 31 times. The newest, smallest doll has a tiny staff badge carved into its chest. 
+
+The name on the badge belongs to the person who opened it.
+
 )";
     }
 
-    inline void AX045()
+    void AX045()
     {
         std::cout << R"(
       @@               **                                                  *#              .@@      
@@ -287,7 +338,7 @@ namespace Subject
       @   :@.+       . #=     #        @+                  -@        *     =@ +       =-@    @      
       @   :@.+       . #=     *        @+                  -@        *     =@ =       =-@    @      
       @   :@.+       . #=     *        @                   -@        *     =@ =       =-@    @      
-      @   :@.=       . #=     *        @+              ++%=-@        *     =@ =       =-@    @                  [AX - 016]     The Unit & Its Supervisor
+      @   :@.=       . #=     *        @+              ++%=-@        *     =@ =       =-@    @                  
       @   :@.=       . #=     #        @+      :@%%@:      -@        *     =@ =       =-@    @      
       @   :@.=       . #=     #        @+      +@.  #      -@        *     =@ =       =-@    @      
       @   :@.=       . #=     #        @+      .@   :      -@        *     =@ =       =-@    @      
@@ -321,10 +372,23 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX045]     The Hazard Notice
+
+A traffic cone appears in facility corridors right in front of hazards before they happen. It has marked a 
+wet floor ten minutes before the spill, a loose tile, and a door that was about to jam. 
+
+Accidents are down 88%, and staff walk around it without asking why. 
+
+Since Monday it has been standing in front of the door at the end of Corridor D-9, which leads to the staff dormitory. 
+Nothing is wrong with the door, and nothing is wrong with the dormitory yet. 
+
+Staff are sleeping at their desks while Facilities works out which side of the door the hazard is on.
+
 )";
     }
 
-    inline void AX046()
+    void AX046()
     {
         std::cout << R"(
                                                                                                     
@@ -346,7 +410,7 @@ namespace Subject
                      +  @-%      @@@@:     :        @@@      @:#+@@ @:#* :   =                      
                      +  @-%  #   @@@@.          *@@@@@@ %    @:#=@@ @-#* .   =                      
                      =  @-%    @@#*=*@@@       .+@@@@@%%: =  @:#+*@ @:## .   -                      
-                     +  @-% +::@@@@@@@++ +   *- :=:+@@@@     @-*+     ## .   -                          [AX - 016]     The Unit & Its Supervisor
+                     +  @-% +::@@@@@@@++ +   *- :=:+@@@@     @-*+     ## .   -                          
                      +  @-%+   @@@@@@%+*  : @   *++@.+@@.*   @-#+%@ @:## :   -                      
                      +  @-%=   @@@@@@#++  - @    -.@=*=* @   @-#+@@ @-## :   -                      
                      =  @-% +- -*@@@%%  . .  #* *    @%#:  * @-*@::::-@# :   -                      
@@ -382,10 +446,24 @@ namespace Subject
                                                                    @* .                             
                                                                                                     
                                                                                                     
+
+[AX046]     The Dispensary
+
+A vending machine in the Sublevel 4 canteen gives each person exactly what they'll need in the next hour. 
+Past items include a first-aid kit, a flashlight, tissues, a sandwich, a teddy bear, and one key that opened 
+one door one time. 
+
+It takes no money. Staff who use it report losing about 20 minutes of sleep that night. 
+
+People who ignore what it gives them always regret it. 
+
+On 2026-11-11 it gave Technician B. Ruiz a small shovel. Ruiz was fine, and spent the afternoon planting a garden. 
+Since then it has handed out eleven more shovels to eleven other people, and nobody has asked what they're for.
+
 )";
     }
 
-    inline void AX047()
+    void AX047()
     {
         std::cout << R"(
                                                                                                     
@@ -406,7 +484,7 @@ namespace Subject
 @@@@@@@@@@#-@@@@@=++-#@%@#=*.*#=.=      . @@#%@@@@@@*  -@@.%@    .#@@@@@*@@#        .+-=+:@         
 @@@@@@@@@@. @@@@@=* @  :@#+@+.*:*-   #@= @@@@@@@@@@    @@@ =@+     +@@@@%@@@=         .@@#@         
 @@@@@@@@@:*=@@@   + @   %%#%* + *%@*@@@ @#@@@@@@@@@@@@@@@@% @@     +=@@*.@@@@           @==#        
-@@@@@@%+@@@ ==@@--  @   @@@@-:*%:@@@@@= @@@@@@@@=@@@@@@@ @@ *@   .   :  @:@@@-    : @*.@@@=@                    [AX - 016]     The Unit & Its Supervisor
+@@@@@@%+@@@ ==@@--  @   @@@@-:*%:@@@@@= @@@@@@@@=@@@@@@@ @@ *@   .   :  @:@@@-    : @*.@@@=@                    
 @@@#=@@@@@:@@@@@@.* @@@@@@%  :#@###@=:+ @@@@@#@@@@@.@@@@-   :@#          * *#   .   +# #@@=@        
 @@@@@@@@@@.@@@@@@*  @#@@*@@*% *% =   *+ @@@   @=@@.  @*.  =- =@           -*       *@@%@@@@@        
 @@@@@@@@@@%@@@@@@*: #@@@#:   -%*  . :+* + @   +=     =# .    :*%      =           @@@@@@@@*@        
@@ -443,10 +521,26 @@ namespace Subject
 @@@@@@@# @@@@@@+#%#@*=@::%+=-.%@#%@@@@@=.              .                                            
 @@@@@@ @@@@@@@@*+%%##=*#-#**.#*@@%#@@@@+.                                                           
 @@@@@*@@@@@@@@*#%*%%%+#+:=#*=:@#@%@@*@@@:                                                           
+
+[AX047]     The Last Call
+
+A horn loudspeaker is bolted to a concrete pillar in Stairwell S-4. 
+Its cable has been cut and connects to nothing. 
+
+It pages staff by full name: "Paging [NAME] to the front desk." 
+The facility has no front desk. 
+
+Seven staff have answered and gone down the stairwell. 
+Each came back up two hours later with no memory of where they'd been 
+and a blank visitor sticker on their chest. 
+
+At 04:12 this morning the speaker said: 
+"Paging all staff to the front desk. Your visitor has arrived."
+
 )";
     }
 
-    inline void AX048()
+    void AX048()
     {
         std::cout << R"(
                                                                                                     
@@ -464,7 +558,7 @@ namespace Subject
                                            @@ @.@@@@@@@@@@@ @@%@@                                   
                                            @@:@:@@@@@@@@@@@. @@+@@                                  
                                             @@=@*@@@@@@@@@@@ @@@@@                                  
-                                            :@=@%@@@@@@@@@:@: @@#@@                                             [AX - 016]     The Unit & Its Supervisor
+                                            :@=@%@@@@@@@@@:@: @@#@@                                             
                           .=*%@@@@@@@@@@@@   @@*@@@@@@@@@@@#@ #@@*@                                 
                                               @@@@@@@@@@@@@@@: @@:@@                                
                                                @@%@@@@@@@@@@+@ @@*@@ @@@@@@                         
@@ -504,10 +598,20 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX048]     The Motion to Adjourn
+
+When any meeting in Conference Room C-3 goes past 45 minutes, the swivel chair at the head of the table 
+rolls out of the room at a steady walking pace. Anyone sitting in it is delivered, unharmed, to the break room. 
+
+Meetings in C-3 are now 61% shorter, and staff book the room on purpose. 
+Once, the chair left a meeting after four minutes. 
+A review of the minutes found the meeting didn't need to happen.
+
 )";
     }
 
-    inline void AX049()
+    void AX049()
     {
         std::cout << R"(
                                                                                                     
@@ -529,7 +633,7 @@ namespace Subject
       @@@@#  :@ #  . @@-@@@@@%@@@@@@@@@@@ -..  @    *@@@@@@%+-     -+% - *.@@@@@%  .    .+ +@@      
        ##%%%#*+ @-     .-=+#%@@@@@@@@@@#  @ .:@  *@@@@@@@@@@#@@-#@@@@@#@- %-@@#@%     +  #@@@@      
       @@@@@@@@@@ @         .=*@@@@@@%*-  @    @  %@@@@@@@@@%@@@ +-@@@@@ @   @@#@@ :*   %@@@@ *      
-      +@@@+.@*@@@# @@@@@@@@@@@@*= @#@@- @@@@@%#=  -+*%%%@%#*=-.    .-+*==-+.@@@@@- *@@@@% @- .                  [AX - 016]     The Unit & Its Supervisor
+      +@@@+.@*@@@# @@@@@@@@@@@@*= @#@@- @@@@@%#=  -+*%%%@%#*=-.    .-+*==-+.@@@@@- *@@@@% @- .                  
       =  %  +   @ @-@. @@@@@@*@@@@@@@@@ @@@ @@@* *@@@@:   .*@         -* * @:@%+@  @@@-*  % .       
         =@*= :  %@* %   @-@    @=@@=@ : @@@ @@@+ .@ @@@@@@@@@@@@@#@@@@@+:= @:@  :@@@-@ .- -.        
         -@@%@@-  =  :   = %      =@..  -@@% @@@-  .  @#@@@+ @ @=@@@@@@@@ *-@-@@@@@++ @ %=  +        
@@ -565,10 +669,23 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX049]     The Deep Freeze
+
+A chained chest freezer in Kitchen Store K-2 has never been plugged in. It frosts over completely every night. 
+X-ray shows one adult body frozen inside in a fetal position. 
+
+Dental scans match it to Technician D. Holloway, who is alive, at work, and always cold. 
+
+Each time the freezer is defrosted, Holloway's body temperature drops by one degree. 
+
+New handprints appear in the frost every night, always from the outside. 
+They're Holloway's, and he doesn't remember making them.
+
 )";
     }
 
-    inline void AX050()
+    void AX050()
     {
         std::cout << R"(
                                                                                                     
@@ -591,7 +708,7 @@ namespace Subject
    @@@@@@@@@@@@@@+@@@@@@@@@@@@@@ @@@.                          @*@@@@@@@@@@@@@@@@@@@@@%-@@@@@@@@@   
    @@@@@@@@@@@@@@-@@@@@@@@@@@@@+#@@%                            @%@@@@@@@@@@@@@@@@@@@@#:@@@@@@@@@   
        ..    .          ..       :=-                                -.:.:.:.  .  .... :  :: : :     
-   @@@@@@@@@@@@@@@@@@ @@@@@@@@:@@%      @                 #@     --@@ #@@@@@@ @@@@@@@@@@@@@-@@@@@               [AX - 016]     The Unit & Its Supervisor
+   @@@@@@@@@@@@@@@@@@ @@@@@@@@:@@%      @                 #@     --@@ #@@@@@@ @@@@@@@@@@@@@-@@@@@               
    @@@@@@@@@@@@@@@@@@-@@@@@@@@@@@=     -%*                @%      @ @@@@@@@@@+@@@@@@@@@@@@@@@@@@@   
    *@@@@@@@@ @@@@@@@@:@@@@@@@@@@+      @@=                  +      @@@@@@@@@@=#@@@@@@@@@@@%@@@@@@   
    #@@@@@@@@@@@@@@@@@:@@@@@@@@ %      =%@                 #@%      .@@@@@@@@%=@@@@@@@@@@@@%@@@@@@   
@@ -626,10 +743,25 @@ namespace Subject
                  .      .     =@-      @@                    .    .   @@           *@@   .          
                                                             :                                       
                                                                                                     
+
+[AX050]     The Outline
+
+A human-shaped hole was found knocked through the north wall of Corridor C-4. The brick around it was 
+broken from the inside, and the rubble lies on the corridor side. The hole has no back. 
+
+Torchlight, probes and sound go in and never come back out. 
+
+A figure made of the same darkness stands in it at all times, the exact size and shape of the nearest 
+staff member, and it changes shape whenever someone new walks past. 
+
+Last Monday it kept its shape after the staff member left. 
+
+It is still holding that shape, and the staff member has not come back.
+
 )";
     }
 
-    inline void AX051()
+    void AX051()
     {
         std::cout << R"(
 @:                             --@@%           %=   @       @@@@@@ @@%@                           -@
@@ -649,7 +781,7 @@ namespace Subject
          @@-@*-                          @@@*   *+ .   %@=                           %@@:@=  -      
           .@@@ .                         ++@@@@@@@+%@@:. .                          -+@@*-          
        :.  %@@+=                              @@    .-= : =                        :+-@@+   :=      
-          #@%%**: :  -----:. -:=:+=- =+:==   . @@##        ==:=+--+:-=--..-:=-.    +=+@%@=: .                   [AX - 016]     The Unit & Its Supervisor
+          #@%%**: :  -----:. -:=:+=- =+:==   . @@##        ==:=+--+:-=--..-:=-.    +=+@%@=: .                   
      .  :-%@@ +=:  - .=-=--+.+=====+=+*=+=:.  +@@@:  +  -  ==--++=++ +=:-=:-+-:=.  ++ =@@#. -      -
      = .:.@@@  =               ..   . .  ...  #@*+#:*#   =   . ....  :... ....     -.  @@@:*  :    :
     - :=-+@@#   -                           - +@@=* :* =                           .   @@@-=*-:    -
@@ -687,10 +819,22 @@ namespace Subject
      .-:..       #%@@@@@@@@@@@@@@@#@- @@@@@@@@@@@= @@@@@@#@@@@@@@@@@=@@@@@@@@@@= %.#@@#@@@@@.:+*  :=
         #  #**@@@@%@@%#@@#*@%# + @%@ *@@@@@@@@@@- @@@#*@@@@@@@@@@@@*%% +#*++#*=-::     : :==.       
         .... ...:      ..:*#  ==#@+=@+ +*..:=@+#+. ##+:-=**%-+-=%%-. *: :  .:: :                    
+
+[AX051]     The Mooring
+
+A ship's anchor, barnacled and dripping, hangs just above the cracked floor of Sublevel 6 Storage B. 
+The facility is 900 km from the nearest coast. Its chain runs up through a hole in the ceiling and keeps 
+going past every floor above and out through the roof, where it vanishes into clear sky. 
+
+The chain is under constant tension. Something up there is holding position over the facility. 
+
+On 2026-11-21 the chain went slack for the first time and then pulled tight again, a few links shorter, 
+as if whatever is up there is reeling itself in.
+
 )";
     }
 
-    inline void AX052()
+    void AX052()
     {
         std::cout << R"(
                                                                                                     
@@ -705,7 +849,7 @@ namespace Subject
                          -@@%@@@ @             .@@@@.               @@@@@@%                         
                             @@# @-              .                   @-:@@@ **                       
                        .     @  =                                    % =@*                          
-                      @#                                                                                        [AX - 016]     The Unit & Its Supervisor
+                      @#                                                                                        
                           *                +@@@@@@@@@@@@+                   ::-                     
                                        @@@                @@@                                       
           *                        -@@                       -@@                                    
@@ -748,10 +892,23 @@ namespace Subject
                                                        +                                            
                                                                                                     
                                                                                                     
+
+[AX052]     The Pupil
+
+A perfectly black sphere hangs in the centre of Observation Dome D-0. Light doesn't reflect off it, 
+and instruments read it as a hole rather than an object. 
+
+Ten researchers in lab coats orbit it in silence, one full rotation every 31 hours. 
+
+They have been missing since the dome was opened in 1994. They haven't aged, and their eyes are open. 
+
+In 2026 an eleventh figure joined the orbit. It is wearing a visitor badge with today's date, 
+and every security log says nobody has entered the dome today.
+
 )";
     }
 
-    inline void AX053()
+    void AX053()
     {
         std::cout << R"(
                                                                                                     
@@ -809,10 +966,21 @@ namespace Subject
    -#  =  :     ...                   :            .   . -. ...  * .    :.   @@               +     
    -=+             +                 =                            #                             +   
                                      -                             #          -                   : 
+
+[AX053]     The Attendant
+
+A tall, thin, faceless figure. It stoops through doorways it shouldn't fit through and is only ever 
+recorded indirectly: in models, in photographs, and in reflections. 
+
+Documented sightings and observations have found that it has never once approached a staff member. 
+It has only been getting into position. 
+
+Last night appeared standing just inside the main entrance, waiting to be signed in.
+
 )";
     }
 
-    inline void AX054()
+    void AX054()
     {
         std::cout << R"(
                                                                                                     
@@ -870,10 +1038,22 @@ namespace Subject
                                                  :@ - %@                                            
                                                                                                     
                                                                                                     
+
+[AX054]     The Absolution
+
+A wooden confessional booth stands in the decommissioned chapel on Sublevel 2. The chapel never had a priest. 
+
+Staff who kneel at the lattice hear a soft voice from the other side asking them to confess, and they find 
+themselves confessing things they haven't done yet. Every confession has later come true, word for word. 
+
+Last week a guard knelt and said nothing at all. 
+
+The voice thanked him for his honesty and told him he was forgiven in advance.
+
 )";
     }
 
-    inline void AX055()
+    void AX055()
     {
         std::cout << R"(
                                                                                                     
@@ -931,10 +1111,20 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX055]     The Saddled
+
+The skeleton of a horse stands in Stall 4 of the old motor-pool stables. It's fully saddled and bridled, 
+and nothing holds the bones together. It has been waiting since 1962 without moving, and the saddle is always warm. 
+
+Veterinary staff confirm the stirrups have been let out over the years, one notch at a time, to fit someone taller. 
+
+Last week the stirrups were adjusted again. They now match the inseam of the current Director exactly.
+
 )";
     }
 
-    inline void AX056()
+    void AX056()
     {
         std::cout << R"(
   :                                                                                                 
@@ -992,10 +1182,19 @@ namespace Subject
        %     .                                    -             .                     .             
        =-    .                                                                                      
        #     .                                                                                      
+
+[AX056]     The Water Damage
+
+A stain in the shape of a person lying face down with arms outstretched has spread across the ceiling tiles of Corridor B-8. 
+The floor above it is the roof. The stain drips steadily, and the water is body temperature and slightly salty, like tears. 
+
+Facilities has replaced the tiles 30 times, and the stain comes back within a day. It is in a slightly different position 
+each time, as if whoever is up there is crawling toward the stairwell.
+
 )";
     }
 
-    inline void AX057()
+    void AX057()
     {
         std::cout << R"(
   -@@@   %   *#                                                                                     
@@ -1053,10 +1252,21 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX057]     The Safety Mascot
+
+The facility's safety mascot costume was retired in 1988, after the employee wearing it during Safety Week
+sat down in Store Room S-3 and didn't get up. The costume sits in the same folding chair today. 
+
+When it's unzipped, it's empty. When it's zipped up, two human eyes look out of the mouth hole and blink. 
+
+The mascot shows up in the background of every safety training video filmed since 1988, a little closer to the 
+camera each time. The headcount at last week's fire drill came out one too many, and the chair in S-3 was empty.
+
 )";
     }
 
-    inline void AX058()
+    void AX058()
     {
         std::cout << R"(
                                                                                                     
@@ -1114,10 +1324,22 @@ namespace Subject
             =:                                                                     +  %:            
           .=  .                                                                     =  *=           
          :*  :                                                                          .#          
+
+[AX058]     The Reflected Door
+
+Dormitory Room 22 has one door, and it's in front of the standing mirror. In the mirror there's a second door 
+behind whoever is looking. It's open, and a dark figure stands in it with its head tilted, listening. 
+
+When residents turn around, they see a bare wall. The figure in the reflection has moved one step into the room 
+every night. 
+
+Last night the resident stood at the mirror and saw the figure inside the room, and their own bed behind it 
+with someone asleep in it.
+
 )";
     }
 
-    inline void AX059()
+    void AX059()
     {
         std::cout << R"(
                                                                                                     
@@ -1175,10 +1397,22 @@ namespace Subject
 @@@@@@@@@@@@@@@@*#@.                    #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@=@@@@.                   - @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@ .                      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+[AX059]     The Hold Music
+
+A rotary telephone sits on the cracked floor of Sublevel 6 Store F with its receiver off the hook. 
+The cord doesn't go to a wall. It runs down into a crack in the floor and is pulled tight. 
+
+Anyone who picks up the receiver hears soft hold music and a recorded voice: "Thank you for waiting. 
+You are number 2,000 in the queue." That was 1980. Each time the number drops by one, the cord pulls 
+a little further into the crack. 
+
+This morning the voice said: "Thank you for holding. You are next."
+
 )";
     }
 
-    inline void AX060()
+    void AX060()
     {
         std::cout << R"(
                           :                                              .                          
@@ -1236,9 +1470,18 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX060]     The Front Row
+
+A seated figure has been at every all-hands meeting held in Assembly Hall A since 1962. It's always first to arrive, 
+always in the front row, and always facing the empty podium. Cameras lose it the moment the meeting begins, but staff 
+in the second row feel slow breathing on their knees. 
+
+It has never missed a meeting. 
+
+On 2026-11-27, with nothing booked, the podium microphone switched on by itself, and the figure stood up for the first time.
+
 )";
     }
-
-
 
 }

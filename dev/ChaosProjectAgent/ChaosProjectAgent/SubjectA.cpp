@@ -17,9 +17,10 @@
 
 namespace Subject
 {
+
     // ================= Anomaly Registry =======================
 
-    inline void AX000()
+    void AX000()
     {
         std::string heart = "❤";
         std::cout << Helper::ORANGE << R"(
@@ -114,7 +115,7 @@ The Developer - The Simulation Engineer - The Friendly Face - The Alpha Anomaly 
 )";
     }
 
-    inline void AX001()
+    void AX001()
     {
         std::cout << R"(
 @@*        @#@*@   <}@     <#[>% +#+  :]@@@@@@@@@@[@@@@@@@@@%-      <%  <     @=  )@@@:]  @@-       
@@ -202,7 +203,7 @@ The Developer - The Simulation Engineer - The Friendly Face - The Alpha Anomaly 
 )";
 
         std::cout << R"(
-[AX-001]    The Whispering Archive
+[AX-001]    The Whisper Archive
 Records Room 4 contains documents the facility has produced, including some it hasn't produced yet. 
 Its shelves whisper constantly.Staff who listen long enough begin knowing things beyond their 
 clearance level, including things that have not happened.Books left open overnight appear to read
@@ -211,7 +212,7 @@ whoever opens them next.
 
     }
 
-    inline void AX002()
+    void AX002()
     {
         std::cout << R"(
         ++           .                                                        .           ++        
@@ -310,7 +311,7 @@ Unplugged devices still pick it up. Something has started coming through the spe
 )";
     }
 
-    inline void AX003()
+    void AX003()
     {
         std::cout << R"(
                                                                                                  >) 
@@ -376,7 +377,7 @@ It has never moved while being observed. The cameras say otherwise.
 )";
     }
 
-    inline void AX004()
+    void AX004()
     {
         std::cout << R"(
                        +@@@@@@@@@@@@@@@@@@@@@@@@@@@<                    -@@@@@@@@=                  
@@ -427,7 +428,7 @@ its occupants.
 )";
     }
 
-    inline void AX005()
+    void AX005()
     {
         std::cout << R"(
                                                                        >                            
@@ -496,7 +497,7 @@ It is spreading rather than shrinking.
 )";
     }
 
-    inline void AX006()
+    void AX006()
     {
         std::cout << R"(
                 +   @@}-%@]*******>>>><<<<<<<)))<<><<<<<<<<<<<<<)))))]]]]%@@ @@<   >                
@@ -567,7 +568,7 @@ The elevator has begun stopping between floors B3 and B4. There is nothing there
 )";
     }
 
-    inline void AX007()
+    void AX007()
     {
         std::cout << R"(
 @@@@@@@@@@@@@@@@@@@@@@@:}@@@@@@@@                                                                   
@@ -637,7 +638,7 @@ start to forget their own names, and the clipboard has those names written on it
 )";
     }
 
-    inline void AX008()
+    void AX008()
     {
         std::cout << Helper::VIOLET << R"(
                                                                                                     
@@ -711,7 +712,7 @@ because they no longer can.
 )" << Helper::RESET;
     }
 
-    inline void AX009()
+    void AX009()
     {
         std::cout << R"(
                                                                                                     
@@ -819,7 +820,7 @@ and records show it never had any.
 )";
     }
 
-    inline void AX010()
+    void AX010()
     {
         std::cout << R"(
                                                                                                     
@@ -892,9 +893,7 @@ Each day the number of kneeling staff increases by one.
 )";
     }
 
-    // ================= Additional Anomalies ====================
-
-    inline void AX011()
+    void AX011()
     {
         std::cout << R"(
                                                                                #}           @       
@@ -996,7 +995,7 @@ It holds on to things:
 )";
     }
 
-    inline void AX012()
+    void AX012()
     {
         std::cout << R"(
           +=+                } @}  %    }     *  +    }[   -@}-      @           @@:                
@@ -1078,7 +1077,7 @@ They don't recognize each other's recordings, because each one heard a different
 )";
     }
 
-    inline void AX013()
+    void AX013()
     {
         std::cout << R"(
  <=          %< <@@            %@@@@@@@@[@=  [ @}@@@      }@@}@@[@@@+- @@=    @         <@-       [@
@@ -1150,7 +1149,7 @@ Security also reports that it now sees them first.
 )";
     }
 
-    inline void AX014()
+    void AX014()
     {
         std::cout << R"(
                                         :                                      -                  --
@@ -1221,7 +1220,7 @@ So far its fingers go through everything. Each night they get a little more soli
 )";
     }
 
-    inline void AX015()
+    void AX015()
     {
         std::cout << R"(
                 }@ @@@@@@@@@@@@@@@@@@@@@@}@@@@@@@@@@@@@@@@@@%@@@@@@@@@ @@    @-@@@@@@@@@@@@@@@      
@@ -1293,7 +1292,7 @@ The chains were added after the first expedition, and they're bolted from the in
 )";
     }
 
-    inline void AX016()
+    void AX016()
     {
         std::cout << R"(
                                                                                                     
@@ -1363,7 +1362,7 @@ Analysts believe the debris trails are maps.
 )";
     }
 
-    inline void AX017()
+    void AX017()
     {
         std::cout << R"(
                 ]  [+#<]#@@@#@@@@@=+@+@][<@%*@@@@@@  ]@@@@@ @}}+@@<@@@@@#*#]+@)+:%@> [  +           
@@ -1436,7 +1435,7 @@ Pacify with a whiteboard. He will begin to explain. Take notes.
 )";
     }
 
-    inline void AX018()
+    void AX018()
     {
         std::cout << R"(
                                                                                                     
@@ -1534,7 +1533,7 @@ It's still looking for the piece of itself it lost in the teleporter test.
 )";
     }
 
-    inline void AX019()
+    void AX019()
     {
         std::cout << R"(
                               @@@@@@@@@@@@@@@@@                                                     
@@ -1606,7 +1605,7 @@ It has no face of its own. Researchers think it's collecting pieces of one.
 )";
     }
 
-    inline void AX020()
+    void AX020()
     {
         std::cout << R"(
 @@#@   +@@[@[%@%@@@  <*@@@@@@@@@@@@@%<:                >      --    @@<     =]   ][  #@@@=          
@@ -1680,4 +1679,3 @@ Every week it reads half an inch higher.
     }
 
 }
-

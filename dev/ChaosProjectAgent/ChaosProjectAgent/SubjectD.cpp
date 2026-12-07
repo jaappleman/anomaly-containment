@@ -21,7 +21,7 @@ namespace Subject
 
     // ID and Designation format [AX - XXX] The [NAME OF ANOMALY]
 
-    inline void AX061()
+    void AX061()
     {
         std::cout << R"(
        @@@@@@@@@                    .         :        -        .:   :       @@@@@@@%@@@@@@@@@#@@@@@
@@ -57,7 +57,7 @@ namespace Subject
 )";
     }
 
-    inline void AX062()
+    void AX062()
     {
         std::cout << R"(
    *@=     +    .-===:                                                                        *     
@@ -93,7 +93,7 @@ namespace Subject
 )";
     }
 
-    inline void AX063()
+    void AX063()
     {
         std::cout << R"(
                 .@@*-. :@@@@@-@@@@@@@@@@@@@@*+=========+%@@@@@@@@@@@@@@+-:-=@@@@.                   
@@ -129,7 +129,7 @@ namespace Subject
 )";
     }
 
-    inline void AX064()
+    void AX064()
     {
         std::cout << R"(
                  %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*@@@@@@@@@= .          
@@ -165,7 +165,7 @@ namespace Subject
 )";
     }
 
-    inline void AX065()
+    void AX065()
     {
         std::cout << R"(
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ @@@@@@@@@@@@@@@@@@@@@@@@@@@.#@@@@@@@@@@@@@@@@@@+@@@@@@@@@@@@@@@@@@
@@ -201,7 +201,7 @@ namespace Subject
 )";
     }
 
-    inline void AX066()
+    void AX066()
     {
         std::cout << R"(
                                                                                                     
@@ -262,7 +262,7 @@ namespace Subject
 )";
     }
 
-    inline void AX067()
+    void AX067()
     {
         std::cout << R"(
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@%% @%+  @@@@@@@+@@%:@@: +% @@@+ -@@@@:#@@+  
@@ -331,7 +331,7 @@ namespace Subject
 )";
     }
 
-    inline void AX068()
+    void AX068()
     {
         std::cout << R"(
 %%%%%%%%%@@@@%%@@@@@@@@: +@@@@@@@@@%@@@@@@@@@@@@@*@@@@@@@@@@@@@@@@@@@*@@@@@@@@@@@@@@%%@@@@@@@@@@@@@@
@@ -404,7 +404,7 @@ namespace Subject
 )";
     }
 
-    inline void AX069()
+    void AX069()
     {
         std::cout << R"(
         .@@@.  @ = .* @@-                                                            @%- ## *@@     
@@ -440,7 +440,7 @@ namespace Subject
 )";
     }
 
-    inline void AX070()
+    void AX070()
     {
         std::cout << R"(
                        ++                                                   -                       
@@ -476,7 +476,7 @@ namespace Subject
 )";
     }
 
-    inline void AX071()
+    void AX071()
     {
         std::cout << R"(
                         :* -:.*- ++  .:   #.:#*:=@.   %@-   *- *   .=  #:                           
@@ -512,7 +512,7 @@ namespace Subject
 )";
     }
 
-    inline void AX072()
+    void AX072()
     {
         std::cout << R"(
                                              .=.                                                    
@@ -548,7 +548,7 @@ namespace Subject
 )";
     }
 
-    inline void AX073()
+    void AX073()
     {
         std::cout << R"(
                     +#%##.                                                                          
@@ -584,7 +584,7 @@ namespace Subject
 )";
     }
 
-    inline void AX074()
+    void AX074()
     {
         std::cout << R"(
                                                                      ++  *=        +@% .            
@@ -620,7 +620,7 @@ namespace Subject
 )";
     }
 
-    inline void AX075()
+    void AX075()
     {
         std::cout << R"(
                                                            ;x.                            :.        
@@ -656,7 +656,7 @@ namespace Subject
 )";
     }
 
-    inline void AX076()
+    void AX076()
     {
         std::cout << R"(
                                                                                                     
@@ -684,10 +684,10 @@ namespace Subject
               @* :@=@@@@@@@@%#*=:.        .:@@#*% :@@ @@@@@@%@@@-    .@  @@    @:=--@%              
             @-       -=*#@@%*+*++-:.  .:=#@@@@@@%+-..         -#@@+=#@@+  +#::@@@#@#. @             
            @-@@+       -@@@@@@@@@+:    :*@@@@@@@=  .#@@@@@@@-     -@  @   @@@@:  %@@@@@@            
-          %@@      -*%%%#*=-.   .#@@@@@@@@@@@@*-    -*@@@@*-     +@@-  .@@:  .= *@@@@@@-#                   [AX - 039]     The Burn Notice
+          %@@      -*%%%#*=-.   .#@@@@@@@@@@@@*-    -*@@@@*-     +@@-  .@@:  .= *@@@@@@-#                   
           @@   @%            +@@@@@@@@@@@@@@@@@@@@@@@@@@+     :@@@@ @@   @  =@@@@@@@@@@-@           
           @@  +@                         -*@@@@#=   .-+%          .@@@** *@@@@@@@= @@@@##           
-          @@  @*  @@                          :+%@@@@@@-        #@@ :@-*@@@@@@@@%@ @@@@@+                   An unplugged chrome toaster in the Sublevel 1 kitchenette toasts anything put into it, including paperwork and one stapler. Every slice comes out with a single burned mark rating the user's day so far: a star, a smiley face, a flat line or a frown. Staff surveys put its accuracy at 98%. On bad days it toasts a second slice nobody asked for. On 2026-11-02 Dr. L. Brandt got a star. He hadn't told anyone that his daughter was born that morning.
+          @@  @*  @@                          :+%@@@@@@-        #@@ :@-*@@@@@@@@%@ @@@@@+                   
          :@@  @=  @@                              :%@@@@@@@   +  @@@ #@ @@#@@@@@%@ #-  .            
          +@#* @:  @@@                                  #@@@   %  @@@  @ @@ +@@@@  %@@-%@@@%         
          *@*% @   @@@:                                  #@@   #  @@@  @ @. -@+:@#*-#@*    #         
@@ -714,10 +714,20 @@ namespace Subject
                                                                   .                                 
                                                                                                     
                                                                                                     
+
+[AX076]     The Burn Notice
+
+An unplugged chrome toaster in the Sublevel 1 kitchenette toasts anything put into it, including paperwork and one stapler. 
+Every slice comes out with a single burned mark rating the user's day so far: a star, a smiley face, a flat line or a frown. 
+
+Staff surveys put its accuracy at 98%. On bad days it toasts a second slice nobody asked for. 
+
+On 2026-11-02 Dr. L. Brandt got a star. He hadn't told anyone that his daughter was born that morning.
+
 )";
     }
 
-    inline void AX077()
+    void AX077()
     {
         std::cout << R"(
                                                                                                     
@@ -778,7 +788,7 @@ namespace Subject
 )";
     }
 
-    inline void AX078()
+    void AX078()
     {
         std::cout << R"(
                      :;;.                                                                        .:.
@@ -814,7 +824,7 @@ namespace Subject
 )";
     }
 
-    inline void AX079()
+    void AX079()
     {
         std::cout << R"(
                                                                                                     
@@ -872,10 +882,21 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX079]     The Isolation Tent
+
+A plastic quarantine tent stands in Infirmary Isolation Bay 2, and a tall silhouette with coarse hair and 
+too many arms always presses against it from inside. When the tent is unzipped, there's only an empty cot. 
+
+Every patient treated in Bay 2 since 1981 has recovered completely within hours. Each one goes home with one 
+arm that feels like it belongs to someone else. After every recovery, the silhouette has one more arm. 
+
+It now has eight, and the infirmary admitted eleven patients this week.
+
 )";
     }
 
-    inline void AX080()
+    void AX080()
     {
         std::cout << R"(
                                                                                                     
@@ -933,9 +954,16 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX080]     The Hunting Trophy
+
+A hunting trophy has hung in the Officers' Lounge since 1962. It's a mounted antlered head with a 
+calm human face and closed eyes, as if it's asleep. Its antlers grow one new point every year. 
+
+Staff working late hear it breathing, and sometimes it murmurs staff names in the slow, fond voice 
+of someone remembering a good season. The brass plate under it was blank until last month, when an 
+engraving appeared overnight. It's a date: the opening day of next autumn's hunting season.
+
 )";
     }
-
-
-
 }

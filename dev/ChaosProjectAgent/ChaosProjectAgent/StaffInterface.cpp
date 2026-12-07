@@ -32,10 +32,128 @@ StaffInterface::StaffInterface(Facility& facility)
 
 // ================= Staff Management =========================
 
-// Display the facility staff roster.
+// Display and navigate the facility staff roster.
 void StaffInterface::displayStaffRoster()
 {
-    facility.displayStaffRoster();
+    // Begin on the first roster page.
+    int currentPage = 0;
+
+    // Track invalid navigation selections.
+    bool invalidSelection = false;
+
+    // Keep the roster open until the player returns.
+    while (true)
+    {
+        // Retrieve the total number of available pages.
+        const int totalPages =
+            facility.getStaffRosterPageCount();
+
+        // Display the currently selected roster page.
+        facility.displayStaffRoster(currentPage);
+
+        // Position navigation beneath the displayed roster.
+        short displayRow =
+            Helper::GetCursorPosition().Y + 2;
+
+        // Display the current page and total page count.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Page: "
+            << currentPage + 1
+            << " of "
+            << totalPages;
+
+        displayRow++;
+
+        // Display previous page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[1] Previous Page";
+
+        if (currentPage == 0)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display next page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[2] Next Page";
+
+        if (currentPage >= totalPages - 1)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display the return option.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[0] Return";
+
+        // Display the navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
+
+        // Display validation feedback when necessary.
+        if (invalidSelection)
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::SCARLET
+                << "Invalid selection or page unavailable."
+                << Helper::RESET;
+        }
+
+        // Position the navigation prompt.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Select an option: ";
+
+        // Read and validate the player's selection.
+        const int choice = Helper::ReadMenuChoice();
+
+        // Reset the validation state.
+        invalidSelection = false;
+
+        switch (choice)
+        {
+        case 0:
+            return;
+
+        case 1:
+            // Navigate to the previous page.
+            if (currentPage > 0)
+            {
+                currentPage--;
+            }
+            else
+            {
+                invalidSelection = true;
+            }
+
+            break;
+
+        case 2:
+            // Navigate to the next page.
+            if (currentPage < totalPages - 1)
+            {
+                currentPage++;
+            }
+            else
+            {
+                invalidSelection = true;
+            }
+
+            break;
+
+        default:
+            invalidSelection = true;
+            break;
+        }
+    }
 }
 
 // Allow the player to recruit a new staff member.
@@ -215,9 +333,11 @@ void StaffInterface::hireStaff()
     // Clear the recruitment interface before displaying updated information.
     Helper::ClearRightPanel();
 
-    // Display updated facility and staff information.
+    // Display updated facility status.
     facility.displayStatus();
-    facility.displayStaffRoster();
+
+    // Display the interactive, paginated staff roster.
+    displayStaffRoster();
 }
 
 // Allow the player to dismiss an available staff member.
@@ -232,8 +352,8 @@ void StaffInterface::dismissStaff()
         << Helper::RESET
         << "====";
 
-    // Display the staff roster beneath the dismissal heading.
-    facility.displayStaffRoster();
+    // Display the interactive, paginated staff roster.
+    displayStaffRoster();
 
     // Request the staff ID above the roster.
     Helper::MoveCursor(60, 12);
@@ -272,8 +392,10 @@ void StaffInterface::dismissStaff()
             << Helper::RESET;
     }
 
-    // Display updated facility and staff information.
+    // Display updated facility status.
     facility.displayStatus();
-    facility.displayStaffRoster();
+
+    // Display the interactive, paginated staff roster.
+    displayStaffRoster();
 }
 

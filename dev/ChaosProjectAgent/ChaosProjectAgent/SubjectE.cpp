@@ -21,7 +21,7 @@ namespace Subject
 
     // ID and Designation format [AX - XXX] The [NAME OF ANOMALY]
 
-    inline void AX081()
+    void AX081()
     {
         std::cout << R"(
                                                                                                     
@@ -79,10 +79,22 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX081]     The Skeletal Key
+
+The night janitor's key ring holds 212 keys, and each one opens a door in the facility. 
+The 213th key is a human finger bone with teeth cut into its tip. It doesn't fit any lock on site. 
+
+X-rays confirm the bone is real, and DNA matches the night janitor, who still has all ten fingers. 
+Each month the bone key is a little longer, as if it's still growing. 
+
+On Wednesday the janitor found a new keyhole on Sublevel 6, cut into a bare concrete wall where there 
+is no door. The keyhole is the shape of a knuckle, and nobody has tried the key.
+
 )";
     }
 
-    inline void AX082()
+    void AX082()
     {
         std::cout << R"(
                                                                                                     
@@ -140,10 +152,22 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX082]     The Unassigned Locker
+
+Changing Room C-2 has five lockers, but its inventory lists four. The middle locker isn't on any floor plan 
+and is always open about four centimetres. A face pressed upright inside watches through the gap. 
+
+Each person who looks into the gap sees their own face, eyes open, standing very still. Padlocks on the 
+lockers on either side reset overnight to the birth date of whoever looked in last. 
+
+Since Monday the gap has been getting narrower. Records thinks that when it closes, the locker will 
+finally have an owner.
+
 )";
     }
 
-    inline void AX083()
+    void AX083()
     {
         std::cout << R"(
                                                                                                     
@@ -201,10 +225,23 @@ namespace Subject
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AX083]     The Air Return
+
+The return-air vent in Dormitory Corridor D-2 has pale fingers curled through its slats at all times. 
+In 1979 surveyors counted 23 fingers. Today there are 61, from hands at different heights. 
+
+Duct maps show the vent connects to every bedroom in the dormitory. At night the airflow reverses, 
+and residents wake up feeling as if someone is breathing slowly onto them. 
+
+Facilities welded a steel plate over the grate, and the fingers came through the plate. 
+
+Last week a resident counted the fingers and found one wearing her wedding ring. She was still wearing her own.
+
 )";
     }
 
-    inline void AX084()
+    void AX084()
     {
         std::cout << R"(
                                                                                                     
@@ -265,7 +302,7 @@ namespace Subject
 )";
     }
 
-    inline void AX085()
+    void AX085()
     {
         std::cout << R"(
                                                                                                     
@@ -326,7 +363,7 @@ namespace Subject
 )";
     }
 
-    inline void AX086()
+    void AX086()
     {
         std::cout << R"(
                                                                                                     
@@ -387,7 +424,7 @@ namespace Subject
 )";
     }
 
-    inline void AX087()
+    void AX087()
     {
         std::cout << R"(
  :.        .:;;+x&&X+:;;::    .:::                                  :::      :+;X&&&&XX++: ......:: 
@@ -475,7 +512,7 @@ x..     :   .:     ..      ;X&X;.    ;x&&&X        :                  .:;;;;;;;:
 )";
     }
 
-    inline void AX088()
+    void AX088()
     {
         std::cout << R"(
 &&&&&&&X&&&&&&&&&$;$$$$$$$$$$$$$$$$$$$X$$$$$$$$$$$$$$$$$$$$$$x$$$$$$$$$$$$$$$$$$$xx&&&&&&&&&X&&&&&&&
@@ -563,7 +600,7 @@ $$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 )";
     }
 
-    inline void AX089()
+    void AX089()
     {
         std::cout << R"(
    +                                                                                            :   
@@ -624,7 +661,7 @@ $$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 )";
     }
 
-    inline void AX090()
+    void AX090()
     {
         std::cout << R"(
                                                                         .                           
@@ -685,7 +722,7 @@ $$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 )";
     }
 
-    inline void AX091()
+    void AX091()
     {
         std::cout << R"(
 &&&&&&&&&&&&&&&&&&&&&$.+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$ x&&&&&&&&&&&&&&&&&&&&&
@@ -746,7 +783,7 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
 )";
     }
 
-    inline void AX092()
+    void AX092()
     {
         std::cout << R"(
                                                                                                     
@@ -809,7 +846,7 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
 )";
     }
 
-    inline void AX093()
+    void AX093()
     {
         std::cout << R"(
                                            ..  .;+:   .                                             
@@ -897,7 +934,7 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
 )";
     }
 
-    inline void AX094()
+    void AX094()
     {
         std::cout << R"(
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
@@ -958,7 +995,7 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
 )";
     }
 
-    inline void AX095()
+    void AX095()
     {
         std::cout << R"(
                X.                                                                  .X               
@@ -1019,7 +1056,7 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
 )";
     }
 
-    inline void AX096()
+    void AX096()
     {
         std::cout << R"(
   :..;:+:          X;      :$+ X:&&&&&&&&&&&&&&&&&&&&&&&&&&&&x&&X::  ::.               +X&$:        
@@ -1082,7 +1119,7 @@ $&&&&&&&&&&&&&&&&&&&&&&&&&&&&&x&.:+;+$;.$;++    .  . ;; +;..;$$x$;:+&+;:;  :X$&$
 )";
     }
 
-    inline void AX097()
+    void AX097()
     {
         std::cout << R"(
 &&&&&&&&&&&&&&&&&&&&&&&&&&&;$Xx&$$&&&&&&&&&&&&&&&&&&&&$$$$$$$$$$$$$$;&+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
@@ -1141,11 +1178,11 @@ $&&&&&&&&&&&&&&&&&&&&&&&&&&&&&x&.:+;+$;.$;++    .  . ;; +;..;$$x$;:+&+;:;  :X$&$
 &&&&&&&&&&&&&&&&&&&&&&&&&X..............................................+&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
-[AX097] The Nighttime Visitor
+[AX097]     The Nighttime Visitor
 )";
     }
 
-    inline void AX098()
+    void AX098()
     {
         std::cout << R"(
                                                                                                     
@@ -1208,7 +1245,7 @@ $&&&&&&&&&&&&&&&&&&&&&&&&&&&&&x&.:+;+$;.$;++    .  . ;; +;..;$$x$;:+&+;:;  :X$&$
 )";
     }
 
-    inline void AX099()
+    void AX099()
     {
         std::cout << R"(
                                                                                                     
@@ -1271,7 +1308,7 @@ $&&&&&&&&&$&&&&&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 )";
     }
 
-    inline void AX100()
+    void AX100()
     {
         std::cout << R"(
                ;                    ..           .:              .                    ..            

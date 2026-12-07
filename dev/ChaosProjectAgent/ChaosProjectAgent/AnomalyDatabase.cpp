@@ -62,7 +62,7 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         1,
-        "The Whispering Archive",
+        "The Whisper Archive",
         "Records Room 4 contains documents the facility has produced, "
         "including some it hasn't produced yet. Its shelves whisper "
         "constantly. Staff who listen long enough begin knowing things "
@@ -365,25 +365,8 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         21,
-        "Shieldbiter",
-        "Nobody admits to bringing the comic into the staff living "
-        "quarters. SHIELDBITER #7 was the final issue of a series "
-        "cancelled decades ago. It turned up in a bunk-room "
-        "footlocker on Sublevel 2, and its last page was blank "
-        "where the hero should have been. The roar started that "
-        "night. AX021 is the berserker from those pages. He's a "
-        "massive bearded warrior in fur and war paint, and he "
-        "holds a battle axe that has never left his hand. He is "
-        "always aggressive, and his threat level is RED. Even so, "
-        "he has never physically attacked an unarmed person. "
-        "Anyone who approaches him with a weapon or a shield is "
-        "issuing a challenge, and he has never turned one down. "
-        "His battle cry goes through steel and concrete. Staff on "
-        "the levels above and below hear it, and so does staff at "
-        "the far end of the facility. In his first encounter with "
-        "security, AX021 bit straight through an officer's riot "
-        "shield. The officer wasn't hurt. The shield is still in "
-        "evidence storage with a jaw-shaped piece missing.",
+        "The Spider's Web",
+        "A spider web stretches across the doorway of Store Room R-2, woven in the exact outline of a standing person. One small spider sits where the heart would be. Lab tests show that each strand is spun around a single human hair, and every hair belongs to a current staff member. When a strand snaps, its owner stumbles, loses their train of thought, and doesn't get it back. The spider has started cutting strands on purpose, slowly, one a day. It is working its way toward the heart.",
         100
     );
 
@@ -393,7 +376,7 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         22,
-        "Pop Goes",
+        "The Surprise Box",
         "A wooden jack-in-the-box with a star on the front and a "
         "crank on the side. Staff hear its tune playing at night. "
         "The crank doesn't turn. The lid has been opened just a "
@@ -409,7 +392,7 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         23,
-        "Nobody's It",
+        "The Nobody Isn't It",
         "A girl stands in a corner with her hands over her eyes "
         "and counts out loud to ten. She is harmless. The tall "
         "thing that shows up in the nearest doorway while she "
@@ -424,7 +407,7 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         24,
-        "Loaner",
+        "The Familiar Face",
         "A white porcelain mask with hollow eyes, a smile that's "
         "too wide and a crack on its left cheek. Anyone who wears "
         "it is recognized by everyone they meet as someone those "
@@ -573,7 +556,7 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         33,
-        "Wipe Your Feet",
+        "The Doormat",
         "A plain door at the end of the Sublevel 6 corridor. It "
         "has no handle on this side, and nobody has ever opened "
         "it. The row of shoes outside it gets one pair longer "
@@ -605,7 +588,7 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         35,
-        "The Air Handler",
+        "The Intake Vent",
         "Whenever the corridor lights are off, a pair of eyes can "
         "be seen through a ventilation grate on Sublevel 4. The "
         "duct behind the grate was filled with concrete in 2011 "
@@ -642,7 +625,7 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         37,
-        "The Door is A Jar",
+        "The Door Ajar",
         "A door has appeared in the north wall of Corridor C-12, "
         "which was solid brick until 1999. It is always open "
         "exactly four centimetres. Nobody has ever seen it closed, "
@@ -680,15 +663,8 @@ void AnomalyDatabase::initializeCatalog()
 
     anomalyCatalog.emplace_back(
         39,
-        "The Burn Notice",
-        "An unplugged chrome toaster in the Sublevel 1 kitchenette "
-        "toasts anything put into it, including paperwork and one "
-        "stapler. Every slice comes out with a single burned mark "
-        "rating the user's day so far: a star, a smiley face, a "
-        "flat line or a frown. Staff surveys put its accuracy at "
-        "98%. On bad days it toasts a second slice nobody asked for. "
-        "On 2026-11-02 Dr. L. Brandt got a star. He hadn't told "
-        "anyone that his daughter was born that morning.",
+        "Moore",
+        "A broad, bearded man in a dark work shirt with a blank name patch. He says he is not an anomaly. He says he is the building services supervisor. Records show no hire date, no supervisor and no office. When he finds a building code violation or unpermitted work, he roars, and the roar can be heard on every level of the facility at once, including sealed sublevels that have no ventilation. Containment cells report their occupants going quiet for hours afterward. Staff are advised to pull their permits. Moore is aware. Moore was always aware.",
         100
     );
 
@@ -710,6 +686,79 @@ void AnomalyDatabase::initializeCatalog()
         "and it dropped to the floor. Every staff member said they "
         "felt lighter afterward. The strings still hang there with "
         "nothing attached, and they are still moving.",
+        100
+    );
+
+    // ========================================================
+    //                      AX041
+    // ========================================================
+
+    anomalyCatalog.emplace_back(
+        41,
+        "The Water Cooler",
+        "The bubbles in the Sublevel 1 water cooler gather into "
+        "a pair of lips and gurgle out office gossip. " 
+        "The gossip is always true and almost always petty : "
+        "who microwaved fish, who is dating whom in Accounting, "
+        "who keeps \"forgetting\" their mug. "
+        "HR officially treats it as a confidential informant. "
+        "On 2026 - 10 - 31 it gurgled \"THEY ARE IN THE WALLS.\" "
+        "After a long pause it added \"jk.\" "
+        "It hasn't said \"jk\" since, and nobody has replaced the "
+        "jug since 2021.",
+        100
+    );
+
+    // ========================================================
+    //                      AX042
+    // ========================================================
+
+    anomalyCatalog.emplace_back(
+        42,
+        "The Second Moon",
+        "A cratered moon, 3 metres across, floats in Storage "
+        "Room S-11. The room is 3.2 metres tall. "
+        "Tides in the facility's water tanks follow it, and staff "
+        "have felt a slight pull toward it at night."
+        "The craters on its surface form a face that looks like a "
+        "skull, with its mouth open."
+        "The face is always turned toward the sleeping quarters. "
+        "Every full cycle, the moon rises one more centimetre, and "
+        "Facilities has stopped asking what it will do "
+        "when it reaches the ceiling.",
+        100
+    );
+
+    // ========================================================
+    //                      AX043
+    // ========================================================
+
+    anomalyCatalog.emplace_back(
+        43,
+        "The Vestibule",
+        "A seamless black monolith, 31 metres tall, stands in the Lower Atrium, which is only 9 metres high. Measurements show it isn't touching the ceiling. There's an ordinary wooden door at its base that opens onto a lit hallway no camera can see down. Fourteen staff have gone in to survey it, and all fourteen came back. Exit interviews describe the hallway as \"familiar\" and \"kind\". Their families say the people who came back stand too close, never blink, and have learned their names.",
+        100
+    );
+
+    // ========================================================
+    //                      AX044
+    // ========================================================
+
+    anomalyCatalog.emplace_back(
+        44,
+        "The Innermost",
+        "A set of nesting dolls was found on the desk of a researcher who had been reported missing that morning. Each time the set is opened it has one more doll.Every new doll's painted face looks like the researcher, a little more frightened each time, and the smallest ones aren't painted at all: they're bone. The set has been opened 31 times.The newest, smallest doll has a tiny staff badge carved into its chest. The name on the badge belongs to the person who opened it.",
+        100
+    );
+
+    // ========================================================
+    //                      AX045
+    // ========================================================
+
+    anomalyCatalog.emplace_back(
+        45,
+        "The Hazard Notice",
+        "A traffic cone appears in facility corridors right in front of hazards before they happen. It has marked a wet floor ten minutes before the spill, a loose tile, and a door that was about to jam. Accidents are down 88 %, and staff walk around it without asking why. Since Monday it has been standing in front of the door at the end of Corridor D - 9, which leads to the staff dormitory. Nothing is wrong with the door, and nothing is wrong with the dormitory yet. Staff are sleeping at their desks while Facilities works out which side of the door the hazard is on.",
         100
     );
 }

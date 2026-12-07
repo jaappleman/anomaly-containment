@@ -171,6 +171,7 @@
     <ClCompile Include="StaffInterface.cpp" />
     <ClCompile Include="StaffSkillGenerator.cpp" />
     <ClCompile Include="StartupSequence.cpp" />
+    <ClCompile Include="Subject.cpp" />
     <ClCompile Include="SubjectA.cpp" />
     <ClCompile Include="SubjectB.cpp" />
     <ClCompile Include="SubjectC.cpp" />

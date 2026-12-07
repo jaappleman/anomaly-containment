@@ -19,7 +19,7 @@ namespace Subject
 {
     // ================= Anomaly Registry =======================
 
-    inline void AX021()
+    void AX021()
     {
         std::cout << R"(
           .; X$x$$$$$$XX$$$$$$$$$$XX$$x+;+;X$XX$$XxXXXxxxXXXxXXXXXXXXxXXXxxxXXXXXxXXxX+             
@@ -78,13 +78,20 @@ namespace Subject
 :X.   .;;X:  :$: +&&+ ;:;X:;.$x+;&+;:.X;:$+XX;  :&$&&X&x&:$$&&$x+$X;+;.+:.;XX;  :x; ;+X:X$;XX$::.:. 
           ::       :;. :+..:+:  : +  . ;;:.;X    + .$X+X&$;&&&;XX$&&&$&$&&x X&$$+ ..      ::        
 
-[AX-021]     The Spliced Drifter
+[AX-021]     The Spider's Web
 
+A spider web stretches across the doorway of Store Room R-2, woven in the exact outline of a standing person. 
+One small spider sits where the heart would be. 
+
+Lab tests show that each strand is spun around a single human hair, and every hair belongs to a current staff member. 
+
+When a strand snaps, its owner stumbles, loses their train of thought, and doesn't get it back. The spider has 
+started cutting strands on purpose, slowly, one a day. It is working its way toward the heart.
 
 )";
     }
 
-    inline void AX022()
+    void AX022()
     {
         std::cout << R"(
                                                                                                     
@@ -157,7 +164,7 @@ It has never reached the end of the song.
 )";
     }
 
-    inline void AX023()
+    void AX023()
     {
         std::cout << R"(
                                           @                             =@@@@                       
@@ -225,7 +232,7 @@ Containment staff have one job: never let her reach ten. She has started countin
 )";
     }
 
-    inline void AX024()
+    void AX024()
     {
         std::cout << R"(
                                                                                                     
@@ -296,7 +303,7 @@ The crack appeared on the cheek of its most recent wearer first.
 )";
     }
 
-    inline void AX025()
+    void AX025()
     {
         std::cout << R"(
                                                  :.                                                 
@@ -365,7 +372,7 @@ Staff who check the mirror alone say that when she finally reaches the back wall
 )";
     }
 
-    inline void AX026()
+    void AX026()
     {
         std::cout << R"(
                                                                                                     
@@ -437,7 +444,7 @@ It hasn't used it yet, but it has been observed several times near the door.
 )";
     }
 
-    inline void AX027()
+    void AX027()
     {
         std::cout << R"(
                                                                                                     
@@ -508,7 +515,7 @@ Last Tuesday its count matched the roster exactly, and nobody on that shift has 
 )";
     }
 
-    inline void AX028()
+    void AX028()
     {
         std::cout << R"(
                                                                                                     
@@ -567,11 +574,20 @@ Last Tuesday its count matched the roster exactly, and nobody on that shift has 
                                                                                                     
                                                                                                     
 
-[AX-018]     The Spliced Drifter
+[AX-028]     The Turndown
+
+Bed 31 in the dormitory always has a shape under the blanket, lying on its back. When the blanket is pulled back, 
+nobody is there, but the mattress stays pressed down and warm. 
+
+Housekeeping remakes the bed every morning, and the shape is back by noon. Residents of Room 31 now sleep in the chair. 
+
+The last person to sleep in the bed, in 2023, said someone shifted over to make room for him. 
+The slippers beside the bed are his size. He left the facility that spring, and his family say he never came home.
+
 )";
     }
 
-    inline void AX029()
+    void AX029()
     {
         std::cout << R"(
                                                                                                     
@@ -642,7 +658,7 @@ The cubicle it hangs over is always the one assigned to the next new hire.
 )";
     }
 
-    inline void AX030()
+    void AX030()
     {
         std::cout << R"(
                                                                                                     
@@ -701,7 +717,7 @@ The cubicle it hangs over is always the one assigned to the next new hire.
                                                                                                     
                                                                                                     
 
-[AX-030]     The Loose Change
+[AX-030]     The Loose Exchange
 
 A vending machine in the Sublevel 4 break room, stocked with human teeth, wristwatches and wedding rings. 
 The coin slot is shaped like a mouth, and it won't take coins. 
@@ -712,7 +728,7 @@ Every ring in the machine has been claimed by a staff member who doesn't remembe
 )";
     }
 
-    inline void AX031()
+    void AX031()
     {
         std::cout << R"(
                                                                                                     
@@ -783,7 +799,7 @@ Staff are not allowed to hold it. Staff keep asking to.
 )";
     }
 
-    inline void AX032()
+    void AX032()
     {
         std::cout << R"(
                                                                                                     
@@ -860,7 +876,7 @@ and the heart has kept the new rhythm ever since.
 )";
     }
 
-    inline void AX033()
+    void AX033()
     {
         std::cout << R"(
                                                                                                     
@@ -931,7 +947,7 @@ This morning's pair was child-sized. The facility has no children on staff.
 )";
     }
 
-    inline void AX034()
+    void AX034()
     {
         std::cout << R"(
                                                 #  %                                                
@@ -1001,7 +1017,7 @@ Nobody wants to be the one who asks which of them is real.
 )";
     }
 
-    inline void AX035()
+    void AX035()
     {
         std::cout << R"(
                                                                                                     
@@ -1075,7 +1091,7 @@ At 02:40 on 2026-10-30, every grate on the sublevel breathed in.
 )";
     }
 
-    inline void AX036()
+    void AX036()
     {
         std::cout << R"(
                                                                                                     
@@ -1150,7 +1166,7 @@ Earlier this week the dollhouse grew a sixth floor that isn't on any blueprint, 
 )";
     }
 
-    inline void AX037()
+    void AX037()
     {
         std::cout << R"(
                                                         *@@:                                        
@@ -1224,7 +1240,7 @@ The door has started trying to open wider, very slowly, like someone being polit
 )";
     }
 
-    inline void AX038()
+    void AX038()
     {
         std::cout << R"(
                                                                                                     
@@ -1296,7 +1312,7 @@ doesn't know what that occupant is being patient for.
 )";
     }
 
-    inline void AX039()
+    void AX039()
     {
         std::cout << R"(
       *@@@@@@@@-       =  .:..    *@@=     :===              :      .::  +%@@@@@@@@@@@@@@@*   :.    
@@ -1330,7 +1346,7 @@ doesn't know what that occupant is being patient for.
    @=     -@+      @@+  :     =+:         #+@@* :@- :%+ @@=+@@           #@#           : =:+     == 
     :@:     %@*      =@@-                   @@@% @@@@+ @@%=@+                          :=      :%.   
 
-[AX-018]     Moore
+[AX-039]     Moore
 
 A broad, bearded man in a dark work shirt with a blank name patch. He says he is not an anomaly. 
 He says he is the building services supervisor. 
@@ -1346,7 +1362,7 @@ Staff are advised to pull their permits. Moore is aware. Moore was always aware.
 )";
     }
 
-    inline void AX040()
+    void AX040()
     {
         std::cout << R"(
                                                   :          :   -                                  
@@ -1422,6 +1438,5 @@ The strings still hang there with nothing attached, and they are still moving.
 
 )";
     }
-
 
 }

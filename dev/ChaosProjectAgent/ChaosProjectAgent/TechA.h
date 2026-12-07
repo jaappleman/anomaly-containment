@@ -347,6 +347,15 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
                                       -@@@@.   +@@@@@                                               
                                        ==:        ..                                                
                                                                                                     
+
+[AT004]     The Umbilical Drone
+
+A scout drone powered by its pilot's own body through a living cord. 
+It never runs out of charge and can't be jammed, because nothing electronic 
+links it to the pilot.
+
+If the cord is cut, the drone keeps flying. The pilot doesn't wake up.
+
 )";
     }
 
@@ -408,6 +417,17 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT005]     The Held Breath
+
+This lantern runs on a small captured entity instead of a flame. 
+As long as it's caged, other anomalies won't enter its light. 
+They recognise what happened to it.
+
+The creature grips the bars harder every hour. 
+Logs show that each time a lantern breaks, 
+the creature inside is a little bigger than the one before.
+
 )";
     }
 
@@ -1994,6 +2014,18 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT031]     The Slow Connection
+
+A 180-year-old tortoise has a working antenna growing out of its shell. Within three metres of it, 
+the facility Wi-Fi gets full bars, even on Sublevel 6. 
+
+IT schedules updates around where it walks, and it can't be unplugged because it isn't plugged into anything. 
+
+It is heading for the main exit at 0.3 metres a day and will reach the gate in 2031. 
+
+Nobody knows what disconnects when it leaves, and every router in the building has quietly started following it.
+
 )";
     }
 
@@ -2055,6 +2087,17 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
                      .::#:.               .:=*%@@-%:+@=-:::::::-===%@@@@@#=:.                       
                                           .:=@@@@+# *#=-:::.::::::-====@@+=:.                       
                                           .::@@@@@-%@*=-::......:::--===@=-:.                       
+
+AX054: HELIOTROPE
+Class: Botanical · Threat: RED
+
+A sunflower grows out of bare concrete in Hydroponics Bay H-2, a room that hasn't had working lights since 2016. 
+
+Its head turns a few degrees an hour until it faces one member of staff. That person dies within 72 hours, 
+always of ordinary causes. All staff have since been moved out of its line of sight. 
+
+For the past nine days it has been facing the observation camera.
+
 )";
     }
 

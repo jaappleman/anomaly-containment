@@ -535,7 +535,7 @@ namespace Testing
 
 		// Verify catalog initialization and size.
 		TestingUtilities::recordTestResult(
-			database.getCatalogSize() == 41,
+			database.getCatalogSize() == 46,
 			"Catalog Initialization and Size",
 			results
 		);

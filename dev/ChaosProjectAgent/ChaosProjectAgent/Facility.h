@@ -150,6 +150,17 @@ private:
     std::vector<MissionAssignment> missionAssignments;
     std::vector<int> staffAssignedToMission;
 
+    // ================= Staff Roster Pagination =================
+
+    // Maximum number of staff members displayed per page.
+    static constexpr int STAFF_PER_PAGE = 5;
+
+    // Generate formatted roster information for a range of staff.
+    std::string generateStaffRosterRange(
+        int startIndex,
+        int endIndex
+    ) const;
+
 public:
     // ===================== Constructor ======================
 
@@ -269,11 +280,19 @@ public:
 
     // ================= Staff Roster Presentation ================
 
+    // Return the total number of staff roster pages.
+    int getStaffRosterPageCount() const;
+    
     // Generate formatted information and assignment status for all staff.
     std::string generateStaffRoster() const;
+    std::string generateStaffRoster(int page) const;
 
     // Display the staff roster in the facility interface.
     void displayStaffRoster() const;
+    void displayStaffRoster(int page) const;
+
+    // Render formatted staff roster information in the right panel.
+    void renderStaffRoster(const std::string& roster) const;
 
     // ================= Daily Operations ======================
 

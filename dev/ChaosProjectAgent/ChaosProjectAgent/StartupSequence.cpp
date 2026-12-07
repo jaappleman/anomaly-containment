@@ -70,7 +70,7 @@ namespace StartupSequence
 
         if (!skipLoading)
         {
-            Helper::AnomalyMenuIcon();
+            Helper::AnomalyTitle();
             // Allow the player to view the startup artwork.
             skipLoading = waitWithSkip(3000);
         }

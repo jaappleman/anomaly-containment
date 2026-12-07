@@ -7,6 +7,7 @@
 #include "MissionSpecialist.h"
 #include "Helper.h"
 
+#include <algorithm>
 #include <sstream>
 #include <iostream>
 #include <utility>
@@ -405,10 +406,67 @@ std::vector<int> Facility::getMissionAssignedStaffIDs(int mission_id) const
 
 // =================== Staff Display ==========================
 
-// Generate formatted information and assignment status for all staff.
+// Calculate the total number of staff roster pages.
+int Facility::getStaffRosterPageCount() const
+{
+    const int totalStaff =
+        static_cast<int>(staffRoster.size());
+
+    // Calculate the number of pages, rounding upward.
+    const int totalPages =
+        (totalStaff + STAFF_PER_PAGE - 1) / STAFF_PER_PAGE;
+
+    // Maintain at least one page for an empty roster.
+    return (std::max)(1, totalPages);
+}
+
+// Generate formatted information for all registered staff.
 std::string Facility::generateStaffRoster() const
 {
-    // Capture the complete staff roster output.
+    return generateStaffRosterRange(
+        0,
+        static_cast<int>(staffRoster.size())
+    );
+}
+
+
+
+// Generate formatted information for a specific staff roster page.
+std::string Facility::generateStaffRoster(int page) const
+{
+    // Retrieve the total number of registered staff.
+    const int totalStaff =
+        static_cast<int>(staffRoster.size());
+
+    // Keep the requested page within valid boundaries.
+    page = std::clamp(
+        page,
+        0,
+        getStaffRosterPageCount() - 1
+    );
+
+    // Calculate the starting index for the requested page.
+    const int startIndex = page * STAFF_PER_PAGE;
+
+    // Prevent the ending index from exceeding the roster size.
+    const int endIndex = (std::min)(
+        startIndex + STAFF_PER_PAGE,
+        totalStaff
+        );
+
+    // Generate the formatted staff records for this page.
+    return generateStaffRosterRange(startIndex, endIndex);
+}
+
+
+// Generate formatted information and assignment status
+// for a specified range of staff members.
+std::string Facility::generateStaffRosterRange(
+    int startIndex,
+    int endIndex
+) const
+{
+    // Capture the formatted output for the requested staff range.
     std::ostringstream rosterOutput;
 
     // Temporarily redirect standard output.
@@ -430,9 +488,11 @@ std::string Facility::generateStaffRoster() const
     }
     else
     {
-        // Display information for every staff member.
-        for (const auto& staff : staffRoster)
+        // Display information for staff within the requested range.
+        for (int index = startIndex; index < endIndex; index++)
         {
+            const auto& staff = staffRoster[index];
+
             staff->displayInfo();
 
             // Display the employee's current assignment status.
@@ -474,21 +534,37 @@ std::string Facility::generateStaffRoster() const
     // Restore standard output.
     std::cout.rdbuf(originalOutput);
 
-    // Return the complete formatted staff roster.
+    // Return the formatted staff roster for the requested range.
     return rosterOutput.str();
 }
 
-// Display the staff roster in the facility interface.
+// Display the complete facility staff roster.
 void Facility::displayStaffRoster() const
 {
-    // Generate and prepare the roster for display.
-    std::istringstream rosterInput(generateStaffRoster());
+    renderStaffRoster(generateStaffRoster());
+}
+
+// Display a specific page of the facility staff roster.
+void Facility::displayStaffRoster(int page) const
+{
+    renderStaffRoster(generateStaffRoster(page));
+}
+
+
+// Render formatted staff roster information in the right panel.
+void Facility::renderStaffRoster(
+    const std::string& roster
+) const
+{
+    // Prepare the formatted roster for display.
+    std::istringstream rosterInput(roster);
 
     std::string rosterLine;
+
     // Begin the staff roster below the facility status panel.
     short displayRow = 14;
 
-    // Clear the previous roster contents before displaying the updated roster.
+    // Clear the previous roster contents.
     HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
     CONSOLE_SCREEN_BUFFER_INFO screenInfo;
 
@@ -512,6 +588,9 @@ void Facility::displayStaffRoster() const
         std::cout << rosterLine;
     }
 }
+
+
+
 
 
 // ================= Daily Staff Contributions ================
