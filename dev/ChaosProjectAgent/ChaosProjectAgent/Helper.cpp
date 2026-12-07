@@ -14,7 +14,6 @@
 #include <cctype>
 #include <stdexcept>
 #include <iostream>
-#include <limits>
 #include <sstream>
 #include <iomanip>
 #include <cstddef>
@@ -504,8 +503,8 @@ because they no longer can.
         }
 
         // Wait for the user to press ENTER.
-        std::cin.ignore(
-            (std::numeric_limits<std::streamsize>::max)(), '\n');
+        std::string input;
+        std::getline(std::cin, input);
     }
 
     // Pause and then clear the console window.

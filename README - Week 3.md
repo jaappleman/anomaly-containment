@@ -16,143 +16,67 @@ Every decision affects the facility. Random events can disrupt operations, creat
 
 Hello my name is [Joshua Appleman]. I am a student from [Akron, Ohio]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
-<br>## Week 3 Development Plan | anomaly//containment
+# Week 3 Progress Update | anomaly//containment
 
-### 🛠️ 1. Progress Update
+## 1. Progress Update
 
-Since last week, I have continued expanding, testing, and refining my C++ console-based anomaly containment and facility management game, **anomaly//containment**.
+**Completed Since Last Week:**
 
-**Completed since last week:**
-
-- Continued refactoring the application to improve class responsibilities, file organization, and maintainability.
+- Continued refactoring class structure, dependencies, and code organization.
     
-- Separated ASCII artwork into dedicated implementation files.
+- Implemented staff roster pagination and skill-based Mission Specialist proficiency.
     
-- Reworked Mission Specialist proficiency to be automatically calculated from staff skill levels rather than requiring manual input.
+- Created an eight-page interactive C.H.A.O.S. Operations Guide.
     
-- Implemented staff roster pagination, displaying five staff members per page.
+- Resolved console rendering issues and linker errors.
     
-- Integrated pagination into staff management interfaces.
+- Completed the input-handling refactor based on instructor feedback, eliminating `std::cin.ignore()` and standardizing console pauses.
     
-- Corrected several Field Operations messages that were incorrectly displaying over the left-hand menu and artwork.
+- Improved department construction validation and error reporting.
     
-- Established a stable testing baseline of 80 automated tests with zero failures and 26,000 scenario simulations.
-    
-- Saved and committed my latest development changes.
+- Reached **100 passing automated tests, zero failures, and 26,000 scenario simulations.**
     
 
-**Current development objectives for this week:**
+**Currently Working On:**
 
-- Add dedicated automated tests for staff roster pagination.
+Reorganizing the main menu into dedicated management submenus to improve navigation, maintainability, and scalability.
+
+**Remaining Goals This Week:**
+
+- Complete the main menu restructuring.
     
-- Implement facility upgrade and department construction completion notifications within the Daily Operations Summary.
+- Permanently integrate the Operations Guide.
     
-- Develop anomaly discovery and collection mechanics that allow players to discover, acquire, register, and contain additional anomalies throughout the campaign.
+- Improve the Secret Terminal interface.
     
-- Integrate newly collected anomalies with existing facility management, containment, research, and anomaly viewer systems.
+- Implement anomaly discovery and collection.
     
-- Implement safeguards to prevent duplicate anomaly discoveries and registrations.
+- Begin developing the random event system.
     
-- Develop a random event system that introduces beneficial, adverse, and narrative-driven events.
-    
-- Explore how random events and Field Operations can contribute to anomaly discovery.
-    
-- Continue improving input validation and console output consistency.
-    
-- Begin planning the save and load system in preparation for the final development milestone.
-    
-- Continue updating project documentation, GitHub Issues, and development progress records.
-    
-- Perform regression testing throughout development to ensure new features do not compromise existing systems.
+- Continue regression testing and updating project documentation.
     
 
-**Bugs and challenges:**
+**Bugs and Challenges:**
 
-One of my more significant challenges occurred when I moved the ASCII artwork from header files into separate implementation files. This initially resulted in 203 errors, primarily involving unresolved external symbols. I identified and corrected the linkage issues involving functions declared as `static`, successfully restoring the application to zero build errors.
+I encountered linker errors while reorganizing ASCII artwork and console rendering issues caused by gameplay logic directly displaying error messages. Both issues have been resolved and verified through automated and live testing.
 
-I also encountered conflicts between Windows API macros and the C++ standard library's `std::min()` and `std::max()` functions while implementing pagination. Resolving these issues helped me better understand how preprocessor macros, compilation, and linking affect a multi-file C++ application.
+## 2. Refactoring Plan
 
-### 🔧 2. Refactoring Plan
+My primary refactoring goal is to simplify the main menu by consolidating related functionality into Anomaly Management, Personnel Management, Facility Projects, and Game Management submenus.
 
-My primary refactoring objective this week is to improve the consistency of input validation, console output management, and the separation of responsibilities between gameplay systems and user interfaces.
+This will reduce menu clutter, simplify action routing, and accommodate future gameplay systems. I will implement these changes incrementally while preserving existing functionality through regression testing.
 
-As the application has grown, some functions still handle multiple responsibilities, including gameplay logic, input validation, and console rendering. There are also older input operations that have not yet been updated to use my shared validation functions.
+## 3. Level Up Goal
 
-**Planned refactoring tasks:**
+**C++ Software Architecture and Class Design**
 
-- Identify remaining uses of direct numeric input through `std::cin` and replace them with the shared input validation system where appropriate.
-    
-- Review larger interface functions and identify opportunities to extract smaller, reusable helper functions.
-    
-- Reduce duplicated console rendering and cursor positioning logic.
-    
-- Review header and implementation dependencies to eliminate unnecessary coupling.
-    
-- Improve naming, comments, and function organization where necessary.
-    
-- Review existing anomaly registration logic to ensure the new discovery and collection mechanics can reuse existing functionality rather than introduce redundant implementations.
-    
-- Track refactoring tasks through GitHub Issues.
-    
-- Compile and perform regression testing after each significant change.
-    
+I want to improve my understanding of separation of concerns, encapsulation, and class dependencies. I will practice these concepts through incremental refactoring, reviewing C++ documentation, and testing each architectural change before proceeding.
 
-My goal is to improve the internal structure of the application without unnecessarily changing its existing gameplay behavior. I want the codebase to remain manageable as additional systems are introduced.
+## 4. Project Feedback
 
-### 🚀 3. Level Up Goal
+What architectural patterns or organizational techniques would you recommend for managing interconnected gameplay systems while minimizing dependencies between C++ classes?
 
-My level-up goal this week is to improve my understanding of **C++ software architecture and systematic debugging**.
-
-Developing a project of this size has demonstrated how important it is to understand not only how individual functions work, but also how classes, translation units, dependencies, and interacting systems work together.
-
-To improve these skills, I plan to:
-
-- Review C++ documentation regarding linkage, scope, header dependencies, and object ownership.
-    
-- Practice identifying root causes rather than attempting to resolve cascading errors individually.
-    
-- Continue studying separation of responsibilities and reusable class design.
-    
-- Improve my understanding of how multiple gameplay systems can exchange information without becoming unnecessarily dependent on one another.
-    
-- Expand my automated testing coverage to include boundary conditions, invalid input, duplicate registration prevention, and interactions between gameplay systems.
-    
-- Make smaller, incremental changes and verify each change before proceeding.
-    
-- Maintain stable Git commits throughout development so that I have reliable recovery points.
-    
-
-### 🎯 End-of-Week Accountability Goals
-
-- [ ]  Complete staff roster pagination testing.
-    
-- [ ] Implement facility upgrade completion notifications.
-    
-- [ ] Implement department construction completion notifications.
-    
-- [ ] Implement anomaly discovery mechanics.
-    
-- [ ] Implement anomaly collection and registration mechanics.
-    
-- [ ] Prevent duplicate anomaly discoveries and registrations.
-    
-- [ ] Integrate collected anomalies with existing facility systems.
-    
-- [ ] Implement the initial random event system.
-    
-- [ ] Explore Field Operations and random events as potential anomaly discovery sources.
-    
-- [ ] Improve input validation consistency.
-    
-- [ ] Complete additional architectural refactoring.
-    
-- [ ] Begin save and load system planning.
-    
-- [ ] Update project documentation and GitHub Issues.
-    
-- [ ] Complete automated and live regression testing.
-    
-- [ ] Finish the week with a stable, functional application and zero build errors.
+**Current Status:** 100 tests passed | 0 failures | 26,000 scenario simulations | Zero compilation errors.
 
 
 I will reply to this post at the end of the week to evaluate my progress, identify which objectives were completed, document any unexpected challenges, and hold myself accountable for my development goals.

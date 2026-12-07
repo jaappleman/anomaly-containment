@@ -256,8 +256,10 @@ void FacilityInterface::manageFacilityDepartments()
 
         std::cout << "[11] Return to Main Menu";
 
+        // Leave a blank row before the menu divider.
+        displayRow++;
+
         // Display the menu divider.
-        Helper::MoveCursor(60, displayRow++);
         Helper::MoveCursor(60, displayRow++);
 
         std::cout << "====================================================================";
@@ -279,6 +281,13 @@ void FacilityInterface::manageFacilityDepartments()
                 << "Invalid input. Please enter a valid department number."
                 << Helper::RESET;
 
+            // Allow the player to read the validation message.
+            Helper::MoveCursor(60, displayRow + 4);
+
+            std::cout << "Press Enter to continue...";
+
+            Helper::PauseConsoleWindow(true);
+
             continue;
         }
 
@@ -286,7 +295,11 @@ void FacilityInterface::manageFacilityDepartments()
         {
             int department_type = choice - 1;
 
-            if (facility.startDepartmentConstruction(department_type))
+            // Attempt construction and retrieve the detailed result.
+            const DepartmentStartResult result =
+                facility.startDepartmentConstructionDetailed(department_type);
+
+            if (result == DepartmentStartResult::Success)
             {
                 // Display the updated staff roster.
                 facility.displayStaffRoster();
@@ -303,30 +316,56 @@ void FacilityInterface::manageFacilityDepartments()
 
                 std::cout << "Press Enter to continue...";
 
-                std::string pauseInput;
-                std::getline(std::cin, pauseInput);
+                Helper::PauseConsoleWindow(true);
             }
             else
             {
-                // Display the construction failure message.
+                // Position the construction failure message.
                 Helper::MoveCursor(60, displayRow + 2);
 
-                std::cout << Helper::SCARLET
-                    << "Unable to start department construction."
-                    << Helper::RESET;
+                std::cout << Helper::SCARLET;
 
-                Helper::MoveCursor(60, displayRow + 3);
+                // Display the specific construction failure reason.
+                switch (result)
+                {
+                case DepartmentStartResult::InvalidDepartment:
+                    std::cout << "Invalid department selection.";
+                    break;
 
-                std::cout << "Check credits, available staff, "
-                    << "and department status.";
+                case DepartmentStartResult::AlreadyBuilt:
+                    std::cout << "This department has already been completed.";
+                    break;
+
+                case DepartmentStartResult::ProjectAlreadyActive:
+                    std::cout << "Department construction is already in progress.";
+                    break;
+
+                case DepartmentStartResult::PrerequisitesNotMet:
+                    std::cout << "Department prerequisites not met.";
+                    break;
+
+                case DepartmentStartResult::InsufficientCredits:
+                    std::cout << "Insufficient credits to start construction.";
+                    break;
+
+                case DepartmentStartResult::InsufficientStaff:
+                    std::cout << "Insufficient available personnel.";
+                    break;
+
+                default:
+                    std::cout << "Unable to start department construction.";
+                    break;
+                }
+
+                // Restore the default console color.
+                std::cout << Helper::RESET;
 
                 // Allow the player to read the construction failure.
-                Helper::MoveCursor(60, displayRow + 5);
+                Helper::MoveCursor(60, displayRow + 4);
 
                 std::cout << "Press Enter to continue...";
 
-                std::string pauseInput;
-                std::getline(std::cin, pauseInput);
+                Helper::PauseConsoleWindow(true);
             }
         }
         else if (choice == 11)
@@ -353,8 +392,7 @@ void FacilityInterface::manageFacilityDepartments()
 
             std::cout << "Press Enter to continue...";
 
-            std::string pauseInput;
-            std::getline(std::cin, pauseInput);
+            Helper::PauseConsoleWindow(true);
         }
     }
 }

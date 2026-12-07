@@ -80,6 +80,20 @@ enum class UpgradeStartResult
     AssignmentFailed
 };
 
+// ================= Department Start Result ================
+
+// Identify the result of attempting to start department construction.
+enum class DepartmentStartResult
+{
+    Success,
+    InvalidDepartment,
+    AlreadyBuilt,
+    ProjectAlreadyActive,
+    PrerequisitesNotMet,
+    InsufficientCredits,
+    InsufficientStaff
+};
+
 // ================= Daily Resource Changes ==================
 
 struct DailyResourceChanges
@@ -210,7 +224,14 @@ public:
     int getDepartmentRequiredStaff(int department_type) const;
     int getDepartmentDuration(int department_type) const;
 
+    // Attempt department construction and return a Boolean result.
     bool startDepartmentConstruction(int department_type);
+
+    // Attempt department construction and return a detailed result.
+    DepartmentStartResult startDepartmentConstructionDetailed(
+        int department_type
+    );
+
     void processDepartmentConstruction();
     void completeDepartmentConstruction(int department_type);
 

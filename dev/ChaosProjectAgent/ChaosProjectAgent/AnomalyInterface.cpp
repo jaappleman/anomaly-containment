@@ -66,8 +66,7 @@ void AnomalyInterface::displayAnomalyArt(const std::string& anomalyID)
         << " to return to the facility...";
 
     // Wait for the player to acknowledge the artwork.
-    std::string pauseInput;
-    std::getline(std::cin, pauseInput);
+    Helper::PauseConsoleWindow(true);
 
     // Clear the artwork before restoring the main menu.
     Helper::ClearConsoleWindow();

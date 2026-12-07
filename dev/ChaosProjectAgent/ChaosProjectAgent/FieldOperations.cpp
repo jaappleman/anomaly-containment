@@ -10,7 +10,6 @@
 #include <string>
 #include <vector>
 #include <sstream>
-#include <limits>
 #include <cstddef>
 
 // ============================================================
@@ -106,8 +105,7 @@ void FieldOperations::manageFieldOperations()
 
                 std::cout << "Press Enter to return to Field Operations...";
 
-                std::string pauseInput;
-                std::getline(std::cin, pauseInput);
+                Helper::PauseConsoleWindow(true);
             }
             break;
 
@@ -128,8 +126,7 @@ void FieldOperations::manageFieldOperations()
             Helper::MoveCursor(60, 11);
             std::cout << "Press Enter to continue...";
 
-            std::string pauseInput;
-            std::getline(std::cin, pauseInput);
+            Helper::PauseConsoleWindow(true);
             break;
         }
     }
@@ -312,13 +309,21 @@ void FieldOperations::displayMissionBoard()
 
         default:
             Helper::MoveCursor(60, displayRow + 3);
+
             std::cout << Helper::SCARLET
                 << "Invalid selection."
                 << Helper::RESET;
 
-            std::cin.ignore(
-                (std::numeric_limits<std::streamsize>::max)(), '\n');
-            std::cin.get();
+            // Display the continuation prompt.
+            Helper::MoveCursor(60, displayRow + 5);
+
+            std::cout << "Press "
+                << Helper::BLINK << Helper::SCARLET << "ENTER"
+                << Helper::RESET << " to continue...";
+
+            // Wait for acknowledgement without displaying another prompt.
+            Helper::PauseConsoleWindow(true);
+
             break;
         }
     }
@@ -392,7 +397,6 @@ void FieldOperations::displayActiveMissions() const
 // Manage mission selection and deployment.
 void FieldOperations::selectMission()
 {
-    int missionID;
 
     // Preserve the Mission Board while displaying the selection prompt.
     COORD currentPosition = Helper::GetCursorPosition();
@@ -401,11 +405,9 @@ void FieldOperations::selectMission()
     Helper::MoveCursor(60, currentPosition.Y + 1);
 
     std::cout << "Enter the ID of the mission you wish to inspect: ";
-    std::cin >> missionID;
 
-    // Consume the remaining newline before continuing.
-    std::cin.ignore(
-        (std::numeric_limits<std::streamsize>::max)(), '\n');
+    // Read and validate the requested mission ID.
+    const int missionID = Helper::ReadMenuChoice();
 
     Mission* mission = missionDatabase.getMissionByID(missionID);
 
@@ -473,7 +475,6 @@ void FieldOperations::selectMission()
     std::cout << "Research Reward: " << mission->getResearchReward();
 
     // Track the position of the deployment menu.
-    int choice;
     short deploymentRow = displayRow + 1;
 
     // Display the deployment menu heading.
@@ -505,12 +506,8 @@ void FieldOperations::selectMission()
 
     std::cout << "Enter your choice: ";
 
-    // Read the player's selection.
-    std::cin >> choice;
-
-    // Consume the remaining newline after reading the choice.
-    std::cin.ignore(
-        (std::numeric_limits<std::streamsize>::max)(), '\n');
+    // Read and validate the player's deployment selection.
+    const int choice = Helper::ReadMenuChoice();
 
     switch (choice)
     {
@@ -518,10 +515,6 @@ void FieldOperations::selectMission()
 
         // Assign the required staff members to the mission.
         assignMissionStaff(mission);
-
-        // Consume a leftover newline if staff assignment read input.
-        if (std::cin.peek() == '\n')
-            std::cin.ignore();
 
         // Check whether the assignment was cancelled or abandoned.
         if (!facility.hasMissionAssignment(mission->getMissionID()))
@@ -706,13 +699,27 @@ void FieldOperations::assignMissionStaff(Mission* mission)
         // Continue beneath the available staff roster.
         displayRow = Helper::GetCursorPosition().Y + 1;
 
-        int staffID;
-
         // Request the ID of a staff member to assign.
         Helper::MoveCursor(60, displayRow++);
         std::cout << "Enter a Staff ID to assign (0 to finish, -1 to abandon): ";
 
-        std::cin >> staffID;
+        // Read the complete input line.
+        std::string input;
+        std::getline(std::cin, input);
+
+        // Validate the entered staff ID.
+        int staffID = 0;
+
+        if (!Helper::TryParseInteger(input, staffID))
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::SCARLET
+                << "Invalid input. Please enter a valid Staff ID."
+                << Helper::RESET;
+
+            continue;
+        }
 
         if (staffID == -1)
         {

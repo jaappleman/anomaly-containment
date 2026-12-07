@@ -39,6 +39,8 @@ namespace Testing
 
     void testDepartmentConstruction(TestResults& results);
 
+    void testDepartmentStartResults(TestResults& results);
+
     // ============== Staff Specialization Tests ==============
 
     void testResearcher(TestResults& results);

@@ -2232,6 +2232,360 @@ namespace Testing
 		);
 	}
 
+	// ============================================================
+	//              DEPARTMENT START RESULT TESTS
+	// ============================================================
+
+	// Test detailed department construction outcomes.
+	void testDepartmentStartResults(TestResults& results)
+	{
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"DEPARTMENT START RESULT TESTS"
+		);
+
+		// ==================================================
+		// INVALID DEPARTMENT TYPE
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Record the original credit balance.
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction using invalid department identifiers.
+			const DepartmentStartResult negativeResult =
+				facility.startDepartmentConstructionDetailed(-1);
+
+			const DepartmentStartResult outOfRangeResult =
+				facility.startDepartmentConstructionDetailed(10);
+
+			// Verify that invalid identifiers are rejected.
+			TestingUtilities::recordTestResult(
+				negativeResult == DepartmentStartResult::InvalidDepartment &&
+				outOfRangeResult == DepartmentStartResult::InvalidDepartment,
+				"Invalid Department Construction Type",
+				results
+			);
+
+			// Verify that rejected construction attempts preserve resources.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Invalid Department Construction Preserves Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// INSUFFICIENT CONSTRUCTION CREDITS
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Remove the available construction funding.
+			facility.adjustCredits(-facility.getCredits());
+
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction without sufficient funding.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify the detailed construction result.
+			TestingUtilities::recordTestResult(
+				result == DepartmentStartResult::InsufficientCredits,
+				"Insufficient Department Construction Credits",
+				results
+			);
+
+			// Verify that failed construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Insufficient Construction Credits Preserve Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// INSUFFICIENT CONSTRUCTION PERSONNEL
+		// ==================================================
+
+		{
+			Facility facility;
+
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction without any personnel.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify that insufficient personnel are detected.
+			TestingUtilities::recordTestResult(
+				result == DepartmentStartResult::InsufficientStaff,
+				"Insufficient Department Construction Personnel",
+				results
+			);
+
+			// Verify that failed construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Insufficient Personnel Preserve Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// PARTIAL PERSONNEL ASSIGNMENT ROLLBACK
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Hire one researcher for a department requiring two staff.
+			auto researcher = std::make_unique<Researcher>(
+				"Rollback Test Researcher", 200, 5, true);
+
+			const bool hired =
+				facility.hireStaff(std::move(researcher));
+
+			// Retrieve the hired staff member's identifier.
+			const auto roster = facility.getStaffRoster();
+
+			const int staffID =
+				roster.empty() ? -1 : roster[0]->getStaffId();
+
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction with insufficient personnel.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify that construction fails.
+			TestingUtilities::recordTestResult(
+				hired &&
+				result == DepartmentStartResult::InsufficientStaff,
+				"Partial Department Staffing Rejected",
+				results
+			);
+
+			// Verify that the partial assignment was reversed.
+			TestingUtilities::recordTestResult(
+				hired &&
+				staffID != -1 &&
+				facility.isStaffAvailable(staffID) &&
+				!facility.isStaffAssignedToDepartment(staffID),
+				"Partial Department Staff Assignment Rollback",
+				results
+			);
+
+			// Verify that failed construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Partial Department Staffing Preserves Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// DEPARTMENT PREREQUISITE VALIDATION
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Record the original facility state.
+			const int originalCredits = facility.getCredits();
+
+			// Verify that the Engineering Workshop prerequisites
+			// have not been satisfied.
+			const bool prerequisitesMissing =
+				!facility.areDepartmentPrerequisitesMet(2);
+
+			// Attempt construction before completing the Research Lab.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(2);
+
+			// Verify that unmet prerequisites are correctly reported.
+			TestingUtilities::recordTestResult(
+				prerequisitesMissing &&
+				result == DepartmentStartResult::PrerequisitesNotMet,
+				"Unmet Department Prerequisites Rejected",
+				results
+			);
+
+			// Verify that rejected construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty() &&
+				!facility.isDepartmentBuilt(2),
+				"Unmet Department Prerequisites Preserve Facility State",
+				results
+			);
+
+			// Verify backward compatibility with the Boolean wrapper.
+			const bool constructionStarted =
+				facility.startDepartmentConstruction(2);
+
+			TestingUtilities::recordTestResult(
+				!constructionStarted &&
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Boolean Department Wrapper Rejects Unmet Prerequisites",
+				results
+			);
+		}
+
+		// ==================================================
+		// DEPARTMENT CONSTRUCTION LIFECYCLE RESULTS
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Hire the required construction personnel.
+			auto researcher1 = std::make_unique<Researcher>(
+				"Lifecycle Researcher 1", 200, 5, true);
+
+			auto researcher2 = std::make_unique<Researcher>(
+				"Lifecycle Researcher 2", 200, 5, true);
+
+			const bool hired1 =
+				facility.hireStaff(std::move(researcher1));
+
+			const bool hired2 =
+				facility.hireStaff(std::move(researcher2));
+
+			// Record the construction requirements.
+			const int originalCredits = facility.getCredits();
+			const int constructionCost = facility.getDepartmentCost(0);
+			const int constructionDuration = facility.getDepartmentDuration(0);
+
+			// Attempt department construction.
+			const DepartmentStartResult startResult =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify successful construction.
+			TestingUtilities::recordTestResult(
+				hired1 &&
+				hired2 &&
+				startResult == DepartmentStartResult::Success,
+				"Detailed Department Construction Success",
+				results
+			);
+
+			// Verify the resulting facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() ==
+				originalCredits - constructionCost &&
+				facility.getActiveDepartmentProjects().size() == 1 &&
+				!facility.isDepartmentBuilt(0),
+				"Successful Department Construction Updates Facility State",
+				results
+			);
+
+			// Record the credit balance after construction begins.
+			const int activeProjectCredits = facility.getCredits();
+
+			// Attempt to start the same department again.
+			const DepartmentStartResult duplicateResult =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify duplicate construction prevention.
+			TestingUtilities::recordTestResult(
+				duplicateResult ==
+				DepartmentStartResult::ProjectAlreadyActive,
+				"Duplicate Department Construction Rejected",
+				results
+			);
+
+			// Verify duplicate construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == activeProjectCredits &&
+				facility.getActiveDepartmentProjects().size() == 1,
+				"Duplicate Department Construction Preserves Facility State",
+				results
+			);
+
+			// Advance through the construction period.
+			{
+				TestingUtilities::ScopedOutputCapture capture;
+
+				for (int day = 0; day < constructionDuration; day++)
+				{
+					facility.advanceDay();
+				}
+			}
+
+			// Verify that construction has completed.
+			TestingUtilities::recordTestResult(
+				facility.isDepartmentBuilt(0) &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Department Lifecycle Construction Completion",
+				results
+			);
+
+			// Record the completed facility state.
+			const int completedProjectCredits = facility.getCredits();
+
+			// Attempt to reconstruct the completed department.
+			const DepartmentStartResult completedResult =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify completed department construction prevention.
+			TestingUtilities::recordTestResult(
+				completedResult == DepartmentStartResult::AlreadyBuilt,
+				"Completed Department Reconstruction Rejected",
+				results
+			);
+
+			// Verify that reconstruction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == completedProjectCredits &&
+				facility.getActiveDepartmentProjects().empty() &&
+				facility.isDepartmentBuilt(0),
+				"Completed Department Reconstruction Preserves Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// DEPARTMENT CONSTRUCTION OUTPUT ISOLATION
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Create a stream to capture unexpected console output.
+			std::ostringstream capturedOutput;
+
+			// Store and redirect the standard output stream buffer.
+			std::streambuf* originalBuffer =
+				std::cout.rdbuf(capturedOutput.rdbuf());
+
+			// Attempt construction with unmet prerequisites.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(2);
+
+			// Restore the original standard output stream buffer.
+			std::cout.rdbuf(originalBuffer);
+
+			// Verify that construction logic produces no console output.
+			TestingUtilities::recordTestResult(
+				result == DepartmentStartResult::PrerequisitesNotMet &&
+				capturedOutput.str().empty(),
+				"Department Construction Console Output Isolation",
+				results
+			);
+
+		}
+	}
+
 
 	// ============================================================
 	//                  STAFF SPECIALIZATION TESTS
@@ -3258,6 +3612,7 @@ namespace Testing
 		// ================= Department Construction Tests =========
 
 		TestingUtilities::executeTestSuite(testDepartmentConstruction, results);
+		TestingUtilities::executeTestSuite(testDepartmentStartResults, results);
 
 		// Return the accumulated test results.
 		return results;

@@ -291,8 +291,7 @@ void Game::unlockAsphodel()
         << " to continue...";
 
     // Wait for the player to acknowledge the announcement.
-    std::string pauseInput;
-    std::getline(std::cin, pauseInput);
+    Helper::PauseConsoleWindow(true);
 
     // Clear the completed announcement.
     Helper::ClearRightPanel();
