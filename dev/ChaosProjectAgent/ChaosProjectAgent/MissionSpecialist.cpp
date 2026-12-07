@@ -1,7 +1,7 @@
-
 #include "MissionSpecialist.h"
 #include <string>
 #include <iostream>
+#include <cmath>
 
 // ===================== Constructor ======================
 
@@ -9,11 +9,9 @@ MissionSpecialist::MissionSpecialist(
     std::string staff_name,
     int hiring_cost,
     int skill_level,
-    int mission_proficiency,
     bool is_test_staff
 )
-    : Staff(staff_name, hiring_cost, skill_level, is_test_staff),
-    missionProficiency(mission_proficiency)
+    : Staff(staff_name, hiring_cost, skill_level, is_test_staff)
 {
 }
 
@@ -27,25 +25,25 @@ void MissionSpecialist::performDuty()
 
 // ======================= Getters ========================
 
+// Calculate mission proficiency from the employee's skill level.
 int MissionSpecialist::getMissionProficiency() const
 {
-    return missionProficiency;
-}
+    constexpr int minimumProficiency = 10;
+    constexpr int maximumProficiency = 100;
 
-// ============== Proficiency Management =================
+    // Calculate the employee's position within the skill range.
+    const double skillRatio =
+        static_cast<double>(getSkillLevel() - MIN_SKILL_LEVEL)
+        / (MAX_SKILL_LEVEL - MIN_SKILL_LEVEL);
 
-void MissionSpecialist::adjustMissionProficiency(int change_amount)
-{
-    missionProficiency += change_amount;
+    // Scale the skill ratio to the mission proficiency range.
+    const double proficiency =
+        minimumProficiency
+        + skillRatio
+        * (maximumProficiency - minimumProficiency);
 
-    if (missionProficiency > 100)
-    {
-        missionProficiency = 100;
-    }
-    else if (missionProficiency < 0)
-    {
-        missionProficiency = 0;
-    }
+    // Return the calculated proficiency as a whole number.
+    return static_cast<int>(std::round(proficiency));
 }
 
 // =================== Display Functions ==================
@@ -55,5 +53,5 @@ void MissionSpecialist::displayInfo() const
     Staff::displayInfo();
 
     std::cout << "Mission Proficiency: "
-        << missionProficiency << "/100\n";
+        << getMissionProficiency() << "/100\n";
 }

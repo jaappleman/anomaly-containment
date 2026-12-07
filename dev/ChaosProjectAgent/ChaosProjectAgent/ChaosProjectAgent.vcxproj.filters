@@ -117,6 +117,21 @@
     <ClCompile Include="FieldOperations.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="SubjectA.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SubjectB.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SubjectC.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SubjectD.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SubjectE.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Helper.h">
@@ -162,21 +177,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SubjectIcon.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SubjectA.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SubjectB.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SubjectC.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SubjectD.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SubjectE.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Subject.h">

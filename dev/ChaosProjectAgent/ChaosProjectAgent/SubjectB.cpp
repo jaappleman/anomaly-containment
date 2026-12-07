@@ -1,24 +1,24 @@
 #pragma once
 
 // ============================================================
-// SubjectB.h
+// SubjectB.cpp
 // Purpose: Stores anomaly artwork and visual descriptions
 //          displayed throughout the facility.
 // ============================================================
 
 // ======================== Includes ==========================
 
+#include "Subject.h"
+#include "Helper.h"
 #include <iostream>
 #include <string>
-
-#include "Helper.h"
 
 // ===================== Subject Namespace ====================
 
 namespace Subject
 {
     // ================= Anomaly Registry =======================
-    
+
     inline void AX021()
     {
         std::cout << R"(
@@ -83,7 +83,7 @@ namespace Subject
 
 )";
     }
-    
+
     inline void AX022()
     {
         std::cout << R"(

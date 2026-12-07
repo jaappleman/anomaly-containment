@@ -409,15 +409,31 @@ void FieldOperations::selectMission()
 
     Mission* mission = missionDatabase.getMissionByID(missionID);
 
+    // Verify that the requested mission exists.
     if (mission == nullptr)
     {
-        std::cout << "\nInvalid mission ID.\n";
+        short resultRow = Helper::GetCursorPosition().Y + 1;
+
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "Invalid mission ID."
+            << Helper::RESET;
+
         return;
     }
 
+    // Verify that the selected mission remains available.
     if (mission->getIsActive() || mission->getIsCompleted())
     {
-        std::cout << "\nThis mission is no longer available.\n";
+        short resultRow = Helper::GetCursorPosition().Y + 1;
+
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "This mission is no longer available."
+            << Helper::RESET;
+
         return;
     }
 
@@ -743,20 +759,44 @@ void FieldOperations::assignMissionStaff(Mission* mission)
 // Abandon the mission assignment and release assigned staff.
 void FieldOperations::abandonMissionAssignment(int missionID)
 {
+    // Position assignment results beneath the current prompt.
+    short resultRow = Helper::GetCursorPosition().Y + 1;
+
+    // Verify that a mission assignment exists.
     if (!facility.hasMissionAssignment(missionID))
     {
-        std::cout << "\nNo mission assignment exists to abandon.\n";
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "No mission assignment exists to abandon."
+            << Helper::RESET;
+
         return;
     }
 
+    // Attempt to release the assigned staff.
     if (!facility.unregisterMissionAssignment(missionID))
     {
-        std::cout << "\nUnable to abandon mission assignment.\n";
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "Unable to abandon mission assignment."
+            << Helper::RESET;
+
         return;
     }
 
-    std::cout << "\nMission assignment abandoned.\n";
-    std::cout << "All assigned staff have been released.\n";
+    // Confirm that the mission assignment was abandoned.
+    Helper::MoveCursor(60, resultRow++);
+
+    std::cout << Helper::YELLOW
+        << "Mission assignment abandoned."
+        << Helper::RESET;
+
+    // Confirm that assigned personnel have been released.
+    Helper::MoveCursor(60, resultRow++);
+
+    std::cout << "All assigned staff have been released.";
 }
 
 // ================= Mission Staffing Validation =============

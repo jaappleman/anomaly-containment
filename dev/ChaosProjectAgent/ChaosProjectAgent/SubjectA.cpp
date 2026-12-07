@@ -1,24 +1,24 @@
 #pragma once
 
 // ============================================================
-// SubjectA.h
+// SubjectA.cpp
 // Purpose: Stores anomaly artwork and visual descriptions
 //          displayed throughout the facility.
 // ============================================================
 
 // ======================== Includes ==========================
 
+#include "Subject.h"
+#include "Helper.h"
 #include <iostream>
 #include <string>
-
-#include "Helper.h"
 
 // ===================== Subject Namespace ====================
 
 namespace Subject
 {
     // ================= Anomaly Registry =======================
-    
+
     inline void AX000()
     {
         std::string heart = "❤";
@@ -113,7 +113,7 @@ in the room shows his face. He insists the facility is a simulation he built for
 The Developer - The Simulation Engineer - The Friendly Face - The Alpha Anomaly - Subject Zero
 )";
     }
-    
+
     inline void AX001()
     {
         std::cout << R"(
@@ -208,9 +208,9 @@ Its shelves whisper constantly.Staff who listen long enough begin knowing things
 clearance level, including things that have not happened.Books left open overnight appear to read
 whoever opens them next.
 )";
-            
+
     }
-    
+
     inline void AX002()
     {
         std::cout << R"(
@@ -309,9 +309,9 @@ Unplugged devices still pick it up. Something has started coming through the spe
 
 )";
     }
-    
+
     inline void AX003()
-	{
+    {
         std::cout << R"(
                                                                                                  >) 
       +<>                                                   :                             <+        
@@ -374,7 +374,7 @@ It is always in the corner of the room, no matter how the room is built.
 It has never moved while being observed. The cameras say otherwise.
 
 )";
-	}
+    }
 
     inline void AX004()
     {

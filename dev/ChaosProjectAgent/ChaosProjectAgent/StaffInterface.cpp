@@ -158,37 +158,7 @@ void StaffInterface::hireStaff()
     // Advance to the next display row.
     displayRow++;
 
-    int missionProficiency = 0;
-
-    if (choice == 6)
-    {
-        // Display the proficiency prompt in the right-hand panel.
-        Helper::MoveCursor(60, displayRow);
-        std::cout << "Enter mission proficiency (0-100): ";
-
-        // Collect the mission proficiency value.
-        missionProficiency = Helper::ReadMenuChoice();
-
-        // Validate the entered proficiency.
-        if (missionProficiency < 0 || missionProficiency > 100)
-        {
-            // Clear the proficiency prompt from the right-hand panel.
-            Helper::MoveCursor(60, displayRow + 1);
-            std::cout << std::string(119, ' ');
-
-            // Display the validation message on the cleared row.
-            Helper::MoveCursor(60, displayRow + 1);
-
-            std::cout << Helper::SCARLET
-                << "Invalid mission proficiency."
-                << Helper::RESET;
-
-            return;
-        }
-
-        // Advance the display row.
-        displayRow++;
-    }
+    
 
     std::unique_ptr<Staff> newStaff;
 
@@ -222,11 +192,7 @@ void StaffInterface::hireStaff()
 
     case 6:
         newStaff = std::make_unique<MissionSpecialist>(
-            staffName,
-            hiringCost,
-            skillLevel,
-            missionProficiency
-        );
+            staffName, hiringCost, skillLevel);
         break;
     }
 

@@ -8,22 +8,130 @@
 
 // ======================== Includes ==========================
 
+#include "Helper.h"
 #include <algorithm>
 #include <cctype>
 #include <iostream>
 #include <string>
 
-#include "Helper.h"
-#include "SubjectA.h"
-#include "SubjectB.h"
-#include "SubjectC.h"
-#include "SubjectD.h"
-#include "SubjectE.h"
-
 // ===================== Subject Namespace ====================
 
 namespace Subject
 {
+    // ================= Anomaly Artwork Declarations ==================
+    
+    inline void AX000();
+    inline void AX001();
+    inline void AX002();
+    inline void AX003();
+    inline void AX004();
+    inline void AX005();
+    inline void AX006();
+    inline void AX007();
+    inline void AX008();
+    inline void AX009();
+    inline void AX010();
+    inline void AX011();
+    inline void AX012();
+    inline void AX013();
+    inline void AX014();
+    inline void AX015();
+    inline void AX016();
+    inline void AX017();
+    inline void AX018();
+    inline void AX019();
+    inline void AX020();
+    inline void AX021();
+    inline void AX022();
+    inline void AX023();
+    inline void AX024();
+    inline void AX025();
+    inline void AX026();
+    inline void AX027();
+    inline void AX028();
+    inline void AX029();
+    inline void AX030();
+    inline void AX031();
+    inline void AX032();
+    inline void AX033();
+    inline void AX034();
+    inline void AX035();
+    inline void AX036();
+    inline void AX037();
+    inline void AX038();
+    inline void AX039();
+    inline void AX040();
+    inline void AX041();
+    inline void AX042();
+    inline void AX043();
+    inline void AX044();
+    inline void AX045();
+    inline void AX046();
+    inline void AX047();
+    inline void AX048();
+    inline void AX049();
+    inline void AX050();
+    inline void AX051();
+    inline void AX052();
+    inline void AX053();
+    inline void AX054();
+    inline void AX055();
+    inline void AX056();
+    inline void AX057();
+    inline void AX058();
+    inline void AX059();
+    inline void AX050();
+    inline void AX051();
+    inline void AX052();
+    inline void AX053();
+    inline void AX054();
+    inline void AX055();
+    inline void AX056();
+    inline void AX057();
+    inline void AX058();
+    inline void AX059();
+    inline void AX060();
+    inline void AX061();
+    inline void AX062();
+    inline void AX063();
+    inline void AX064();
+    inline void AX065();
+    inline void AX066();
+    inline void AX067();
+    inline void AX068();
+    inline void AX069();
+    inline void AX070();
+    inline void AX071();
+    inline void AX072();
+    inline void AX073();
+    inline void AX074();
+    inline void AX075();
+    inline void AX076();
+    inline void AX077();
+    inline void AX078();
+    inline void AX079();
+    inline void AX080();
+    inline void AX081();
+    inline void AX082();
+    inline void AX083();
+    inline void AX084();
+    inline void AX085();
+    inline void AX086();
+    inline void AX087();
+    inline void AX088();
+    inline void AX089();
+    inline void AX090();
+    inline void AX091();
+    inline void AX092();
+    inline void AX093();
+    inline void AX094();
+    inline void AX095();
+    inline void AX096();
+    inline void AX097();
+    inline void AX098();
+    inline void AX099();
+    inline void AX100();
+
     // ================= Anomaly Artwork Selector ==================
 
     inline void displaySubject(const std::string& anomalyID)

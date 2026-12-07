@@ -29,7 +29,11 @@ Staff::Staff(
     ),
     staffName(staff_name),
     hiringCost(hiring_cost),
-    skillLevel(skill_level)
+    skillLevel(std::clamp(
+        skill_level,
+        MIN_SKILL_LEVEL,
+        MAX_SKILL_LEVEL
+    ))
 {
 }
 

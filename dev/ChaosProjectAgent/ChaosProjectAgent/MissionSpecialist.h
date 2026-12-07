@@ -1,4 +1,3 @@
-
 #pragma once
 
 // ============================================================
@@ -9,17 +8,13 @@
 
 // ======================== Includes ==========================
 
+#include <string>
 #include "Staff.h"
 
 // ===================== Class Declaration ====================
 
 class MissionSpecialist : public Staff
 {
-private:
-    // ================= Mission Proficiency ==================
-
-    int missionProficiency;
-
 public:
     // ===================== Constructor ======================
 
@@ -27,7 +22,6 @@ public:
         std::string staff_name,
         int hiring_cost,
         int skill_level,
-        int mission_proficiency,
         bool is_test_staff = false
     );
 
@@ -43,13 +37,10 @@ public:
 
     // ======================= Getters ========================
 
+    // Calculate mission proficiency from staff skill level.
     int getMissionProficiency() const;
-
-    // ============== Proficiency Management =================
-
-    void adjustMissionProficiency(int change_amount);
 
     // =================== Display Functions ==================
 
-    void displayInfo() const;
+    void displayInfo() const override;
 };

@@ -31,6 +31,11 @@ private:
     int staffCondition = 100;
 
 public:
+    // =================== Skill Boundaries ===================
+
+    static constexpr int MIN_SKILL_LEVEL = 1;
+    static constexpr int MAX_SKILL_LEVEL = 20;
+
     // ===================== Constructor ======================
 
     Staff(

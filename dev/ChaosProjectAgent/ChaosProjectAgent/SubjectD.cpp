@@ -1,17 +1,17 @@
 #pragma once
 
 // ============================================================
-// SubjectC.h
+// SubjectD.cpp
 // Purpose: Stores anomaly artwork and visual descriptions
 //          displayed throughout the facility.
 // ============================================================
 
 // ======================== Includes ==========================
 
+#include "Subject.h"
+#include "Helper.h"
 #include <iostream>
 #include <string>
-
-#include "Helper.h"
 
 // ===================== Subject Namespace ====================
 
@@ -936,6 +936,6 @@ namespace Subject
 )";
     }
 
-    
+
 
 }

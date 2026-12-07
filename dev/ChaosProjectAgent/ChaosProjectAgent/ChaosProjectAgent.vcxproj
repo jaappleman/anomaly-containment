@@ -171,6 +171,11 @@
     <ClCompile Include="StaffInterface.cpp" />
     <ClCompile Include="StaffSkillGenerator.cpp" />
     <ClCompile Include="StartupSequence.cpp" />
+    <ClCompile Include="SubjectA.cpp" />
+    <ClCompile Include="SubjectB.cpp" />
+    <ClCompile Include="SubjectC.cpp" />
+    <ClCompile Include="SubjectD.cpp" />
+    <ClCompile Include="SubjectE.cpp" />
     <ClCompile Include="Technician.cpp" />
     <ClCompile Include="Testing.cpp" />
     <ClCompile Include="TestingUtilities.cpp" />
@@ -204,11 +209,6 @@
     <ClInclude Include="StaffSkillGenerator.h" />
     <ClInclude Include="StartupSequence.h" />
     <ClInclude Include="Subject.h" />
-    <ClInclude Include="SubjectA.h" />
-    <ClInclude Include="SubjectB.h" />
-    <ClInclude Include="SubjectC.h" />
-    <ClInclude Include="SubjectD.h" />
-    <ClInclude Include="SubjectE.h" />
     <ClInclude Include="SubjectIcon.h" />
     <ClInclude Include="SubjectIconA.h" />
     <ClInclude Include="SubjectIconB.h" />

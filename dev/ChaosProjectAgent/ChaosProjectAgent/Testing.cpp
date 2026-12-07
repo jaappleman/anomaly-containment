@@ -2734,6 +2734,7 @@ namespace Testing
 	//                  MISSION SPECIALIST TESTS
 	// ============================================================
 
+
 	void testMissionSpecialist(TestResults& results)
 	{
 		// Display the standardized test suite heading.
@@ -2741,27 +2742,30 @@ namespace Testing
 			"MISSION SPECIALIST TESTS"
 		);
 
-		// Create a Mission Specialist with 75% proficiency.
+		// Create a Mission Specialist with skill level 12.
 		MissionSpecialist specialist(
-			"Field Operative", 300, 12, 75, true
+			"Field Operative", 300, 12, true
 		);
-
-		// Track proficiency before each adjustment.
-		int proficiency_before = 0;
 
 
 		// --------------------------------------------------
 		// INITIAL MISSION PROFICIENCY
+		// Verify proficiency is derived from skill level.
 		// --------------------------------------------------
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 75,
-			"Mission Specialist Initial Proficiency",
+			specialist.getMissionProficiency() == 62,
+			"Mission Specialist Calculated Proficiency",
 			results
 		);
 
 		TestingUtilities::displayNumericDiagnostic(
-			"Initial Proficiency",
+			"Skill Level",
+			specialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
 			specialist.getMissionProficiency()
 		);
 
@@ -2769,46 +2773,60 @@ namespace Testing
 
 
 		// --------------------------------------------------
-		// PROFICIENCY INCREASE
+		// HIGHER SKILL PROFICIENCY
+		// Verify that higher skill produces higher proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(10);
+		MissionSpecialist advancedSpecialist(
+			"Advanced Operative", 300, 15, true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 85,
-			"Mission Specialist Proficiency Increase",
+			advancedSpecialist.getMissionProficiency() == 76
+			&& advancedSpecialist.getMissionProficiency()
+		> specialist.getMissionProficiency(),
+			"Mission Specialist Higher Skill Proficiency",
 			results
 		);
 
-		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			advancedSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			advancedSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
 
 
 		// --------------------------------------------------
-		// PROFICIENCY DECREASE
+		// LOWER SKILL PROFICIENCY
+		// Verify that lower skill produces lower proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(-15);
+		MissionSpecialist juniorSpecialist(
+			"Junior Operative", 300, 5, true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 70,
-			"Mission Specialist Proficiency Decrease",
+			juniorSpecialist.getMissionProficiency() == 29
+			&& juniorSpecialist.getMissionProficiency()
+			< specialist.getMissionProficiency(),
+			"Mission Specialist Lower Skill Proficiency",
 			results
 		);
 
-		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			juniorSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			juniorSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
@@ -2816,23 +2834,30 @@ namespace Testing
 
 		// --------------------------------------------------
 		// MAXIMUM PROFICIENCY LIMIT
-		// Verify that proficiency cannot exceed 100%.
+		// Verify that maximum skill produces 100% proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(50);
+		MissionSpecialist maximumSpecialist(
+			"Maximum Skill Operative",
+			300,
+			Staff::MAX_SKILL_LEVEL,
+			true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 100,
+			maximumSpecialist.getMissionProficiency() == 100,
 			"Mission Specialist Maximum Proficiency Limit",
 			results
 		);
 
-		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			maximumSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Maximum Proficiency",
+			maximumSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
@@ -2840,23 +2865,94 @@ namespace Testing
 
 		// --------------------------------------------------
 		// MINIMUM PROFICIENCY LIMIT
-		// Verify that proficiency cannot fall below 0%.
+		// Verify that minimum skill produces 10% proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(-150);
+		MissionSpecialist minimumSpecialist(
+			"Minimum Skill Operative",
+			300,
+			Staff::MIN_SKILL_LEVEL,
+			true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 0,
+			minimumSpecialist.getMissionProficiency() == 10,
 			"Mission Specialist Minimum Proficiency Limit",
 			results
 		);
 
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			minimumSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Minimum Proficiency",
+			minimumSpecialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// UPPER SKILL BOUNDARY
+		// Verify that excessive skill cannot produce
+		// proficiency above 100%.
+		// --------------------------------------------------
+
+		MissionSpecialist excessiveSpecialist(
+			"Upper Boundary Operative", 300, 100, true
+		);
+
+		TestingUtilities::recordTestResult(
+			excessiveSpecialist.getSkillLevel()
+			== Staff::MAX_SKILL_LEVEL
+			&& excessiveSpecialist.getMissionProficiency() == 100,
+			"Mission Specialist Upper Skill Boundary",
+			results
+		);
+
 		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+			"Skill Level",
+			100,
+			excessiveSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			excessiveSpecialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// LOWER SKILL BOUNDARY
+		// Verify that insufficient skill cannot produce
+		// proficiency below 10%.
+		// --------------------------------------------------
+
+		MissionSpecialist insufficientSpecialist(
+			"Lower Boundary Operative", 300, -10, true
+		);
+
+		TestingUtilities::recordTestResult(
+			insufficientSpecialist.getSkillLevel()
+			== Staff::MIN_SKILL_LEVEL
+			&& insufficientSpecialist.getMissionProficiency() == 10,
+			"Mission Specialist Lower Skill Boundary",
+			results
+		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Skill Level",
+			-10,
+			insufficientSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			insufficientSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
@@ -2869,7 +2965,7 @@ namespace Testing
 
 		std::unique_ptr<Staff> polymorphicSpecialist =
 			std::make_unique<MissionSpecialist>(
-				"Test Operative", 300, 10, 60, true
+				"Test Operative", 300, 10, true
 			);
 
 		const bool construction_success =
@@ -2922,6 +3018,7 @@ namespace Testing
 			duty_verified
 		);
 	}
+
 
 
 	// ============================================================
