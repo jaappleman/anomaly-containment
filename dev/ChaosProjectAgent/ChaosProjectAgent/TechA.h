@@ -103,6 +103,10 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
 :::   .                    :;X$&$&&&&&&&&&&&&&&&&&&&&&&&+  ;.:  .  :                   ;&&&&&&&&&&&&
 &&&++x+xx.    ;:     ;;+X&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X :.                 X&&&&&&&&&&&&
 &&&&&&&&&&&&$&x;xx$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&XX&&&&&&x       .   . :&&&&&&&&&&&&&&&&&&
+
+[AT000]     The Vessel
+
+A riveted tank, older than the facility and chained in place in a sealed room. The hazard symbol was painted on after it arrived, not before. It leaks constantly and never runs empty. Something inside is restless, and the dents in the steel are pointing outward.
 )";
     }
 
@@ -164,6 +168,10 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
                         @@@@                                                                        
                          -:                                                                         
                                                                                                     
+
+[AT001]     TX-10: SHADOW STAKES
+Class: Containment · Clearance: REDFour iron stakes driven through a target's shadow. The target is frozen in place, whether it's human or anomalous, for as long as the stakes stay in.
+Cost: The shadow doesn't stay pinned forever. Pulling the stakes out lets the target move again, and nobody has checked what the shadow does.
 )";
     }
 
@@ -225,6 +233,10 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
                                                                                                     
                                                                                                     
                                                                                                       
+
+[AT002]     TX-08: CARRY-ON
+Class: Spatial Transport · Clearance: REDA suitcase with a staircase inside it. Operators walk down into it and come out of any other suitcase in the network, anywhere in the world.
+Cost: The stairs have more steps every trip. Something else lives on them, and it has started holding the top step.
 )";
     }
 
@@ -286,6 +298,10 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT003]     TX-05: MUTE BOX
+Class: Countermeasure · Clearance: REDA field radio with its speaker sewn shut. It sends out silence. Within 50 metres, entities that hunt by sound go deaf, and so do alarms, screams and gunfire.
+Cost: The stitches loosen a little every time it's used. Nobody knows what the mouth will say first.
 )";
     }
 
@@ -489,6 +505,10 @@ the creature inside is a little bigger than the one before.
                                 @@@@@@@@@@@.            @@@@@@@@@@@:                                
                                #@@@@@@@+                   =@@@@@@@@                                
                                                                                                     
+
+[AT006]     TX-01: PANOPTIC SUIT
+Class: Recon Armor · Clearance: REDThis sealed suit is studded with living eyes. The wearer sees in every direction at once, through walls, and into reflections where entities hide. Nothing can sneak up on them.
+Cost: The eyes keep watching after the suit comes off. Former wearers can't sleep because they never stop seeing the inside of the locker.
 )";
     }
 
@@ -550,6 +570,10 @@ the creature inside is a little bigger than the one before.
    :=*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=  *@= :@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+[AT007]     TX-07: CARDIAC REACTOR
+Class: Facility Power · Clearance: BLACKThis heart is the size of a vehicle, and it powers the entire facility on one beat a minute. It has never needed fuel.
+Cost: The staff's pulses have slowly synced to it. If it stops, analysts aren't sure the staff's hearts will keep going.
 )";
     }
 
@@ -611,6 +635,10 @@ the creature inside is a little bigger than the one before.
                               +@@%#@@@@@@@                @@@@@@@#%@@*                              
                               @@@@@@@@@-                    :@@@@@@@@@                              
                                                                                                     
+
+[AT008]     TX-06: HAND-ASSIST EXOFRAME
+Class: Heavy Armor · Clearance: BLACKA power frame with no motors. The hands holding its joints move it, with enough strength to bend containment doors.
+Cost: The hands decide where the frame goes. Pilots report that it sometimes leans toward Sublevel 6 and won't straighten up.
 )";
     }
 
@@ -672,6 +700,10 @@ the creature inside is a little bigger than the one before.
                                       :*@@@@@@@@@@@@@@%+.                                           
                                                                                                     
                                                                                                     
+
+[AT009]     TX-15: NEEDLE CROWN
+Class: Neural Interface · Clearance: BLACKA steel ring of inward-pointing needles. Whoever wears it sees ten minutes into the future and can think in the language the anomalies use.
+Cost: The future it shows is always slightly worse than the last one. Wearers are now booked for one session each, and nobody has asked for a second.
 )";
     }
 
@@ -733,6 +765,10 @@ the creature inside is a little bigger than the one before.
                                             .::=*+-.                                                
                                                                                                     
                                                                                                     
+
+[AT010]     TX-20: WIDOW'S VEIL
+Class: Concealment · Clearance: REDA mourning shroud that makes the wearer completely invisible to every entity in the facility. Operators have walked right past The Attendant in it.
+Cost: It also hides the wearer from the living. Three operators have taken the veil off and found that their families had already held the funeral.
 )";
     }
 
@@ -794,6 +830,10 @@ the creature inside is a little bigger than the one before.
                           :*@@@-   =::.            .=  :*@@%+   :+.    :=#@@@@@@%%#+:               
                   .:+%@@@%+.   .-:                    +:    =%@@@@*=:=-.            :=#%@@@+:       
        .-+#%@@@@@#=:.     .=-.                           :+       .:-*%@@@@@@@%=  :         :*@@@#- 
+
+[AT011]     TX-30: BOTTLED DAWN
+Class: Power / Weapon · Clearance: BLACKA small screaming sun sealed in a glass dome on an iron base. Cabled into the grid, it powers a whole wing. With the cables pulled and the dome opened, it burns out anything within 200 metres, anomaly or human.
+Cost: It's awake, and it's in pain. It screams louder when it's switched to full output, and staff on that wing say the sound has started forming words.
 )";
     }
 
@@ -855,6 +895,10 @@ the creature inside is a little bigger than the one before.
              =====:                                                              :+++==             
                                                                                                     
                                                                                                     
+
+[AT012]     TX-29: LIVING MAP
+Class: Navigation · Clearance: AMBERA map drawn on stitched hide and nailed to the table, with an open eye at the centre. It redraws itself every hour to show the facility as it really is, including corridors that weren't there yesterday and every entity currently loose.
+Cost: The eye doesn't show where you are. It shows where you'll be when something finds you. Cartographers have noticed it's been looking at the same room for a week.
 )";
     }
 
@@ -916,6 +960,10 @@ the creature inside is a little bigger than the one before.
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT013]     TX-28: CENTIPEDE CARRIER
+Class: Transport · Clearance: REDAn armoured troop carrier that walks on a long row of human legs. It climbs stairs, crosses rubble and walks straight up shaft walls, and it never makes a sound. It reaches places no vehicle ever could.
+Cost: It needs new legs. The motor pool doesn't say where they come from. Crews who ride it say the walk feels familiar, like a commute they used to make.
 )";
     }
 
@@ -977,6 +1025,10 @@ the creature inside is a little bigger than the one before.
                                         .:+%%@%@=@@%@@@@: *@%:-+-.                                  
                                                                                                     
                                                                                                     
+
+[AT014]     TX-27: TRUTH BRIDLE
+Class: Interrogation · Clearance: BLACKAn iron cage mask covered in engraved eyes, with a padlocked plate over the mouth. Lock it onto any person or entity and it can't lie. Every answer comes out true, and so does everything it was trying not to say.
+Cost: The engraved eyes are new. There were four in 1971 and there are dozens now, one for every interrogation. Interrogators have noticed the mask watches them during the questions.
 )";
     }
 
@@ -1038,6 +1090,10 @@ the creature inside is a little bigger than the one before.
                                                   :=  *   %:   .::-=-::.                            
                                                      .=:  @                                         
                                                          ..:-:::                                    
+
+[AT015]     TX-26: BLACK DOSE
+Class: Combat Stimulant · Clearance: BLACKA syringe of solid black fluid. One injection and the operator can't be hurt by anything anomalous for an hour. Claws pass through them, and whispers don't reach them.
+Cost: The syringe throws a shadow of a tall, thin thing with long fingers. After the injection, so does the operator. Their shadow keeps getting taller, and it no longer moves when they do.
 )";
     }
 
@@ -1099,6 +1155,10 @@ the creature inside is a little bigger than the one before.
                                                ..:+*=+=     =:..                                    
                                                          .=:.                                       
                                                                                                     
+
+[AT016]     TX-25: REFLECTOR
+Class: Capture Shield · Clearance: BLACKA riot shield with a mirrored face. Anything that looks into it gets pulled into the glass and stays there, pressed against the inside, screaming without sound. It's the fastest capture method the facility has.
+Cost: The shield is never empty, and nobody remembers putting the current occupant in. The holder's own reflection has started to fade from every other mirror they pass.
 )";
     }
 
@@ -1160,6 +1220,10 @@ the creature inside is a little bigger than the one before.
                                   .:=**#@@@@@@@@@@@@@@@%*%@%*-::                                    
                                                                                                     
                                                                                                     
+
+[AT017]     TX-24: WARDSTONE
+Class: Perimeter Defense · Clearance: REDA stone obelisk covered in carved, screaming faces. Plant it in the ground and no entity will cross the circle around it, however hungry it is. One stone keeps a whole squad safe overnight.
+Cost: Each stone gains one new carved face every time it's used. The newest face always belongs to whoever planted it. Field teams now draw straws.
 )";
     }
 
@@ -1221,6 +1285,10 @@ the creature inside is a little bigger than the one before.
                               ::...                                                                 
                                                                                                     
                                                                                                     
+
+[AT018]     TX-23: DOORSTOP
+Class: Breaching · Clearance: REDA free-standing door on folding metal legs. Set it down anywhere, open it, and you step through into any room you can picture, including sealed containment cells and rooms that were bricked up decades ago.
+Cost: It's never fully closed. There's always a pair of clawed hands holding the edge from the other side, and on every trip they hold on a little longer before letting the operator through.
 )";
     }
 
@@ -1282,6 +1350,10 @@ the creature inside is a little bigger than the one before.
                          :@@@@                                                                      
                                                                                                     
                                                                                                     
+
+[AT019]     TX-22: THIRD ARM
+Class: Field Augment · Clearance: REDA tactical pack with a long clawed arm growing from the top. Once it's strapped on, the arm reloads, holds doors, catches falling operators and grabs at things the wearer hasn't noticed yet. Its reflexes are faster than any human's.
+Cost: The arm has its own opinions. It has started pointing at people in the canteen, and every one of them has been reassigned within a month.
 )";
     }
 
@@ -1343,6 +1415,10 @@ the creature inside is a little bigger than the one before.
                                                  :@+ :.                                             
                                                  === .* @                                           
                                                      @++@@*                                         
+
+[AT020]     TX-21: STILLWATCH
+Class: Temporal · Clearance: BLACKA pocket watch with a living eye where the dial should be, on a chain of small bones. When the wearer blinks at the same moment as the eye, time stops for three seconds for everything except them. That's enough to cross a corridor, disarm a guard or step out of something's reach.
+Cost: Each second costs the wearer a year of their life. Operators who carry one for long look older than their fathers, and the eye in the watch never ages at all.Edit
 )";
     }
 
@@ -1404,6 +1480,10 @@ the creature inside is a little bigger than the one before.
                   @@@@%@@@@%:                                               @%@@-                   
                    @@@@*                                                     %@%                    
                                                                                                     
+
+[AT021]     TX-19: SECOND WIND
+Class: Life Support · Clearance: AMBERA gas mask that breathes through two living lungs instead of filters. The wearer can survive anywhere: vacuum, spore clouds, flooded sublevels, rooms where the air has turned hostile.
+Cost: The lungs are always someone's. Each time the mask is issued, a member of staff develops a dry cough and wakes up gasping at the exact moment the wearer inhales.
 )";
     }
 
@@ -1465,6 +1545,10 @@ the creature inside is a little bigger than the one before.
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT022]     TX-11: CHORUS HORN
+Class: Sonic Weapon · Clearance: BLACKA tripod-mounted horn whose bell is lined with rows of human teeth. When it fires, everything in front of it hears its own name screamed in a thousand voices, and anything with a mind stops. Entities flee from it, and walls crack.
+Cost: Every round costs the horn one tooth, and it grows them back overnight. Crews have stopped counting their own teeth after firing drills because the numbers don't add up.
 )";
     }
 
@@ -1526,6 +1610,10 @@ the creature inside is a little bigger than the one before.
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT023]     TX-31: SURROGATE
+Class: Damage Transfer · Clearance: REDThis is a stitched burlap effigy with a valid staff ID badge clipped to its lanyard. Any wound the badge holder takes in the field goes to the doll instead: a claw, a bullet, a fall down a shaft. The nails in its chest are injuries the operators never felt.
+Cost: Every time the doll heals, it looks a little more like its operator. Last month it stood up in the armoury and walked to the badge holder's locker.
 )";
     }
 
@@ -1586,8 +1674,10 @@ the creature inside is a little bigger than the one before.
                 @@@@@@%=                                                   +%@@*@@@*                
                                                                                                     
                                                                                                     
-                                                                                                    
-)";
+    [AT024]     TX-33: RECKONER
+Class: Predictive Analysis · Clearance: BLACKAn abacus strung with human teeth. Slide the beads and it works out the odds of anything: whether a containment will hold, whether a mission will come back, which corridor is safe. It's never been wrong.
+Cost: It only does subtraction. Every answer it gives removes one tooth from someone on staff, and there's a sum it keeps working on overnight with nobody touching it.                                                                                                
+)"; 
     }
 
     inline void AT025()
@@ -1648,6 +1738,10 @@ the creature inside is a little bigger than the one before.
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT025]     TX-34: BLACK CANOPY
+Class: Environmental Shield · Clearance: REDAn umbrella with long finger bones for ribs. It shields whoever holds it from anything falling from above: anomalous rain, spores, ash, things that drop from ceilings. The fingers close tighter when something heavy hits the canopy.
+Cost: The rain that runs off it isn't water. Anyone standing outside the canopy during a downpour is still there when it stops, but quieter, and facing the umbrella.
 )";
     }
 
@@ -1709,6 +1803,10 @@ the creature inside is a little bigger than the one before.
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT026]     TX-35: VESSEL CHAIR
+Class: Entity Transport · Clearance: BLACKA restraint chair that moves an entity out of its cell and into a strapped-in volunteer, so it can be walked anywhere in the facility without breaching. The volunteer stays calm. The entity stays put.
+Cost: Transfers out of the volunteer aren't always complete. Former volunteers pass every medical exam, but they stand behind other people's chairs now and rest their hands on their shoulders.
 )";
     }
 
@@ -1770,6 +1868,10 @@ the creature inside is a little bigger than the one before.
                                                                ::                                   
                                                                                                     
                                                                                                     
+
+[AT027]     TX-36: LULLABY
+Class: Mass Sedation · Clearance: REDA gramophone that plays a record cut in the shape of a fingerprint. Every entity in earshot falls asleep for the length of the side, and the containment teams use that time to make repairs.
+Cost: The fingerprint belongs to someone. A hand comes out of the horn and points at whoever should turn the record over next, and it has never pointed at the same person twice.
 )";
     }
 
@@ -1831,6 +1933,10 @@ the creature inside is a little bigger than the one before.
                                                                                                     
                                                                                                     
                                                                                                     
+
+[AT028]     TX-38: LURE JAR
+Class: Decoy · Clearance: REDA sealed mason jar holding a pair of disembodied lips. Unscrew the lid and it calls out in the voice of whatever the nearest entity wants most, and the entity follows that voice anywhere. It's perfect for clearing a corridor.
+Cost: It also calls to the operator in the voice they miss most. The tag on the neck was blank when the jar was issued, and now it has a name on it.
 )";
     }
 
@@ -1892,6 +1998,10 @@ the creature inside is a little bigger than the one before.
 :=+@*=     +%@#*#%:*%@@+.-+@@@@@*%*@  ##*= .:@%+-%% =  % *@::. ==*@*@@@%#@*= @@*=@#    .       #%#% 
 @%@@@@@@@@@##== .%@@@@@@@@*:  %@@@@@@@@#@@@+@@=@@  :  =@@@@@@@@@@@@@@@@@@@@@@@@@*.%@@@@@@@@@@@@=.   
 @@@@:       @@@%@@@@@@@@%%    :  :%@@@@@@@*@@@%@@@@@@@+@@@@@@@%#%#@@@@@#%%@@@@@@@@@@@@@@=     :*@@@@
+
+[AT029]     TX-39: RECALL
+Class: Facility Override · Clearance: BLACKA transmission mast built from stacked ribcages. In a full breach it broadcasts one order, and every escaped entity in range walks back to its cell and shuts the door behind it.
+Cost: The mast gets one rib taller with every broadcast. Staff working near it hear the order in their sleep, and the night shift keeps finding their dormitory doors closed from the outside.
 )";
     }
 
@@ -1953,6 +2063,10 @@ the creature inside is a little bigger than the one before.
                                     =  *@:#=******#%%%%#*+++*                                       
                                        =@@@@@                                                       
                                                                                                     
+
+[AT030]     TX-14: VIEWING CASKET
+Class: Containment · Clearance: REDA padlocked casket with a glass lid. It holds any entity indefinitely, and nothing has ever broken out. The glass lets researchers study the occupant safely.
+Cost: The occupant studies them back. Every researcher assigned to the casket has started letting their hair grow long, and none of them can say why.
 )";
     }
 
@@ -2088,8 +2202,7 @@ Nobody knows what disconnects when it leaves, and every router in the building h
                                           .:=@@@@+# *#=-:::.::::::-====@@+=:.                       
                                           .::@@@@@-%@*=-::......:::--===@=-:.                       
 
-AX054: HELIOTROPE
-Class: Botanical · Threat: RED
+[AT032]     HELIOTROPE
 
 A sunflower grows out of bare concrete in Hydroponics Bay H-2, a room that hasn't had working lights since 2016. 
 
@@ -2104,14 +2217,130 @@ For the past nine days it has been facing the observation camera.
     inline void AT033()
     {
         std::cout << R"(
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                       :-==*#%@#*=++*+++===++=+.    -==+-+++=+++++=+##@@+*#+-:                      
+          +*+..-*@*@#*-:--.                      .. .                    .--::+%%%*--.+=#*          
+     % =*=%-           .:     #      .           #=   .       .     :                . .-@*#=:#     
+     :-.=:%:.     -:.        .            .      =. :   .      .                 :     :-%-*. +     
+     .=*+=@-           :.   +     -.-  .:   :           .: ..   ..         =:      .   :-%+%+:+     
+      ==#*%=     :  :    .=    =    *.   :    :. .  .- +       .           *+       =   =@+%%+:     
+      *+%%@=  : . =* :    .     --.     .*:-= .. - :.:*          .-                     +%*@@=      
+    : %++@#:  .- -#::    .     +  #-=-         -.- :.   -. : :==- : -  :                *@%#*%      
+    = *%#@@:   = ...   :      = ::    :=:     +  +: .-    .-      :     =.     .        =@@*## =    
+    * *#*@%: .   =   @         *   #            --.-    .      .  :     .   # :  -      -@@@#+ *    
+    * :#*@#:   :              #   :  #@.       : --.:  .    #@.  :  .   :    =       =  :@@@#+ +    
+    : =++@=:     -    -   :      =.     -     = .==  =    .-     -         :            .@%#%# +    
+    :-#==@+ .=  .%.     ..    .     .      . =  *@@+  * :           :    :        .   . .#@+#* -    
+     +@+=@*     .*.     . .   -     *:  :-  = .+ .. +     --.=%.  .  +-  . -       -    .+@=+*.-    
+     #@+*@*      -        . .@#-  :     :  - *.  ::   *:   :     - :: .  :          :    =@-*@-     
+   . #%*#@+          #    %  -  ::   . .  +  ..  .    .     :     :      -   *   ::      *@:%@*     
+   - @#+@@=      +.   .  .  . -:  -    -. =  :.=    =..  =   :   -  :             -   .  #@**@+ .   
+   = %#%@@=      =     :   .     ::: ..  .*-  #  ..  *...+:  :  ..=    ::                +@%#@% -   
+   - @++@#:     .       .   - .    :  :  -.:+.   ::    +- =   :  :         .      ..     +@@%*@ -   
+   - %=-@*: .            *= :-      .  : :-+  .%-..-@   =-=  :  :    .    -#     -    .  -#@%=@ =   
+   = %*:@-.  .      :=     ..  %.   :: : :=  -        -. *.  - +              .:#   .    -*@=+@ +   
+   +:+%-@#.    .    :  .    .  ::    : . .-        .     .:  . .    .                  . :%@*%# =   
+   :--%=@*. =      :       .-   .    =   . -            = : : ..   .               .     .@@+@#:=   
+    +=#=@+.       -       :      -    ::-:+              -: . :   .-      :   . -        .@@:**--   
+    +%%*@+       +               -.   .= :-     .. .     . : -.  .-:      .  -+@*-       .@@.%%+ .  
+  . #@@%#=      :           -    % ..  - : - +.      .- - .. :  .  -        =....        .-@-%@* .  
+  : @#%@%+                       :   - : .  ..+     .+  - =  .:.           .          .- .+@*%#% .  
+  - #%#@@+    -@.     *==       .%-   .. %  *    .    .=  + ::    #+    .                 *@%*#@ :  
+  = +%#@@-          .       :-       . .* = .   .#*.   :.+..@     .  :       =#   -       *@@#*# :  
+  - +*+@@:              .*          .         =  .   -.    .     .      -=          :     +%*@#* :  
+  +.+++@%.     .       :         +. .=   =..    -. -.      .    :          :         =    +@@#*+.-  
+  -.*==@-.           @   =   =*      :       . =@-=@-.  @ .    .              -@:         =@@*=* =  
+  :=#@=@=. .-    .:       ..          :     - -  ..  -  .      :       -      .+.:.    :  =*@==%:=  
+  :+%*#%..     *     =  .        @       -   %:  ..  :@        :          #:        =*    -*@=#%==  
+ . **+@#:              .                .       :..:          .     .                     ::@+%*+.  
+ . %= @#-+:-*%+==#=--:-**=*@@#:*%@@@%#@%+#-=-.   ..   .-:-**#=%#*@@@%#=*%%***#%%*##==*#+::=-#%==#.  
+ : *:+==#%%@@%%%%@@@@@%%%#*+=:.    ....:-+*%%%*:  ..:*##%#+=--:::.:-=+*##%%%%%%%@@@@@@%@@@@%%%.-# . 
+ : =#: .:++*+==++**=:.:::--+*+=-:--:-:-===-:    =::-   :. .:-+=++===---==-. .-=**+*%#***+-    #+* : 
+ -.# :-+*+++++***##+=-::-:.           .:-----= :++++.:+-::::-::......:-==***+=+*#%%**++++*++-:.:% : 
+ =*+---+++*=++====-::. . ..                  :       :            .   . :::--==++=*+==-----.    .*= 
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
 
+[AT033]     Asterism
+
+A 17th-century star atlas sits in Archive Vault V-4. Its constellations rearrange every night into the outline of one gaunt face with its mouth open. Each morning the face is drawn a little larger, as if it's coming toward the pages. Astronomers have confirmed that the real night sky above the facility now shows the same face, faintly. In the latest edition of the atlas, the face takes up both pages, and the book can no longer be closed.
 )";
     }
 
     inline void AT034()
     {
         std::cout << R"(
+                                                                                                    
+                                                                                                    
+             .##-            ..                  .                                   -+-            
+             =%@.            @@=                %@%                    +@@          -@@%            
+             *@@-           .@@.                @@*                    .@@          -#@%            
+.            %@%.           :@@-                %@+                    =@@:          =@%         :-+
+ ::.-.+:#-#=+@@-+#@%@@@@@@@@+@#.*#**++====--=:=.@@=.-.-.-:-:-=-=-++****.=@=*#%@@@@@%+-@@-#%-* -.    
+             =-:            =*+.                **-                    :=+-          :=-.           
+            -@@-            @%+.           @@%=:@@-:::-                -%@#          =%@#           
+            +@%+            @%             @@%+=#%:@#+=:               -*@%          ++@%           
+            *@+=           :@@             @@#++*##%%%%                :-@@          =:@%           
+                                           @@#+*###%@@@                  .                          
+                                           @    -=    *                                             
+                                           @@.+   :.:@@                                             
+                                           @*@*    @=@*                                             
+                                           -@@@@.#@@@*:                                             
+                                           @=@@= -@@@*.                                             
+                                           @@+     *@@                                              
+                                           %+ .:  = +@                                              
+                                           .    *.   .                                              
+                                           ==  + =   @                                              
+                                           =@+.   .=@@                                              
+                                           -:@@   @@=@                                              
+                                            @@@@+@@@@-                                              
+                                            %@@: .@@+@                                              
+                                            @%.    *@@                                              
+                                            #  - :: +@                                              
+                                                #    :                                              
+                                            @  = -  -@                                              
+                                            @#:   .*@%                                              
+                                            =@@=  @@=@                                              
+                                            +@@@+@@@@:                                              
+                                            @*@   @@#%                                              
+                                            @:-   :*@@                                              
+                                               - =  =@                                              
+                                           =@   *.   .                                              
+                                          .:%@=.  - -@                                              
+                                         :@@@@#    *@@                                              
+                                        .@@@@@@+: @@@*=                                             
+                                        :@@@@@+@@*@@@@-                                             
+                                         @@@@-@@+  *@=@                                             
+                                          .@@@@+    =*@@                                            
+                                            -@@  = -   -                                            
+                                             +    -=   :*                                           
+                                              @= -   =:@@                                           
+                                              %@*+   :@#%+                                          
+                                              -+@@@@-@@@@-                                          
+                                               +@@@=  -@=@-                                         
+                                               %@%- .%@@@=@                                         
+                                                @+=@@+**=*@                                         
+                                                 @##@@@@@@%                                         
+                                                  #@@@@@@@                                          
+                                                    .*@@=                                           
+                                                                                                    
+                                                                                                    
 
+[AT034]     Missing Sock
+
+A single argyle sock hangs on the clothesline in Laundry Room L-1. It always matches whatever sock the person looking at it has lost, pattern included. If staff peg their own odd sock next to it, the pair is back together by morning. So far 3,118 pairs have been reunited. When a researcher asked where lost socks actually go, the sock lifted its toe and pointed at the floor drain. Facilities has declined to look.
 )";
     }
 

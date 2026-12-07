@@ -2,6 +2,7 @@
 // ======================== Includes ==========================
 
 #include "Game.h"
+#include "GameplayGuide.h"
 #include "ArtworkDebugConsole.h"
 #include "Helper.h"
 #include "AnomalyDatabase.h"
@@ -408,6 +409,15 @@ void Game::run()
 
     // Move the saved position to the beginning of the prompt.
     menuInputPosition.X = 0;
+
+    // ================= Temporary Guide Integration ==============
+
+    // Display the C.H.A.O.S. Operations Guide.
+    const GameplayGuide gameplayGuide;
+    gameplayGuide.display();
+
+    // Restore the main menu input prompt.
+    restoreMainMenuPrompt(menuInputPosition);
 
     // Continue processing actions while the game is running.
     while (isRunning)

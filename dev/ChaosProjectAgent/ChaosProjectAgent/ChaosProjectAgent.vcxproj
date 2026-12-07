@@ -158,6 +158,7 @@
     <ClCompile Include="FacilityUpgradeManagement.cpp" />
     <ClCompile Include="FieldOperations.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameplayGuide.cpp" />
     <ClCompile Include="Helper.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MedicalOfficer.cpp" />
@@ -196,6 +197,7 @@
     <ClInclude Include="FacilityUpgrade.h" />
     <ClInclude Include="FieldOperations.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GameplayGuide.h" />
     <ClInclude Include="Helper.h" />
     <ClInclude Include="MedicalOfficer.h" />
     <ClInclude Include="Mission.h" />

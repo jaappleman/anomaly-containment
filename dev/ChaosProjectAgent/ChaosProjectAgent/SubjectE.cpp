@@ -299,6 +299,10 @@ Last week a resident counted the fingers and found one wearing her wedding ring.
     :                @*+:      @       +        @@%-        +       @     :+#@#                     
                      .@@@@@@@@@@@@=    =        @@%-        +    =@@@@@@@@@@@@                      
       *               @%@@@@@@%#*    . :        @@%-        : .   .#*@@@@@@@*@               @      
+
+[AX084]     The Bait Hook
+
+A fishing line hangs out of the ceiling above the long table in Conference Room 4. There's no hole in the ceiling tiles. A barbed hook hangs at head height, baited with a staff ID badge, and the badge changes every week. Nobody has bitten. Last Tuesday the line was reeled up a metre during a budget meeting, and the badge was the one the Director had worn that morning. He's still wearing his.
 )";
     }
 
@@ -360,6 +364,9 @@ Last week a resident counted the fingers and found one wearing her wedding ring.
 @@@#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%@@@@@@@@@%@@@%:.@@@@%@#%%@@@@@@@@@%%@@@@@@@@@@@@@@@@@@@@%@@@@@@@
 %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@ #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%
+
+[AX085]     ORCHARD
+Class: Botanical · Threat: AMBERA dead tree grows through the cracked tiles of the sealed Atrium Garden. It has never had leaves. A new staff ID badge appears on its branches whenever someone is hired. The badges look identical to the real ones, but they're warm. As the months go by, each one hangs a little lower, and when a badge drops, its owner leaves the facility within a week. Groundskeepers have tried to prop branches up, and the badges drop anyway. This season the whole tree is heavy, and the lowest branch is almost touching the floor.
 )";
     }
 
@@ -421,6 +428,11 @@ Last week a resident counted the fingers and found one wearing her wedding ring.
 @@@*+   *@%@@@@@@@@@@@@@@                                           +@@@@@@@@@@@@@@@@@@@%%@%    @=@@
 @@%%:   *@@@@@@@@@@@@@@@@-                                          @@@@@@@@@@@@@@@@@@@@%%@%    @=@@
 @@%@    *@@@@@@@@@@@@@@@@-                                          @@@@@@@@@@@@@@@@@@@@%%@%    @=@@
+
+[AX086]     The Access Hatch
+
+AX200: ATTIC
+Class: Entity · Threat: REDEvery ceiling hatch in the dormitory wing was screwed shut in 1985. The hatch above Corridor D-7 opens by itself anyway, and a long-haired figure with large dark eyes looks down through it, gripping the edges. It doesn't come down. It watches and it learns. Residents report hearing their own voices in the ceiling at night, repeating things they said at dinner. Last week the voice in the ceiling said something no resident had said yet. The next morning a resident said it, word for word, and had no idea why.
 )";
     }
 
@@ -509,6 +521,10 @@ x..     :   .:     ..      ;X&X;.    ;x&&&X        :                  .:;;;;;;;:
   .                                . .....::::::      . :;+;:    .    ::                          . 
                              .:      ... .      ..::        ;.;:                  .                 
                                                       :;;.    .                                     
+
+[AX087]     The Sinew
+
+t hangs from the ceiling of Lab 7, pulled tight by strands anchored into every corner. It pulses like it's under strain. Something inside is growing, and the strands get tighter every day. Nobody knows what happens when one snaps. The overturned stool below it belonged to the last person who tried to take a sample.
 )";
     }
 
@@ -597,6 +613,11 @@ $$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+[AX088]     The Unfinished Man
+
+It walks the halls exactly like Officer Danes did: same stride, same stop at the water fountain. It's half finished. One side wears his uniform and the other side is still rough. Each week it copies a little more of him. Officer Danes has started calling in sick, and nobody has checked which one of them is calling.
+Note: I asked for the unfinished side to look like rough, blocky clay. The image result calls it a "grotesque, textured creature," so it may look more monstrous than half-sculpted.
 )";
     }
 
@@ -658,6 +679,10 @@ $$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
    :      :::;.                          +&&;   $&&:                                .;              
        .;.                                                                               ;:         
   :+.                                                                                         :;    
+
+[AX089]     The Tenant Upstairs
+
+A figure standing in an empty room, with its neck stretching up through a hole in the ceiling. Its head isn't at the end of the neck. It looks down through a different crack in the corner. The floor above is a storage closet, and the closet is locked from the inside.
 )";
     }
 
@@ -719,6 +744,12 @@ $$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
                                           + &X;X;:&;;                                               
                                           +.&X;X;:&;;                                               
                                           +.$X;X+:&;;                                               
+
+[AX090]     The Breaker
+
+A spindly creature that lives inside the main electrical panel and feeds on the current. Each time it eats, it causes a brownout somewhere in the facility. It always picks the containment cell with the most dangerous occupant. Replacement breakers are found chewed by morning.
+Malfunction: power failures, door locks failing open.
+
 )";
     }
 
@@ -780,6 +811,10 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
  .                        .    :   . ..         .  .   :  .   . .   :    .                         X
  +                        .    :   .  .     .   .  .   :     .  :   .    .                       .:;
 ;+                        .    :   .  .     :   .  .   : .   . .         .                        ; 
+
+[AX091]     The Dinner Guest
+
+It sits at the head of the cafeteria table on the night shift, jaw open and silverware in hand, perfectly polite. It doesn't eat food. Each night one chair at the table is pulled out a little further. Policy: never sit down. Never say you're hungry.
 )";
     }
 
@@ -842,7 +877,9 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
                                                                                                     
                                                                                                     
 
-[AX092]
+[AX092]     The Static Congregation
+
+Every security monitor in the facility shows the same grinning face. The cameras still work, but they no longer show what's in front of them. They show what's coming. The center monitor in Security Office B broke last Tuesday, and something reached through it.
 )";
     }
 
@@ -931,6 +968,10 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
                                    .              ...                                               
                                                                                                     
                                                                                                     
+
+[AX093]     The Gestalt
+
+It stays under the one working light in Storage Hall 3. Every face in it belongs to someone reported missing, and so does every arm, including the one still holding a blank ID badge. It reaches toward anyone who comes into the light. Researchers believe it isn't attacking. It's asking for help, and the help it wants is company.
 )";
     }
 
@@ -992,6 +1033,10 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+[AX094]     The Sorry Void
+
+A small black hole with very large eyes. It once ate Sublevel 2. Since then it brings wilted flowers to the containment office every morning. Sublevel 2 has not been returned. The apology has been accepted anyway.
 )";
     }
 
@@ -1053,6 +1098,10 @@ $                         :      ... ..:::  :::::  :::::  :.... :   :    .      
       &&&&:                                                                              +&&&&      
      X&&$                                                                                 .&&&X     
    :&&&:                                                                                    +&&&:    
+
+[AX095]     The Recursion Hall
+
+A corridor that repeats forever, with the same figure standing in every doorway. Walking toward it gets you nowhere. Walking away doesn't work either. Each time the hall is observed, the nearest figure is one doorway closer.
 )";
     }
 
@@ -1115,7 +1164,9 @@ $&&&&&&&&&&&&&&&&&&&&&&&&&&&&&x&.:+;+$;.$;++    .  . ;; +;..;$$x$;:+&+;:;  :X$&$
     X&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$Xx++xX$$$$&&&&&$X&X.            
    ;$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&$X              
 
-[AX096]     The
+[AX096]     The Recirculation
+
+A skull-shaped smoke mass living in the HVAC system. It spreads from one vent to the next and replaces the facility air with something that only smells like air. Staff on affected levels report the same nightmare. The ventilation logs show the system breathing in when it should breathe out.
 )";
     }
 
@@ -1179,6 +1230,8 @@ $&&&&&&&&&&&&&&&&&&&&&&&&&&&&&x&.:+;+$;.$;++    .  . ;; +;..;$$x$;:+&+;:;  :X$&$
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 [AX097]     The Nighttime Visitor
+
+A skeletal figure with a wide, toothy grin that presses its hands against a window in the residential wing. That window is on the fourth floor, and it looks out onto solid concrete. It shows up on any window that someone has looked through after midnight. It is always smiling, and it always knows your name.
 )";
     }
 
@@ -1241,7 +1294,9 @@ $&&&&&&&&&&&&&&&&&&&&&&&&&&&&&x&.:+;+$;.$;++    .  . ;; +;..;$$x$;:+&+;:;  :X$&$
                                                                                                     
                                                                                                     
 
-[AX098]     The
+[AX098]     The Counting Hands
+
+A headless crouching body with dozens of arms, each hand holding up a different number of fingers. The numbers change once a day. Nobody knows what it's counting down to, but the totals are getting smaller.
 )";
     }
 
@@ -1305,6 +1360,8 @@ $&&&&&&&&&$&&&&&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
 [AX099]     The Null Shepherd
+
+A towering antlered figure with a staff and a line of kneeling followers behind it. The followers are former D-class personnel. They don't remember joining, and they don't stand up.
 )";
     }
 
@@ -1368,6 +1425,8 @@ X+$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&x;:.   :+&$&&&&&&&&&&&&&&&&&&&&&&&&&&&
 &&&&&&&&&;:.+$$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X:;.  :X&&&&&&&&&$+  :.    :::;+XXX&&&&&&&&&&X&&&&&&&&
 
 [AX100]     The Stitched Sun
+
+A black sun that shows up in the sky only inside the containment wing. Its mouth has been sewn shut, and the stitches are loosening. Facility policy: count the stitches every morning and report any change right away.
 
 
 )";
