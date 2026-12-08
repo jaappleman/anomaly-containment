@@ -168,6 +168,7 @@
     <ClCompile Include="Researcher.cpp" />
     <ClCompile Include="SecretConsole.cpp" />
     <ClCompile Include="SecurityOfficer.cpp" />
+    <ClCompile Include="Sound.cpp" />
     <ClCompile Include="Staff.cpp" />
     <ClCompile Include="StaffInterface.cpp" />
     <ClCompile Include="StaffSkillGenerator.cpp" />
@@ -206,6 +207,7 @@
     <ClInclude Include="Researcher.h" />
     <ClInclude Include="SecretConsole.h" />
     <ClInclude Include="SecurityOfficer.h" />
+    <ClInclude Include="Sound.h" />
     <ClInclude Include="Staff.h" />
     <ClInclude Include="StaffIDGenerator.h" />
     <ClInclude Include="StaffInterface.h" />

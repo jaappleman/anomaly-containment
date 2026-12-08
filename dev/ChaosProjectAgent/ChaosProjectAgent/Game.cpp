@@ -7,6 +7,7 @@
 #include "Helper.h"
 #include "AnomalyDatabase.h"
 #include "Anomaly.h"
+#include "Sound.h"
 
 #include <iostream>
 #include <string>
@@ -189,6 +190,9 @@ void Game::unlockAsphodel()
     // Prevent the archive from being unlocked more than once.
     if (asphodelUnlocked)
     {
+        // Play failure audio for a repeated unlock attempt.
+        Sound::PlayReject();
+
         return;
     }
 
@@ -203,6 +207,9 @@ void Game::unlockAsphodel()
     // Verify that Asphodel exists in the master catalog.
     if (asphodel == nullptr)
     {
+        // Play failure audio for a missing catalog entry.
+        Sound::PlayReject();
+
         Helper::MoveCursor(60, 4);
 
         std::cout << Helper::SCARLET
@@ -217,6 +224,9 @@ void Game::unlockAsphodel()
     {
         if (!registerDiscoveredAnomaly(*asphodel))
         {
+            // Play failure audio for unsuccessful registration.
+            Sound::PlayReject();
+
             Helper::MoveCursor(60, 4);
 
             std::cout << Helper::SCARLET
@@ -229,6 +239,9 @@ void Game::unlockAsphodel()
 
     // Confirm Asphodel's successful unlock.
     asphodelUnlocked = true;
+
+    // Play Asphodel's restricted archive unlock audio.
+    Sound::Play("Sounds/AX008.wav");
 
     // Clear the right-hand panel.
     Helper::ClearRightPanel();
@@ -302,6 +315,13 @@ void Game::processMenuAction(
     int choice,
     COORD& menuInputPosition)
 {
+    // Play confirmation audio for standard menu selections.
+    // Field Operations handles its own access validation audio.
+    if (choice >= 1 && choice <= 13 && choice != 11)
+    {
+        Sound::PlayAccept();
+    }
+
     switch (choice)
     {
     case ASPHODEL_UNLOCK_CODE:
@@ -312,18 +332,34 @@ void Game::processMenuAction(
         break;
 
     case SECRET_CONSOLE_CODE:
+        // Switch to restricted terminal background music.
+        Sound::PlayMusic("Sounds/suspense.wav", true);
+        Sound::SetMusicVolume(30);
+
+        // Play the restricted terminal activation sound.
+        Sound::Play("Sounds/chaos.wav");
+
         // Open the restricted terminal interface.
         secretConsole.run(asphodelUnlocked);
+
+        // Restore the facility background music.
+        Sound::PlayMusic("Sounds/facility.wav", true);
+        Sound::SetMusicVolume(20);
 
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
         break;
 
     case ARTWORK_DEBUG_CODE:
+        // Play confirmation audio for developer archive access.
+        Sound::PlayAccept();
+
         // Clear the main facility interface.
         Helper::ClearConsoleWindow();
+
         // Open the independent artwork debug console.
         ArtworkDebugConsole::run();
+
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
         break;
@@ -391,6 +427,11 @@ void Game::processMenuAction(
         // Display the facility shutdown message.
         Helper::MoveCursor(60, 0);
         std::cout << "Shutting down facility systems...";
+        break;
+
+    default:
+        // Play failure audio for an invalid menu selection.
+        Sound::PlayReject();
         break;
     }
 }

@@ -11,6 +11,7 @@
 #include "Facility.h"
 #include "Helper.h"
 #include "Subject.h"
+#include "Sound.h"
 
 #include <iostream>
 #include <string>
@@ -160,6 +161,9 @@ void AnomalyInterface::displayAnomalyViewer()
         // Return to the main menu.
         if (selectedID == "0")
         {
+            // Play confirmation audio for returning to the main menu.
+            Sound::PlayAccept();
+
             return;
         }
 
@@ -214,11 +218,16 @@ void AnomalyInterface::displayAnomalyViewer()
         // Keep the viewer open when the selection is invalid.
         if (!found)
         {
+            // Play failure audio for an invalid anomaly selection.
+            Sound::PlayReject();
+
             invalidSelection = true;
             continue;
         }
 
-        // Launch the full-screen anomaly artwork viewer.
+        // Play dedicated artwork opening audio.
+        Sound::Play("Sounds/opendisplay.wav");
+
         displayAnomalyArt(selectedID);
 
         return;
@@ -246,6 +255,9 @@ void AnomalyInterface::performAnomalyMaintenance()
 
     if (anomalyId == -1)
     {
+        // Play failure audio for invalid anomaly ID input.
+        Sound::PlayReject();
+
         // Retrieve the current panel position.
         COORD errorPosition = Helper::GetCursorPosition();
 
@@ -265,6 +277,9 @@ void AnomalyInterface::performAnomalyMaintenance()
     // Attempt maintenance through the Facility system.
     if (facility.performAnomalyMaintenance(anomalyId, repairAmount))
     {
+        // Play dedicated anomaly maintenance audio.
+        Sound::Play("Sounds/cute.wav");
+
         // Display the successful maintenance result.
         COORD resultPosition = Helper::GetCursorPosition();
         Helper::MoveCursor(60, resultPosition.Y + 1);
@@ -275,6 +290,9 @@ void AnomalyInterface::performAnomalyMaintenance()
     }
     else
     {
+        // Play failure audio for unsuccessful maintenance.
+        Sound::PlayReject();
+
         // Display the maintenance failure result.
         COORD resultPosition = Helper::GetCursorPosition();
         Helper::MoveCursor(60, resultPosition.Y + 1);

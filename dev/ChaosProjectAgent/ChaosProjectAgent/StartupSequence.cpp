@@ -23,6 +23,7 @@
 // Windows console utilities
 #include <conio.h>
 #include <Windows.h>
+#include "Sound.h"
 
 // ============================================================
 //                    STARTUP SEQUENCE
@@ -31,7 +32,7 @@
 
 namespace StartupSequence
 {
-
+    
     // Wait for a specified duration, allowing the player to skip.
     // Returns true if a keypress interrupts the delay.
     [[nodiscard]] static bool waitWithSkip(int milliseconds)
@@ -72,7 +73,7 @@ namespace StartupSequence
         {
             Helper::AnomalyTitle();
             // Allow the player to view the startup artwork.
-            skipLoading = waitWithSkip(3000);
+            skipLoading = waitWithSkip(6000);
         }
 
         // Prepare the console for network initialization.
@@ -439,6 +440,12 @@ namespace StartupSequence
     {
         // Display the initial startup presentation.
         bool skipLoading = displayStartupAnimation();
+
+        // Transition from title music to startup background music.
+        Sound::PlayMusic("Sounds/startup.wav", true);
+        Sound::SetMusicVolume(30);
+
+        // Display the network initialization sequence.
         displayNetworkInitialization();
 
         // Display system loading and diagnostics.

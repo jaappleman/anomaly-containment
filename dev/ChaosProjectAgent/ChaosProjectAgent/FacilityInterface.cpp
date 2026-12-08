@@ -10,6 +10,7 @@
 #include "FacilityInterface.h"
 #include "Facility.h"
 #include "Helper.h"
+#include "Sound.h"
 
 #include <iostream>
 #include <string>
@@ -119,6 +120,9 @@ void FacilityInterface::manageFacilityUpgrades()
 
     if (choice == 5)
     {
+        // Play confirmation audio for returning to the main menu.
+        Sound::PlayAccept();
+
         // Clear the right panel before returning to the main menu.
         Helper::ClearRightPanel();
 
@@ -130,6 +134,9 @@ void FacilityInterface::manageFacilityUpgrades()
 
     if (choice < 1 || choice > 4)
     {
+        // Play failure audio for an invalid upgrade selection.
+        Sound::PlayReject();
+
         // Display the invalid selection message in the right panel.
         Helper::MoveCursor(60, 28);
 
@@ -148,6 +155,9 @@ void FacilityInterface::manageFacilityUpgrades()
 
     if (upgradeResult == UpgradeStartResult::Success)
     {
+        // Play confirmation audio for successful upgrade initiation.
+        Sound::PlayAccept();
+
         // Display the successful upgrade result.
         Helper::MoveCursor(60, 28);
 
@@ -157,6 +167,9 @@ void FacilityInterface::manageFacilityUpgrades()
     }
     else
     {
+        // Play failure audio for an unsuccessful upgrade attempt.
+        Sound::PlayReject();
+
         // Position the specific failure message in the right panel.
         Helper::MoveCursor(60, 28);
 
@@ -275,6 +288,9 @@ void FacilityInterface::manageFacilityDepartments()
         // Handle invalid menu input.
         if (choice == -1)
         {
+            // Play failure audio for invalid input.
+            Sound::PlayReject();
+
             Helper::MoveCursor(60, displayRow + 2);
 
             std::cout << Helper::SCARLET
@@ -301,6 +317,9 @@ void FacilityInterface::manageFacilityDepartments()
 
             if (result == DepartmentStartResult::Success)
             {
+                // Play confirmation audio for successful construction.
+                Sound::PlayAccept();
+
                 // Display the updated staff roster.
                 facility.displayStaffRoster();
 
@@ -320,6 +339,9 @@ void FacilityInterface::manageFacilityDepartments()
             }
             else
             {
+                // Play failure audio for an unsuccessful construction attempt.
+                Sound::PlayReject();
+
                 // Position the construction failure message.
                 Helper::MoveCursor(60, displayRow + 2);
 
@@ -370,6 +392,9 @@ void FacilityInterface::manageFacilityDepartments()
         }
         else if (choice == 11)
         {
+            // Play confirmation audio for returning to the main menu.
+            Sound::PlayAccept();
+
             // Clear the right panel before returning to the main menu.
             Helper::ClearRightPanel();
 
@@ -380,6 +405,9 @@ void FacilityInterface::manageFacilityDepartments()
         }
         else
         {
+            // Play failure audio for an invalid department selection.
+            Sound::PlayReject();
+
             // Display the invalid selection message in the right panel.
             Helper::MoveCursor(60, displayRow + 2);
 

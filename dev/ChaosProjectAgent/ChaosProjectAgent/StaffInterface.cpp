@@ -9,6 +9,7 @@
 #include "StaffInterface.h"
 #include "Facility.h"
 #include "Helper.h"
+#include "Sound.h"
 #include "Researcher.h"
 #include "Technician.h"
 #include "ContainmentSpecialist.h"
@@ -121,6 +122,9 @@ void StaffInterface::displayStaffRoster()
         switch (choice)
         {
         case 0:
+            // Play confirmation audio for returning.
+            Sound::PlayAccept();
+
             return;
 
         case 1:
@@ -128,9 +132,15 @@ void StaffInterface::displayStaffRoster()
             if (currentPage > 0)
             {
                 currentPage--;
+
+                // Play page navigation audio.
+                Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
+                // Play failure audio when the previous page is unavailable.
+                Sound::PlayReject();
+
                 invalidSelection = true;
             }
 
@@ -141,15 +151,24 @@ void StaffInterface::displayStaffRoster()
             if (currentPage < totalPages - 1)
             {
                 currentPage++;
+
+                // Play page navigation audio.
+                Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
+                // Play failure audio when the next page is unavailable.
+                Sound::PlayReject();
+
                 invalidSelection = true;
             }
 
             break;
 
         default:
+            // Play failure audio for invalid navigation input.
+            Sound::PlayReject();
+
             invalidSelection = true;
             break;
         }
@@ -224,6 +243,9 @@ void StaffInterface::hireStaff()
 
 
     default:
+        // Play failure audio for an invalid specialization.
+        Sound::PlayReject();
+
         // Display the invalid selection message in the right-hand panel.
         Helper::MoveCursor(60, displayRow + 1);
 
@@ -233,6 +255,9 @@ void StaffInterface::hireStaff()
 
         return;
     }
+
+    // Play confirmation audio for a valid specialization.
+    Sound::PlayAccept();
 
     // Store the staff member's name.
     std::string staffName;
@@ -244,6 +269,9 @@ void StaffInterface::hireStaff()
     // Collect the staff member's name.
     if (!std::getline(std::cin, staffName) || staffName.empty())
     {
+        // Play failure audio for invalid staff name input.
+        Sound::PlayReject();
+
         // Display the invalid name message in the right-hand panel.
         // Clear the name prompt from the right-hand panel.
         Helper::MoveCursor(60, displayRow + 1);
@@ -317,6 +345,9 @@ void StaffInterface::hireStaff()
     // Transfer ownership to the Facility if hiring succeeds.
     if (facility.hireStaff(std::move(newStaff)))
     {
+        // Play confirmation audio for successful recruitment.
+        Sound::PlayAccept();
+
         Helper::MoveCursor(60, displayRow + 1);
         std::cout << Helper::EMERALD
             << "Staff member hired successfully!"
@@ -324,6 +355,9 @@ void StaffInterface::hireStaff()
     }
     else
     {
+        // Play failure audio for unsuccessful recruitment.
+        Sound::PlayReject();
+
         Helper::MoveCursor(60, displayRow + 1);
         std::cout << Helper::SCARLET
             << "Hiring failed. Check available credits."
@@ -364,6 +398,9 @@ void StaffInterface::dismissStaff()
 
     if (staffId < 1)
     {
+        // Play failure audio for invalid staff ID input.
+        Sound::PlayReject();
+
         // Display the validation message beneath the prompt.
         Helper::MoveCursor(60, 13);
 
@@ -377,6 +414,9 @@ void StaffInterface::dismissStaff()
     // Attempt to dismiss the selected staff member.
     if (facility.dismissStaff(staffId))
     {
+        // Play confirmation audio for successful dismissal.
+        Sound::PlayAccept();
+
         Helper::MoveCursor(60, 13);
 
         std::cout << Helper::EMERALD
@@ -385,6 +425,9 @@ void StaffInterface::dismissStaff()
     }
     else
     {
+        // Play failure audio for unsuccessful dismissal.
+        Sound::PlayReject();
+
         Helper::MoveCursor(60, 13);
 
         std::cout << Helper::SCARLET
