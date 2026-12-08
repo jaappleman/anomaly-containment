@@ -316,8 +316,9 @@ void Game::processMenuAction(
     COORD& menuInputPosition)
 {
     // Play confirmation audio for standard menu selections.
-    // Field Operations handles its own access validation audio.
-    if (choice >= 1 && choice <= 13 && choice != 11)
+// Field Operations and shutdown handle their own audio.
+    if (choice >= 1 && choice <= 13 &&
+        choice != 11 && choice != 13)
     {
         Sound::PlayAccept();
     }
@@ -341,6 +342,9 @@ void Game::processMenuAction(
 
         // Open the restricted terminal interface.
         secretConsole.run(asphodelUnlocked);
+
+        // Play the facility interface restoration sound.
+        Sound::Play("Sounds/reboot.wav");
 
         // Restore the facility background music.
         Sound::PlayMusic("Sounds/facility.wav", true);
@@ -422,11 +426,21 @@ void Game::processMenuAction(
     case 13:
         // Terminate the main game loop.
         isRunning = false;
+
         // Clear the right-hand panel.
         Helper::ClearRightPanel();
+
         // Display the facility shutdown message.
         Helper::MoveCursor(60, 0);
-        std::cout << "Shutting down facility systems...";
+        std::cout << "Shutting down facility systems..."
+            << std::flush;
+
+        // Stop the facility background music.
+        Sound::StopMusic();
+
+        // Play the shutdown sound and wait for completion.
+        Sound::Play("Sounds/powerdown.wav", false);
+
         break;
 
     default:

@@ -8,6 +8,7 @@
 
 #include "SecretConsole.h"
 #include "Helper.h"
+#include "Sound.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -113,6 +114,9 @@ void SecretConsole::run(bool asphodelUnlocked)
         switch (choice)
         {
         case 1:
+            // Play restricted terminal confirmation audio.
+            Sound::Play("Sounds/valid.wav");
+
             std::cout << Helper::CRIMSON << "\nSYSTEM DIAGNOSTICS\n";
             std::cout << "----------------------------------\n";
             std::cout << "Facility connection: ACTIVE\n";
@@ -120,6 +124,7 @@ void SecretConsole::run(bool asphodelUnlocked)
             std::cout << "Security protocols: ACTIVE\n";
             std::cout << "Unresolved discrepancy: 1\n";
             std::cout << "Terminal status: OPERATIONAL\n" << Helper::RESET;
+
             Helper::PauseConsoleWindow();
             break;
 
@@ -127,10 +132,14 @@ void SecretConsole::run(bool asphodelUnlocked)
             // Check whether any unread transmissions are available.
             if (messageDatabase.hasUnreadMessages())
             {
+                Sound::Play("Sounds/valid.wav");
+
                 displayMessages(true);
             }
             else
             {
+                Sound::Play("Sounds/invalid.wav");
+
                 std::cout << Helper::CRIMSON
                     << "\nERROR: NO NEW COMMUNICATIONS AVAILABLE.\n"
                     << Helper::RESET;
@@ -140,16 +149,28 @@ void SecretConsole::run(bool asphodelUnlocked)
             break;
 
         case 3:
+            // Delegate archive availability validation to the message viewer.
             displayMessages(false);
             break;
 
         case 4:
+            // Return to the facility interface.
+            // Game::processMenuAction handles restoration audio.
             secretConsoleRunning = false;
-            std::cout << Helper::CRIMSON << "\nReturning to facility interface...\n" << Helper::RESET;
+
+            std::cout << Helper::CRIMSON
+                << "\nReturning to facility interface...\n"
+                << Helper::RESET;
             break;
 
         default:
-            std::cout << Helper::CRIMSON << "\nInvalid selection.\n" << Helper::RESET;
+            // Play restricted terminal rejection audio.
+            Sound::Play("Sounds/invalid.wav");
+
+            std::cout << Helper::CRIMSON
+                << "\nInvalid selection.\n"
+                << Helper::RESET;
+
             Helper::PauseConsoleWindow();
             break;
         }
@@ -162,6 +183,8 @@ void SecretConsole::run(bool asphodelUnlocked)
 void SecretConsole::displayMessages(bool showUnreadMessages)
 {
     bool inboxRunning = true;
+    // Track whether the message archive is being opened.
+    bool initialDisplay = true;
 
     while (inboxRunning)
     {
@@ -225,16 +248,32 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
         {
             if (showUnreadMessages)
             {
-                std::cout << Helper::CRIMSON << "\nNo unread transmissions.\n" << Helper::RESET;
+                std::cout << Helper::CRIMSON
+                    << "\nNo unread transmissions.\n"
+                    << Helper::RESET;
             }
             else
             {
-                std::cout << Helper::CRIMSON << "\nNo messages have been archived.\n" << Helper::RESET;
+                // Reject access to an empty message archive.
+                Sound::Play("Sounds/invalid.wav");
+
+                std::cout << Helper::CRIMSON
+                    << "\nNo messages have been archived.\n"
+                    << Helper::RESET;
             }
 
             Helper::PauseConsoleWindow();
             return;
         }
+
+        // Confirm successful initial archive access.
+        if (initialDisplay && !showUnreadMessages)
+        {
+            Sound::Play("Sounds/valid.wav");
+        }
+
+        // Prevent repeated confirmation during list refreshes.
+        initialDisplay = false;
 
         std::cout << Helper::CRIMSON << "\n\n[0] Return\n" << Helper::RESET;
         std::cout << Helper::CRIMSON << "\nSelect a message: " << Helper::RESET;
@@ -258,6 +297,8 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
 
         if (messageID == 0)
         {
+            Sound::Play("Sounds/valid.wav");
+
             inboxRunning = false;
             continue;
         }
@@ -271,10 +312,18 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
             (showUnreadMessages && message->getHasBeenRead()) ||
             (!showUnreadMessages && !message->getHasBeenRead()))
         {
-            std::cout << Helper::CRIMSON << "\nInvalid or unavailable message.\n" << Helper::RESET;
+            Sound::Play("Sounds/invalid.wav");
+
+            std::cout << Helper::CRIMSON
+                << "\nInvalid or unavailable message.\n"
+                << Helper::RESET;
+
             Helper::PauseConsoleWindow();
             continue;
         }
+
+        // Play the transmission access sound.
+        Sound::Play("Sounds/opendisplay.wav");
 
         // Display the complete transmission using the sender's identity.
         if (message->getSenderID() == "AX000")

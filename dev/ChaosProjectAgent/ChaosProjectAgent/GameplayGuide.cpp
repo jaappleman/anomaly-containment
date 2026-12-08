@@ -9,6 +9,7 @@
 
 #include "GameplayGuide.h"
 #include "Helper.h"
+#include "Sound.h"
 
 #include <iostream>
 
@@ -29,7 +30,7 @@ void GameplayGuide::displayPage(
     // Display the shared operations guide heading.
     Helper::MoveCursor(PANEL_START, displayRow++);
 
-    std::cout << "=================================="
+    std::cout << "==================================="
         << Helper::STEEL_BLUE
         << " C.H.A.O.S. OPERATIONS GUIDE "
         << Helper::RESET
@@ -1023,6 +1024,9 @@ void GameplayGuide::display() const
         switch (choice)
         {
         case 0:
+            // Confirm the return to the facility.
+            Sound::PlayAccept();
+
             // Clear the guide before returning to the facility.
             Helper::ClearRightPanel();
             return;
@@ -1032,9 +1036,13 @@ void GameplayGuide::display() const
             if (currentPage > 0)
             {
                 currentPage--;
+
+                // Play successful page navigation audio.
+                Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
+                Sound::PlayReject();
                 invalidSelection = true;
             }
 
@@ -1045,9 +1053,13 @@ void GameplayGuide::display() const
             if (currentPage < TOTAL_PAGES - 1)
             {
                 currentPage++;
+
+                // Play successful page navigation audio.
+                Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
+                Sound::PlayReject();
                 invalidSelection = true;
             }
 
@@ -1055,6 +1067,7 @@ void GameplayGuide::display() const
 
         default:
             // Reject unrecognized navigation selections.
+            Sound::PlayReject();
             invalidSelection = true;
             break;
         }
