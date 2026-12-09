@@ -589,10 +589,6 @@ void Facility::renderStaffRoster(
     }
 }
 
-
-
-
-
 // ================= Daily Staff Contributions ================
 
 // Process daily contributions from available staff members

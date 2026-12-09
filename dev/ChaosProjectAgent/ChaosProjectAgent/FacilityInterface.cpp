@@ -11,6 +11,7 @@
 #include "Facility.h"
 #include "Helper.h"
 #include "Sound.h"
+#include "StaffInterface.h"
 
 #include <iostream>
 #include <string>
@@ -320,22 +321,20 @@ void FacilityInterface::manageFacilityDepartments()
                 // Play confirmation audio for successful construction.
                 Sound::PlayAccept();
 
-                // Display the updated staff roster.
-                facility.displayStaffRoster();
+                // Clear the department selection interface.
+                Helper::ClearRightPanel();
 
-                // Display the successful construction message beneath the roster.
-                Helper::MoveCursor(60, displayRow + 2);
+                // Refresh facility statistics after construction begins.
+                facility.displayStatus();
 
-                std::cout << Helper::EMERALD
-                    << "Department construction started successfully!"
-                    << Helper::RESET;
+                // Create a staff interface referencing the existing facility.
+                StaffInterface staffInterface(facility);
 
-                // Allow the player to read the construction result.
-                Helper::MoveCursor(60, displayRow + 4);
-
-                std::cout << "Press Enter to continue...";
-
-                Helper::PauseConsoleWindow(true);
+                // Display the updated paginated staff roster with
+                // persistent construction confirmation.
+                staffInterface.displayStaffRoster(
+                    "Department construction started successfully!"
+                );
             }
             else
             {

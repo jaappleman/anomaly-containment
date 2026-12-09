@@ -7,6 +7,8 @@
 //          dismissal, and roster presentation.
 // ============================================================
 
+#include <string>
+
 // ================= Forward Declarations =====================
 
 class Facility;
@@ -27,8 +29,11 @@ public:
 
     // ================= Staff Management =====================
 
-    // Display the registered facility personnel.
-    void displayStaffRoster();
+    // Display the registered facility personnel with optional
+// contextual feedback above the paginated roster.
+    void displayStaffRoster(
+        const std::string& status_message = ""
+    );
 
     // Manage the recruitment of new staff members.
     void hireStaff();

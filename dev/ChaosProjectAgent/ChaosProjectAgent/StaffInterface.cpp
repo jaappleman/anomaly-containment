@@ -34,7 +34,9 @@ StaffInterface::StaffInterface(Facility& facility)
 // ================= Staff Management =========================
 
 // Display and navigate the facility staff roster.
-void StaffInterface::displayStaffRoster()
+void StaffInterface::displayStaffRoster(
+    const std::string& status_message
+)
 {
     // Begin on the first roster page.
     int currentPage = 0;
@@ -51,6 +53,26 @@ void StaffInterface::displayStaffRoster()
 
         // Display the currently selected roster page.
         facility.displayStaffRoster(currentPage);
+
+        // Preserve the cursor position beneath the rendered roster.
+        const auto rosterEndPosition =
+            Helper::GetCursorPosition();
+
+        // Display contextual feedback above the roster when provided.
+        if (!status_message.empty())
+        {
+            Helper::MoveCursor(60, 12);
+
+            std::cout << Helper::EMERALD
+                << status_message
+                << Helper::RESET;
+        }
+
+        // Restore the cursor position for roster navigation.
+        Helper::MoveCursor(
+            rosterEndPosition.X,
+            rosterEndPosition.Y
+        );
 
         // Position navigation beneath the displayed roster.
         short displayRow =
