@@ -1,4 +1,6 @@
+
 #include "MissionDatabase.h"
+#include "DiscoveryTypes.h"
 
 // ============================================================
 // MissionDatabase.cpp
@@ -9,6 +11,7 @@
 
 MissionDatabase::MissionDatabase()
 {
+    // Mission 1: Echoes of the Past
     missions.emplace_back(
         1,
         "Echoes of the Past",
@@ -18,9 +21,11 @@ MissionDatabase::MissionDatabase()
         3,
         250,
         40,
-        2
+        2,
+        DiscoveryRewardConfig{ 75, 40 }
     );
 
+    // Mission 2: Silent Observatory
     missions.emplace_back(
         2,
         "Silent Observatory",
@@ -30,9 +35,11 @@ MissionDatabase::MissionDatabase()
         4,
         350,
         60,
-        3
+        3,
+        DiscoveryRewardConfig{ 75, 40 }
     );
 
+    // Mission 3: Lost Research Logs
     missions.emplace_back(
         3,
         "Lost Research Logs",
@@ -42,7 +49,8 @@ MissionDatabase::MissionDatabase()
         5,
         500,
         100,
-        4
+        4,
+        DiscoveryRewardConfig{ 25, 10 }
     );
 
     // Mission 4: Empty Exhibit
@@ -55,7 +63,8 @@ MissionDatabase::MissionDatabase()
         2,
         175,
         25,
-        1
+        1,
+        DiscoveryRewardConfig{ 90, 50 }
     );
 
     // Mission 5: The Hollow Signal
@@ -68,7 +77,8 @@ MissionDatabase::MissionDatabase()
         3,
         325,
         55,
-        2
+        2,
+        DiscoveryRewardConfig{ 75, 40 }
     );
 
     // Mission 6: Vault Inventory
@@ -81,7 +91,8 @@ MissionDatabase::MissionDatabase()
         3,
         400,
         70,
-        2
+        2,
+        DiscoveryRewardConfig{ 50, 25 }
     );
 
     // Mission 7: Stillwater
@@ -94,7 +105,8 @@ MissionDatabase::MissionDatabase()
         4,
         375,
         65,
-        2
+        2,
+        DiscoveryRewardConfig{ 90, 50 }
     );
 
     // Mission 8: Glass Horizon
@@ -107,7 +119,8 @@ MissionDatabase::MissionDatabase()
         4,
         500,
         90,
-        3
+        3,
+        DiscoveryRewardConfig{ 50, 25 }
     );
 
     // Mission 9: The Town That Waits
@@ -120,7 +133,8 @@ MissionDatabase::MissionDatabase()
         5,
         600,
         110,
-        3
+        3,
+        DiscoveryRewardConfig{ 90, 50 }
     );
 
     // Mission 10: Below the Foundation
@@ -133,7 +147,8 @@ MissionDatabase::MissionDatabase()
         5,
         650,
         125,
-        3
+        3,
+        DiscoveryRewardConfig{ 75, 40 }
     );
 
     // Mission 11: Dead Air
@@ -146,7 +161,8 @@ MissionDatabase::MissionDatabase()
         4,
         550,
         100,
-        3
+        3,
+        DiscoveryRewardConfig{ 50, 25 }
     );
 
     // Mission 12: Blackout Protocol
@@ -159,7 +175,8 @@ MissionDatabase::MissionDatabase()
         5,
         750,
         150,
-        4
+        4,
+        DiscoveryRewardConfig{ 0, 0 }
     );
 
     // Mission 13: Mirage Coordinates
@@ -172,7 +189,8 @@ MissionDatabase::MissionDatabase()
         6,
         800,
         170,
-        4
+        4,
+        DiscoveryRewardConfig{ 100, 50 }
     );
 
     // Mission 14: Cold Storage
@@ -185,7 +203,8 @@ MissionDatabase::MissionDatabase()
         5,
         700,
         145,
-        4
+        4,
+        DiscoveryRewardConfig{ 75, 40 }
     );
 
     // Mission 15: Monolith Survey
@@ -198,7 +217,8 @@ MissionDatabase::MissionDatabase()
         6,
         850,
         180,
-        4
+        4,
+        DiscoveryRewardConfig{ 90, 50 }
     );
 
     // Mission 16: The Unwritten Floor
@@ -211,7 +231,8 @@ MissionDatabase::MissionDatabase()
         7,
         1000,
         220,
-        5
+        5,
+        DiscoveryRewardConfig{ 90, 50 }
     );
 
     // Mission 17: Abyssal Record
@@ -224,7 +245,8 @@ MissionDatabase::MissionDatabase()
         7,
         1050,
         240,
-        5
+        5,
+        DiscoveryRewardConfig{ 50, 25 }
     );
 
     // Mission 18: Beyond the Meridian
@@ -237,7 +259,8 @@ MissionDatabase::MissionDatabase()
         8,
         1200,
         260,
-        5
+        5,
+        DiscoveryRewardConfig{ 90, 50 }
     );
 
     // Mission 19: Last Known Index
@@ -250,7 +273,8 @@ MissionDatabase::MissionDatabase()
         8,
         1300,
         300,
-        5
+        5,
+        DiscoveryRewardConfig{ 75, 40 }
     );
 
     // Mission 20: Quiet Perimeter
@@ -263,7 +287,8 @@ MissionDatabase::MissionDatabase()
         2,
         200,
         30,
-        1
+        1,
+        DiscoveryRewardConfig{ 25, 10 }
     );
 }
 

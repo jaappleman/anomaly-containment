@@ -15,6 +15,7 @@
 
 class Facility;
 class Mission;
+class AnomalyDiscovery;
 
 // ===================== Class Declaration ====================
 
@@ -25,6 +26,11 @@ private:
 
     // Reference to the existing Facility instance.
     Facility& facility;
+
+    // ================= Anomaly Discovery ====================
+
+    // Reference to the centralized anomaly discovery service.
+    AnomalyDiscovery& anomalyDiscovery;
 
     // ================= Mission Management ===================
 
@@ -47,7 +53,10 @@ private:
 public:
     // ===================== Constructor ======================
 
-    explicit FieldOperations(Facility& facility);
+    FieldOperations(
+        Facility& facility_reference,
+        AnomalyDiscovery& anomaly_discovery
+    );
 
     // ================= Field Operations =====================
 

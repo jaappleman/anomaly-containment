@@ -91,9 +91,13 @@ Game::Game()
     : staffInterface(facility),
     anomalyInterface(facility),
     facilityInterface(facility),
-    fieldOperations(facility)
+    anomalyDiscovery(anomalyDatabase, facility),
+    fieldOperations(facility, anomalyDiscovery)
 {
     isRunning = true;
+
+    // Initialize the persistent master anomaly catalog.
+    anomalyDatabase.initializeCatalog();
 }
 
 // ================== Anomaly Discovery ========================
@@ -172,6 +176,27 @@ void Game::displayCampaignBanner()
     // Capture the campaign banner output.
     const std::string bannerOutput =
         Helper::CaptureOutput(Helper::campaignBanner);
+
+    // Render the banner while removing trailing whitespace.
+    Helper::RenderPositionedText(
+        bannerOutput,
+        60,
+        30,
+        true);
+
+    // Restore the default console formatting.
+    std::cout << Helper::RESET;
+}
+
+// Display the campaign banner within the right-hand panel.
+void Game::displayShutDownBanner()
+{
+    // Clear the right-hand panel.
+    Helper::ClearRightPanel();
+
+    // Capture the campaign banner output.
+    const std::string bannerOutput =
+        Helper::CaptureOutput(Helper::shutdownBanner);
 
     // Render the banner while removing trailing whitespace.
     Helper::RenderPositionedText(
@@ -429,7 +454,7 @@ void Game::processMenuAction(
 
         // Clear the right-hand panel.
         Helper::ClearRightPanel();
-
+        displayShutDownBanner();
         // Display the facility shutdown message.
         Helper::MoveCursor(60, 0);
         std::cout << "Shutting down facility systems..."

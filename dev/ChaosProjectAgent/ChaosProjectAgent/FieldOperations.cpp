@@ -21,9 +21,14 @@
 
 // ===================== Constructor ==========================
 
-// Initialize Field Operations with the existing Facility.
-FieldOperations::FieldOperations(Facility& facility)
-    : facility(facility)
+// Initialize Field Operations with the existing Facility
+// and centralized anomaly discovery service.
+FieldOperations::FieldOperations(
+    Facility& facility_reference,
+    AnomalyDiscovery& anomaly_discovery
+)
+    : facility(facility_reference),
+    anomalyDiscovery(anomaly_discovery)
 {
 }
 

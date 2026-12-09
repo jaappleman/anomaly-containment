@@ -105,6 +105,9 @@ namespace Helper
 	// Display the campaign banner
 	void campaignBanner();
 
+	// Display the campaign banner
+	void shutdownBanner();
+
 	// Display the C.H.A.O.S. organization emblem.
 	void ChaosIcon();
 

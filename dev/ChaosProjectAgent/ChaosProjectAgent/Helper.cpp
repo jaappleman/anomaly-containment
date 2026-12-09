@@ -52,6 +52,29 @@ namespace Helper
 )" << RESET;
     }
 
+    // Display the campaign banner.
+    void shutdownBanner()
+    {
+        std::cout << BLINK << CRIMSON << R"(   
+    $&&&&&&&&$ &&&&    $&&& &&&&    +&&& &&&&&&&&&&&& &&&&&&&&&&&& X&&&  &&&&&&&&&;    {&&&&&&&&&   
+   &&&&$$$$$x  &&&&    $&&& &&&&    +&&&  &&&&&&&&&&+  &&&&&&&&&&+ X&&&  &&&&&&&&&&&  x&&&&&&&&&}   
+   &&&&{______ &&&&$X$$&&&& &&&&    +&&&     &&&&         &&&&     X&&&  &&&+   X&&&X &&&&          
+   &&&&&&&&&&& &&&&&&&&&&&& &&&&    +&&&     &&&&         &&&&     X&&&  &&&+    &&&& &&&+   }&&&   
+          }&&& &&&&    &&&& $&&&X   +&&&     &&&&         &&&&     X&&&  &&&+    &&&& &&&{   +&&&}  
+   +&&&&&&&&&& &&&&    $&&&  &&&&&&&&&&&     &&&&         &&&&     X&&&  &&&+    &&&& &&&&&&&&&&&}  
+   &&&&&&&&&&& &&&&    X&&&   {&&&&&&&&&     &&&&         $&&&     +&&&  &&&{     &&& &&&&&&&&&&&   
+                                                                                                                          
+                      &&&&&&&&&.      &&&&&&&&&+   &&&$ &&&$ &&&& &&&&&&&&&&                        
+                      &&&&xx&&&&x   +&&&&&$&&&&&&  &&&$ &&&& &&&& &&&&&&&&&&&}                      
+                      &&&X   X&&&$ {&&&&     X&&&X &&&$ &&&& &&&& &&&&    &&&&                      
+                      &&&X    }&&&}{&&&{      &&&& &&&$ &&&& &&&& &&&&    X&&&                     
+                      &&&X     &&&X &&&&{    &&&&} &&&$ &&&&&&&&& &&&&    X&&&                     
+                      &&&&$$$$&&&&x {&&&&&&&&&&&$  &&&&&&&&&&&&$  &&&&    X&&&                     
+                      $&&&&&&&&&&&    x&&&&&&&&    &&&&&&&&&&&}   &&&$    }&&&                      
+                                                                                                    
+)" << RESET;
+    }
+
     // Display the C.H.A.O.S. organization emblem.
     void ChaosIcon()
     {
@@ -328,6 +351,68 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 )" << RESET;
+    }
+
+    //Display the large CHAOS foundation symbol
+    void ChaosFoundation()
+    {
+        std::cout << SCARLET << R"(
+                                                 &&:                                                
+                                               &&&&&&                                               
+                                             X&& $& +&&                                             
+                                            &&   $&   $&x                                           
+                                                 $&                                                 
+                                                 $&                                                 
+                                                 $&                                                 
+                                                 $&                                                 
+              :&&&&&&&&&                         $&                         &&&&&&&&&&              
+              .&&&&                              $&                              ;&&&&              
+              .&x &&X                            $&                             &&: &&              
+              .&x   &&;                          $&                           &&x   &&              
+              .&x    .&&.                        $&                         &&$     &&              
+                       +&&                       $&                       X&&                       
+                         X&&                     $&                     +&&                         
+                           &&$                   $&                   .&&                           
+                             &&x                 $&                  &&;                            
+                               &&:               $&                &&X                              
+                                :&&            :X&&$+            &&&                                
+                                  x&&     +&&&&$;::;x&&&&&     x&&                                  
+                                    $&&;&&$              ;&&$;&&                                    
+                                      &&:                   &&&                                     
+                                    +&$                       &&                                    
+                                   x&;                         &&                                   
+     X&X                          :&$                           &&                           &&     
+   ;&&                            &&                             X&                            $&&   
+  &&:                            :&$  cCCC HH H aAAa  OOO  SSSS  &X                             &&X 
+x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X  CC   HHHH ASaA OO OO Ssss  &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+  &&;                            :&$  CCCC HH H AA A  OOO  SssS  &X                             &&+ 
+   .&&                            &&                            :&:                           &&&   
+     +&X                          :&$                           &&                           &&     
+                                   +&+                         &&                                   
+                                    ;&&                      .&&                                    
+                                      &&+                   &&$                                     
+                                    &&$.&&&,             ,+&&X:&&.                                   
+                                  X&&     ;&&&&$X++x$&&&&$"    +&&                                  
+                                +&&             :&&;             X&&                                
+                              :&&                $&                &&$                              
+                             &&+                 $&                  &&+                            
+                           &&X                   $&                    &&:                          
+                         &&&                     $&                     :&&                         
+                       X&&                       $&                       x&&                       
+              .&x    ;&&                         $&                         $&&     &&              
+              .&x   &&.                          $&                           &&X   &&              
+              .&x &&x                            $&                             &&; &&              
+              .&&&$                              $&                              .&&&&              
+              .&&&&&&&&&                         $&                         &&&&&&&&&&              
+                                                 $&                                                 
+                                                 $&                                                 
+                                                 $&                                                 
+                                                 $&                                                 
+                                            &&   $&   &&x                                           
+                                             +&& $& X&&                                             
+                                               X&&&&&                                               
+                                                 &
+)";
     }
 
     // Display the Asphodel unlock artwork.

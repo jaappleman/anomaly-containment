@@ -33,6 +33,8 @@ namespace Testing
 
     void testAnomalyCatalog(TestResults& results);
 
+    void testAnomalyDiscovery(TestResults& results);
+
     void testResearchSystem(TestResults& results);
 
     void testStaffRoster(TestResults& results);
@@ -58,6 +60,13 @@ namespace Testing
     // ==================== Mission Tests =====================
 
     void testMissionOutcomes(TestResults& results);
+
+    // Verify mission discovery reward configuration.
+    void testMissionDiscoveryConfiguration(TestResults& results);
+
+    void testMissionCatalogDiscoveryConfiguration(
+        TestResults& results
+    );
 
     // =============== Staff Generation Tests =================
 

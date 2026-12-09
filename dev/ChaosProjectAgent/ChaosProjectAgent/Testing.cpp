@@ -15,9 +15,12 @@
 #include "SecurityOfficer.h"
 #include "MedicalOfficer.h"
 #include "MissionSpecialist.h"
+#include "MissionDatabase.h"
 #include "Game.h"
 #include "Helper.h"
 #include "StaffSkillGenerator.h"
+#include "AnomalyDiscovery.h"
+#include "DiscoveryTypes.h"
 
 // Standard library dependencies.
 #include <iostream>
@@ -26,6 +29,9 @@
 #include <streambuf>
 #include <string>
 #include <utility>
+#include <type_traits>
+#include <vector>
+#include <unordered_set>
 
 namespace Testing
 {
@@ -535,7 +541,7 @@ namespace Testing
 
 		// Verify catalog initialization and size.
 		TestingUtilities::recordTestResult(
-			database.getCatalogSize() == 46,
+			database.getCatalogSize() == 101,
 			"Catalog Initialization and Size",
 			results
 		);
@@ -577,8 +583,1125 @@ namespace Testing
 			"Invalid Anomaly ID Rejected",
 			results
 		);
+
+
+		// ================= Master Catalog Integrity =================
+
+		// Retrieve the complete master anomaly catalog.
+		const std::vector<Anomaly>& catalog = database.getCatalog();
+
+		// Track unique anomaly IDs.
+		std::unordered_set<int> uniqueAnomalyIDs;
+
+		// Track catalog integrity conditions.
+		bool allIDsPresent = true;
+		bool allIDsUnique = true;
+		bool allNamesValid = true;
+		bool allDescriptionsValid = true;
+		bool allStabilityValuesValid = true;
+
+		// Verify that every expected anomaly ID exists.
+		for (int anomalyID = 0; anomalyID <= 100; ++anomalyID)
+		{
+			const Anomaly* catalogAnomaly =
+				database.getAnomalyById(anomalyID);
+
+			if (catalogAnomaly == nullptr ||
+				catalogAnomaly->getAnomalyId() != anomalyID)
+			{
+				allIDsPresent = false;
+			}
+		}
+
+		// Examine every master anomaly definition.
+		for (const Anomaly& catalogAnomaly : catalog)
+		{
+			// Detect duplicate anomaly IDs.
+			if (!uniqueAnomalyIDs.insert(
+				catalogAnomaly.getAnomalyId()).second)
+			{
+				allIDsUnique = false;
+			}
+
+			// Verify that the anomaly has a name.
+			if (catalogAnomaly.getAnomalyName().empty())
+			{
+				allNamesValid = false;
+			}
+
+			// Verify that the anomaly has a description.
+			if (catalogAnomaly.getAnomalyDescription().empty())
+			{
+				allDescriptionsValid = false;
+			}
+
+			// Verify the original master stability value.
+			if (catalogAnomaly.getStability() != 100)
+			{
+				allStabilityValuesValid = false;
+			}
+		}
+
+		// Verify complete anomaly ID coverage.
+		TestingUtilities::recordTestResult(
+			allIDsPresent,
+			"Complete AX000-AX100 Catalog Coverage",
+			results
+		);
+
+		// Verify that every anomaly ID is unique.
+		TestingUtilities::recordTestResult(
+			allIDsUnique && uniqueAnomalyIDs.size() == 101,
+			"Unique Master Anomaly IDs",
+			results
+		);
+
+		// Verify that every anomaly has a name.
+		TestingUtilities::recordTestResult(
+			allNamesValid,
+			"All Master Anomaly Names Valid",
+			results
+		);
+
+		// Verify that every anomaly has a description.
+		TestingUtilities::recordTestResult(
+			allDescriptionsValid,
+			"All Master Anomaly Descriptions Valid",
+			results
+		);
+
+		// Verify that every master anomaly has full stability.
+		TestingUtilities::recordTestResult(
+			allStabilityValuesValid,
+			"All Master Anomaly Stability Values Valid",
+			results
+		);
+
+		// Verify the lower catalog boundary.
+		TestingUtilities::recordTestResult(
+			database.containsAnomaly(0) &&
+			!database.containsAnomaly(-1),
+			"Master Catalog Lower ID Boundary",
+			results
+		);
+
+		// Verify the upper catalog boundary.
+		TestingUtilities::recordTestResult(
+			database.containsAnomaly(100) &&
+			!database.containsAnomaly(101),
+			"Master Catalog Upper ID Boundary",
+			results
+		);
+
+
+		// ================= Pointer Lifetime Protection ==============
+
+		// Capture the original catalog size.
+		const int originalCatalogSize = database.getCatalogSize();
+
+		// Capture the original anomaly pointer.
+		const Anomaly* originalAnomaly = database.getAnomalyById(1);
+
+		// Capture the original anomaly definition.
+		const std::string originalName =
+			originalAnomaly != nullptr
+			? originalAnomaly->getAnomalyName()
+			: "";
+
+		const std::string originalDescription =
+			originalAnomaly != nullptr
+			? originalAnomaly->getAnomalyDescription()
+			: "";
+
+		const int originalStability =
+			originalAnomaly != nullptr
+			? originalAnomaly->getStability()
+			: -1;
+
+		// Attempt to initialize the catalog again.
+		database.initializeCatalog();
+
+		// Retrieve the anomaly after repeated initialization.
+		const Anomaly* currentAnomaly = database.getAnomalyById(1);
+
+		// Verify that repeated initialization preserves catalog size.
+		TestingUtilities::recordTestResult(
+			database.getCatalogSize() == originalCatalogSize &&
+			database.getCatalogSize() == 101,
+			"Repeated Initialization Preserves Catalog Size",
+			results
+		);
+
+		// Verify that the original anomaly address remains unchanged.
+		TestingUtilities::recordTestResult(
+			currentAnomaly != nullptr &&
+			currentAnomaly == originalAnomaly,
+			"Repeated Initialization Preserves Pointer Identity",
+			results
+		);
+
+		// Verify that the original anomaly definition remains unchanged.
+		TestingUtilities::recordTestResult(
+			currentAnomaly != nullptr &&
+			currentAnomaly->getAnomalyName() == originalName &&
+			currentAnomaly->getAnomalyDescription() == originalDescription &&
+			currentAnomaly->getStability() == originalStability,
+			"Repeated Initialization Preserves Anomaly Definition",
+			results
+		);
+
+		// ================= Independent Database Ownership ===========
+
+		// Construct and initialize a separate database.
+		AnomalyDatabase independentDatabase;
+		independentDatabase.initializeCatalog();
+
+		// Retrieve the corresponding anomaly from the second database.
+		const Anomaly* independentAnomaly =
+			independentDatabase.getAnomalyById(1);
+
+		// Verify that each database owns independent anomaly objects.
+		TestingUtilities::recordTestResult(
+			currentAnomaly != nullptr &&
+			independentAnomaly != nullptr &&
+			currentAnomaly != independentAnomaly,
+			"Independent Database Object Ownership",
+			results
+		);
+
+		// ================= Copy and Move Protection =================
+
+		// Verify that database copy construction is prohibited.
+		TestingUtilities::recordTestResult(
+			!std::is_copy_constructible<AnomalyDatabase>::value,
+			"Database Copy Construction Prohibited",
+			results
+		);
+
+		// Verify that database copy assignment is prohibited.
+		TestingUtilities::recordTestResult(
+			!std::is_copy_assignable<AnomalyDatabase>::value,
+			"Database Copy Assignment Prohibited",
+			results
+		);
+
+		// Verify that database move construction is prohibited.
+		TestingUtilities::recordTestResult(
+			!std::is_move_constructible<AnomalyDatabase>::value,
+			"Database Move Construction Prohibited",
+			results
+		);
+
+		// Verify that database move assignment is prohibited.
+		TestingUtilities::recordTestResult(
+			!std::is_move_assignable<AnomalyDatabase>::value,
+			"Database Move Assignment Prohibited",
+			results
+		);
+
 	}
 
+
+	// Test centralized anomaly discovery operations.
+	void testAnomalyDiscovery(TestResults& results)
+	{
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"ANOMALY DISCOVERY TESTS"
+		);
+
+		// Construct an independent master anomaly database.
+		AnomalyDatabase database;
+
+		// Initialize the master catalog and discovery pools.
+		database.initializeCatalog();
+
+		// Construct an independent test facility.
+		Facility facility;
+
+		// Construct the centralized discovery service.
+		AnomalyDiscovery discovery(database, facility);
+
+		// Verify initial discovery pool integrity.
+		TestingUtilities::recordTestResult(
+			database.validateDiscoveryPools(),
+			"Initial Discovery Pool Integrity",
+			results
+		);
+
+
+		// ================= Empty Pool Initialization ================
+
+		// Verify that the standard discovery pool is initially empty.
+		TestingUtilities::recordTestResult(
+			database.getStandardDiscoveryPool().empty(),
+			"Standard Discovery Pool Initially Empty",
+			results
+		);
+
+		// Verify that the intelligence discovery pool is initially empty.
+		TestingUtilities::recordTestResult(
+			database.getIntelligenceDiscoveryPool().empty(),
+			"Intelligence Discovery Pool Initially Empty",
+			results
+		);
+
+		// Verify that the narrative discovery pool is initially empty.
+		TestingUtilities::recordTestResult(
+			database.getNarrativeDiscoveryPool().empty(),
+			"Narrative Discovery Pool Initially Empty",
+			results
+		);
+
+		// ================= Empty Pool Eligibility ===================
+
+		// Verify that an empty standard pool produces no candidates.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Standard
+			).empty(),
+			"Empty Standard Pool Produces No Candidates",
+			results
+		);
+
+		// Verify that an empty intelligence pool produces no candidates.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Intelligence
+			).empty(),
+			"Empty Intelligence Pool Produces No Candidates",
+			results
+		);
+
+		// Verify that an empty narrative pool produces no candidates.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Narrative
+			).empty(),
+			"Empty Narrative Pool Produces No Candidates",
+			results
+		);
+
+		// Verify that the special classification produces no candidates.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Special
+			).empty(),
+			"Special Classification Produces No Candidates",
+			results
+		);
+
+
+		// ================= Controlled Pool Configuration ===========
+
+		// Configure the temporary standard discovery pool.
+		const bool standardAssignment1 =
+			database.assignAnomalyToDiscoveryPool(
+				3, DiscoveryPool::Standard
+			);
+
+		const bool standardAssignment2 =
+			database.assignAnomalyToDiscoveryPool(
+				14, DiscoveryPool::Standard
+			);
+
+		const bool standardAssignment3 =
+			database.assignAnomalyToDiscoveryPool(
+				27, DiscoveryPool::Standard
+			);
+
+		// Verify successful standard pool configuration.
+		TestingUtilities::recordTestResult(
+			standardAssignment1 &&
+			standardAssignment2 &&
+			standardAssignment3,
+			"Standard Discovery Pool Configuration",
+			results
+		);
+
+		// Configure the temporary intelligence discovery pool.
+		const bool intelligenceAssignment1 =
+			database.assignAnomalyToDiscoveryPool(
+				4, DiscoveryPool::Intelligence
+			);
+
+		const bool intelligenceAssignment2 =
+			database.assignAnomalyToDiscoveryPool(
+				19, DiscoveryPool::Intelligence
+			);
+
+		const bool intelligenceAssignment3 =
+			database.assignAnomalyToDiscoveryPool(
+				35, DiscoveryPool::Intelligence
+			);
+
+		// Verify successful intelligence pool configuration.
+		TestingUtilities::recordTestResult(
+			intelligenceAssignment1 &&
+			intelligenceAssignment2 &&
+			intelligenceAssignment3,
+			"Intelligence Discovery Pool Configuration",
+			results
+		);
+
+		// Configure the temporary narrative discovery pool.
+		const bool narrativeAssignment1 =
+			database.assignAnomalyToDiscoveryPool(
+				5, DiscoveryPool::Narrative
+			);
+
+		const bool narrativeAssignment2 =
+			database.assignAnomalyToDiscoveryPool(
+				23, DiscoveryPool::Narrative
+			);
+
+		const bool narrativeAssignment3 =
+			database.assignAnomalyToDiscoveryPool(
+				42, DiscoveryPool::Narrative
+			);
+
+		// Verify successful narrative pool configuration.
+		TestingUtilities::recordTestResult(
+			narrativeAssignment1 &&
+			narrativeAssignment2 &&
+			narrativeAssignment3,
+			"Narrative Discovery Pool Configuration",
+			results
+		);
+
+		// ================= Configured Pool Sizes ====================
+
+		// Verify the configured standard pool size.
+		TestingUtilities::recordTestResult(
+			database.getStandardDiscoveryPool().size() == 3,
+			"Configured Standard Pool Size",
+			results
+		);
+
+		// Verify the configured intelligence pool size.
+		TestingUtilities::recordTestResult(
+			database.getIntelligenceDiscoveryPool().size() == 3,
+			"Configured Intelligence Pool Size",
+			results
+		);
+
+		// Verify the configured narrative pool size.
+		TestingUtilities::recordTestResult(
+			database.getNarrativeDiscoveryPool().size() == 3,
+			"Configured Narrative Pool Size",
+			results
+		);
+
+		// ================= Configured Pool Integrity ================
+
+		// Verify the integrity of all populated discovery pools.
+		TestingUtilities::recordTestResult(
+			database.validateDiscoveryPools(),
+			"Populated Discovery Pool Integrity",
+			results
+		);
+
+		// Verify that pool configuration does not expand the catalog.
+		TestingUtilities::recordTestResult(
+			database.getCatalogSize() == 101,
+			"Pool Configuration Preserves Catalog Size",
+			results
+		);
+
+
+		// ================= Restricted Anomaly Validation ===========
+
+		// Define the anomaly IDs excluded from ordinary discovery.
+		const std::vector<int> restrictedAnomalyIDs =
+		{
+			0, 1, 2, 8
+		};
+
+		// Define all ordinary discovery pool classifications.
+		const std::vector<DiscoveryPool> ordinaryDiscoveryPools =
+		{
+			DiscoveryPool::Standard,
+			DiscoveryPool::Intelligence,
+			DiscoveryPool::Narrative
+		};
+
+		// Verify restricted anomaly identification and assignment rejection.
+		for (int anomalyID : restrictedAnomalyIDs)
+		{
+			// Construct the formatted anomaly identifier.
+			const std::string formattedAnomalyID =
+				"AX00" + std::to_string(anomalyID);
+
+			// Verify that the anomaly is identified as restricted.
+			TestingUtilities::recordTestResult(
+				database.isRestrictedDiscoveryAnomaly(anomalyID),
+				formattedAnomalyID + " Identified as Restricted",
+				results
+			);
+
+			// Attempt assignment to every ordinary discovery pool.
+			for (DiscoveryPool pool : ordinaryDiscoveryPools)
+			{
+				// Identify the requested pool for test reporting.
+				std::string poolName;
+
+				switch (pool)
+				{
+				case DiscoveryPool::Standard:
+					poolName = "Standard";
+					break;
+
+				case DiscoveryPool::Intelligence:
+					poolName = "Intelligence";
+					break;
+
+				case DiscoveryPool::Narrative:
+					poolName = "Narrative";
+					break;
+
+				default:
+					poolName = "Unknown";
+					break;
+				}
+
+				// Verify that the prohibited assignment is rejected.
+				TestingUtilities::recordTestResult(
+					!database.assignAnomalyToDiscoveryPool(
+						anomalyID, pool
+					),
+					formattedAnomalyID +
+					" Rejected from " + poolName + " Pool",
+					results
+				);
+			}
+		}
+
+		// ================= Restricted Assignment Integrity =========
+
+		// Verify that rejected assignments did not modify pool sizes.
+		TestingUtilities::recordTestResult(
+			database.getStandardDiscoveryPool().size() == 3 &&
+			database.getIntelligenceDiscoveryPool().size() == 3 &&
+			database.getNarrativeDiscoveryPool().size() == 3,
+			"Restricted Assignments Preserve Pool Sizes",
+			results
+		);
+
+		// Verify that discovery pool integrity remains intact.
+		TestingUtilities::recordTestResult(
+			database.validateDiscoveryPools(),
+			"Restricted Assignments Preserve Pool Integrity",
+			results
+		);
+
+
+		// ================= Invalid Anomaly ID Validation ===========
+
+		// Define nonexistent anomaly identifiers.
+		const std::vector<int> invalidAnomalyIDs =
+		{
+			-1, 101, 999
+		};
+
+		// Verify that invalid IDs cannot enter ordinary discovery pools.
+		for (int anomalyID : invalidAnomalyIDs)
+		{
+			// Verify that the identifier does not exist in the catalog.
+			TestingUtilities::recordTestResult(
+				!database.containsAnomaly(anomalyID),
+				"Invalid Anomaly ID " +
+				std::to_string(anomalyID) +
+				" Absent from Catalog",
+				results
+			);
+
+			// Attempt assignment to every ordinary discovery pool.
+			for (DiscoveryPool pool : ordinaryDiscoveryPools)
+			{
+				// Identify the requested pool for test reporting.
+				std::string poolName;
+
+				switch (pool)
+				{
+				case DiscoveryPool::Standard:
+					poolName = "Standard";
+					break;
+
+				case DiscoveryPool::Intelligence:
+					poolName = "Intelligence";
+					break;
+
+				case DiscoveryPool::Narrative:
+					poolName = "Narrative";
+					break;
+
+				default:
+					poolName = "Unknown";
+					break;
+				}
+
+				// Verify that the invalid assignment is rejected.
+				TestingUtilities::recordTestResult(
+					!database.assignAnomalyToDiscoveryPool(
+						anomalyID, pool
+					),
+					"Invalid Anomaly ID " +
+					std::to_string(anomalyID) +
+					" Rejected from " + poolName + " Pool",
+					results
+				);
+			}
+		}
+
+		// ================= Unsupported Pool Validation =============
+
+		// Define a valid, currently unassigned test anomaly.
+		const int unsupportedPoolTestAnomalyID = 6;
+
+		// Define an invalid discovery pool enumeration value.
+		const DiscoveryPool invalidDiscoveryPool =
+			static_cast<DiscoveryPool>(999);
+
+		// Verify that the test anomaly exists and is unrestricted.
+		TestingUtilities::recordTestResult(
+			database.containsAnomaly(
+				unsupportedPoolTestAnomalyID
+			) &&
+			!database.isRestrictedDiscoveryAnomaly(
+				unsupportedPoolTestAnomalyID
+			) &&
+			!database.isAnomalyAssignedToDiscoveryPool(
+				unsupportedPoolTestAnomalyID
+			),
+			"Unsupported Pool Test Anomaly Valid and Unassigned",
+			results
+		);
+
+		// Verify that the special classification rejects assignment.
+		TestingUtilities::recordTestResult(
+			!database.assignAnomalyToDiscoveryPool(
+				unsupportedPoolTestAnomalyID,
+				DiscoveryPool::Special
+			),
+			"Special Discovery Pool Assignment Rejected",
+			results
+		);
+
+		// Verify that an invalid enumeration rejects assignment.
+		TestingUtilities::recordTestResult(
+			!database.assignAnomalyToDiscoveryPool(
+				unsupportedPoolTestAnomalyID,
+				invalidDiscoveryPool
+			),
+			"Invalid Discovery Pool Assignment Rejected",
+			results
+		);
+
+		// Verify that an invalid pool produces no eligible candidates.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				invalidDiscoveryPool
+			).empty(),
+			"Invalid Discovery Pool Produces No Candidates",
+			results
+		);
+
+		// Verify that the rejected anomaly remains unassigned.
+		TestingUtilities::recordTestResult(
+			!database.isAnomalyAssignedToDiscoveryPool(
+				unsupportedPoolTestAnomalyID
+			),
+			"Unsupported Pool Assignments Leave Anomaly Unassigned",
+			results
+		);
+
+		// ================= Invalid Assignment Integrity =============
+
+		// Verify that rejected assignments preserve pool sizes.
+		TestingUtilities::recordTestResult(
+			database.getStandardDiscoveryPool().size() == 3 &&
+			database.getIntelligenceDiscoveryPool().size() == 3 &&
+			database.getNarrativeDiscoveryPool().size() == 3,
+			"Invalid Assignments Preserve Pool Sizes",
+			results
+		);
+
+		// Verify that discovery pool integrity remains intact.
+		TestingUtilities::recordTestResult(
+			database.validateDiscoveryPools(),
+			"Invalid Assignments Preserve Pool Integrity",
+			results
+		);
+
+
+		// ================= Duplicate Membership Validation ==========
+
+		// Preserve the original discovery pool contents.
+		const std::vector<const Anomaly*> originalStandardPool =
+			database.getStandardDiscoveryPool();
+
+		const std::vector<const Anomaly*> originalIntelligencePool =
+			database.getIntelligenceDiscoveryPool();
+
+		const std::vector<const Anomaly*> originalNarrativePool =
+			database.getNarrativeDiscoveryPool();
+
+		// Define representative anomalies already assigned to pools.
+		const std::vector<int> assignedTestAnomalyIDs =
+		{
+			3, 4, 5
+		};
+
+		// Verify existing membership and reject duplicate assignments.
+		for (int anomalyID : assignedTestAnomalyIDs)
+		{
+			// Construct the formatted anomaly identifier.
+			const std::string formattedAnomalyID =
+				"AX00" + std::to_string(anomalyID);
+
+			// Verify that existing discovery membership is detected.
+			TestingUtilities::recordTestResult(
+				database.isAnomalyAssignedToDiscoveryPool(
+					anomalyID
+				),
+				formattedAnomalyID +
+				" Existing Discovery Membership Detected",
+				results
+			);
+
+			// Attempt reassignment to every ordinary discovery pool.
+			for (DiscoveryPool pool : ordinaryDiscoveryPools)
+			{
+				// Identify the requested pool for test reporting.
+				std::string poolName;
+
+				switch (pool)
+				{
+				case DiscoveryPool::Standard:
+					poolName = "Standard";
+					break;
+
+				case DiscoveryPool::Intelligence:
+					poolName = "Intelligence";
+					break;
+
+				case DiscoveryPool::Narrative:
+					poolName = "Narrative";
+					break;
+
+				default:
+					poolName = "Unknown";
+					break;
+				}
+
+				// Verify that duplicate membership is rejected.
+				TestingUtilities::recordTestResult(
+					!database.assignAnomalyToDiscoveryPool(
+						anomalyID, pool
+					),
+					formattedAnomalyID +
+					" Duplicate Assignment Rejected from " +
+					poolName + " Pool",
+					results
+				);
+			}
+		}
+
+		// ================= Membership State Preservation ==========
+
+		// Verify that standard pool membership remains unchanged.
+		TestingUtilities::recordTestResult(
+			database.getStandardDiscoveryPool() ==
+			originalStandardPool,
+			"Duplicate Rejection Preserves Standard Pool",
+			results
+		);
+
+		// Verify that intelligence pool membership remains unchanged.
+		TestingUtilities::recordTestResult(
+			database.getIntelligenceDiscoveryPool() ==
+			originalIntelligencePool,
+			"Duplicate Rejection Preserves Intelligence Pool",
+			results
+		);
+
+		// Verify that narrative pool membership remains unchanged.
+		TestingUtilities::recordTestResult(
+			database.getNarrativeDiscoveryPool() ==
+			originalNarrativePool,
+			"Duplicate Rejection Preserves Narrative Pool",
+			results
+		);
+
+		// Verify that discovery pool integrity remains intact.
+		TestingUtilities::recordTestResult(
+			database.validateDiscoveryPools(),
+			"Duplicate Rejection Preserves Pool Integrity",
+			results
+		);
+
+
+		// ================= Initial Discovery Eligibility ============
+
+		// Verify that all standard anomalies are initially eligible.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Standard
+			) == originalStandardPool,
+			"Initial Standard Discovery Eligibility",
+			results
+		);
+
+		// Verify that all intelligence anomalies are initially eligible.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Intelligence
+			) == originalIntelligencePool,
+			"Initial Intelligence Discovery Eligibility",
+			results
+		);
+
+		// Verify that all narrative anomalies are initially eligible.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Narrative
+			) == originalNarrativePool,
+			"Initial Narrative Discovery Eligibility",
+			results
+		);
+
+		// ================= Simulated Anomaly Acquisition ===========
+
+		// Define one anomaly from each discovery pool.
+		const std::vector<int> acquiredTestAnomalyIDs =
+		{
+			3, 4, 5
+		};
+
+		// Simulate acquisition of each selected anomaly.
+		for (int anomalyID : acquiredTestAnomalyIDs)
+		{
+			// Retrieve the original master anomaly definition.
+			const Anomaly* masterAnomaly =
+				database.getAnomalyById(anomalyID);
+
+			// Register an independent copy with the test facility.
+			const bool acquisitionSuccessful =
+				masterAnomaly != nullptr &&
+				facility.addAnomaly(*masterAnomaly);
+
+			// Verify successful simulated acquisition.
+			TestingUtilities::recordTestResult(
+				acquisitionSuccessful,
+				"AX00" + std::to_string(anomalyID) +
+				" Simulated Acquisition",
+				results
+			);
+		}
+
+		// ================= Filtered Candidate Expectations ==========
+
+		// Define the remaining eligible standard anomalies.
+		const std::vector<const Anomaly*> expectedStandardCandidates =
+		{
+			database.getAnomalyById(14),
+			database.getAnomalyById(27)
+		};
+
+		// Define the remaining eligible intelligence anomalies.
+		const std::vector<const Anomaly*> expectedIntelligenceCandidates =
+		{
+			database.getAnomalyById(19),
+			database.getAnomalyById(35)
+		};
+
+		// Define the remaining eligible narrative anomalies.
+		const std::vector<const Anomaly*> expectedNarrativeCandidates =
+		{
+			database.getAnomalyById(23),
+			database.getAnomalyById(42)
+		};
+
+		// Verify that collected standard anomalies are excluded.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Standard
+			) == expectedStandardCandidates,
+			"Collected Standard Anomaly Excluded",
+			results
+		);
+
+		// Verify that collected intelligence anomalies are excluded.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Intelligence
+			) == expectedIntelligenceCandidates,
+			"Collected Intelligence Anomaly Excluded",
+			results
+		);
+
+		// Verify that collected narrative anomalies are excluded.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Narrative
+			) == expectedNarrativeCandidates,
+			"Collected Narrative Anomaly Excluded",
+			results
+		);
+
+		// ================= Exhausted Discovery Pool =================
+
+		// Define the remaining standard discovery anomalies.
+		const std::vector<int> remainingStandardAnomalyIDs =
+		{
+			14, 27
+		};
+
+		// Acquire all remaining standard discovery anomalies.
+		for (int anomalyID : remainingStandardAnomalyIDs)
+		{
+			// Retrieve the master anomaly definition.
+			const Anomaly* masterAnomaly =
+				database.getAnomalyById(anomalyID);
+
+			// Register an independent copy with the test facility.
+			const bool acquisitionSuccessful =
+				masterAnomaly != nullptr &&
+				facility.addAnomaly(*masterAnomaly);
+
+			// Verify successful simulated acquisition.
+			TestingUtilities::recordTestResult(
+				acquisitionSuccessful,
+				"Anomaly ID " + std::to_string(anomalyID) +
+				" Simulated Acquisition",
+				results
+			);
+		}
+
+		// Verify that the fully collected standard pool is exhausted.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Standard
+			).empty(),
+			"Fully Collected Standard Pool Produces No Candidates",
+			results
+		);
+
+		// ================= Independent Pool Eligibility =============
+
+		// Verify that standard pool exhaustion does not affect intelligence.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Intelligence
+			) == expectedIntelligenceCandidates,
+			"Standard Pool Exhaustion Preserves Intelligence Eligibility",
+			results
+		);
+
+		// Verify that standard pool exhaustion does not affect narrative.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Narrative
+			) == expectedNarrativeCandidates,
+			"Standard Pool Exhaustion Preserves Narrative Eligibility",
+			results
+		);
+
+		// Verify the final number of collected facility anomalies.
+		TestingUtilities::recordTestResult(
+			facility.getAnomalies().size() == 7,
+			"Simulated Acquisition Preserves Expected Facility Count",
+			results
+		);
+
+
+		// ================= Permanent Pool Preservation =============
+
+		// Verify that acquisition preserves the permanent standard pool.
+		TestingUtilities::recordTestResult(
+			database.getStandardDiscoveryPool() ==
+			originalStandardPool,
+			"Acquisition Preserves Permanent Standard Pool",
+			results
+		);
+
+		// Verify that acquisition preserves the permanent intelligence pool.
+		TestingUtilities::recordTestResult(
+			database.getIntelligenceDiscoveryPool() ==
+			originalIntelligencePool,
+			"Acquisition Preserves Permanent Intelligence Pool",
+			results
+		);
+
+		// Verify that acquisition preserves the permanent narrative pool.
+		TestingUtilities::recordTestResult(
+			database.getNarrativeDiscoveryPool() ==
+			originalNarrativePool,
+			"Acquisition Preserves Permanent Narrative Pool",
+			results
+		);
+
+		// ================= Master Catalog Pointer Identity ==========
+
+		// Verify that every permanent pool pointer references
+		// its corresponding original master catalog object.
+		for (DiscoveryPool pool : ordinaryDiscoveryPools)
+		{
+			const std::vector<const Anomaly*>* permanentPool = nullptr;
+
+			std::string poolName;
+
+			switch (pool)
+			{
+			case DiscoveryPool::Standard:
+				permanentPool =
+					&database.getStandardDiscoveryPool();
+				poolName = "Standard";
+				break;
+
+			case DiscoveryPool::Intelligence:
+				permanentPool =
+					&database.getIntelligenceDiscoveryPool();
+				poolName = "Intelligence";
+				break;
+
+			case DiscoveryPool::Narrative:
+				permanentPool =
+					&database.getNarrativeDiscoveryPool();
+				poolName = "Narrative";
+				break;
+
+			default:
+				break;
+			}
+
+			// Verify that the requested permanent pool exists.
+			bool pointerIdentityPreserved =
+				permanentPool != nullptr;
+
+			// Examine every pointer in the permanent pool.
+			if (permanentPool != nullptr)
+			{
+				for (const Anomaly* anomaly : *permanentPool)
+				{
+					if (anomaly == nullptr ||
+						database.getAnomalyById(
+							anomaly->getAnomalyId()
+						) != anomaly)
+					{
+						pointerIdentityPreserved = false;
+						break;
+					}
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				pointerIdentityPreserved,
+				poolName + " Pool Preserves Master Pointer Identity",
+				results
+			);
+		}
+
+		// ================= Independent Anomaly Ownership ===========
+
+		// Retrieve the original AX003 master anomaly.
+		const Anomaly* masterTestAnomaly =
+			database.getAnomalyById(3);
+
+		// Retrieve the independently collected AX003 anomaly.
+		Anomaly* collectedTestAnomaly =
+			facility.findAnomalyById(3);
+
+		// Verify that both anomaly objects exist.
+		TestingUtilities::recordTestResult(
+			masterTestAnomaly != nullptr &&
+			collectedTestAnomaly != nullptr,
+			"Master and Collected Anomaly Objects Exist",
+			results
+		);
+
+		// Verify that the facility owns an independent object.
+		TestingUtilities::recordTestResult(
+			masterTestAnomaly != nullptr &&
+			collectedTestAnomaly != nullptr &&
+			masterTestAnomaly != collectedTestAnomaly,
+			"Facility Owns Independent Anomaly Copy",
+			results
+		);
+
+		// Verify that the collected anomaly preserves its identity.
+		TestingUtilities::recordTestResult(
+			masterTestAnomaly != nullptr &&
+			collectedTestAnomaly != nullptr &&
+			masterTestAnomaly->getAnomalyId() ==
+			collectedTestAnomaly->getAnomalyId() &&
+			masterTestAnomaly->getAnomalyName() ==
+			collectedTestAnomaly->getAnomalyName() &&
+			masterTestAnomaly->getAnomalyDescription() ==
+			collectedTestAnomaly->getAnomalyDescription(),
+			"Collected Anomaly Preserves Master Definition",
+			results
+		);
+
+		// ================= Independent Stability Modification =======
+
+		// Verify the original master stability.
+		TestingUtilities::recordTestResult(
+			masterTestAnomaly != nullptr &&
+			masterTestAnomaly->getStability() == 100,
+			"Master Anomaly Initial Stability Preserved",
+			results
+		);
+
+		// Modify only the independently collected anomaly.
+		if (collectedTestAnomaly != nullptr)
+		{
+			collectedTestAnomaly->adjustStability(-35);
+		}
+
+		// Verify that the facility anomaly was modified.
+		TestingUtilities::recordTestResult(
+			collectedTestAnomaly != nullptr &&
+			collectedTestAnomaly->getStability() == 65,
+			"Collected Anomaly Stability Independently Modified",
+			results
+		);
+
+		// Verify that the original master anomaly remains unchanged.
+		TestingUtilities::recordTestResult(
+			masterTestAnomaly != nullptr &&
+			masterTestAnomaly->getStability() == 100,
+			"Facility Modification Preserves Master Stability",
+			results
+		);
+
+		// Verify that modifying stability does not restore eligibility.
+		TestingUtilities::recordTestResult(
+			discovery.getEligibleAnomalies(
+				DiscoveryPool::Standard
+			).empty(),
+			"Stability Modification Does Not Restore Eligibility",
+			results
+		);
+
+		// ================= Final Catalog Integrity ==================
+
+		// Verify that acquisition preserves the master catalog size.
+		TestingUtilities::recordTestResult(
+			database.getCatalogSize() == 101,
+			"Acquisition Preserves Master Catalog Size",
+			results
+		);
+
+		// Verify final permanent discovery pool integrity.
+		TestingUtilities::recordTestResult(
+			database.validateDiscoveryPools(),
+			"Final Discovery Pool Integrity",
+			results
+		);
+
+
+	}
 
 	// ============================================================
 	//              ANOMALY STABILITY DECAY TESTS
@@ -3571,7 +4694,419 @@ namespace Testing
 		);
 	}
 
-	
+
+	// ============================================================
+	// Mission Discovery Configuration Tests
+	// ============================================================
+
+	void testMissionDiscoveryConfiguration(TestResults& results)
+	{
+		TestingUtilities::displayTestSuiteHeader(
+			"MISSION DISCOVERY CONFIGURATION TESTS"
+		);
+
+		// ================= Default Configuration =================
+
+		// Construct a mission using the original constructor format.
+		Mission defaultMission(
+			1,
+			"Default Configuration Test",
+			"Verify default discovery configuration.",
+			"Test Sector",
+			2, 3, 250, 40
+		);
+
+		// Verify backward compatibility with default difficulty.
+		TestingUtilities::recordTestResult(
+			defaultMission.getDifficulty() == 1,
+			"Default Mission Difficulty Preserved",
+			results
+		);
+
+		// Verify default successful mission discovery probability.
+		TestingUtilities::recordTestResult(
+			defaultMission.getDiscoveryReward().successChance == 0,
+			"Default Success Discovery Probability",
+			results
+		);
+
+		// Verify default partial success discovery probability.
+		TestingUtilities::recordTestResult(
+			defaultMission.getDiscoveryReward().partialSuccessChance == 0,
+			"Default Partial Success Discovery Probability",
+			results
+		);
+
+		// Construct a mission using an explicit difficulty.
+		Mission explicitDifficultyMission(
+			2,
+			"Explicit Difficulty Test",
+			"Verify existing constructor compatibility.",
+			"Test Sector",
+			2, 3, 250, 40, 4
+		);
+
+		TestingUtilities::recordTestResult(
+			explicitDifficultyMission.getDifficulty() == 4,
+			"Explicit Mission Difficulty Preserved",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			explicitDifficultyMission.getDiscoveryReward().successChance == 0 &&
+			explicitDifficultyMission.getDiscoveryReward().partialSuccessChance == 0,
+			"Explicit Difficulty Preserves Default Discovery Configuration",
+			results
+		);
+
+		// ================= Custom Configuration ==================
+
+		// Construct a mission with custom discovery probabilities.
+		Mission configuredMission(
+			3,
+			"Custom Configuration Test",
+			"Verify custom discovery probabilities.",
+			"Test Sector",
+			3, 5, 500, 100, 3,
+			DiscoveryRewardConfig{ 75, 35 }
+		);
+
+		TestingUtilities::recordTestResult(
+			configuredMission.getDiscoveryReward().successChance == 75,
+			"Custom Success Discovery Probability",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			configuredMission.getDiscoveryReward().partialSuccessChance == 35,
+			"Custom Partial Success Discovery Probability",
+			results
+		);
+
+		// Verify that existing mission rewards remain unchanged.
+		TestingUtilities::recordTestResult(
+			configuredMission.getCreditReward() == 500,
+			"Discovery Configuration Preserves Credit Reward",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			configuredMission.getResearchReward() == 100,
+			"Discovery Configuration Preserves Research Reward",
+			results
+		);
+
+		// Verify that existing mission requirements remain unchanged.
+		TestingUtilities::recordTestResult(
+			configuredMission.getRequiredStaff() == 3 &&
+			configuredMission.getDuration() == 5 &&
+			configuredMission.getDifficulty() == 3,
+			"Discovery Configuration Preserves Mission Requirements",
+			results
+		);
+
+		// Verify that the initial mission lifecycle remains unchanged.
+		TestingUtilities::recordTestResult(
+			!configuredMission.getIsActive() &&
+			!configuredMission.getIsCompleted() &&
+			configuredMission.getDaysRemaining() == 5 &&
+			configuredMission.getOutcome() == MissionOutcome::Pending,
+			"Discovery Configuration Preserves Initial Mission State",
+			results
+		);
+
+		// ================= Probability Boundaries ===============
+
+		// Construct a mission with probabilities below zero.
+		Mission negativeProbabilityMission(
+			4,
+			"Negative Probability Test",
+			"Verify minimum probability enforcement.",
+			"Test Sector",
+			2, 3, 250, 40, 2,
+			DiscoveryRewardConfig{ -25, -10 }
+		);
+
+		TestingUtilities::recordTestResult(
+			negativeProbabilityMission.getDiscoveryReward().successChance == 0,
+			"Negative Success Probability Clamped",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			negativeProbabilityMission.getDiscoveryReward().partialSuccessChance == 0,
+			"Negative Partial Success Probability Clamped",
+			results
+		);
+
+		// Construct a mission with probabilities above 100.
+		Mission excessiveProbabilityMission(
+			5,
+			"Excessive Probability Test",
+			"Verify maximum probability enforcement.",
+			"Test Sector",
+			2, 3, 250, 40, 2,
+			DiscoveryRewardConfig{ 150, 125 }
+		);
+
+		TestingUtilities::recordTestResult(
+			excessiveProbabilityMission.getDiscoveryReward().successChance == 100,
+			"Excessive Success Probability Clamped",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			excessiveProbabilityMission.getDiscoveryReward().partialSuccessChance == 100,
+			"Excessive Partial Success Probability Clamped",
+			results
+		);
+
+		// Verify that exact probability boundaries are preserved.
+		Mission boundaryMission(
+			6,
+			"Boundary Probability Test",
+			"Verify exact probability boundaries.",
+			"Test Sector",
+			2, 3, 250, 40, 2,
+			DiscoveryRewardConfig{ 100, 0 }
+		);
+
+		TestingUtilities::recordTestResult(
+			boundaryMission.getDiscoveryReward().successChance == 100 &&
+			boundaryMission.getDiscoveryReward().partialSuccessChance == 0,
+			"Exact Probability Boundaries Preserved",
+			results
+		);
+
+		// Verify that probabilities are validated independently.
+		Mission mixedProbabilityMission(
+			7,
+			"Mixed Probability Test",
+			"Verify independent probability enforcement.",
+			"Test Sector",
+			2, 3, 250, 40, 2,
+			DiscoveryRewardConfig{ -20, 150 }
+		);
+
+		TestingUtilities::recordTestResult(
+			mixedProbabilityMission.getDiscoveryReward().successChance == 0 &&
+			mixedProbabilityMission.getDiscoveryReward().partialSuccessChance == 100,
+			"Discovery Probabilities Independently Clamped",
+			results
+		);
+
+		// Verify that partial success may have a higher discovery chance.
+		Mission unusualProbabilityMission(
+			8,
+			"Unusual Probability Test",
+			"Verify independent discovery configuration.",
+			"Test Sector",
+			2, 3, 250, 40, 2,
+			DiscoveryRewardConfig{ 50, 90 }
+		);
+
+		TestingUtilities::recordTestResult(
+			unusualProbabilityMission.getDiscoveryReward().successChance == 50 &&
+			unusualProbabilityMission.getDiscoveryReward().partialSuccessChance == 90,
+			"Independent Probability Ordering Preserved",
+			results
+		);
+
+		// ================= Independent Configuration ============
+
+		// Establish an externally owned discovery configuration.
+		DiscoveryRewardConfig externalConfiguration{ 80, 40 };
+
+		// Construct a mission using the external configuration.
+		Mission independentMission(
+			9,
+			"Independent Configuration Test",
+			"Verify independent configuration ownership.",
+			"Test Sector",
+			2, 3, 250, 40, 2,
+			externalConfiguration
+		);
+
+		// Modify the original external configuration.
+		externalConfiguration.successChance = 10;
+		externalConfiguration.partialSuccessChance = 5;
+
+		// Verify that the mission retains its original configuration.
+		TestingUtilities::recordTestResult(
+			independentMission.getDiscoveryReward().successChance == 80 &&
+			independentMission.getDiscoveryReward().partialSuccessChance == 40,
+			"Mission Owns Independent Discovery Configuration",
+			results
+		);
+
+		// Verify that separate missions retain separate configurations.
+		TestingUtilities::recordTestResult(
+			configuredMission.getDiscoveryReward().successChance == 75 &&
+			configuredMission.getDiscoveryReward().partialSuccessChance == 35 &&
+			independentMission.getDiscoveryReward().successChance == 80 &&
+			independentMission.getDiscoveryReward().partialSuccessChance == 40,
+			"Separate Missions Preserve Independent Configurations",
+			results
+		);
+
+		// ================= Read-Only Configuration Access =======
+
+		// Verify the getter returns a constant reference.
+		TestingUtilities::recordTestResult(
+			std::is_same<
+			decltype(
+				std::declval<const Mission&>().getDiscoveryReward()
+				),
+			const DiscoveryRewardConfig&
+			>::value,
+			"Discovery Configuration Getter Returns Constant Reference",
+			results
+		);
+	}
+
+
+	// Test discovery configurations in the production mission catalog.
+	void testMissionCatalogDiscoveryConfiguration(
+		TestResults& results
+	)
+	{
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"MISSION CATALOG DISCOVERY CONFIGURATION TESTS"
+		);
+
+		// Construct the production mission database.
+		MissionDatabase database;
+
+		// Retrieve the complete mission catalog.
+		const std::vector<Mission>& missions =
+			database.getMissions();
+
+		// Verify the expected mission catalog size.
+		TestingUtilities::recordTestResult(
+			missions.size() == 20,
+			"Mission Catalog Contains 20 Missions",
+			results
+		);
+
+		// Define the approved discovery configurations.
+		struct ExpectedMissionDiscovery
+		{
+			int missionID;
+			int successChance;
+			int partialSuccessChance;
+		};
+
+		const ExpectedMissionDiscovery expectedConfigurations[] =
+		{
+			{ 1,  75, 40 },
+			{ 2,  75, 40 },
+			{ 3,  25, 10 },
+			{ 4,  90, 50 },
+			{ 5,  75, 40 },
+			{ 6,  50, 25 },
+			{ 7,  90, 50 },
+			{ 8,  50, 25 },
+			{ 9,  90, 50 },
+			{ 10, 75, 40 },
+			{ 11, 50, 25 },
+			{ 12,  0,  0 },
+			{ 13, 100, 50 },
+			{ 14, 75, 40 },
+			{ 15, 90, 50 },
+			{ 16, 90, 50 },
+			{ 17, 50, 25 },
+			{ 18, 90, 50 },
+			{ 19, 75, 40 },
+			{ 20, 25, 10 }
+		};
+
+		// Verify every approved mission configuration.
+		for (const ExpectedMissionDiscovery& expected :
+			expectedConfigurations)
+		{
+			const Mission* mission =
+				database.getMissionByID(expected.missionID);
+
+			const bool configurationValid =
+				mission != nullptr &&
+				mission->getDiscoveryReward().successChance ==
+				expected.successChance &&
+				mission->getDiscoveryReward().partialSuccessChance ==
+				expected.partialSuccessChance;
+
+			TestingUtilities::recordTestResult(
+				configurationValid,
+				"Mission " +
+				std::to_string(expected.missionID) +
+				" Discovery Configuration",
+				results
+			);
+		}
+
+		// Track the number of discovery-enabled missions.
+		int enabledMissionCount = 0;
+		int disabledMissionCount = 0;
+
+		// Track the validity of all configured probabilities.
+		bool allProbabilitiesValid = true;
+
+		// Examine every mission in the production catalog.
+		for (const Mission& mission : missions)
+		{
+			const DiscoveryRewardConfig& config =
+				mission.getDiscoveryReward();
+
+			// Verify that both probabilities are within range.
+			if (config.successChance < 0 ||
+				config.successChance > 100 ||
+				config.partialSuccessChance < 0 ||
+				config.partialSuccessChance > 100)
+			{
+				allProbabilitiesValid = false;
+			}
+
+			// Determine whether anomaly discovery is enabled.
+			if (config.successChance > 0 ||
+				config.partialSuccessChance > 0)
+			{
+				++enabledMissionCount;
+			}
+			else
+			{
+				++disabledMissionCount;
+			}
+		}
+
+		// Verify the number of discovery-enabled missions.
+		TestingUtilities::recordTestResult(
+			enabledMissionCount == 19,
+			"19 Discovery-Enabled Missions",
+			results
+		);
+
+		// Verify the number of discovery-disabled missions.
+		TestingUtilities::recordTestResult(
+			disabledMissionCount == 1,
+			"One Discovery-Disabled Mission",
+			results
+		);
+
+		// Verify all discovery probability boundaries.
+		TestingUtilities::recordTestResult(
+			allProbabilitiesValid,
+			"All Mission Discovery Probabilities Valid",
+			results
+		);
+
+		// Verify that an invalid mission ID is rejected.
+		TestingUtilities::recordTestResult(
+			database.getMissionByID(21) == nullptr,
+			"Invalid Mission ID Rejected",
+			results
+		);
+	}
+
 
 	// ============================================================
 	//                     RUN ALL TESTS IN MAIN
@@ -3589,6 +5124,7 @@ namespace Testing
 		TestingUtilities::executeTestSuite(testAnomalyStabilityDecay, results);
 		TestingUtilities::executeTestSuite(testAnomalyRegistration, results);
 		TestingUtilities::executeTestSuite(testAnomalyCatalog, results);
+		TestingUtilities::executeTestSuite(testAnomalyDiscovery, results);
 		TestingUtilities::executeTestSuite(testResearchSystem, results);
 		TestingUtilities::executeTestSuite(testStaffRoster, results);
 
@@ -3608,6 +5144,14 @@ namespace Testing
 		// ================= Mission Outcome Tests =================
 
 		TestingUtilities::executeTestSuite(testMissionOutcomes, results);
+		TestingUtilities::executeTestSuite(
+			testMissionDiscoveryConfiguration,
+			results
+		);
+		TestingUtilities::executeTestSuite(
+			testMissionCatalogDiscoveryConfiguration,
+			results
+		);
 
 		// ================= Department Construction Tests =========
 

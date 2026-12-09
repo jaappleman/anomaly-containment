@@ -1,11 +1,13 @@
 #include <utility>
 #include <random>
+#include <algorithm>
 #include "Mission.h"
 
 // ============================================================
 // Mission.cpp
 // Purpose: Implements mission initialization and data access.
 // ============================================================
+
 
 // ===================== Constructor ============================
 
@@ -18,7 +20,8 @@ Mission::Mission(
     int mission_duration,
     int credit_reward,
     int research_reward,
-    int mission_difficulty
+    int mission_difficulty,
+    DiscoveryRewardConfig discovery_reward
 )
     : missionID(id),
     missionName(std::move(name)),
@@ -30,11 +33,30 @@ Mission::Mission(
     duration(mission_duration),
     creditReward(credit_reward),
     researchReward(research_reward),
+
+    discoveryReward(discovery_reward),
     daysRemaining(mission_duration),
     isActive(false),
     isCompleted(false)
 {
+    // Restrict successful mission discovery probability
+    // to the permitted range of 0–100%.
+    discoveryReward.successChance = std::clamp(
+        discoveryReward.successChance,
+        0,
+        100
+    );
+
+    // Restrict partially successful mission discovery
+    // probability to the permitted range of 0–100%.
+    discoveryReward.partialSuccessChance = std::clamp(
+        discoveryReward.partialSuccessChance,
+        0,
+        100
+    );
 }
+
+
 
 // ===================== Getters ===============================
 
@@ -191,6 +213,14 @@ int Mission::getResearchReward() const
 {
     return researchReward;
 }
+
+
+// Retrieve the mission's anomaly discovery configuration.
+const DiscoveryRewardConfig& Mission::getDiscoveryReward() const
+{
+    return discoveryReward;
+}
+
 
 int Mission::getDaysRemaining() const
 {

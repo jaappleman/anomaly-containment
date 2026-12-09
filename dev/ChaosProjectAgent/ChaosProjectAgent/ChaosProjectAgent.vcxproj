@@ -142,6 +142,7 @@
   <ItemGroup>
     <ClCompile Include="Anomaly.cpp" />
     <ClCompile Include="AnomalyDatabase.cpp" />
+    <ClCompile Include="AnomalyDiscovery.cpp" />
     <ClCompile Include="AnomalyInterface.cpp" />
     <ClCompile Include="ArtworkDebugConsole.cpp" />
     <ClCompile Include="AX000Message.cpp" />
@@ -186,11 +187,13 @@
   <ItemGroup>
     <ClInclude Include="Anomaly.h" />
     <ClInclude Include="AnomalyDatabase.h" />
+    <ClInclude Include="AnomalyDiscovery.h" />
     <ClInclude Include="AnomalyInterface.h" />
     <ClInclude Include="ArtworkDebugConsole.h" />
     <ClInclude Include="AX000Message.h" />
     <ClInclude Include="AX000MessageDatabase.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
+    <ClInclude Include="DiscoveryTypes.h" />
     <ClInclude Include="Facility.h" />
     <ClInclude Include="FacilityDepartmentProject.h" />
     <ClInclude Include="FacilityInterface.h" />

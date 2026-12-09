@@ -8,6 +8,7 @@
 
 // ======================== Includes ==========================
 
+#include "DiscoveryTypes.h"
 #include <string>
 
 // ===================== Mission Outcomes =====================
@@ -40,10 +41,15 @@ private:
     int requiredStaff;
     int duration;
 
+
     // ===================== Mission Rewards ===================
 
     int creditReward;
     int researchReward;
+
+    // Stores outcome-dependent anomaly discovery probabilities.
+    DiscoveryRewardConfig discoveryReward;
+
 
     // ==================== Mission Status ====================
 
@@ -63,8 +69,10 @@ public:
         int mission_duration,
         int credit_reward,
         int research_reward,
-        int mission_difficulty = 1
+        int mission_difficulty = 1,
+        DiscoveryRewardConfig discovery_reward = {}
     );
+
 
     // ===================== Getters ==========================
 
@@ -79,6 +87,9 @@ public:
 
     int getCreditReward() const;
     int getResearchReward() const;
+
+    // Retrieve the mission's anomaly discovery configuration.
+    const DiscoveryRewardConfig& getDiscoveryReward() const;
 
     int getDaysRemaining() const;
     bool getIsActive() const;
