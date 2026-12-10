@@ -307,3 +307,65 @@ AnomalyDiscovery::getDiscoveryPool(
         return nullptr;
     }
 }
+
+// Generate starting stability based on the mission outcome.
+int AnomalyDiscovery::generateMissionStartingStability(
+    const Mission& mission
+) const
+{
+    int minimumStability;
+    int maximumStability;
+
+    // Determine the stability range.
+    switch (mission.getOutcome())
+    {
+    case MissionOutcome::Success:
+        minimumStability = 50;
+        maximumStability = 85;
+        break;
+
+    case MissionOutcome::PartialSuccess:
+        minimumStability = 20;
+        maximumStability = 50;
+        break;
+
+    default:
+        return -1;
+    }
+
+    // Generate a random starting stability.
+    static std::mt19937 randomGenerator(
+        std::random_device{}()
+    );
+
+    std::uniform_int_distribution<int> distribution(
+        minimumStability,
+        maximumStability
+    );
+
+    return distribution(randomGenerator);
+}
+
+// Register a discovered anomaly with the facility.
+bool AnomalyDiscovery::acquireAnomaly(
+    const Anomaly& anomaly,
+    int starting_stability
+)
+{
+    // Reject anomalies already collected by the facility.
+    if (isAnomalyCollected(anomaly.getAnomalyId()))
+    {
+        return false;
+    }
+
+    // Create an independent anomaly using the master definition.
+    Anomaly collectedAnomaly(
+        anomaly.getAnomalyId(),
+        anomaly.getAnomalyName(),
+        anomaly.getAnomalyDescription(),
+        starting_stability
+    );
+
+    // Register the new anomaly with the facility.
+    return facility.addAnomaly(collectedAnomaly);
+}

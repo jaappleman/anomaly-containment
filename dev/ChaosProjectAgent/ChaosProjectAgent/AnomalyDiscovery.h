@@ -95,4 +95,17 @@ public:
     const Anomaly* selectRandomEligibleAnomaly(
         DiscoveryPool pool
     ) const;
+
+    // ================= Anomaly Acquisition ===================
+
+    // Generate starting stability based on the mission outcome.
+    int generateMissionStartingStability(
+        const Mission& mission
+    ) const;
+
+    // Register an independently owned anomaly with the facility.
+    bool acquireAnomaly(
+        const Anomaly& anomaly,
+        int starting_stability
+    );
 };

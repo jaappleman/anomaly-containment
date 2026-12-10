@@ -979,9 +979,7 @@ void FieldOperations::processMissionProgress()
     }
 }
 
-// ================= Mission Discovery Processing =============
-
-// Evaluate mission discovery and select an eligible anomaly.
+// Evaluate mission discovery and acquire an eligible anomaly.
 const Anomaly* FieldOperations::processMissionDiscovery(
     const Mission& mission
 ) const
@@ -999,9 +997,36 @@ const Anomaly* FieldOperations::processMissionDiscovery(
     }
 
     // Select an eligible anomaly from the standard discovery pool.
-    return anomalyDiscovery.selectRandomEligibleAnomaly(
-        DiscoveryPool::Standard
-    );
+    const Anomaly* discoveredAnomaly =
+        anomalyDiscovery.selectRandomEligibleAnomaly(
+            DiscoveryPool::Standard
+        );
+
+    // Stop if no eligible anomaly remains.
+    if (discoveredAnomaly == nullptr)
+    {
+        return nullptr;
+    }
+
+    // Generate starting stability based on the mission outcome.
+    const int startingStability =
+        anomalyDiscovery.generateMissionStartingStability(mission);
+
+    // Reject invalid starting stability.
+    if (startingStability < 0 || startingStability > 100)
+    {
+        return nullptr;
+    }
+
+    // Register the discovered anomaly with the facility.
+    if (!anomalyDiscovery.acquireAnomaly(
+        *discoveredAnomaly, startingStability))
+    {
+        return nullptr;
+    }
+
+    // Return the master anomaly after successful acquisition.
+    return discoveredAnomaly;
 }
 
 // ================= Completed Mission Processing =============
@@ -1144,12 +1169,11 @@ void FieldOperations::processCompletedMissions()
         std::cout
             << "Assigned staff have returned to the facility.\n";
 
-        // Report a successfully selected discovery candidate.
-        // Actual anomaly acquisition will be implemented in Phase 11E.
+        // Report a successfully acquired anomaly.
         if (discoveredAnomaly != nullptr)
         {
             std::cout << Helper::EMERALD
-                << "Discovery Candidate: "
+                << "Anomaly Acquired: "
                 << Helper::RESET
                 << discoveredAnomaly->getAnomalyName()
                 << '\n';
