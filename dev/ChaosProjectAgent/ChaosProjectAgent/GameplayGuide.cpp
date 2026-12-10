@@ -93,6 +93,10 @@ void GameplayGuide::displayPage(
         displayDailyOperations(displayRow);
         break;
 
+    case 8:
+        displayDirectorProcedures(displayRow);
+        break;
+
     default:
         break;
     }
@@ -875,19 +879,19 @@ void GameplayGuide::displayFieldOperations(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::EMERALD
-        << "SUCCESS          Full mission rewards."
+        << "SUCCESS            Full mission rewards."
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::YELLOW
-        << "PARTIAL SUCCESS  Reduced mission rewards."
+        << "PARTIAL SUCCESS    Reduced mission rewards."
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::SCARLET
-        << "FAILURE          No mission rewards."
+        << "FAILURE            No mission rewards."
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
@@ -950,6 +954,8 @@ void GameplayGuide::displayDailyOperations(
         << "DAILY OPERATIONAL PROCESSING"
         << Helper::RESET;
 
+    displayRow++;
+
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Government funding is allocated.";
 
@@ -984,12 +990,76 @@ void GameplayGuide::displayDailyOperations(
 
     displayRow++;
 
+    // Explain unscheduled operational events.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "UNSCHEDULED OPERATIONAL EVENTS"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Each operational day carries a 10% chance of an unscheduled event.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Events may occur without warning and require no prerequisites.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Previously encountered events may occur again.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::EMERALD
+        << " - Beneficial events "
+        << Helper::RESET
+        << "may improve facility resources or containment conditions.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::SCARLET
+        << " - Detrimental events "
+        << Helper::RESET
+        << "may compromise resources or operational stability.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Emergency broadcasts identify events and their operational consequences.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Consequences are applied automatically.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Press ENTER to acknowledge the broadcast and resume operations.";
+
+    displayRow++;
+}
+
+// Explain recommended Director procedures and conclude orientation.
+void GameplayGuide::displayDirectorProcedures(
+    short& displayRow
+) const
+{
+    // Display the final section heading.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 09 // DIRECTOR PROCEDURES"
+        << Helper::RESET;
+
+    displayRow++;
+
     // Establish a recommended operational routine.
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
         << "RECOMMENDED DIRECTOR PROCEDURES"
         << Helper::RESET;
+
+    displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " 1. Review facility resources and operational stability.";
@@ -1018,6 +1088,8 @@ void GameplayGuide::displayDailyOperations(
         << "FINAL DIRECTOR ADVISORY"
         << Helper::RESET;
 
+    displayRow++;
+
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Not every phenomenon can be anticipated.";
 
@@ -1035,6 +1107,8 @@ void GameplayGuide::displayDailyOperations(
     std::cout << Helper::EMERALD
         << "DIRECTOR ORIENTATION COMPLETE"
         << Helper::RESET;
+
+    displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "You are authorized to assume operational command.";

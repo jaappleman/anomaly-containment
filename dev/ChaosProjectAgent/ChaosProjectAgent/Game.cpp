@@ -14,6 +14,7 @@
 #include <sstream>
 #include <iomanip>
 #include <Windows.h>
+#include "RandomEvent.h"
 
 // ============================================================
 // Game.cpp
@@ -635,8 +636,14 @@ void Game::advanceDay()
         );
     }
 
-    // Restore the main menu after artwork presentation.
-    if (collectedAnomalies.size() > previousAnomalyCount)
+    // Process a possible random facility event after
+// all newly acquired anomalies have been displayed.
+    const bool randomEventOccurred =
+        RandomEvent::processDailyEvent(facility);
+
+    // Restore the main menu after any full-screen presentation.
+    if (collectedAnomalies.size() > previousAnomalyCount ||
+        randomEventOccurred)
     {
         displayMainMenu();
     }

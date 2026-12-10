@@ -106,7 +106,7 @@ namespace Helper
 	// Display the campaign banner
 	void campaignBanner();
 
-	// Display the campaign banner
+	// Display the shut down banner
 	void shutdownBanner();
 
 	// Display the C.H.A.O.S. organization emblem.
@@ -115,8 +115,14 @@ namespace Helper
 	// Display the C.H.A.O.S. splash screen
 	void ChaosFoundation();
 
+	// Display the secret console splash screen
+	void RestrictedTerminalSplash();
+
 	// Display the anomaly containment menu emblem.
 	void AnomalyMenuIcon();
+
+	// Display the random event alert icon
+	void EmergencyBroadcastIcon();
 
 	// Display the anomaly containment title artwork.
 	void AnomalyTitle();

@@ -15,7 +15,7 @@ private:
     // ================= Guide Configuration ==================
 
     // Total number of available gameplay guide pages.
-    static constexpr int TOTAL_PAGES = 8;
+    static constexpr int TOTAL_PAGES = 9;
 
     // Right-hand panel starting column.
     static constexpr short PANEL_START = 60;
@@ -40,6 +40,7 @@ private:
     void displayAnomalyResearch(short& displayRow) const;
     void displayFieldOperations(short& displayRow) const;
     void displayDailyOperations(short& displayRow) const;
+    void displayDirectorProcedures(short& displayRow) const;
 
     // ==================== Guide Navigation ==================
 

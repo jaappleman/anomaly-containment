@@ -57,7 +57,7 @@ namespace Subject
 
 [AT061]     The Night Shift
 
-A mop bucket that cleans after hours and leaves wet footprints that end at the wall. The empty hall, the bucket and the trail all came through. I can't confirm the footprints are bare feet.
+A mop bucket that cleans after hours and leaves wet footprints that end at the wall. 
 
 )";
     }
@@ -98,7 +98,8 @@ A mop bucket that cleans after hours and leaves wet footprints that end at the w
 
 [AX062]     The Suggestion Box
 
-Every suggestion gets carried out literally. An eye watches from the slot, and the four badgeless new hires stand in a line behind it.
+Every suggestion gets carried out literally. An eye watches from the slot, and the four badgeless new 
+hires stand in a line behind it.
 
 )";
     }
@@ -139,7 +140,7 @@ Every suggestion gets carried out literally. An eye watches from the slot, and t
 
 [AX063]     The Exit Sign
 
-It points to a door that isn't on the floor plan, and the footprints only go one way. Please check that the figure on the sign faces forward, because that isn't confirmed. If it's still running, the sign just looks like a normal exit sign.
+It points to a door that isn't on the floor plan, and the footprints only go one way. 
 
 )";
     }
@@ -186,7 +187,10 @@ X:&&$ X&&&&&&&&$&     :$$;x     &&&&X:; +   &&: X:X&+&&&x.  X&&$:+::X+$X     &&x
 
 [AX064]     The Unfinished Saint
 
-A suspended porcelain figure surrounded by disconnected geometric halos. Its appearance changes whenever the facility loses power.
+A suspended porcelain figure surrounded by disconnected geometric halos. 
+
+Its appearance changes whenever the facility loses power.
+
 )";
     }
 
@@ -226,7 +230,7 @@ A suspended porcelain figure surrounded by disconnected geometric halos. Its app
 
 [AX065]     The Spare Suit
 
-A hazmat suit no one was issued. It's warm, and its visor fogs at a breathing rate. ⚠️ The handprint inside the visor came through, but all three suits look occupied, not just the center one. Please check that the center suit still stands out as the wrong one.
+A hazmat suit no one was issued. It's warm, and its visor fogs at a breathing rate. 
 
 )";
     }
@@ -292,7 +296,10 @@ A hazmat suit no one was issued. It's warm, and its visor fogs at a breathing ra
 
 [AX066]     The Lot Keeper
 
-A tall figure with antlers made of bare branches, standing under the light pole in the far corner of the staff parking lot. Each night it stands one row closer to the building. Security footage shows it was in Row 14 at the start of the month. There are 15 rows.
+A tall figure with antlers made of bare branches, standing under the light pole in the far corner 
+of the staff parking lot. Each night it stands one row closer to the building. 
+
+Security footage shows it was in Row 14 at the start of the month. There are 15 rows.
 
 )";
     }
@@ -366,7 +373,10 @@ A tall figure with antlers made of bare branches, standing under the light pole 
 
 [AX067]     The Lost Commute
 
-A bus that isn't on any route stops at an empty rural shelter at 3:17 a.m. There's no driver. Every window is full of passengers, and all of them are looking at the bench. The facility is printed on its route map.
+A bus that isn't on any route stops at an empty rural shelter at 3:17 a.m. There's no driver. Every 
+window is full of passengers, and all of them are looking at the bench. 
+
+The facility is printed on its route map.
 
 )";
     }
@@ -490,7 +500,8 @@ It giggles at the most inappropriate moments as it shadows employees around the 
 
 [AX069]     The Stairwell Dweller
 
-Something climbs the Sublevel stairwell from railing to railing. It is always one floor below whoever is looking down. Staff take the elevator now.
+Something climbs the Sublevel stairwell from railing to railing. It is always one floor below 
+whoever is looking down. Staff take the elevator now.
 
 )";
     }
@@ -537,7 +548,10 @@ Something climbs the Sublevel stairwell from railing to railing. It is always on
 
 [AX070]     The Future Shadow
 
-A freestanding silhouette that mimics personnel who have never entered the facility. Its movements occasionally precede their arrival.
+A freestanding silhouette that mimics personnel who have never entered the facility. 
+
+Its movements occasionally precede their arrival.
+
 )";
     }
 
@@ -618,7 +632,9 @@ A man in a shirt and tie. His face is wax comb, and each cell holds an eye. The 
 
 [AX072]     The Hand Tree
 
-A dead tree on the hill past the perimeter fence, and every branch ends in a hand. The hands wave at the night patrol. Last week one of them was wearing a facility wedding band.
+A dead tree on the hill past the perimeter fence, and every branch ends in a hand. 
+
+The hands wave at the night patrol. Last week one of them was wearing a facility wedding band.
 
 )";
     }
@@ -700,7 +716,10 @@ A worm made of linked hourglasses with a ring of teeth for a mouth.
 
 [AX074]     The Pacer
 
-On Route 9, something runs beside your car on all fours at any speed. It looks in the window and smiles. It is waiting for you to stop.
+On Route 9, something runs beside your car on all fours at any speed. 
+
+It looks in the window and smiles. It is waiting for you to stop.
+
 )";
     }
 
@@ -740,7 +759,8 @@ On Route 9, something runs beside your car on all fours at any speed. It looks i
 
 [AX075]     The Jointed Man
 
-It steps over the power lines on Route 9 when the fog is down. Drivers who stop to look are not in their cars afterward. Their headlights are always left on.
+It steps over the power lines on Route 9 when the fog is down. Drivers who stop to look are not in 
+their cars afterward. Their headlights are always left on.
 
 )";
     }
