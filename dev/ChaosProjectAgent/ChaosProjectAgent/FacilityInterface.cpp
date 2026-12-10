@@ -72,7 +72,7 @@ void FacilityInterface::manageFacilityUpgrades()
     {
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << i + 1 << ". " << upgradeNames[i]
+        std::cout << "[" << i + 1 << "] " << upgradeNames[i]
             << " | Cost: " << facility.getUpgradeCost(i)
             << " Credits";
 
@@ -103,12 +103,15 @@ void FacilityInterface::manageFacilityUpgrades()
     // Display the return option beneath the upgrade choices.
     Helper::MoveCursor(60, displayRow++);
 
-    std::cout << "5. Return to Main Menu";
+    std::cout << "[SPACE] Return";
 
     // Display the menu divider.
     Helper::MoveCursor(60, displayRow++);
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "====================================================================";
+
+    std::cout << Helper::STEEL_BLUE
+        << "===================================================================="
+        << Helper::RESET;
 
     // Display current facility upgrade progress beneath the menu.
     facility.displayFacilityUpgrades();
@@ -117,14 +120,15 @@ void FacilityInterface::manageFacilityUpgrades()
     Helper::MoveCursor(60, displayRow + 1);
 
     std::cout << "Select an upgrade: ";
-    int choice = Helper::ReadMenuChoice();
+    // Read the upgrade selection with Spacebar navigation enabled.
+    const int choice = Helper::ReadMenuChoice(true);
 
-    if (choice == 5)
+    if (choice == 0)
     {
-        // Play confirmation audio for returning to the main menu.
-        Sound::PlayAccept();
+        // Play dedicated return navigation audio.
+        Sound::Play("Sounds/keypress.wav");
 
-        // Clear the right panel before returning to the main menu.
+        // Clear the right panel.
         Helper::ClearRightPanel();
 
         // Restore the facility status display.
@@ -233,9 +237,8 @@ void FacilityInterface::manageFacilityUpgrades()
 // Manage facility department construction interactions.
 void FacilityInterface::manageFacilityDepartments()
 {
-    int choice = 0;
-
-    while (choice != 11)
+    // Keep the department menu open until the player returns.
+    while (true)
     {
         // Clear the previous department display.
         Helper::ClearRightPanel();
@@ -268,7 +271,7 @@ void FacilityInterface::manageFacilityDepartments()
         // Display the return option beneath the department information.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "[11] Return to Main Menu";
+        std::cout << "[SPACE] Return";
 
         // Leave a blank row before the menu divider.
         displayRow++;
@@ -276,15 +279,32 @@ void FacilityInterface::manageFacilityDepartments()
         // Display the menu divider.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "====================================================================";
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
 
         // Position the selection prompt beneath the menu.
         Helper::MoveCursor(60, displayRow + 1);
 
         std::cout << "Enter your choice: ";
 
-        // Read and validate the player's menu selection.
-        choice = Helper::ReadMenuChoice();
+        // Read the department selection with Spacebar navigation enabled.
+        const int choice = Helper::ReadMenuChoice(true);
+
+        // Handle return navigation before validating department selections.
+        if (choice == 0)
+        {
+            // Play dedicated return navigation audio.
+            Sound::Play("Sounds/keypress.wav");
+
+            // Clear the right panel before returning to the main menu.
+            Helper::ClearRightPanel();
+
+            // Restore the facility status display.
+            facility.displayStatus();
+
+            return;
+        }
 
         // Handle invalid menu input.
         if (choice == -1)
@@ -388,19 +408,6 @@ void FacilityInterface::manageFacilityDepartments()
 
                 Helper::PauseConsoleWindow(true);
             }
-        }
-        else if (choice == 11)
-        {
-            // Play confirmation audio for returning to the main menu.
-            Sound::PlayAccept();
-
-            // Clear the right panel before returning to the main menu.
-            Helper::ClearRightPanel();
-
-            // Restore the facility status display.
-            facility.displayStatus();
-
-            return;
         }
         else
         {

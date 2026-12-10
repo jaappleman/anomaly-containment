@@ -297,7 +297,11 @@ public:
     // ================== Display Functions ====================
 
     void displayStatus() const;
-    void displayAnomalies(short startRow = 0) const;
+    // Display a page of registered anomalies.
+    void displayAnomalies(short startRow = 14, int page = 0) const;
+
+    // Retrieve the total number of anomaly registry pages.
+    int getAnomalyPageCount() const;
     void displayFacilityUpgrades() const;
 
     // ================= Staff Roster Presentation ================

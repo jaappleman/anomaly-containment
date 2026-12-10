@@ -183,6 +183,18 @@ void GameplayGuide::displayIntroduction(
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "The continued operation of this facility is your responsibility.";
 
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Enter menu numbers or IDs followed by ENTER.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Press SPACE at an empty submenu prompt to return.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Use 1 and 2 for page navigation in display-only lists.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Use P and N when a paginated menu also accepts numeric IDs.";
+
     displayRow++;
 
     // Display the closing orientation message.
@@ -240,7 +252,7 @@ void GameplayGuide::displayAnomalyContainment(
 
     Helper::MoveCursor(PANEL_START, displayRow++);
 
-    std::cout << Helper::YELLOW
+    std::cout << Helper::AMBER
         << "UNSTABLE     31 - 69%"
         << Helper::RESET;
 
@@ -254,6 +266,9 @@ void GameplayGuide::displayAnomalyContainment(
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Anomaly stability naturally deteriorates over time.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Daily stability loss: Stable 1, Unstable 3, Critical 5.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Neglected anomalies may compromise facility operations.";
@@ -274,6 +289,21 @@ void GameplayGuide::displayAnomalyContainment(
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Perform maintenance to restore anomaly stability.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "   Each maintenance action restores up to 25 stability points.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "   Maintenance costs 50 credits and 10 power per action.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "   Enter an anomaly number repeatedly to perform maintenance.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "   Resources and stability refresh after each action.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << " - View collected anomaly artwork and dossiers in the viewer.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Recruit Containment Specialists to support daily operations.";
@@ -393,6 +423,9 @@ void GameplayGuide::displayFacilityResources(
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "to accumulate research points.";
 
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Successful missions grant full rewards; partial success grants half.";
+
     displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
@@ -494,6 +527,9 @@ void GameplayGuide::displayPersonnelManagement(
     std::cout << "Skill level influences the effectiveness of personnel.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Skill is generated during recruitment.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Staff condition represents their operational well-being.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
@@ -501,6 +537,9 @@ void GameplayGuide::displayPersonnelManagement(
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Review personnel availability before authorizing projects.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Assigned personnel cannot be dismissed.";
 
     displayRow++;
 
@@ -554,16 +593,10 @@ void GameplayGuide::displayFacilityDevelopment(
     displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Power Infrastructure";
+    std::cout << " - Power Infrastructure \t - Facility Expansion";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Containment Systems";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Facility Expansion";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Research Laboratories";
+    std::cout << " - Containment Systems  \t - Research Laboratories";
 
     displayRow++;
 
@@ -615,10 +648,7 @@ void GameplayGuide::displayFacilityDevelopment(
     std::cout << "Development projects require:";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Sufficient credits.";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Available personnel.";
+    std::cout << " - Sufficient credits. \t - Available personnel.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Time to complete construction.";
@@ -694,7 +724,7 @@ void GameplayGuide::displayAnomalyResearch(
     std::cout << " - Daily contributions from Researchers.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Successful Field Operations.";
+    std::cout << " - Successful or partially successful Field Operations.";
 
     displayRow++;
 
@@ -769,7 +799,7 @@ void GameplayGuide::displayFieldOperations(
     // Introduce Field Operations.
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Field Operations extend the responsibilities of C.H.A.O.S. beyond";
-    
+
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "facility boundaries. These assignments support investigations, ";
 
@@ -825,7 +855,7 @@ void GameplayGuide::displayFieldOperations(
     std::cout << "Mission Specialist proficiency is determined by their skill level.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Personnel remain assigned until mission completion or abandonment.";
+    std::cout << "Personnel remain assigned until completion or assignment cancellation.";
 
     displayRow++;
 
@@ -838,6 +868,9 @@ void GameplayGuide::displayFieldOperations(
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Active missions progress as facility days advance.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Completed missions release their assigned personnel.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
 
@@ -856,6 +889,24 @@ void GameplayGuide::displayFieldOperations(
     std::cout << Helper::SCARLET
         << "FAILURE          No mission rewards."
         << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::SCARLET
+        << "CRITICAL INCIDENT  No mission rewards."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::STEEL_BLUE
+        << "ANOMALY DISCOVERY AND ACQUISITION"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Eligible successful or partially successful missions may discover anomalies.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Discovery is not guaranteed. Acquired anomalies are registered automatically.";
 
     displayRow++;
 
@@ -899,8 +950,6 @@ void GameplayGuide::displayDailyOperations(
         << "DAILY OPERATIONAL PROCESSING"
         << Helper::RESET;
 
-    displayRow++;
-
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Government funding is allocated.";
 
@@ -927,6 +976,12 @@ void GameplayGuide::displayDailyOperations(
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Review the Daily Operations Summary following each cycle.";
 
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Review mission activity for completed assignments and rewards.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Inspect newly acquired anomalies and plan maintenance as needed.";
+
     displayRow++;
 
     // Establish a recommended operational routine.
@@ -935,8 +990,6 @@ void GameplayGuide::displayDailyOperations(
     std::cout << Helper::STEEL_BLUE
         << "RECOMMENDED DIRECTOR PROCEDURES"
         << Helper::RESET;
-
-    displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " 1. Review facility resources and operational stability.";
@@ -964,8 +1017,6 @@ void GameplayGuide::displayDailyOperations(
     std::cout << Helper::YELLOW
         << "FINAL DIRECTOR ADVISORY"
         << Helper::RESET;
-
-    displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Not every phenomenon can be anticipated.";
@@ -1018,14 +1069,14 @@ void GameplayGuide::display() const
         invalidSelection = false;
 
         // Retrieve and validate the player's selection.
-        const int choice = Helper::ReadMenuChoice();
+        const int choice = Helper::ReadMenuChoice(true);
 
         // Process the selected navigation option.
         switch (choice)
         {
         case 0:
             // Confirm the return to the facility.
-            Sound::PlayAccept();
+            Sound::Play("Sounds/keypress.wav");
 
             // Clear the guide before returning to the facility.
             Helper::ClearRightPanel();
@@ -1127,7 +1178,7 @@ void GameplayGuide::displayNavigation(
     // Display the return option.
     Helper::MoveCursor(PANEL_START, displayRow++);
 
-    std::cout << "[0] Return to Facility";
+    std::cout << "[SPACE] Return";
 
     // Display the closing navigation separator.
     Helper::MoveCursor(PANEL_START, displayRow++);

@@ -98,9 +98,6 @@ void Anomaly::displayInfo() const
     std::cout << Helper::RESET << "]\n";
 }
 
-
-
-
 // ================ Stability Management ======================
 
 void Anomaly::adjustStability(int change_amount)

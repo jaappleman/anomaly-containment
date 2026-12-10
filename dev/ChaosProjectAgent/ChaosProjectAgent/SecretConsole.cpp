@@ -12,6 +12,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <conio.h>
 
 // ======================= Constructor ========================
 
@@ -67,69 +68,159 @@ void SecretConsole::run(bool asphodelUnlocked)
     // Process Asphodel's initial communication transmission.
     processAsphodelCommunication(asphodelUnlocked);
 
-    bool secretConsoleRunning = true;
+    // Define the restricted terminal panel position.
+    constexpr short panelStart = 60;
 
-    while (secretConsoleRunning)
+    // Clear the facility interface before displaying the restricted splash screen.
+    Helper::ClearConsoleWindow();
+
+    // Display the C.H.A.O.S. Foundation splash screen.
+    Helper::MoveCursor(0, 0);
+
+    std::cout << Helper::CRIMSON;
+
+    Helper::ChaosFoundation();
+
+    std::cout << Helper::CRIMSON
+        << "\n\nPress any key to access the restricted terminal...";
+
+    // Wait for a single keypress without requiring ENTER.
+    _getch();
+
+    // Clear the splash screen before loading the terminal.
+    Helper::ClearConsoleWindow();
+
+    // Display the persistent C.H.A.O.S. icon in the left-hand panel.
+    Helper::MoveCursor(0, 0);
+
+    std::cout << Helper::CRIMSON;
+
+    Helper::ChaosIcon();
+
+    std::cout << Helper::RESET;
+
+    // Keep the restricted terminal open until the player returns.
+    while (true)
     {
+        // Clear the previous restricted terminal display.
+        Helper::ClearRightPanel();
 
-        Helper::ClearConsoleWindow();
+        // Apply the restricted terminal color scheme.
+        std::cout << Helper::CRIMSON;
 
-        std::cout << Helper::CRIMSON << "\n";
-        std::cout << "\n=========================== anomaly//containment ==\n";
-        std::cout << "===================================================\n";
-        std::cout << "            C.H.A.O.S. INTERNAL TERMINAL              \n";
-        std::cout << "                 RESTRICTED ACCESS                  \n";
-        std::cout << "===================================================\n";
+        // Display the restricted terminal heading.
+        Helper::MoveCursor(panelStart, 0);
 
-        std::cout << "\n";
-        std::cout << "\n";
-        std::cout << "  1. System Diagnostics\n";
-        std::cout << "  2. Incoming Communications\n";
-        std::cout << "  3. Message Archive\n";
-        std::cout << "  4. Return to Facility\n";
-        std::cout << "\n";
-        std::cout << "---------------------------------------------------\n";
-        std::cout << "WARNING: UNLISTED INTERFACE DETECTED\n";
-        std::cout << "---------------------------------------------------\n";
+        std::cout << "====================================="
+            << " C.H.A.O.S. INTERNAL TERMINAL "
+            << "====";
 
-        std::cout << "\nSelect an option: " << Helper::RESET;
+        Helper::MoveCursor(panelStart, 2);
+        std::cout << "RESTRICTED ACCESS";
 
-        std::string input;
+        // Display the restricted terminal options.
+        Helper::MoveCursor(panelStart, 4);
+        std::cout << "[1] System Diagnostics";
 
-        if (!std::getline(std::cin, input))
-        {
-            secretConsoleRunning = false;
-            break;
-        }
+        Helper::MoveCursor(panelStart, 5);
+        std::cout << "[2] Incoming Communications";
 
-        // Store the selected Secret Console option.
-        int choice = -1;
+        Helper::MoveCursor(panelStart, 6);
+        std::cout << "[3] Message Archive";
 
-        // Validate and convert the player's input.
-        if (!Helper::TryParseInteger(input, choice))
-        {
-            choice = -1;
-        }
+        Helper::MoveCursor(panelStart, 7);
+        std::cout << "[SPACE] Return";
+
+        // Display the restricted terminal warning.
+        Helper::MoveCursor(panelStart, 9);
+        std::cout << "====================================================================";
+
+        Helper::MoveCursor(panelStart, 10);
+        std::cout << "WARNING: UNLISTED INTERFACE DETECTED";
+
+        Helper::MoveCursor(panelStart, 11);
+        std::cout << "====================================================================";
+
+        // Display the selection prompt.
+        Helper::MoveCursor(panelStart, 13);
+        std::cout << "Select an option: ";
+
+        // Read the selection with Spacebar navigation enabled.
+        const int choice = Helper::ReadMenuChoice(true);
+
+        // Restore the default color before processing the selection.
+        std::cout << Helper::RESET;
 
         switch (choice)
         {
         case 1:
+        {
             // Play restricted terminal confirmation audio.
             Sound::Play("Sounds/valid.wav");
 
-            std::cout << Helper::CRIMSON << "\nSYSTEM DIAGNOSTICS\n";
-            std::cout << "----------------------------------\n";
-            std::cout << "Facility connection: ACTIVE\n";
-            std::cout << "Archive connection: ACTIVE\n";
-            std::cout << "Security protocols: ACTIVE\n";
-            std::cout << "Unresolved discrepancy: 1\n";
-            std::cout << "Terminal status: OPERATIONAL\n" << Helper::RESET;
+            // Clear the previous terminal menu.
+            Helper::ClearRightPanel();
 
-            Helper::PauseConsoleWindow();
+            // Display the system diagnostics.
+            std::cout << Helper::CRIMSON;
+
+            Helper::MoveCursor(panelStart, 0);
+
+            std::cout << "=============================================="
+                << " SYSTEM DIAGNOSTICS "
+                << "====";
+
+            Helper::MoveCursor(panelStart, 2);
+            std::cout << "Facility connection: ACTIVE";
+
+            Helper::MoveCursor(panelStart, 3);
+            std::cout << "Archive connection: ACTIVE";
+
+            Helper::MoveCursor(panelStart, 4);
+            std::cout << "Security protocols: ACTIVE";
+
+            Helper::MoveCursor(panelStart, 5);
+            std::cout << "Unresolved discrepancy: 1";
+
+            Helper::MoveCursor(panelStart, 6);
+            std::cout << "Terminal status: OPERATIONAL";
+
+            // Display return navigation.
+            Helper::MoveCursor(panelStart, 8);
+            std::cout << "[SPACE] Return";
+
+            Helper::MoveCursor(panelStart, 9);
+            std::cout << "====================================================================";
+
+            // Wait for the player to return.
+            while (true)
+            {
+                Helper::MoveCursor(panelStart, 11);
+                std::cout << std::string(110, ' ');
+
+                Helper::MoveCursor(panelStart, 11);
+                std::cout << "Select an option: ";
+
+                if (Helper::ReadMenuChoice(true) == 0)
+                {
+                    Sound::Play("Sounds/keypress.wav");
+                    break;
+                }
+
+                Sound::Play("Sounds/invalid.wav");
+
+                Helper::MoveCursor(panelStart, 12);
+                std::cout << "Invalid selection. Press SPACE to return.";
+            }
+
+            std::cout << Helper::RESET;
+
             break;
+        }
 
         case 2:
-            // Check whether any unread transmissions are available.
+        {
+            // Check whether unread transmissions are available.
             if (messageDatabase.hasUnreadMessages())
             {
                 Sound::Play("Sounds/valid.wav");
@@ -140,38 +231,53 @@ void SecretConsole::run(bool asphodelUnlocked)
             {
                 Sound::Play("Sounds/invalid.wav");
 
-                std::cout << Helper::CRIMSON
-                    << "\nERROR: NO NEW COMMUNICATIONS AVAILABLE.\n"
-                    << Helper::RESET;
+                Helper::MoveCursor(panelStart, 15);
 
-                Helper::PauseConsoleWindow();
+                std::cout << Helper::CRIMSON
+                    << "ERROR: NO NEW COMMUNICATIONS AVAILABLE.";
+
+                Helper::MoveCursor(panelStart, 17);
+                std::cout << "Press ENTER to continue...";
+
+                Helper::PauseConsoleWindow(true);
+
+                std::cout << Helper::RESET;
             }
+
             break;
+        }
 
         case 3:
             // Delegate archive availability validation to the message viewer.
             displayMessages(false);
             break;
 
-        case 4:
-            // Return to the facility interface.
-            // Game::processMenuAction handles restoration audio.
-            secretConsoleRunning = false;
+        case 0:
+            // Play dedicated return navigation audio.
+            Sound::Play("Sounds/keypress.wav");
 
-            std::cout << Helper::CRIMSON
-                << "\nReturning to facility interface...\n"
-                << Helper::RESET;
-            break;
+            // Restore the default console color.
+            std::cout << Helper::RESET;
+
+            // Game::processMenuAction handles facility restoration.
+            return;
 
         default:
             // Play restricted terminal rejection audio.
             Sound::Play("Sounds/invalid.wav");
 
-            std::cout << Helper::CRIMSON
-                << "\nInvalid selection.\n"
-                << Helper::RESET;
+            Helper::MoveCursor(panelStart, 15);
 
-            Helper::PauseConsoleWindow();
+            std::cout << Helper::CRIMSON
+                << "Invalid selection.";
+
+            Helper::MoveCursor(panelStart, 17);
+            std::cout << "Press ENTER to continue...";
+
+            Helper::PauseConsoleWindow(true);
+
+            std::cout << Helper::RESET;
+
             break;
         }
     }
@@ -182,22 +288,41 @@ void SecretConsole::run(bool asphodelUnlocked)
 // Display unread transmissions or previously read messages.
 void SecretConsole::displayMessages(bool showUnreadMessages)
 {
-    bool inboxRunning = true;
-    // Track whether the message archive is being opened.
+    // Define the restricted terminal panel position.
+    constexpr short panelStart = 60;
+
+    // Track whether the archive is being opened for the first time.
     bool initialDisplay = true;
 
-    while (inboxRunning)
+    // Store validation feedback between menu refreshes.
+    bool invalidSelection = false;
+
+    while (true)
     {
+        // Clear only the right panel to preserve the C.H.A.O.S. icon.
+        Helper::ClearRightPanel();
+
+        short displayRow = 0;
+
+        // Display the appropriate communications heading.
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CRIMSON
+            << "===========================================";
+
         if (showUnreadMessages)
         {
-            std::cout << Helper::CRIMSON << "\nINCOMING TRANSMISSIONS\n" << Helper::RESET;
+            std::cout << " INCOMING TRANSMISSIONS ";
         }
         else
         {
-            std::cout << Helper::CRIMSON << "\nAX000 MESSAGE ARCHIVE\n" << Helper::RESET;
+            std::cout << " MESSAGE ARCHIVE ";
         }
 
-        std::cout << Helper::CRIMSON << "========================================\n" << Helper::RESET;
+        std::cout << "====";
+
+        // Leave spacing beneath the heading.
+        displayRow++;
 
         // Retrieve all stored transmissions.
         const std::vector<AX000Message>& messages =
@@ -213,13 +338,11 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
                 continue;
             }
 
-            // Incoming section displays unread messages.
             if (showUnreadMessages && message.getHasBeenRead())
             {
                 continue;
             }
 
-            // Archive displays previously read messages.
             if (!showUnreadMessages && !message.getHasBeenRead())
             {
                 continue;
@@ -227,7 +350,9 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
 
             matchingMessagesFound = true;
 
-            // Display the transmission using the sender's signature color.
+            Helper::MoveCursor(panelStart, displayRow++);
+
+            // Apply the sender's signature color.
             if (message.getSenderID() == "AX000")
             {
                 std::cout << Helper::TANGERINE;
@@ -236,77 +361,91 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
             {
                 std::cout << Helper::VIOLET;
             }
+            else
+            {
+                std::cout << Helper::CRIMSON;
+            }
 
-            std::cout << "\n[" << message.getMessageID()
+            // Display the transmission entry.
+            std::cout << "[" << message.getMessageID()
                 << "] " << message.getSenderID()
                 << " // TRANSMISSION "
                 << message.getMessageID()
-                << Helper::RESET << "\n";
+                << Helper::CRIMSON;
         }
 
+        // Display the appropriate empty-state message.
         if (!matchingMessagesFound)
         {
+            Helper::MoveCursor(panelStart, displayRow++);
+
             if (showUnreadMessages)
             {
-                std::cout << Helper::CRIMSON
-                    << "\nNo unread transmissions.\n"
-                    << Helper::RESET;
+                std::cout << "No unread transmissions.";
             }
             else
             {
-                // Reject access to an empty message archive.
-                Sound::Play("Sounds/invalid.wav");
+                if (initialDisplay)
+                {
+                    Sound::Play("Sounds/invalid.wav");
+                }
 
-                std::cout << Helper::CRIMSON
-                    << "\nNo messages have been archived.\n"
-                    << Helper::RESET;
+                std::cout << "No messages have been archived.";
             }
-
-            Helper::PauseConsoleWindow();
-            return;
         }
 
         // Confirm successful initial archive access.
-        if (initialDisplay && !showUnreadMessages)
+        if (initialDisplay &&
+            !showUnreadMessages &&
+            matchingMessagesFound)
         {
             Sound::Play("Sounds/valid.wav");
         }
 
-        // Prevent repeated confirmation during list refreshes.
         initialDisplay = false;
 
-        std::cout << Helper::CRIMSON << "\n\n[0] Return\n" << Helper::RESET;
-        std::cout << Helper::CRIMSON << "\nSelect a message: " << Helper::RESET;
+        // Leave spacing before navigation.
+        displayRow++;
 
-        std::string input;
+        // Display return navigation.
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "[SPACE] Return";
 
-        // Return safely if the input stream is no longer available.
-        if (!std::getline(std::cin, input))
+        // Display the restricted terminal divider.
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "====================================================================";
+
+        // Display persistent validation feedback.
+        if (invalidSelection)
         {
-            return;
+            Helper::MoveCursor(panelStart, displayRow++);
+            std::cout << "Invalid or unavailable message.";
         }
 
-        // Store the selected message identifier.
-        int messageID = -1;
+        // Request a transmission ID.
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "Select a message: ";
 
-        // Validate and convert the selected message identifier.
-        if (!Helper::TryParseInteger(input, messageID))
-        {
-            messageID = -1;
-        }
+        // Read input with Spacebar navigation enabled.
+        const int messageID = Helper::ReadMenuChoice(true);
 
+        invalidSelection = false;
+
+        // Return to the restricted terminal.
         if (messageID == 0)
         {
-            Sound::Play("Sounds/valid.wav");
+            Sound::Play("Sounds/keypress.wav");
 
-            inboxRunning = false;
-            continue;
+            std::cout << Helper::RESET;
+
+            return;
         }
 
         // Retrieve the selected transmission.
         AX000Message* message =
             messageDatabase.getMessageByID(messageID);
 
+        // Verify that the selected transmission is available.
         if (message == nullptr ||
             !message->getIsDelivered() ||
             (showUnreadMessages && message->getHasBeenRead()) ||
@@ -314,18 +453,20 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
         {
             Sound::Play("Sounds/invalid.wav");
 
-            std::cout << Helper::CRIMSON
-                << "\nInvalid or unavailable message.\n"
-                << Helper::RESET;
+            invalidSelection = true;
 
-            Helper::PauseConsoleWindow();
             continue;
         }
 
         // Play the transmission access sound.
         Sound::Play("Sounds/opendisplay.wav");
 
-        // Display the complete transmission using the sender's identity.
+        // Clear the message list while preserving the C.H.A.O.S. icon.
+        Helper::ClearRightPanel();
+
+        displayRow = 0;
+
+        // Apply the sender's signature color.
         if (message->getSenderID() == "AX000")
         {
             std::cout << Helper::TANGERINE;
@@ -334,29 +475,99 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
         {
             std::cout << Helper::VIOLET;
         }
+        else
+        {
+            std::cout << Helper::CRIMSON;
+        }
 
-        std::cout << Helper::CRIMSON << "\n" << message->getSenderID()
-            << " // TRANSMISSION " << Helper::RESET
-            << message->getMessageID() << "\n";
+        // Display the transmission heading.
+        Helper::MoveCursor(panelStart, displayRow++);
 
-        std::cout << Helper::CRIMSON << "========================================\n" << Helper::RESET;
-        std::cout << message->getMessageText() << "\n";
-        std::cout << Helper::CRIMSON << "========================================\n" << Helper::RESET;
+        std::cout << message->getSenderID()
+            << " // TRANSMISSION "
+            << message->getMessageID();
 
-        // Only incoming transmissions become read when opened.
+        // Display the restricted terminal divider.
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CRIMSON
+            << "====================================================================";
+
+        displayRow++;
+
+        // Restore the sender's signature color for the message body.
+        if (message->getSenderID() == "AX000")
+        {
+            std::cout << Helper::TANGERINE;
+        }
+        else if (message->getSenderID() == "AX008")
+        {
+            std::cout << Helper::VIOLET;
+        }
+        else
+        {
+            std::cout << Helper::CRIMSON;
+        }
+
+        // Render the transmission within the right-hand panel.
+        displayRow = Helper::RenderPositionedText(
+            message->getMessageText(),
+            panelStart,
+            displayRow
+        );
+
+        // Restore the restricted terminal color scheme.
+        std::cout << Helper::CRIMSON;
+
+        displayRow++;
+
+        // Display the closing transmission divider.
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "====================================================================";
+
+        // Mark incoming transmissions as read when opened.
         if (showUnreadMessages)
         {
             message->markAsRead();
 
-            std::cout << Helper::CRIMSON << "\nTransmission marked as read.\n" << Helper::RESET;
+            Helper::MoveCursor(panelStart, displayRow++);
+            std::cout << "Transmission marked as read.";
         }
 
-        Helper::PauseConsoleWindow();
+        displayRow++;
+
+        // Display return navigation.
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "[SPACE] Return";
+
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "====================================================================";
+
+        // Wait for the player to return to the message list.
+        while (true)
+        {
+            Helper::MoveCursor(panelStart, displayRow);
+            std::cout << std::string(110, ' ');
+
+            Helper::MoveCursor(panelStart, displayRow);
+            std::cout << "Select an option: ";
+
+            if (Helper::ReadMenuChoice(true) == 0)
+            {
+                Sound::Play("Sounds/keypress.wav");
+
+                break;
+            }
+
+            Sound::Play("Sounds/invalid.wav");
+
+            Helper::MoveCursor(panelStart, displayRow + 1);
+            std::cout << "Invalid selection. Press SPACE to return.";
+        }
+
+        // Restore the default console color before refreshing the list.
+        std::cout << Helper::RESET;
     }
-
-    
-
-    
 }
 
 // ================= Communication Monitor ====================

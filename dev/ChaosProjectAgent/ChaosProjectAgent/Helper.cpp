@@ -766,13 +766,13 @@ because they no longer can.
     // ================= Input Management =========================
 
     // Read and validate a numeric menu selection.
-    int ReadMenuChoice()
+    int ReadMenuChoice(bool allow_space_exit)
     {
         // Store the player's console input.
         std::string input;
 
-        // Read an entire line of input.
-        if (!std::getline(std::cin, input))
+        // Read input using the shared menu input handler.
+        if (!ReadMenuInput(input, allow_space_exit))
         {
             return -1;
         }
@@ -790,4 +790,64 @@ because they no longer can.
         return choice;
     }
 
+    // Read menu input with optional immediate Spacebar navigation.
+    bool ReadMenuInput(std::string& input, bool allow_space_exit)
+    {
+        // Clear any previously stored input.
+        input.clear();
+
+        // Preserve standard line-based input when Spacebar exit is disabled.
+        if (!allow_space_exit)
+        {
+            return static_cast<bool>(std::getline(std::cin, input));
+        }
+
+        // Read individual keyboard inputs.
+        while (true)
+        {
+            const int key = _getch();
+
+            // Ignore extended keyboard keys.
+            if (key == 0 || key == 224)
+            {
+                _getch();
+                continue;
+            }
+
+            // Return immediately when SPACE is pressed without existing input.
+            if (key == ' ' && input.empty())
+            {
+                input = "0";
+                return true;
+            }
+
+            // Finish entering the menu selection.
+            if (key == '\r')
+            {
+                std::cout << '\n';
+                return true;
+            }
+
+            // Allow the player to correct their input.
+            if (key == '\b')
+            {
+                if (!input.empty())
+                {
+                    input.pop_back();
+                    std::cout << "\b \b";
+                }
+
+                continue;
+            }
+
+            // Store and display printable characters.
+            if (key >= 32 && key <= 126)
+            {
+                input += static_cast<char>(key);
+                std::cout << static_cast<char>(key);
+            }
+        }
+    }
+
 }
+

@@ -28,28 +28,180 @@ AnomalyInterface::AnomalyInterface(Facility& facility)
 
 // ================= Anomaly Management =======================
 
-// Display the anomaly registry.
+// Display the paginated anomaly registry.
 void AnomalyInterface::displayAnomalyRegistry()
 {
-    facility.displayAnomalies();
+    // Track the currently displayed page.
+    int currentPage = 0;
+
+    // Store validation feedback between page refreshes.
+    bool invalidSelection = false;
+
+    while (true)
+    {
+        // Clear the previous display and restore facility status.
+        Helper::ClearRightPanel();
+
+        facility.displayStatus();
+
+        // Retrieve the total number of registry pages.
+        const int totalPages = facility.getAnomalyPageCount();
+
+        // Display the current page of registered anomalies.
+        facility.displayAnomalies(14, currentPage);
+
+        // Position navigation beneath the anomaly entries.
+        short displayRow = Helper::GetCursorPosition().Y + 1;
+
+        // Display the current page number.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Page: "
+            << currentPage + 1
+            << " of "
+            << totalPages;
+
+        // Display previous-page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[1] Previous Page";
+
+        if (currentPage == 0)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display next-page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[2] Next Page";
+
+        if (currentPage >= totalPages - 1)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display return navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[SPACE] Return";
+
+        // Display the standard navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
+
+        // Display validation feedback.
+        if (invalidSelection)
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::SCARLET
+                << "Invalid selection or page unavailable."
+                << Helper::RESET;
+        }
+
+        // Request a navigation command.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Select an option: ";
+
+        const int choice = Helper::ReadMenuChoice(true);
+
+        invalidSelection = false;
+
+        switch (choice)
+        {
+        case 0:
+            // Return to the main facility interface.
+            Sound::Play("Sounds/keypress.wav");
+
+            Helper::ClearRightPanel();
+
+            facility.displayStatus();
+
+            return;
+
+        case 1:
+            // Navigate to the previous page.
+            if (currentPage > 0)
+            {
+                currentPage--;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+
+                invalidSelection = true;
+            }
+
+            break;
+
+        case 2:
+            // Navigate to the next page.
+            if (currentPage < totalPages - 1)
+            {
+                currentPage++;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+
+                invalidSelection = true;
+            }
+
+            break;
+
+        default:
+            // Reject invalid navigation commands.
+            Sound::PlayReject();
+
+            invalidSelection = true;
+
+            break;
+        }
+    }
 }
 
 // ================= Artwork Presentation ======================
 
-// Display the full artwork for a selected anomaly.
-void AnomalyInterface::displayAnomalyArt(const std::string& anomalyID)
+// Display the full artwork for a selected or newly acquired anomaly.
+void AnomalyInterface::displayAnomalyArt(
+    const std::string& anomalyID,
+    bool newly_acquired,
+    int starting_stability
+)
 {
     // Clear the entire console for full-screen artwork viewing.
     Helper::ClearConsoleWindow();
 
+    // Play the anomaly artwork background music.
+    Sound::PlayMusic("Sounds/anxiety.wav");
+
     // Position the cursor at the beginning of the console.
     Helper::MoveCursor(0, 0);
 
-    // Display the anomaly information heading.
-    std::cout << "=================================================="
-        << Helper::STEEL_BLUE
-        << " ANOMALY INFO "
-        << Helper::RESET
+    // Display the appropriate anomaly heading.
+    std::cout << "==================================================";
+
+    if (newly_acquired)
+    {
+        std::cout << Helper::EMERALD
+            << " ANOMALY ACQUIRED ";
+    }
+    else
+    {
+        std::cout << Helper::STEEL_BLUE
+            << " ANOMALY INFO ";
+    }
+
+    std::cout << Helper::RESET
         << "==================================================\n\n";
 
     // Display the complete anomaly artwork and dossier.
@@ -57,6 +209,17 @@ void AnomalyInterface::displayAnomalyArt(const std::string& anomalyID)
 
     // Restore the default console formatting.
     std::cout << Helper::RESET;
+
+    // Display starting stability for newly acquired anomalies.
+    if (newly_acquired && starting_stability >= 0)
+    {
+        std::cout << "\n\n"
+            << Helper::EMERALD
+            << "ANOMALY SUCCESSFULLY REGISTERED"
+            << Helper::RESET
+            << "\nStarting Stability: "
+            << starting_stability << "%";
+    }
 
     // Display the return prompt beneath the artwork.
     std::cout << "\n\nPress "
@@ -68,6 +231,10 @@ void AnomalyInterface::displayAnomalyArt(const std::string& anomalyID)
 
     // Wait for the player to acknowledge the artwork.
     Helper::PauseConsoleWindow(true);
+
+    // Restore the facility background music.
+    Sound::PlayMusic("Sounds/facility.wav");
+    Sound::SetMusicVolume(30);
 
     // Clear the artwork before restoring the main menu.
     Helper::ClearConsoleWindow();
@@ -153,16 +320,21 @@ void AnomalyInterface::displayAnomalyViewer()
         // Position the selection prompt.
         Helper::MoveCursor(panelStart, displayRow + 2);
 
-        std::cout << "Enter Anomaly ID to view (or 0 to return): ";
+        std::cout << "Enter Anomaly ID to view (or SPACE to return): ";
 
+        // Read alphanumeric input with Spacebar navigation enabled.
         std::string selectedID;
-        std::getline(std::cin, selectedID);
 
-        // Return to the main menu.
+        if (!Helper::ReadMenuInput(selectedID, true))
+        {
+            return;
+        }
+
+        // Return to the main menu when SPACE or 0 is entered.
         if (selectedID == "0")
         {
             // Play confirmation audio for returning to the main menu.
-            Sound::PlayAccept();
+            Sound::Play("Sounds/keypress.wav");
 
             return;
         }
@@ -239,75 +411,186 @@ void AnomalyInterface::displayAnomalyViewer()
 // Allow the player to perform anomaly maintenance.
 void AnomalyInterface::performAnomalyMaintenance()
 {
-    // Display the anomalies so the player can choose one.
-    facility.displayAnomalies();
+    // Track the currently displayed anomaly page.
+    int currentPage = 0;
 
-    // Retrieve the current cursor position after displaying the registry.
-    COORD anomalyPanelPosition = Helper::GetCursorPosition();
+    // Store maintenance and validation feedback between refreshes.
+    std::string statusMessage;
+    bool successfulMaintenance = false;
 
-    // Position the maintenance prompt beneath the anomaly registry.
-    Helper::MoveCursor(60, anomalyPanelPosition.Y + 1);
+    // Define the amount of stability restored by maintenance.
+    constexpr int repairAmount = 25;
 
-    std::cout << "Enter the ID of the anomaly to maintain: ";
-
-    // Collect the selected anomaly ID.
-    int anomalyId = Helper::ReadMenuChoice();
-
-    if (anomalyId == -1)
+    // Keep the maintenance interface open until the player returns.
+    while (true)
     {
-        // Play failure audio for invalid anomaly ID input.
-        Sound::PlayReject();
+        // Clear the previous display.
+        Helper::ClearRightPanel();
 
-        // Retrieve the current panel position.
-        COORD errorPosition = Helper::GetCursorPosition();
+        // Display current facility resources.
+        facility.displayStatus();
 
-        // Display the validation message beneath the prompt.
-        Helper::MoveCursor(60, errorPosition.Y);
+        // Retrieve the total number of anomaly pages.
+        const int totalPages = facility.getAnomalyPageCount();
 
-        std::cout << Helper::SCARLET
-            << "Invalid anomaly ID input."
+        // Display the current page of registered anomalies.
+        facility.displayAnomalies(14, currentPage);
+
+        // Position navigation beneath the anomaly entries.
+        short displayRow = Helper::GetCursorPosition().Y + 1;
+
+        // Display the current page number.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Page: "
+            << currentPage + 1
+            << " of "
+            << totalPages;
+
+        // Display previous-page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[P] Previous Page";
+
+        if (currentPage == 0)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display next-page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[N] Next Page";
+
+        if (currentPage >= totalPages - 1)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display return navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[SPACE] Return";
+
+        // Display the standard navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
             << Helper::RESET;
 
-        return;
+        // Display the previous maintenance or validation result.
+        if (!statusMessage.empty())
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout
+                << (successfulMaintenance
+                    ? Helper::EMERALD
+                    : Helper::SCARLET)
+                << statusMessage
+                << Helper::RESET;
+        }
+
+        // Request an anomaly ID or navigation command.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Enter Anomaly ID or navigation command: ";
+
+        std::string input;
+
+        // Read input with Spacebar navigation enabled.
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            return;
+        }
+
+        // Reset feedback before processing the next command.
+        statusMessage.clear();
+        successfulMaintenance = false;
+
+        // Return to the main facility interface.
+        if (input == "0")
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            Helper::ClearRightPanel();
+
+            facility.displayStatus();
+
+            return;
+        }
+
+        // Navigate to the previous page.
+        if (input == "P" || input == "p")
+        {
+            if (currentPage > 0)
+            {
+                currentPage--;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+
+                statusMessage = "Previous page unavailable.";
+            }
+
+            continue;
+        }
+
+        // Navigate to the next page.
+        if (input == "N" || input == "n")
+        {
+            if (currentPage < totalPages - 1)
+            {
+                currentPage++;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+
+                statusMessage = "Next page unavailable.";
+            }
+
+            continue;
+        }
+
+        // Validate and convert the selected anomaly ID.
+        int anomalyId = 0;
+
+        if (!Helper::TryParseInteger(input, anomalyId) ||
+            anomalyId < 1)
+        {
+            Sound::PlayReject();
+
+            statusMessage = "Invalid anomaly ID input.";
+
+            continue;
+        }
+
+        // Attempt maintenance through the Facility system.
+        if (facility.performAnomalyMaintenance(
+            anomalyId, repairAmount))
+        {
+            // Play dedicated anomaly maintenance audio.
+            Sound::Play("Sounds/cute.wav");
+
+            successfulMaintenance = true;
+
+            statusMessage =
+                "Maintenance completed successfully!";
+        }
+        else
+        {
+            // Play failure audio for unsuccessful maintenance.
+            Sound::PlayReject();
+
+            statusMessage =
+                "Maintenance failed. Verify the anomaly ID and facility resources.";
+        }
     }
-
-    // Set the amount of stability restored by maintenance.
-    const int repairAmount = 25;
-
-    // Attempt maintenance through the Facility system.
-    if (facility.performAnomalyMaintenance(anomalyId, repairAmount))
-    {
-        // Play dedicated anomaly maintenance audio.
-        Sound::Play("Sounds/cute.wav");
-
-        // Display the successful maintenance result.
-        COORD resultPosition = Helper::GetCursorPosition();
-        Helper::MoveCursor(60, resultPosition.Y + 1);
-
-        std::cout << Helper::EMERALD
-            << "Maintenance completed successfully!"
-            << Helper::RESET;
-    }
-    else
-    {
-        // Play failure audio for unsuccessful maintenance.
-        Sound::PlayReject();
-
-        // Display the maintenance failure result.
-        COORD resultPosition = Helper::GetCursorPosition();
-        Helper::MoveCursor(60, resultPosition.Y + 1);
-
-        std::cout << Helper::SCARLET
-            << "Maintenance failed. Verify the anomaly ID and facility resources."
-            << Helper::RESET;
-    }
-
-    // Clear the maintenance interaction before displaying updated information.
-    Helper::ClearRightPanel();
-
-    // Display updated facility statistics.
-    facility.displayStatus();
-
-    // Display the updated anomaly registry beneath facility status.
-    facility.displayAnomalies(14);
 }

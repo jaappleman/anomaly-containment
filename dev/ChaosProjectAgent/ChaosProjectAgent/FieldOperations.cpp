@@ -65,9 +65,8 @@ void FieldOperations::manageFieldOperations()
     // Play confirmation audio after Field Operations access is authorized.
     Sound::PlayAccept();
 
-    int choice = 0;
-
-    while (choice != 3)
+    // Keep Field Operations open until the player returns.
+    while (true)
     {
         // Clear the previous Field Operations display.
         Helper::ClearRightPanel();
@@ -88,20 +87,25 @@ void FieldOperations::manageFieldOperations()
         std::cout << "[2] Active Missions";
 
         Helper::MoveCursor(60, 4);
-        std::cout << "[3] Return to Main Menu";
+        std::cout << "[SPACE] Return";
 
         // Display the menu divider.
         Helper::MoveCursor(60, 6);
 
-        std::cout << "====================================================================";
+        // Display the menu divider.
+        Helper::MoveCursor(60, 6);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
 
         // Position the selection prompt.
         Helper::MoveCursor(60, 8);
 
         std::cout << "Enter your choice: ";
 
-        // Read and validate the player's selection.
-        choice = Helper::ReadMenuChoice();
+        // Read the selection with Spacebar navigation enabled.
+        const int choice = Helper::ReadMenuChoice(true);
 
         switch (choice)
         {
@@ -116,27 +120,21 @@ void FieldOperations::manageFieldOperations()
             // Play confirmation audio for viewing active missions.
             Sound::PlayAccept();
 
+            // Display active missions and handle return navigation.
             displayActiveMissions();
 
-            // Wait for the player to review the active missions.
-            {
-                COORD currentPosition = Helper::GetCursorPosition();
-
-                Helper::MoveCursor(60, currentPosition.Y + 2);
-
-                std::cout << "Press Enter to return to Field Operations...";
-
-                Helper::PauseConsoleWindow(true);
-            }
             break;
 
-        case 3:
-            // Play confirmation audio for returning to the main menu.
-            Sound::PlayAccept();
+        case 0:
+            // Play dedicated return navigation audio.
+            Sound::Play("Sounds/keypress.wav");
 
-            // Return to the main menu.
+            // Clear the right panel before returning.
             Helper::ClearRightPanel();
+
+            // Restore the facility status display.
             facility.displayStatus();
+
             return;
 
         default:
@@ -210,7 +208,7 @@ void FieldOperations::displayMissionBoard()
         // Display the current page number.
         Helper::MoveCursor(60, 1);
 
-        std::cout << "Page " << currentPage + 1
+        std::cout << "Page: " << currentPage + 1
             << " of " << totalPages;
 
         // Determine which missions belong on this page.
@@ -298,94 +296,119 @@ void FieldOperations::displayMissionBoard()
         displayRow++;
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[1] << Previous Page";
+        std::cout << "[P] Previous Page";
 
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "[2] Next Page >>";
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "[3] Select a Mission";
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "[4] Return";
-
-        Helper::MoveCursor(60, displayRow + 1);
-        std::cout << "Enter your choice: ";
-
-        // Read and validate the player's selection.
-        int choice = Helper::ReadMenuChoice();
-
-        switch (choice)
+        if (currentPage == 0)
         {
-        case 1:
-            // Navigate to the previous page.
+            std::cout << " (Unavailable)";
+        }
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[N] Next Page";
+
+        if (currentPage >= totalPages - 1)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[1] Select a Mission";
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[SPACE] Return";
+
+        // Display the navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
+
+        // Display the selection prompt.
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Select an option: ";
+
+        // Read numeric or alphabetic navigation input.
+        std::string input;
+
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            return;
+        }
+
+        // Return to Field Operations.
+        if (input == "0")
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            return;
+        }
+
+        // Navigate to the previous page.
+        if (input == "P" || input == "p")
+        {
             if (currentPage > 0)
             {
                 currentPage--;
 
-                // Play page navigation audio.
                 Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
-                // Play failure audio when the previous page is unavailable.
                 Sound::PlayReject();
             }
 
-            break;
+            continue;
+        }
 
-        case 2:
-            // Navigate to the next page.
+        // Navigate to the next page.
+        if (input == "N" || input == "n")
+        {
             if (currentPage < totalPages - 1)
             {
                 currentPage++;
 
-                // Play page navigation audio.
                 Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
-                // Play failure audio when the next page is unavailable.
                 Sound::PlayReject();
             }
 
-            break;
+            continue;
+        }
 
-        case 3:
-            // Play confirmation audio for opening mission selection.
+        // Open the mission selection interface.
+        if (input == "1")
+        {
             Sound::PlayAccept();
 
             selectMission();
-            break;
 
-        case 4:
-            // Play confirmation audio for returning to Field Operations.
-            Sound::PlayAccept();
-
-            return;
-
-        default:
-            // Play failure audio for invalid menu input.
-            Sound::PlayReject();
-
-            Helper::MoveCursor(60, displayRow + 3);
-
-            std::cout << Helper::SCARLET
-                << "Invalid selection."
-                << Helper::RESET;
-
-            // Display the continuation prompt.
-            Helper::MoveCursor(60, displayRow + 5);
-
-            std::cout << "Press "
-                << Helper::BLINK << Helper::SCARLET << "ENTER"
-                << Helper::RESET << " to continue...";
-
-            // Wait for acknowledgement without displaying another prompt.
-            Helper::PauseConsoleWindow(true);
-
-            break;
+            continue;
         }
+
+        // Play failure audio for invalid menu input.
+        Sound::PlayReject();
+
+        // Display invalid selection feedback.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::SCARLET
+            << "Invalid selection."
+            << Helper::RESET;
+
+        // Display the continuation prompt.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << "Press "
+            << Helper::BLINK
+            << Helper::SCARLET
+            << "ENTER"
+            << Helper::RESET
+            << " to continue...";
+
+        Helper::PauseConsoleWindow(true);
     }
 }
 
@@ -450,6 +473,49 @@ void FieldOperations::displayActiveMissions() const
         Helper::MoveCursor(60, displayRow++);
         std::cout << "There are currently no active missions.";
     }
+
+    // Leave spacing before the navigation options.
+    displayRow++;
+
+    // Display the return navigation option.
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "[SPACE] Return";
+
+    // Display the navigation divider.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "===================================================================="
+        << Helper::RESET;
+
+    // Wait for the player to return to Field Operations.
+    while (true)
+    {
+        Helper::MoveCursor(60, displayRow);
+        std::cout << "Select an option: ";
+
+        const int choice = Helper::ReadMenuChoice(true);
+
+        if (choice == 0)
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            return;
+        }
+
+        // Reject unsupported navigation commands.
+        Sound::PlayReject();
+
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << Helper::SCARLET
+            << "Invalid selection. Press SPACE to return."
+            << Helper::RESET;
+
+        // Clear the previous input before displaying the prompt again.
+        Helper::MoveCursor(60, displayRow);
+        std::cout << std::string(110, ' ');
+    }
 }
 
 // ================= Mission Selection ========================
@@ -464,10 +530,18 @@ void FieldOperations::selectMission()
     // Position the mission ID prompt beneath the existing menu prompt.
     Helper::MoveCursor(60, currentPosition.Y + 1);
 
-    std::cout << "Enter the ID of the mission you wish to inspect: ";
+    std::cout << "Enter Mission ID to inspect (or SPACE to return): ";
 
-    // Read and validate the requested mission ID.
-    const int missionID = Helper::ReadMenuChoice();
+    // Read the mission ID with Spacebar navigation enabled.
+    const int missionID = Helper::ReadMenuChoice(true);
+
+    // Return to the Mission Board before validating the mission ID.
+    if (missionID == 0)
+    {
+        Sound::Play("Sounds/keypress.wav");
+
+        return;
+    }
 
     Mission* mission = missionDatabase.getMissionByID(missionID);
 
@@ -561,7 +635,7 @@ void FieldOperations::selectMission()
 
     Helper::MoveCursor(60, deploymentRow++);
 
-    std::cout << "[2] Cancel";
+    std::cout << "[SPACE] Return";
 
     // Display the menu divider.
     Helper::MoveCursor(60, deploymentRow++);
@@ -575,8 +649,8 @@ void FieldOperations::selectMission()
 
     std::cout << "Enter your choice: ";
 
-    // Read and validate the player's deployment selection.
-    const int choice = Helper::ReadMenuChoice();
+    // Read the deployment selection with Spacebar navigation enabled.
+    const int choice = Helper::ReadMenuChoice(true);
 
     switch (choice)
     {
@@ -648,18 +722,12 @@ void FieldOperations::selectMission()
 
         break;
 
-    case 2:
-    {
-        // Play confirmation audio for cancelling mission selection.
-        Sound::PlayAccept();
+    case 0:
+        // Play dedicated return navigation audio.
+        Sound::Play("Sounds/keypress.wav");
 
-        short resultRow = Helper::GetCursorPosition().Y + 1;
-
-        Helper::MoveCursor(60, resultRow++);
-        std::cout << "Mission selection cancelled.";
-
-        break;
-    }
+        // Return to the Mission Board without deploying the mission.
+        return;
 
     default:
     {
@@ -786,13 +854,29 @@ void FieldOperations::assignMissionStaff(Mission* mission)
         // Continue beneath the available staff roster.
         displayRow = Helper::GetCursorPosition().Y + 1;
 
+        // Display the return navigation option.
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[SPACE] Return";
+
+        // Display the navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
+
         // Request the ID of a staff member to assign.
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "Enter a Staff ID to assign (0 to finish, -1 to abandon): ";
+        std::cout << "Enter Staff ID to assign: ";
 
-        // Read the complete input line.
+        // Read input with Spacebar navigation enabled.
         std::string input;
-        std::getline(std::cin, input);
+
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            abandonMissionAssignment(mission->getMissionID());
+            return;
+        }
 
         // Validate the entered staff ID.
         int staffID = 0;
@@ -811,31 +895,13 @@ void FieldOperations::assignMissionStaff(Mission* mission)
             continue;
         }
 
-        if (staffID == -1)
+        // Cancel the assignment and release all assigned personnel.
+        if (staffID == 0 || staffID == -1)
         {
             abandonMissionAssignment(mission->getMissionID());
-            return;
-        }
 
-        if (staffID == 0)
-        {
-            // Determine whether sufficient personnel have been assigned.
-            if (hasRequiredMissionStaff(mission))
-            {
-                Sound::PlayAccept();
-            }
-            else
-            {
-                Sound::PlayReject();
-            }
+            Sound::Play("Sounds/keypress.wav");
 
-            if (facility.getMissionAssignedStaffCount(mission->getMissionID()) == 0)
-            {
-                facility.unregisterMissionAssignment(mission->getMissionID());
-            }
-
-            Helper::MoveCursor(60, displayRow++);
-            std::cout << "Staff assignment finished.";
             return;
         }
 

@@ -76,10 +76,10 @@ void StaffInterface::displayStaffRoster(
 
         // Position navigation beneath the displayed roster.
         short displayRow =
-            Helper::GetCursorPosition().Y + 2;
+            Helper::GetCursorPosition().Y + 0;
 
         // Display the current page and total page count.
-        Helper::MoveCursor(60, displayRow++);
+        Helper::MoveCursor(60, displayRow);
 
         std::cout << "Page: "
             << currentPage + 1
@@ -111,7 +111,7 @@ void StaffInterface::displayStaffRoster(
         // Display the return option.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "[0] Return";
+        std::cout << "[SPACE] Return";
 
         // Display the navigation divider.
         Helper::MoveCursor(60, displayRow++);
@@ -136,7 +136,7 @@ void StaffInterface::displayStaffRoster(
         std::cout << "Select an option: ";
 
         // Read and validate the player's selection.
-        const int choice = Helper::ReadMenuChoice();
+        const int choice = Helper::ReadMenuChoice(true);
 
         // Reset the validation state.
         invalidSelection = false;
@@ -144,8 +144,8 @@ void StaffInterface::displayStaffRoster(
         switch (choice)
         {
         case 0:
-            // Play confirmation audio for returning.
-            Sound::PlayAccept();
+            // Play dedicated return navigation audio.
+            Sound::Play("Sounds/keypress.wav");
 
             return;
 
@@ -214,32 +214,48 @@ void StaffInterface::hireStaff()
 
     // Display available staff specializations.
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "1. Researcher (200 Credits)";
+    std::cout << "[1] Researcher (200 Credits)";
 
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "2. Technician (150 Credits)";
+    std::cout << "[2] Technician (150 Credits)";
 
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "3. Containment Specialist (200 Credits)";
+    std::cout << "[3] Containment Specialist (200 Credits)";
 
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "4. Security Officer (200 Credits)";
+    std::cout << "[4] Security Officer (200 Credits)";
 
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "5. Medical Officer (250 Credits)";
+    std::cout << "[5] Medical Officer (250 Credits)";
 
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "6. Mission Specialist (300 Credits)";
+    std::cout << "[6] Mission Specialist (300 Credits)";
 
+    // Display the return navigation option.
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "====================================================================";
+    std::cout << "[SPACE] Return";
+
+    // Display the navigation divider.
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << Helper::STEEL_BLUE
+        << "===================================================================="
+        << Helper::RESET;
 
     // Request the specialization selection.
     Helper::MoveCursor(60, displayRow);
     std::cout << "Select a specialization: ";
 
-    int choice = Helper::ReadMenuChoice();
+    // Read the specialization selection with Spacebar navigation enabled.
+    const int choice = Helper::ReadMenuChoice(true);
 
+    // Return to the main menu when SPACE or 0 is entered.
+    if (choice == 0)
+    {
+        // Play dedicated return navigation audio.
+        Sound::Play("Sounds/keypress.wav");
+
+        return;
+    }
 
     int hiringCost = 0;
 
@@ -399,68 +415,195 @@ void StaffInterface::hireStaff()
 // Allow the player to dismiss an available staff member.
 void StaffInterface::dismissStaff()
 {
-    // Display the dismissal heading in the right-hand panel.
-    Helper::MoveCursor(60, 0);
+    // Begin on the first roster page.
+    int currentPage = 0;
 
-    std::cout << "==============================================="
-        << Helper::STEEL_BLUE
-        << " STAFF DISMISSAL "
-        << Helper::RESET
-        << "====";
+    // Store validation and dismissal feedback.
+    std::string statusMessage;
+    bool successfulDismissal = false;
 
-    // Display the interactive, paginated staff roster.
-    displayStaffRoster();
-
-    // Request the staff ID above the roster.
-    Helper::MoveCursor(60, 12);
-    std::cout << "Enter the ID of the staff member to dismiss: ";
-
-    // Collect the selected staff ID.
-    int staffId = Helper::ReadMenuChoice();
-
-    if (staffId < 1)
+    // Keep the dismissal interface open until the player returns.
+    while (true)
     {
-        // Play failure audio for invalid staff ID input.
-        Sound::PlayReject();
+        // Retrieve the total number of available pages.
+        const int totalPages =
+            facility.getStaffRosterPageCount();
 
-        // Display the validation message beneath the prompt.
-        Helper::MoveCursor(60, 13);
+        // Keep the current page valid after dismissing staff.
+        if (currentPage >= totalPages)
+        {
+            currentPage = totalPages - 1;
+        }
 
-        std::cout << Helper::SCARLET
-            << "Invalid staff ID."
+        if (currentPage < 0)
+        {
+            currentPage = 0;
+        }
+
+        // Clear the previous interface.
+        Helper::ClearRightPanel();
+
+        // Display the dismissal heading.
+        Helper::MoveCursor(60, 0);
+
+        std::cout << "==============================================="
+            << Helper::STEEL_BLUE
+            << " STAFF DISMISSAL "
+            << Helper::RESET
+            << "====";
+
+        // Display the current roster page.
+        facility.displayStaffRoster(currentPage);
+
+        // Preserve the cursor position beneath the roster.
+        short displayRow = Helper::GetCursorPosition().Y;
+
+        // Display contextual feedback when available.
+        if (!statusMessage.empty())
+        {
+            Helper::MoveCursor(60, 12);
+
+            std::cout
+                << (successfulDismissal
+                    ? Helper::EMERALD
+                    : Helper::SCARLET)
+                << statusMessage
+                << Helper::RESET;
+        }
+
+        // Display the current page number.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Page: "
+            << currentPage + 1
+            << " of "
+            << totalPages;
+
+        // Display previous page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[P] Previous Page";
+
+        if (currentPage == 0)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display next page navigation.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[N] Next Page";
+
+        if (currentPage >= totalPages - 1)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        // Display the return option.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "[SPACE] Return";
+
+        // Display the navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
             << Helper::RESET;
 
-        return;
+        // Display the selection prompt.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "Enter Staff ID or navigation command: ";
+
+        // Read numeric or alphabetic input.
+        std::string input;
+
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            return;
+        }
+
+        // Reset previous feedback.
+        statusMessage.clear();
+        successfulDismissal = false;
+
+        // Return when SPACE or 0 is entered.
+        if (input == "0")
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            return;
+        }
+
+        // Navigate to the previous page.
+        if (input == "P" || input == "p")
+        {
+            if (currentPage > 0)
+            {
+                currentPage--;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+
+                statusMessage = "Previous page unavailable.";
+            }
+
+            continue;
+        }
+
+        // Navigate to the next page.
+        if (input == "N" || input == "n")
+        {
+            if (currentPage < totalPages - 1)
+            {
+                currentPage++;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+
+                statusMessage = "Next page unavailable.";
+            }
+
+            continue;
+        }
+
+        // Store the selected staff ID.
+        int staffId = 0;
+
+        // Validate the numeric staff ID.
+        if (!Helper::TryParseInteger(input, staffId) ||
+            staffId < 1)
+        {
+            Sound::PlayReject();
+
+            statusMessage = "Invalid staff ID.";
+
+            continue;
+        }
+
+        // Attempt dismissal through the Facility system.
+        if (facility.dismissStaff(staffId))
+        {
+            Sound::PlayAccept();
+
+            successfulDismissal = true;
+
+            statusMessage =
+                "Staff member dismissed successfully!";
+        }
+        else
+        {
+            Sound::PlayReject();
+
+            statusMessage =
+                "Dismissal failed. Verify the staff ID and assignment status.";
+        }
     }
-
-    // Attempt to dismiss the selected staff member.
-    if (facility.dismissStaff(staffId))
-    {
-        // Play confirmation audio for successful dismissal.
-        Sound::PlayAccept();
-
-        Helper::MoveCursor(60, 13);
-
-        std::cout << Helper::EMERALD
-            << "Staff member dismissed successfully!"
-            << Helper::RESET;
-    }
-    else
-    {
-        // Play failure audio for unsuccessful dismissal.
-        Sound::PlayReject();
-
-        Helper::MoveCursor(60, 13);
-
-        std::cout << Helper::SCARLET
-            << "Dismissal failed. Verify the staff ID and assignment status."
-            << Helper::RESET;
-    }
-
-    // Display updated facility status.
-    facility.displayStatus();
-
-    // Display the interactive, paginated staff roster.
-    displayStaffRoster();
 }
-

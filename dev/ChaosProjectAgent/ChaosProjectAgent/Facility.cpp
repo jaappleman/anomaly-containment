@@ -90,10 +90,11 @@ void Facility::displayStatus() const
 }
 
 
-// Display all registered anomalies.
-void Facility::displayAnomalies(short startRow) const
+// Display a page of registered anomalies.
+void Facility::displayAnomalies(short startRow, int page) const
 {
-    
+    constexpr int anomaliesPerPage = 10;
+
     // Position the anomaly registry in the right panel.
     Helper::MoveCursor(60, startRow);
 
@@ -101,10 +102,51 @@ void Facility::displayAnomalies(short startRow) const
         << Helper::CYAN << " ANOMALY STATUS "
         << Helper::RESET << "====\n\n";
 
-    for (const Anomaly& anomaly : anomalies)
+    // Handle an empty anomaly registry.
+    if (anomalies.empty())
     {
-        anomaly.displayInfo();
+        Helper::MoveCursor(60, startRow + 2);
+
+        std::cout << "No registered anomalies.\n";
+
+        return;
     }
+
+    // Ensure the requested page is valid.
+    if (page < 0 || page >= getAnomalyPageCount())
+    {
+        return;
+    }
+
+    // Calculate the range of anomalies on the current page.
+    const int startIndex = page * anomaliesPerPage;
+    const int anomalyCount = static_cast<int>(anomalies.size());
+
+    // Display the anomalies belonging to the current page.
+    for (int i = startIndex;
+        i < anomalyCount && i < startIndex + anomaliesPerPage;
+        ++i)
+    {
+        anomalies[i].displayInfo();
+    }
+}
+
+// Retrieve the total number of anomaly registry pages.
+int Facility::getAnomalyPageCount() const
+{
+    constexpr int anomaliesPerPage = 10;
+
+    const int anomalyCount = static_cast<int>(anomalies.size());
+
+    // Ensure an empty registry still has one display page.
+    if (anomalyCount == 0)
+    {
+        return 1;
+    }
+
+    // Calculate the page count using rounded-up integer division.
+    return (anomalyCount + anomaliesPerPage - 1)
+        / anomaliesPerPage;
 }
 
 // ================= Resource Management ======================
