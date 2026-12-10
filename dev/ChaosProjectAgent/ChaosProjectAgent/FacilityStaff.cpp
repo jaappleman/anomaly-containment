@@ -276,7 +276,8 @@ bool Facility::registerMissionAssignment(int mission_id)
 bool Facility::unregisterMissionAssignment(int mission_id)
 {
     // Find the mission assignment record.
-    MissionAssignment* assignment = findMissionAssignment(mission_id);
+    MissionAssignment* assignment =
+        findMissionAssignment(mission_id);
 
     if (assignment == nullptr)
     {
@@ -284,21 +285,83 @@ bool Facility::unregisterMissionAssignment(int mission_id)
     }
 
     // Copy the assigned staff IDs before modifying the assignment.
-    std::vector<int> assignedStaffIDs = assignment->assignedStaffIDs;
+    const std::vector<int> assignedStaffIDs =
+        assignment->assignedStaffIDs;
+
+    // ================= Pre-Release Validation =================
+
+    // Verify personnel assignment consistency before releasing
+    // any employees.
+    for (int staff_id : assignedStaffIDs)
+    {
+        // Verify that the employee appears exactly once
+        // within this mission's assignment record.
+        if (std::count(
+            assignedStaffIDs.begin(),
+            assignedStaffIDs.end(),
+            staff_id) != 1)
+        {
+            return false;
+        }
+
+        // Verify that the employee appears exactly once
+        // within the global mission assignment registry.
+        if (std::count(
+            staffAssignedToMission.begin(),
+            staffAssignedToMission.end(),
+            staff_id) != 1)
+        {
+            return false;
+        }
+
+        // Verify that the employee is not recorded under
+        // another mission assignment.
+        for (const MissionAssignment& otherAssignment :
+            missionAssignments)
+        {
+            if (otherAssignment.missionID == mission_id)
+            {
+                continue;
+            }
+
+            if (std::find(
+                otherAssignment.assignedStaffIDs.begin(),
+                otherAssignment.assignedStaffIDs.end(),
+                staff_id) !=
+                otherAssignment.assignedStaffIDs.end())
+            {
+                return false;
+            }
+        }
+    }
+
+    // ================= Personnel Release ======================
 
     // Release every employee assigned to this mission.
     for (int staff_id : assignedStaffIDs)
     {
-        unassignStaffFromMission(mission_id, staff_id);
+        if (!unassignStaffFromMission(mission_id, staff_id))
+        {
+            return false;
+        }
     }
 
-    // Remove the mission assignment record.
+    // Verify that no assigned personnel remain.
+    if (!assignment->assignedStaffIDs.empty())
+    {
+        return false;
+    }
+
+    // ================= Assignment Removal =====================
+
+    // Remove the completed mission assignment record.
     for (auto it = missionAssignments.begin();
         it != missionAssignments.end(); ++it)
     {
         if (it->missionID == mission_id)
         {
             missionAssignments.erase(it);
+
             return true;
         }
     }

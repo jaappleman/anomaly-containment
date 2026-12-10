@@ -58,6 +58,10 @@ namespace TestingUtilities
             currentResults.tests_failed -
             previousResults.tests_failed;
 
+        const int suiteDeterministicChecks =
+            currentResults.deterministic_checks -
+            previousResults.deterministic_checks;
+
         const int suiteSimulations =
             currentResults.scenario_simulations -
             previousResults.scenario_simulations;
@@ -81,6 +85,13 @@ namespace TestingUtilities
             << suiteFailed << " Failed"
             << Helper::RESET << '\n';
 
+        // Display deterministic checks when applicable.
+        if (suiteDeterministicChecks > 0)
+        {
+            std::cout << "Deterministic Checks: "
+                << suiteDeterministicChecks << '\n';
+        }
+
         // Display scenario simulations when applicable.
         if (suiteSimulations > 0)
         {
@@ -103,6 +114,7 @@ namespace TestingUtilities
         const int totalExecutions =
             results.tests_passed +
             results.tests_failed +
+            results.deterministic_checks +
             results.scenario_simulations;
 
         // Determine whether all automated tests passed.
@@ -128,6 +140,12 @@ namespace TestingUtilities
             << "Tests Failed: " << results.tests_failed << '\n'
             << Helper::RESET;
 
+        // Display the total deterministic check count.
+        std::cout << Helper::CYAN
+            << "Deterministic Checks: "
+            << results.deterministic_checks << '\n'
+            << Helper::RESET;
+        
         // Display the total scenario simulation count.
         std::cout << Helper::CYAN
             << "Scenario Simulations: "

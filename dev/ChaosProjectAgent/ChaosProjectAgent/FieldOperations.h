@@ -16,6 +16,7 @@
 class Facility;
 class Mission;
 class AnomalyDiscovery;
+class Anomaly;
 
 // ===================== Class Declaration ====================
 
@@ -49,6 +50,13 @@ private:
     void assignMissionStaff(Mission* mission);
     void abandonMissionAssignment(int missionID);
     bool hasRequiredMissionStaff(const Mission* mission) const;
+
+    // ================= Mission Discovery Processing ==========
+
+    // Evaluate mission discovery and select an eligible anomaly.
+    const Anomaly* processMissionDiscovery(
+        const Mission& mission
+    ) const;
 
 public:
     // ===================== Constructor ======================

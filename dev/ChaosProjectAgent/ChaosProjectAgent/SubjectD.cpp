@@ -818,7 +818,7 @@ On 2026-11-02 Dr. L. Brandt got a star. He hadn't told anyone that his daughter 
 
     void AX077()
     {
-        std::cout << R"(
+        std::cout << Helper::LEMON << R"(
                                                                                                     
                                                                                                     
                                                                                                     
@@ -838,12 +838,12 @@ On 2026-11-02 Dr. L. Brandt got a star. He hadn't told anyone that his daughter 
                                        $&&&&&&&&&&&&&&&&&&&&&&&.                                    
                                       $&&&&&&&&&&&&&&&&&&&&&&&&X                                            
                                      x&&&&&&&&&&&&&&&&&&&&X;&&&&.                                   
-                                     &&&&&&&&&&&&&$+;:::;+XX&&&&x     ;X:     .x+                   
+                                     &&&&&&&&&&&&&$+;:::;+XX&&&&x     ;X:     xx+                   
                                     :&&&&&&&&&&&&&&&.    &&x&&&&+$&&&&&&:     +&&.                  
                                     .&&&&&&&&&&&&&&&&x: :+&&&&$;&&&&&&$.                         
                                      $&&&&&&&&&&&&&&&&&&&&&&&:X&&&&$.         X&&.                  
                                      :&&&&&&&&&&&&&&&&&&&&&&&++&&x;:.          ;&                   
-                                      ;&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X                              
+                                      ;&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X                             
                                        .&&&&&&&&&&&&&&&&&&&&&$+::.                                  
                      X&X                 :&&&&&&&&&&&&&&&&&&X                                       
                     ;&&&&x          .;X&&&&&&&&&&&&&&&&&&&&&&&+                                     
@@ -864,19 +864,17 @@ On 2026-11-02 Dr. L. Brandt got a star. He hadn't told anyone that his daughter 
                                                                                                     
                                                                                                     
                                                                                                     
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
-                                                                                                    
+                
 
 [AX077]     The Rubber Debugging Duck
-)";
+
+A small yellow rubber duck sits beside an unused programming terminal. 
+
+When staff explain a software error to it, the error corrects itself without any 
+recorded code changes. Recently, the duck has begun identifying errors in programs 
+that have not yet been written. Its reflection occasionally opens its beak.
+
+)" << Helper::RESET;
     }
 
     void AX078()

@@ -6,6 +6,9 @@
 #include "MissionSpecialist.h"
 #include "Helper.h"
 #include "Sound.h"
+#include "Anomaly.h"
+#include "AnomalyDiscovery.h"
+#include "DiscoveryTypes.h"
 
 #include <iostream>
 #include <string>
@@ -935,6 +938,8 @@ bool FieldOperations::hasRequiredMissionStaff(const Mission* mission) const
         >= mission->getRequiredStaff();
 }
 
+
+
 // ================= Mission Progression ======================
 
 // Advance all currently active missions.
@@ -974,6 +979,31 @@ void FieldOperations::processMissionProgress()
     }
 }
 
+// ================= Mission Discovery Processing =============
+
+// Evaluate mission discovery and select an eligible anomaly.
+const Anomaly* FieldOperations::processMissionDiscovery(
+    const Mission& mission
+) const
+{
+    // Verify that the completed mission qualifies for discovery.
+    if (!anomalyDiscovery.isMissionDiscoveryEligible(mission))
+    {
+        return nullptr;
+    }
+
+    // Execute the independent mission discovery probability roll.
+    if (!anomalyDiscovery.rollMissionDiscovery(mission))
+    {
+        return nullptr;
+    }
+
+    // Select an eligible anomaly from the standard discovery pool.
+    return anomalyDiscovery.selectRandomEligibleAnomaly(
+        DiscoveryPool::Standard
+    );
+}
+
 // ================= Completed Mission Processing =============
 
 // Resolve completed missions and distribute their rewards.
@@ -981,18 +1011,41 @@ void FieldOperations::processCompletedMissions()
 {
     for (Mission& mission : missionDatabase.getMissions())
     {
+        // Ignore missions that have not completed.
         if (!mission.getIsCompleted())
         {
             continue;
         }
 
+        // Prevent previously processed missions from
+        // receiving duplicate rewards.
+        if (mission.getRewardsProcessed())
+        {
+            continue;
+        }
+
+        // Reject completed missions without an assignment record.
+        if (!facility.hasMissionAssignment(mission.getMissionID()))
+        {
+            continue;
+        }
+
+        // Reject completed missions with an incorrect personnel count.
+        if (facility.getMissionAssignedStaffCount(
+            mission.getMissionID()) != mission.getRequiredStaff())
+        {
+            continue;
+        }
+
+        // Calculate the mission outcome if it remains unresolved.
         if (mission.getOutcome() == MissionOutcome::Pending)
         {
             int totalProficiency = 0;
             int specialistCount = 0;
 
             std::vector<int> assignedStaffIDs =
-                facility.getMissionAssignedStaffIDs(mission.getMissionID());
+                facility.getMissionAssignedStaffIDs(
+                    mission.getMissionID());
 
             for (int staffID : assignedStaffIDs)
             {
@@ -1003,7 +1056,9 @@ void FieldOperations::processCompletedMissions()
 
                 if (specialist != nullptr)
                 {
-                    totalProficiency += specialist->getMissionProficiency();
+                    totalProficiency +=
+                        specialist->getMissionProficiency();
+
                     specialistCount++;
                 }
             }
@@ -1012,14 +1067,23 @@ void FieldOperations::processCompletedMissions()
 
             if (specialistCount > 0)
             {
-                averageProficiency = totalProficiency / specialistCount;
+                averageProficiency =
+                    totalProficiency / specialistCount;
             }
 
             mission.calculateOutcome(averageProficiency);
         }
 
+        // Verify that the mission qualifies for reward processing
+        // before modifying facility resources or assignments.
+        if (!mission.canProcessRewards())
+        {
+            continue;
+        }
+
         // Release assigned staff and remove the assignment record.
-        if (!facility.unregisterMissionAssignment(mission.getMissionID()))
+        if (!facility.unregisterMissionAssignment(
+            mission.getMissionID()))
         {
             continue;
         }
@@ -1054,6 +1118,13 @@ void FieldOperations::processCompletedMissions()
         facility.adjustCredits(creditsEarned);
         facility.addResearchPoints(researchEarned);
 
+        // Evaluate the completed mission for anomaly discovery.
+        const Anomaly* discoveredAnomaly =
+            processMissionDiscovery(mission);
+
+        // Mark reward and discovery processing as completed.
+        mission.markRewardsProcessed();
+
         // Display the mission reward summary.
         std::cout << "\n"
             << "=============================="
@@ -1070,7 +1141,19 @@ void FieldOperations::processCompletedMissions()
         std::cout << "Research Received: "
             << researchEarned << '\n';
 
-        std::cout << "Assigned staff have returned to the facility.\n";
+        std::cout
+            << "Assigned staff have returned to the facility.\n";
+
+        // Report a successfully selected discovery candidate.
+        // Actual anomaly acquisition will be implemented in Phase 11E.
+        if (discoveredAnomaly != nullptr)
+        {
+            std::cout << Helper::EMERALD
+                << "Discovery Candidate: "
+                << Helper::RESET
+                << discoveredAnomaly->getAnomalyName()
+                << '\n';
+        }
 
         std::cout << Helper::EMERALD
             << "===================================================================="

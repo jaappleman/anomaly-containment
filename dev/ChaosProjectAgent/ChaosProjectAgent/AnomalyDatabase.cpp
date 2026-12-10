@@ -1186,21 +1186,78 @@ void AnomalyDatabase::initializeDiscoveryPools()
 
     standardDiscoveryPool.reserve(30);
 
-    // Assign standard discovery anomalies here.
+    const int standardIDs[] =
+    {
+        3, 6, 9, 11, 12,
+        14, 16, 22, 24, 25,
+        26, 28, 29, 30, 31,
+        38, 41, 45, 46, 48,
+        55, 57, 61, 65, 66,
+        67, 72, 74, 76, 77
+    };
 
+    for (int anomalyID : standardIDs)
+    {
+        if (!assignAnomalyToDiscoveryPool(
+            anomalyID, DiscoveryPool::Standard))
+        {
+            throw std::logic_error(
+                "Standard discovery pool assignment failed."
+            );
+        }
+    }
 
     // ================= Intelligence Discovery ==============
 
     intelligenceDiscoveryPool.reserve(50);
 
-    // Assign intelligence-exclusive anomalies here.
+    const int intelligenceIDs[] =
+    {
+        4, 10, 15, 18, 20,
+        21, 32, 33, 34, 35,
+        37, 42, 43, 44, 47,
+        49, 50, 51, 52, 54,
+        56, 58, 59, 60, 62,
+        63, 64, 69, 71, 73,
+        75, 78, 79, 80, 81,
+        82, 83, 84, 85, 86,
+        87, 88, 89, 90, 91,
+        93, 95, 96, 97, 98
+    };
 
+    for (int anomalyID : intelligenceIDs)
+    {
+        if (!assignAnomalyToDiscoveryPool(
+            anomalyID, DiscoveryPool::Intelligence))
+        {
+            throw std::logic_error(
+                "Intelligence discovery pool assignment failed."
+            );
+        }
+    }
 
     // ================= Narrative Discovery =================
 
     narrativeDiscoveryPool.reserve(17);
 
-    // Assign shared AX000 and AX008 narrative anomalies here.
+    const int narrativeIDs[] =
+    {
+        5, 7, 13, 17, 19,
+        23, 27, 36, 39, 40,
+        53, 68, 70, 92, 94,
+        99, 100
+    };
+
+    for (int anomalyID : narrativeIDs)
+    {
+        if (!assignAnomalyToDiscoveryPool(
+            anomalyID, DiscoveryPool::Narrative))
+        {
+            throw std::logic_error(
+                "Narrative discovery pool assignment failed."
+            );
+        }
+    }
 }
 
 

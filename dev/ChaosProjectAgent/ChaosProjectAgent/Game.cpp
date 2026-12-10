@@ -372,8 +372,8 @@ void Game::processMenuAction(
         Sound::Play("Sounds/reboot.wav");
 
         // Restore the facility background music.
-        Sound::PlayMusic("Sounds/facility.wav", true);
-        Sound::SetMusicVolume(20);
+        Sound::PlayMusic("Sounds/mainmenu.wav", true);
+        Sound::SetMusicVolume(30);
 
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
@@ -382,12 +382,20 @@ void Game::processMenuAction(
     case ARTWORK_DEBUG_CODE:
         // Play confirmation audio for developer archive access.
         Sound::PlayAccept();
+        
 
         // Clear the main facility interface.
         Helper::ClearConsoleWindow();
 
         // Open the independent artwork debug console.
         ArtworkDebugConsole::run();
+
+        // Play the facility interface restoration sound.
+        Sound::Play("Sounds/reboot.wav");
+
+        // Restore the facility background music.
+        Sound::PlayMusic("Sounds/mainmenu.wav", true);
+        Sound::SetMusicVolume(30);
 
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);

@@ -16,6 +16,7 @@
 class Anomaly;
 class AnomalyDatabase;
 class Facility;
+class Mission;
 
 // ===================== Class Declaration ====================
 
@@ -53,6 +54,45 @@ public:
 
     // Returns uncollected anomalies from the requested discovery pool.
     std::vector<const Anomaly*> getEligibleAnomalies(
+        DiscoveryPool pool
+    ) const;
+
+    // ================= Mission Discovery ========================
+
+    // Retrieve the discovery probability associated with
+    // the mission's current outcome.
+    int getMissionDiscoveryChance(
+        const Mission& mission
+    ) const;
+
+    // Determine whether a completed mission qualifies
+    // for an anomaly discovery attempt.
+    bool isMissionDiscoveryEligible(
+        const Mission& mission
+    ) const;
+
+    // Evaluate a discovery probability against a supplied roll.
+    static bool evaluateDiscoveryRoll(
+        int discovery_chance,
+        int discovery_roll
+    );
+
+    // Perform an independent discovery roll for an eligible mission.
+    bool rollMissionDiscovery(
+        const Mission& mission
+    ) const;
+
+    // ================= Anomaly Selection =====================
+
+    // Select an anomaly from a supplied candidate collection
+    // using a validated selection index.
+    static const Anomaly* selectAnomalyByIndex(
+        const std::vector<const Anomaly*>& eligible_anomalies,
+        int selection_index
+    );
+
+    // Randomly select an eligible anomaly from the requested pool.
+    const Anomaly* selectRandomEligibleAnomaly(
         DiscoveryPool pool
     ) const;
 };

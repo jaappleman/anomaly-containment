@@ -57,6 +57,9 @@ private:
     bool isActive;
     bool isCompleted;
 
+    // Tracks whether mission reward processing has concluded.
+    bool rewardsProcessed;
+
 public:
     // ===================== Constructor ======================
 
@@ -106,4 +109,15 @@ public:
 
     bool startMission();
     void advanceMission();
+
+    // ================= Reward Processing ========================
+
+    // Determine whether mission rewards have been processed.
+    bool getRewardsProcessed() const;
+
+    // Determine whether the mission is eligible for reward processing.
+    bool canProcessRewards() const;
+
+    // Mark mission reward processing as completed.
+    bool markRewardsProcessed();
 };

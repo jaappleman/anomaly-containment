@@ -37,7 +37,8 @@ Mission::Mission(
     discoveryReward(discovery_reward),
     daysRemaining(mission_duration),
     isActive(false),
-    isCompleted(false)
+    isCompleted(false),
+    rewardsProcessed(false)
 {
     // Restrict successful mission discovery probability
     // to the permitted range of 0–100%.
@@ -269,4 +270,63 @@ void Mission::advanceMission()
         isActive = false;
         isCompleted = true;
     }
+}
+
+// ================= Reward Processing ========================
+
+// Determine whether mission rewards have been processed.
+bool Mission::getRewardsProcessed() const
+{
+    return rewardsProcessed;
+}
+
+// Determine whether the mission is eligible for reward processing.
+bool Mission::canProcessRewards() const
+{
+    // Reject missions that have not completed.
+    if (!isCompleted)
+    {
+        return false;
+    }
+
+    // Reject missions that are still active.
+    if (isActive)
+    {
+        return false;
+    }
+
+    // Prevent repeated reward processing.
+    if (rewardsProcessed)
+    {
+        return false;
+    }
+
+    // Verify that the mission has a recognized resolved outcome.
+    switch (outcome)
+    {
+    case MissionOutcome::Success:
+    case MissionOutcome::PartialSuccess:
+    case MissionOutcome::Failure:
+    case MissionOutcome::CriticalIncident:
+        return true;
+
+    case MissionOutcome::Pending:
+    default:
+        return false;
+    }
+}
+
+// Mark mission reward processing as completed.
+bool Mission::markRewardsProcessed()
+{
+    // Verify that the mission qualifies for reward processing.
+    if (!canProcessRewards())
+    {
+        return false;
+    }
+
+    // Permanently mark this mission's rewards as processed.
+    rewardsProcessed = true;
+
+    return true;
 }

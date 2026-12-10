@@ -13,15 +13,6 @@
 #include "DiscoveryTypes.h"
 #include <vector>
 
-// ================= Testing Forward Declarations =============
-
-namespace Testing
-{
-    struct TestResults;
-
-    void testAnomalyDiscovery(TestResults& results);
-}
-
 // ===================== Class Declaration ====================
 
 class AnomalyDatabase
@@ -64,13 +55,6 @@ private:
     bool assignAnomalyToDiscoveryPool(
         int anomaly_id,
         DiscoveryPool pool
-    );
-
-    // ===================== Testing Access ===================
-
-    // Allows controlled discovery pool configuration during testing.
-    friend void Testing::testAnomalyDiscovery(
-        Testing::TestResults& results
     );
 
 public:
@@ -118,8 +102,6 @@ public:
     const std::vector<const Anomaly*>& getNarrativeDiscoveryPool() const;
 
     // ================= Pool Validation ======================
-
-    
 
     // Verifies the integrity of all discovery pools.
     bool validateDiscoveryPools() const;

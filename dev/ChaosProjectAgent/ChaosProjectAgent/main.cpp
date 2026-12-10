@@ -14,8 +14,8 @@ int main()
     Sound::StopMusic();
 
     // Begin continuous facility ambience.
-    Sound::PlayMusic("Sounds/facility.wav", true);
-    Sound::SetMusicVolume(20);
+    Sound::PlayMusic("Sounds/mainmenu.wav", true);
+    Sound::SetMusicVolume(30);
 
     // Initialize and run the game.
     Game game;

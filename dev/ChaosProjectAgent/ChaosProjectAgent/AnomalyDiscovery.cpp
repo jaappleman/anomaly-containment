@@ -10,6 +10,9 @@
 #include "AnomalyDiscovery.h"
 #include "Facility.h"
 #include "Anomaly.h"
+#include "Mission.h"
+
+#include <random>
 #include <vector>
 
 // ======================= Constructor ========================
@@ -70,6 +73,194 @@ AnomalyDiscovery::getEligibleAnomalies(
     return eligibleAnomalies;
 }
 
+// Retrieve the discovery probability associated with
+// the mission's current outcome.
+int AnomalyDiscovery::getMissionDiscoveryChance(
+    const Mission& mission
+) const
+{
+    // Retrieve the mission's configured discovery probabilities.
+    const DiscoveryRewardConfig& discoveryReward =
+        mission.getDiscoveryReward();
+
+    // Select the probability associated with the mission outcome.
+    switch (mission.getOutcome())
+    {
+    case MissionOutcome::Success:
+        return discoveryReward.successChance;
+
+    case MissionOutcome::PartialSuccess:
+        return discoveryReward.partialSuccessChance;
+
+    case MissionOutcome::Pending:
+    case MissionOutcome::Failure:
+    case MissionOutcome::CriticalIncident:
+    default:
+        return 0;
+    }
+}
+
+// Determine whether a completed mission qualifies
+// for an anomaly discovery attempt.
+bool AnomalyDiscovery::isMissionDiscoveryEligible(
+    const Mission& mission
+) const
+{
+    // Reject missions that have not been completed.
+    if (!mission.getIsCompleted())
+    {
+        return false;
+    }
+
+    // Reject missions that are still active.
+    if (mission.getIsActive())
+    {
+        return false;
+    }
+
+    // Require a positive outcome-specific discovery probability.
+    return getMissionDiscoveryChance(mission) > 0;
+}
+
+// Evaluate a discovery probability against a supplied roll.
+bool AnomalyDiscovery::evaluateDiscoveryRoll(
+    int discovery_chance,
+    int discovery_roll
+)
+{
+    // Reject probabilities outside the permitted range.
+    if (discovery_chance < 0 ||
+        discovery_chance > 100)
+    {
+        return false;
+    }
+
+    // Reject rolls outside the permitted range.
+    if (discovery_roll < 1 ||
+        discovery_roll > 100)
+    {
+        return false;
+    }
+
+    // Determine whether the discovery roll succeeds.
+    return discovery_roll <= discovery_chance;
+}
+
+// Perform an independent discovery roll for an eligible mission.
+bool AnomalyDiscovery::rollMissionDiscovery(
+    const Mission& mission
+) const
+{
+    // Reject missions that do not qualify for discovery.
+    if (!isMissionDiscoveryEligible(mission))
+    {
+        return false;
+    }
+
+    // Retrieve the outcome-specific discovery probability.
+    const int discoveryChance =
+        getMissionDiscoveryChance(mission);
+
+    // Guarantee discovery when the probability is 100 percent.
+    if (discoveryChance == 100)
+    {
+        return true;
+    }
+
+    // Initialize an independent discovery random number generator.
+    static std::mt19937 randomGenerator(
+        std::random_device{}()
+    );
+
+    // Generate a uniformly distributed roll from 1 to 100.
+    std::uniform_int_distribution<int> distribution(1, 100);
+
+    const int discoveryRoll =
+        distribution(randomGenerator);
+
+    // Evaluate the generated roll against the discovery probability.
+    return evaluateDiscoveryRoll(
+        discoveryChance,
+        discoveryRoll
+    );
+}
+
+// Select an anomaly from a supplied candidate collection
+// using a validated selection index.
+const Anomaly* AnomalyDiscovery::selectAnomalyByIndex(
+    const std::vector<const Anomaly*>& eligible_anomalies,
+    int selection_index
+)
+{
+    // Reject empty candidate collections.
+    if (eligible_anomalies.empty())
+    {
+        return nullptr;
+    }
+
+    // Reject negative selection indices.
+    if (selection_index < 0)
+    {
+        return nullptr;
+    }
+
+    // Reject indices outside the candidate collection.
+    if (selection_index >=
+        static_cast<int>(eligible_anomalies.size()))
+    {
+        return nullptr;
+    }
+
+    // Return the selected master anomaly pointer.
+    return eligible_anomalies[selection_index];
+}
+
+// Randomly select an eligible anomaly from the requested pool.
+const Anomaly* AnomalyDiscovery::selectRandomEligibleAnomaly(
+    DiscoveryPool pool
+) const
+{
+    // Generate the dynamically filtered candidate collection.
+    const std::vector<const Anomaly*> eligibleAnomalies =
+        getEligibleAnomalies(pool);
+
+    // Reject empty candidate collections.
+    if (eligibleAnomalies.empty())
+    {
+        return nullptr;
+    }
+
+    // Return the only eligible candidate without generating
+    // an unnecessary random selection index.
+    if (eligibleAnomalies.size() == 1)
+    {
+        return selectAnomalyByIndex(eligibleAnomalies, 0);
+    }
+
+    // Initialize an independent anomaly selection generator.
+    static std::mt19937 randomGenerator(
+        std::random_device{}()
+    );
+
+    // Define the valid candidate index range.
+    const int maximumIndex =
+        static_cast<int>(eligibleAnomalies.size()) - 1;
+
+    // Generate a uniformly distributed candidate index.
+    std::uniform_int_distribution<int> distribution(
+        0,
+        maximumIndex
+    );
+
+    const int selectionIndex =
+        distribution(randomGenerator);
+
+    // Return the selected eligible master anomaly.
+    return selectAnomalyByIndex(
+        eligibleAnomalies,
+        selectionIndex
+    );
+}
 
 // Determine whether an anomaly has already been collected.
 bool AnomalyDiscovery::isAnomalyCollected(

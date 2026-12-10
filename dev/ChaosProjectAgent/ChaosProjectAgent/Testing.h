@@ -16,6 +16,8 @@ namespace Testing
         int tests_passed = 0;
         int tests_failed = 0;
         int scenario_simulations = 0;
+        // Tracks individual exhaustive deterministic evaluations.
+        int deterministic_checks = 0;
     };
 
     // ===================== Test Execution ===================
@@ -30,10 +32,6 @@ namespace Testing
     void testAnomalyStabilityDecay(TestResults& results);
 
     void testAnomalyRegistration(TestResults& results);
-
-    void testAnomalyCatalog(TestResults& results);
-
-    void testAnomalyDiscovery(TestResults& results);
 
     void testResearchSystem(TestResults& results);
 
@@ -56,17 +54,6 @@ namespace Testing
     void testMedicalOfficer(TestResults& results);
 
     void testMissionSpecialist(TestResults& results);
-
-    // ==================== Mission Tests =====================
-
-    void testMissionOutcomes(TestResults& results);
-
-    // Verify mission discovery reward configuration.
-    void testMissionDiscoveryConfiguration(TestResults& results);
-
-    void testMissionCatalogDiscoveryConfiguration(
-        TestResults& results
-    );
 
     // =============== Staff Generation Tests =================
 

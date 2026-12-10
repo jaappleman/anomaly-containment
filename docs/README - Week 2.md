@@ -83,7 +83,7 @@ Employee condition.
 Current assignment status.
 Mission Proficiency for Mission Specialists.
 
-The system uses an abstract Staff base class with specialized derived classes for different employee roles. Staff members are managed through a std::vector<std::unique_ptr<Staff>>, allowing different staff types to be stored and managed through a common collection.
+The system uses an abstract Staff base class with specialized derived classes for different employee roles. Staff members are managed through a std::vector<std::unique_ptr< Staff >>, allowing different staff types to be stored and managed through a common collection.
 
 #### Dynamic Staff Recruitment and Skill Generation
 
@@ -116,7 +116,8 @@ It provides access to an undocumented Foundation internal terminal, giving playe
 
 I'm keeping its full purpose undisclosed for now so that its discovery remains part of the experience as development progresses.
 
-#### Anomaly Database: Scope Adjustment
+#### A
+nomaly Database: Scope Adjustment
 
 I originally planned a more elaborate dossier system with multiple unlockable information fields for each anomaly.
 

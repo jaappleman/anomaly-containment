@@ -114,6 +114,7 @@ struct DailyResourceChanges
 class Facility
 {
 private:
+
     // ================= Facility Resources ====================
 
     int power;
