@@ -360,8 +360,8 @@ void Game::processMenuAction(
 
     case SECRET_CONSOLE_CODE:
         // Switch to restricted terminal background music.
-        Sound::PlayMusic("Sounds/suspense.wav", true);
-        Sound::SetMusicVolume(30);
+        Sound::PlayMusic("Sounds/embracethechaos.wav", true);
+        Sound::SetMusicVolume(20);
 
         // Play the restricted terminal activation sound.
         Sound::Play("Sounds/chaos.wav");
@@ -372,9 +372,8 @@ void Game::processMenuAction(
         // Play the facility interface restoration sound.
         Sound::Play("Sounds/reboot.wav");
 
-        // Restore the facility background music.
-        Sound::PlayMusic("Sounds/mainmenu.wav", true);
-        Sound::SetMusicVolume(30);
+        // Restore the background music assigned to the current facility day.
+        Sound::PlayDailyMusic(facility.getCurrentDay());
 
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
@@ -394,9 +393,8 @@ void Game::processMenuAction(
         // Play the facility interface restoration sound.
         Sound::Play("Sounds/reboot.wav");
 
-        // Restore the facility background music.
-        Sound::PlayMusic("Sounds/mainmenu.wav", true);
-        Sound::SetMusicVolume(30);
+        // Restore the background music assigned to the current facility day.
+        Sound::PlayDailyMusic(facility.getCurrentDay());
 
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
@@ -495,6 +493,9 @@ void Game::processMenuAction(
 // Run the main game loop.
 void Game::run()
 {
+    // Play the background music assigned to the current facility day.
+    Sound::PlayDailyMusic(facility.getCurrentDay());
+
     // Display the main menu once.
     displayMainMenu();
 
@@ -637,7 +638,7 @@ void Game::advanceDay()
     }
 
     // Process a possible random facility event after
-// all newly acquired anomalies have been displayed.
+    // all newly acquired anomalies have been displayed.
     const bool randomEventOccurred =
         RandomEvent::processDailyEvent(facility);
 
@@ -698,4 +699,7 @@ void Game::advanceDay()
         Helper::MoveCursor(60, summaryRow++);
         std::cout << "No missions completed today.";
     }
+
+    // Play the background music assigned to the new facility day.
+    Sound::PlayDailyMusic(facility.getCurrentDay());
 }

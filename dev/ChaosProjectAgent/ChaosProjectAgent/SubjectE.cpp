@@ -374,7 +374,7 @@ Director had worn that morning. He's still wearing his.
 
 [AX085]     The ID Orchard
 
-Class: Botanical · Threat: AMBERA dead tree grows through the cracked tiles of the sealed Atrium Garden. 
+A dead tree grows through the cracked tiles of the sealed Atrium Garden. 
 
 It has never had leaves. A new staff ID badge appears on its branches whenever someone is hired. 
 

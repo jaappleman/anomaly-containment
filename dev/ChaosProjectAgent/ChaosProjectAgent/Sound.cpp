@@ -9,6 +9,8 @@
 #include <playsoundapi.h>
 #include <mmsystem.h>
 #include <algorithm>
+#include <vector>
+#include <cstddef>
 
 #pragma comment(lib, "winmm.lib")
 
@@ -119,4 +121,40 @@ void Sound::SetMusicVolume(int volume)
 
     // Apply the requested volume.
     mciSendStringA(command.c_str(), nullptr, 0, nullptr);
+}
+
+// Play the background music assigned to the current facility day.
+void Sound::PlayDailyMusic(int currentDay)
+{
+    // Define the daily background music volume.
+    constexpr int DAILY_MUSIC_VOLUME = 20;
+
+    // Define the rotating background music playlist.
+    static const std::vector<std::string> dailyTracks =
+    {
+        "Sounds/innovation.wav",
+        "Sounds/augmentation.wav",
+        "Sounds/technology.wav",
+        "Sounds/momentum.wav",
+        "Sounds/inspiration.wav",
+        "Sounds/opportunity.wav",
+        "Sounds/routine.wav"
+    };
+
+    // Ensure the facility day is valid.
+    if (currentDay < 1)
+    {
+        return;
+    }
+
+    // Determine the track assigned to the current facility day.
+    const std::size_t trackIndex =
+        static_cast<std::size_t>(currentDay - 1)
+        % dailyTracks.size();
+
+    // Play the selected background music.
+    PlayMusic(dailyTracks[trackIndex]);
+
+    // Apply the daily background music volume.
+    SetMusicVolume(DAILY_MUSIC_VOLUME);
 }

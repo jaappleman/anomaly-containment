@@ -182,7 +182,8 @@ void AnomalyInterface::displayAnomalyArt(
     Helper::ClearConsoleWindow();
 
     // Play the anomaly artwork background music.
-    Sound::PlayMusic("Sounds/anxiety.wav");
+    Sound::PlayMusic("Sounds/anxiety.wav", true);
+    Sound::SetMusicVolume(15);
 
     // Position the cursor at the beginning of the console.
     Helper::MoveCursor(0, 0);
@@ -232,9 +233,8 @@ void AnomalyInterface::displayAnomalyArt(
     // Wait for the player to acknowledge the artwork.
     Helper::PauseConsoleWindow(true);
 
-    // Restore the facility background music.
-    Sound::PlayMusic("Sounds/facility.wav");
-    Sound::SetMusicVolume(30);
+    // Restore the background music assigned to the current facility day.
+    Sound::PlayDailyMusic(facility.getCurrentDay());
 
     // Clear the artwork before restoring the main menu.
     Helper::ClearConsoleWindow();

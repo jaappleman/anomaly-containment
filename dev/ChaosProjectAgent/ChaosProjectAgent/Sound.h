@@ -39,4 +39,7 @@ namespace Sound
 
     // Adjust background music volume (0-100).
     void SetMusicVolume(int volume);
+
+    // Play the background music assigned to the current facility day.
+    void PlayDailyMusic(int currentDay);
 }

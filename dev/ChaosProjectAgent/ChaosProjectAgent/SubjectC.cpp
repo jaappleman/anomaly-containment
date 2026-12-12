@@ -156,7 +156,7 @@ It hasn't said "jk" since, and nobody has replaced the jug since 2021.
 
 A cratered moon, 3 metres across, floats in Storage Room S-11. The room is 3.2 metres tall. 
 
-Tides in the facility's water tanks follow it, and staff have felt a slight pull toward itat night.
+Tides in the facility's water tanks follow it, and staff have felt a slight pull toward it at night.
 
 The craters on its surface form a face that looks like a skull, with its mouth open. 
 The face is always turned toward the sleeping quarters. 

@@ -20,7 +20,7 @@ Hello my name is [Joshua Appleman]. I am a student from [Akron, Ohio]. The purpo
 
 Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:
 
-☠️ anomaly//containment | Week 2 Mid-Week Development Check-In
+## ☠️ anomaly//containment | Week 2 Mid-Week Development Check-In
 
 ### 🚀 1. Progress Update
 
@@ -116,8 +116,7 @@ It provides access to an undocumented Foundation internal terminal, giving playe
 
 I'm keeping its full purpose undisclosed for now so that its discovery remains part of the experience as development progresses.
 
-#### A
-nomaly Database: Scope Adjustment
+#### Anomaly Database: Scope Adjustment
 
 I originally planned a more elaborate dossier system with multiple unlockable information fields for each anomaly.
 
@@ -218,18 +217,18 @@ My immediate priority is to continue the architectural review and refactoring pr
 
 My upcoming development priorities include:
 
-- Completing the Random Events system.
+- [ ] Completing the Random Events system.
     
-- Expanding interactions between anomaly discovery, research, staff, and facility operations.
+- [ ] Expanding interactions between anomaly discovery, research, staff, and facility operations.
     
-- Refining gameplay balance, progression, and resource management.
+- [ ] Refining gameplay balance, progression, and resource management.
     
-- Addressing documented structural improvements and outstanding issues.
+- [ ] Addressing documented structural improvements and outstanding issues.
     
-- Continuing automated regression testing and live gameplay testing.
+- [ ] Continuing automated regression testing and live gameplay testing.
     
-- Preparing the application architecture for eventual save and load functionality.
-    
+- [ ] Preparing the application architecture for eventual save and load functionality.
+
 
 My overall goal heading into Week 3 is to build upon a stable, organized, and maintainable foundation. I want to ensure that the systems I've already developed work reliably together before introducing additional layers of complexity.
 

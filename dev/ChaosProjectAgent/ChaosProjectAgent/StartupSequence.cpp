@@ -442,8 +442,8 @@ namespace StartupSequence
         bool skipLoading = displayStartupAnimation();
 
         // Transition from title music to startup background music.
-        Sound::PlayMusic("Sounds/startup.wav", true);
-        Sound::SetMusicVolume(30);
+        Sound::PlayMusic("Sounds/startup.wav", false);
+        Sound::SetMusicVolume(20);
 
         // Display the network initialization sequence.
         displayNetworkInitialization();

@@ -107,7 +107,7 @@ namespace Subject
 
 [AX - 000]     Appleman
 
-A bearded man in a plaid shirt is found standing in server rooms, smiling, his hands
+A bearded man in a plaid shirt is found sitting in server rooms, smiling, his hands
 held in a heart shape. He wears a headset that is not connected to anything. Every screen
 in the room shows his face. He insists the facility is a simulation he built for a class.
 

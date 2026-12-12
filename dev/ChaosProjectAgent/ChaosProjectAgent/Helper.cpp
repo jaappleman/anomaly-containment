@@ -896,16 +896,12 @@ because they no longer can.
 
             return true;
         }
-        catch (const std::invalid_argument&)
+        catch (...)
         {
-            // The input does not contain a valid integer.
+            // catch all invalid input
             return false;
         }
-        catch (const std::out_of_range&)
-        {
-            // The integer exceeds the supported numeric range.
-            return false;
-        }
+        
     }
 
     // ================= Input Management =========================

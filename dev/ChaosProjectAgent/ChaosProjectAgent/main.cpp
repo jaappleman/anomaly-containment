@@ -6,6 +6,7 @@ int main()
 {
     // Play suspense music during the title presentation.
     Sound::PlayMusic("Sounds/suspense.wav", false);
+    Sound::SetMusicVolume(20);
 
     // Execute the startup sequence.
     StartupSequence::run();
@@ -15,7 +16,7 @@ int main()
 
     // Begin continuous facility ambience.
     Sound::PlayMusic("Sounds/mainmenu.wav", true);
-    Sound::SetMusicVolume(30);
+    Sound::SetMusicVolume(20);
 
     // Initialize and run the game.
     Game game;
