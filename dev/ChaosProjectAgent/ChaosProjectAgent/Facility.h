@@ -327,6 +327,17 @@ public:
     void processStaffContributions();
     int calculateGovernmentFunding() const;
 
+    // ================= State Restoration ========================
+
+    // Restore validated facility resources from saved game data.
+    bool restoreResources(
+        int saved_day,
+        int saved_power,
+        int saved_credits,
+        int saved_stability,
+        int saved_research
+    );
+
     // ================= Daily Operations Reporting ===============
 
     // Retrieve daily department construction progress.

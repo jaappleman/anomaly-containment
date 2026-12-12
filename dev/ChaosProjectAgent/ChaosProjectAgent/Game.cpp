@@ -494,21 +494,64 @@ void Game::processMenuAction(
 // Run the main game loop.
 void Game::run()
 {
-    // ================= Temporary Save System Test =================
+    // ================= Temporary Save/Load Test =================
 
-    if (SaveSystem::saveFacility(facility, "Saves/facility_test.sav"))
+    const std::string testPath = "Saves/facility_test.sav";
+
+    // Create an independent facility for persistence testing.
+    Facility testFacility;
+
+    // Assign distinctive resource values.
+    testFacility.restoreResources(
+        8,      // Current day
+        125,    // Power
+        2400,   // Credits
+        75,     // Facility stability
+        80      // Research points
+    );
+
+    // Save the test facility.
+    if (SaveSystem::saveFacility(testFacility, testPath))
     {
-        std::cout << "\nSave file created successfully.\n";
+        std::cout << "\nSAVE SUCCESSFUL\n";
+
+        // Change every resource before loading.
+        testFacility.restoreResources(1, 10, 50, 20, 0);
+
+        // Restore the previously saved resources.
+        if (SaveSystem::loadFacility(testFacility, testPath))
+        {
+            std::cout << "\nLOAD SUCCESSFUL\n\n";
+
+            std::cout << "Day: "
+                << testFacility.getCurrentDay() << '\n';
+
+            std::cout << "Power: "
+                << testFacility.getPower() << '\n';
+
+            std::cout << "Credits: "
+                << testFacility.getCredits() << '\n';
+
+            std::cout << "Stability: "
+                << testFacility.getFacilityStability() << '\n';
+
+            std::cout << "Research: "
+                << testFacility.getResearchPoints() << '\n';
+        }
+        else
+        {
+            std::cout << "\nLOAD FAILED\n";
+        }
     }
     else
     {
-        std::cout << "\nERROR: Unable to create save file.\n";
+        std::cout << "\nSAVE FAILED\n";
     }
 
-    std::cout << "Press ENTER to continue...";
+    std::cout << "\nPress ENTER to continue...";
     std::cin.get();
 
-    // ================= End Temporary Save System Test =============
+    // ================= End Temporary Save/Load Test =============
 
     // Play the background music assigned to the current facility day.
     Sound::PlayDailyMusic(facility.getCurrentDay());

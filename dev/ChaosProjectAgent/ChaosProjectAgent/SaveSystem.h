@@ -18,4 +18,10 @@ namespace SaveSystem
         const Facility& facility,
         const std::string& file_path
     );
+
+    // Load facility resources from a saved game file.
+    bool loadFacility(
+        Facility& facility,
+        const std::string& file_path
+    );
 }

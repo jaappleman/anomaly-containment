@@ -317,6 +317,38 @@ int Facility::calculateGovernmentFunding() const
     return total_funding;
 }
 
+// ================= State Restoration ========================
+
+// Restore validated facility resources from saved game data.
+bool Facility::restoreResources(
+    int saved_day,
+    int saved_power,
+    int saved_credits,
+    int saved_stability,
+    int saved_research
+)
+{
+    // Validate all saved resource values before restoring state.
+    if (saved_day < 1 ||
+        saved_power < 0 ||
+        saved_credits < 0 ||
+        saved_stability < 0 ||
+        saved_stability > 100 ||
+        saved_research < 0)
+    {
+        return false;
+    }
+
+    // Restore the saved facility resources.
+    currentDay = saved_day;
+    power = saved_power;
+    credits = saved_credits;
+    facilityStability = saved_stability;
+    researchPoints = saved_research;
+
+    return true;
+}
+
 // Display a concise summary of the current day's operations.
 void Facility::displayDailyOperationsSummary() const
 {
