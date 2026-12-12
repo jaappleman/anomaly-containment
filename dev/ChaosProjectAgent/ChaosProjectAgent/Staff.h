@@ -63,6 +63,14 @@ public:
     int getSkillLevel() const;
     int getStaffCondition() const;
 
+    // ================= State Restoration =====================
+
+    // Restore the employee's saved identity and condition.
+    bool restoreStaffState(
+        int saved_id,
+        int saved_condition
+    );
+
     // ================= Condition Management =================
 
     void adjustStaffCondition(int change_amount);

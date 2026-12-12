@@ -9,7 +9,14 @@
 #include "Anomaly.h"
 #include "Sound.h"
 #include "SaveSystem.h"
-
+#include "Researcher.h"
+#include "Technician.h"
+#include "ContainmentSpecialist.h"
+#include "SecurityOfficer.h"
+#include "MedicalOfficer.h"
+#include "MissionSpecialist.h"
+#include <memory>
+#include <utility>
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -510,6 +517,84 @@ void Game::run()
         80      // Research points
     );
 
+    // Initialize the master anomaly catalog.
+    AnomalyDatabase testDatabase;
+    testDatabase.initializeCatalog();
+
+    // Create a distinctive anomaly registry for testing.
+    std::vector<Anomaly> testAnomalies;
+
+    testAnomalies.emplace_back(
+        1,
+        "The Whispering Archive",
+        "Test anomaly.",
+        85
+    );
+
+    testAnomalies.emplace_back(
+        2,
+        "The Forgotten Signal",
+        "Test anomaly.",
+        60
+    );
+
+    // Retrieve an additional anomaly from the master catalog.
+    const Anomaly* definition =
+        testDatabase.getAnomalyById(16);
+
+    if (definition != nullptr)
+    {
+        testAnomalies.emplace_back(
+            definition->getAnomalyId(),
+            definition->getAnomalyName(),
+            definition->getAnomalyDescription(),
+            72
+        );
+    }
+
+    // Replace the test facility's default registry.
+    testFacility.restoreAnomalies(testAnomalies);
+
+    // ================= Personnel Persistence Test ==============
+
+    // Construct all six staff specializations.
+    std::vector<std::unique_ptr<Staff>> testStaff;
+
+    testStaff.push_back(
+        std::make_unique<Researcher>("Morgan", 200, 12, true)
+    );
+
+    testStaff.push_back(
+        std::make_unique<Technician>("Alex", 150, 8, true)
+    );
+
+    testStaff.push_back(
+        std::make_unique<ContainmentSpecialist>("Jordan", 200, 15, true)
+    );
+
+    testStaff.push_back(
+        std::make_unique<SecurityOfficer>("Casey", 200, 10, true)
+    );
+
+    testStaff.push_back(
+        std::make_unique<MedicalOfficer>("Riley", 250, 18, true)
+    );
+
+    testStaff.push_back(
+        std::make_unique<MissionSpecialist>("Taylor", 300, 20, true)
+    );
+
+    // Assign distinctive IDs and condition values.
+    testStaff[0]->restoreStaffState(1, 85);
+    testStaff[1]->restoreStaffState(3, 70);
+    testStaff[2]->restoreStaffState(5, 60);
+    testStaff[3]->restoreStaffState(7, 45);
+    testStaff[4]->restoreStaffState(9, 90);
+    testStaff[5]->restoreStaffState(12, 95);
+
+    // Transfer personnel into the test facility.
+    testFacility.restoreStaffRoster(std::move(testStaff));
+
     // Save the test facility.
     if (SaveSystem::saveFacility(testFacility, testPath))
     {
@@ -517,6 +602,14 @@ void Game::run()
 
         // Change every resource before loading.
         testFacility.restoreResources(1, 10, 50, 20, 0);
+        // Clear the anomaly registry before loading.
+        testFacility.restoreAnomalies(
+            std::vector<Anomaly>{}
+        );
+        // Remove all personnel before loading.
+        testFacility.restoreStaffRoster(
+            std::vector<std::unique_ptr<Staff>>{}
+        );
 
         // Restore the previously saved resources.
         if (SaveSystem::loadFacility(testFacility, testPath))
@@ -537,6 +630,54 @@ void Game::run()
 
             std::cout << "Research: "
                 << testFacility.getResearchPoints() << '\n';
+
+            // Display the restored anomaly registry.
+            std::cout << "\nRESTORED ANOMALY REGISTRY\n";
+
+            std::cout << "Registered Anomalies: "
+                << testFacility.getAnomalies().size()
+                << '\n';
+
+            for (const Anomaly& anomaly :
+                testFacility.getAnomalies())
+            {
+                std::cout << "ID: "
+                    << anomaly.getAnomalyId()
+                    << " | Name: "
+                    << anomaly.getAnomalyName()
+                    << " | Stability: "
+                    << anomaly.getStability()
+                    << '\n';
+            }
+
+            // Display the reconstructed personnel roster.
+            std::cout << "\nRESTORED PERSONNEL REGISTRY\n";
+
+            std::cout << "Registered Staff: "
+                << testFacility.getStaffCount()
+                << '\n';
+
+            for (const Staff* staff : testFacility.getStaffRoster())
+            {
+                std::cout << "ID: " << staff->getStaffId()
+                    << " | Name: " << staff->getStaffName()
+                    << " | Type: " << staff->getStaffType()
+                    << " | Cost: " << staff->getHiringCost()
+                    << " | Skill: " << staff->getSkillLevel()
+                    << " | Condition: " << staff->getStaffCondition()
+                    << '\n';
+
+                // Verify the reconstructed MissionSpecialist object.
+                const MissionSpecialist* specialist =
+                    dynamic_cast<const MissionSpecialist*>(staff);
+
+                if (specialist != nullptr)
+                {
+                    std::cout << "Mission Proficiency: "
+                        << specialist->getMissionProficiency()
+                        << "/100\n";
+                }
+            }
         }
         else
         {

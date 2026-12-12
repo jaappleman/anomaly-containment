@@ -78,6 +78,29 @@ int Staff::getStaffCondition() const
     return staffCondition;
 }
 
+// ================= State Restoration =====================
+
+// Restore the employee's saved identity and condition.
+bool Staff::restoreStaffState(
+    int saved_id,
+    int saved_condition
+)
+{
+    // Validate the saved employee ID and condition.
+    if (saved_id <= StaffIDGenerator::AX000_DESIGNATION ||
+        saved_condition < 0 ||
+        saved_condition > 100)
+    {
+        return false;
+    }
+
+    // Restore the original employee information.
+    staffId = saved_id;
+    staffCondition = saved_condition;
+
+    return true;
+}
+
 // ================= Condition Management =====================
 
 // Adjust staff condition while enforcing the 0-100 boundary.

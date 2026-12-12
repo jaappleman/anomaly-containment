@@ -338,6 +338,16 @@ public:
         int saved_research
     );
 
+    // Replace the current anomaly registry with validated saved data.
+    bool restoreAnomalies(
+        const std::vector<Anomaly>& saved_anomalies
+    );
+
+    // Replace the personnel roster with validated saved staff.
+    bool restoreStaffRoster(
+        std::vector<std::unique_ptr<Staff>> saved_staff
+    );
+
     // ================= Daily Operations Reporting ===============
 
     // Retrieve daily department construction progress.

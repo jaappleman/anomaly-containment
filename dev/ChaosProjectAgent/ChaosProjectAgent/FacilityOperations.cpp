@@ -1,8 +1,9 @@
 #include "Facility.h"
-
 #include "Helper.h"
 #include "Anomaly.h"
-
+#include "StaffIDGenerator.h"
+#include <utility>
+#include <limits>
 #include <iostream>
 #include <iomanip>
 #include <vector>
@@ -345,6 +346,99 @@ bool Facility::restoreResources(
     credits = saved_credits;
     facilityStability = saved_stability;
     researchPoints = saved_research;
+
+    return true;
+}
+
+// Replace the current anomaly registry with validated saved data.
+bool Facility::restoreAnomalies(
+    const std::vector<Anomaly>& saved_anomalies
+)
+{
+    // Track anomaly IDs to prevent duplicate registrations.
+    std::vector<int> registeredIDs;
+
+    // Validate every anomaly before replacing the registry.
+    for (const Anomaly& anomaly : saved_anomalies)
+    {
+        const int anomalyID = anomaly.getAnomalyId();
+        const int stability = anomaly.getStability();
+
+        // Validate the anomaly ID and stability.
+        if (anomalyID < 0 ||
+            stability < 0 ||
+            stability > 100)
+        {
+            return false;
+        }
+
+        // Reject duplicate anomaly IDs.
+        if (std::find(
+            registeredIDs.begin(),
+            registeredIDs.end(),
+            anomalyID
+        ) != registeredIDs.end())
+        {
+            return false;
+        }
+
+        registeredIDs.push_back(anomalyID);
+    }
+
+    // Replace the existing registry after successful validation.
+    anomalies = saved_anomalies;
+
+    return true;
+}
+
+// Replace the personnel roster with validated saved staff.
+bool Facility::restoreStaffRoster(
+    std::vector<std::unique_ptr<Staff>> saved_staff
+)
+{
+    // Track registered IDs and the highest restored ID.
+    std::vector<int> registeredIDs;
+    int highestStaffID = 0;
+
+    // Validate every employee before replacing the roster.
+    for (const auto& staff : saved_staff)
+    {
+        // Reject null staff pointers.
+        if (staff == nullptr)
+        {
+            return false;
+        }
+
+        const int staffID = staff->getStaffId();
+
+        // Validate the employee's identity.
+        if (staffID <= StaffIDGenerator::AX000_DESIGNATION ||
+            staffID >= (std::numeric_limits<int>::max)() - 1)
+        {
+            return false;
+        }
+
+        // Reject duplicate staff IDs.
+        if (std::find(
+            registeredIDs.begin(),
+            registeredIDs.end(),
+            staffID
+        ) != registeredIDs.end())
+        {
+            return false;
+        }
+
+        registeredIDs.push_back(staffID);
+
+        // Track the highest restored employee ID.
+        highestStaffID = (std::max)(highestStaffID, staffID);
+    }
+
+    // Transfer ownership of the reconstructed personnel.
+    staffRoster = std::move(saved_staff);
+
+    // Prevent future staff ID collisions.
+    StaffIDGenerator::synchronizeStaffID(highestStaffID);
 
     return true;
 }

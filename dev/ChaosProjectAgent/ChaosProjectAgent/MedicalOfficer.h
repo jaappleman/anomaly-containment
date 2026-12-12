@@ -44,5 +44,3 @@ public:
     // Restore another staff member's condition based on medical skill.
     void treatStaff(Staff& staff);
 };
-
-

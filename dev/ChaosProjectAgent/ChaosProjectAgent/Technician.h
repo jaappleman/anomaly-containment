@@ -47,5 +47,3 @@ public:
     // Restore facility power based on the Technician's skill level.
     int restorePower(Facility& facility);
 };
-
-

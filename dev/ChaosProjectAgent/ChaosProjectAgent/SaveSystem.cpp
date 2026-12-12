@@ -1,10 +1,4 @@
-#include "SaveSystem.h"
-#include "Helper.h"
-#include "Anomaly.h"
-#include <vector>
-#include <string>
-#include <filesystem>
-#include <system_error>
+
 
 // ============================================================
 // SaveSystem.cpp
@@ -12,10 +6,91 @@
 //          anomaly//containment game state.
 // ============================================================
 
+// ======================== Includes ==========================
+
 #include "SaveSystem.h"
 #include "Facility.h"
-
+#include "Helper.h"
+#include "Anomaly.h"
+#include "AnomalyDatabase.h"
+#include "Staff.h"
+#include "Researcher.h"
+#include "Technician.h"
+#include "ContainmentSpecialist.h"
+#include "SecurityOfficer.h"
+#include "MedicalOfficer.h"
+#include "MissionSpecialist.h"
+#include <memory>
+#include <algorithm>
+#include <vector>
+#include <string>
+#include <filesystem>
+#include <system_error>
 #include <fstream>
+#include <sstream>
+#include <utility>
+#include <limits>
+
+// ================= Internal Helper Functions ===============
+
+namespace
+{
+    // Reconstruct the appropriate derived staff object.
+    std::unique_ptr<Staff> reconstructStaff(
+        const std::string& staff_type,
+        const std::string& staff_name,
+        int hiring_cost,
+        int skill_level
+    )
+    {
+        if (staff_type == "Researcher")
+        {
+            return std::make_unique<Researcher>(
+                staff_name, hiring_cost, skill_level, true
+            );
+        }
+
+        if (staff_type == "Technician")
+        {
+            return std::make_unique<Technician>(
+                staff_name, hiring_cost, skill_level, true
+            );
+        }
+
+        if (staff_type == "Containment Specialist")
+        {
+            return std::make_unique<ContainmentSpecialist>(
+                staff_name, hiring_cost, skill_level, true
+            );
+        }
+
+        if (staff_type == "Security Officer")
+        {
+            return std::make_unique<SecurityOfficer>(
+                staff_name, hiring_cost, skill_level, true
+            );
+        }
+
+        if (staff_type == "Medical Officer")
+        {
+            return std::make_unique<MedicalOfficer>(
+                staff_name, hiring_cost, skill_level, true
+            );
+        }
+
+        if (staff_type == "Mission Specialist")
+        {
+            return std::make_unique<MissionSpecialist>(
+                staff_name, hiring_cost, skill_level, true
+            );
+        }
+
+        // Reject unrecognized staff specializations.
+        return nullptr;
+    }
+}
+
+// ===================== Save System ==========================
 
 namespace SaveSystem
 {
@@ -81,7 +156,63 @@ namespace SaveSystem
         // Mark the end of the facility resource section.
         saveFile << "[END_FACILITY]\n";
 
+        // ================= Anomaly Registry ========================
 
+        // Retrieve the facility's registered anomalies.
+        const std::vector<Anomaly>& anomalies =
+            facility.getAnomalies();
+
+        // Write the anomaly registry section.
+        saveFile << "[ANOMALIES]\n";
+
+        // Record the number of registered anomalies.
+        saveFile << "COUNT|" << anomalies.size() << '\n';
+
+        // Write each anomaly's ID and current stability.
+        for (const Anomaly& anomaly : anomalies)
+        {
+            saveFile << anomaly.getAnomalyId()
+                << '|'
+                << anomaly.getStability()
+                << '\n';
+        }
+
+        // Mark the end of the anomaly registry section.
+        saveFile << "[END_ANOMALIES]\n";
+
+        // ================= Personnel Registry ======================
+
+        // Retrieve non-owning pointers to registered staff.
+        const std::vector<const Staff*> staffRoster =
+            facility.getStaffRoster();
+
+        // Write the personnel registry section.
+        saveFile << "[STAFF]\n";
+
+        // Record the number of registered staff.
+        saveFile << "COUNT|" << staffRoster.size() << '\n';
+
+        // Write each staff member's persistent information.
+        for (const Staff* staff : staffRoster)
+        {
+            saveFile << staff->getStaffId()
+                << '|'
+                << staff->getStaffType()
+                << '|'
+                << staff->getStaffName()
+                << '|'
+                << staff->getHiringCost()
+                << '|'
+                << staff->getSkillLevel()
+                << '|'
+                << staff->getStaffCondition()
+                << '\n';
+        }
+
+        // Mark the end of the personnel registry section.
+        saveFile << "[END_STAFF]\n";
+
+        // ================= Close file ========================
 
         // Close the file and verify successful writing.
         saveFile.close();
@@ -175,13 +306,258 @@ namespace SaveSystem
             return false;
         }
 
-        // Restore resources only after successful parsing.
-        return facility.restoreResources(
+        // ================= Anomaly Registry ========================
+
+        // Validate the anomaly registry section header.
+        if (!std::getline(saveFile, line) ||
+            line != "[ANOMALIES]")
+        {
+            return false;
+        }
+
+        // Initialize the master anomaly catalog.
+        AnomalyDatabase anomalyDatabase;
+        anomalyDatabase.initializeCatalog();
+
+        // Read and validate the number of saved anomalies.
+        int anomalyCount = 0;
+
+        if (!readResource("COUNT", anomalyCount) ||
+            anomalyCount < 0 ||
+            anomalyCount > anomalyDatabase.getCatalogSize())
+        {
+            return false;
+        }
+
+        // Temporarily store reconstructed anomalies.
+        std::vector<Anomaly> savedAnomalies;
+
+        savedAnomalies.reserve(anomalyCount);
+
+        // Read each saved anomaly record.
+        for (int i = 0; i < anomalyCount; ++i)
+        {
+            if (!std::getline(saveFile, line))
+            {
+                return false;
+            }
+
+            // Locate the separator between ID and stability.
+            const std::size_t separator = line.find('|');
+
+            if (separator == std::string::npos)
+            {
+                return false;
+            }
+
+            int anomalyID = 0;
+            int stability = 0;
+
+            // Parse and validate the saved values.
+            if (!Helper::TryParseInteger(
+                line.substr(0, separator), anomalyID) ||
+                !Helper::TryParseInteger(
+                    line.substr(separator + 1), stability))
+            {
+                return false;
+            }
+
+            // Validate the saved stability.
+            if (stability < 0 || stability > 100)
+            {
+                return false;
+            }
+
+            // Retrieve the master anomaly definition.
+            const Anomaly* definition =
+                anomalyDatabase.getAnomalyById(anomalyID);
+
+            // Reject unrecognized anomaly IDs.
+            if (definition == nullptr)
+            {
+                return false;
+            }
+
+            // Reject duplicate anomaly registrations.
+            for (const Anomaly& anomaly : savedAnomalies)
+            {
+                if (anomaly.getAnomalyId() == anomalyID)
+                {
+                    return false;
+                }
+            }
+
+            // Reconstruct the anomaly using its saved stability.
+            savedAnomalies.emplace_back(
+                anomalyID,
+                definition->getAnomalyName(),
+                definition->getAnomalyDescription(),
+                stability
+            );
+        }
+
+        // Validate the anomaly registry section ending.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_ANOMALIES]")
+        {
+            return false;
+        }
+
+        // ================= Personnel Registry ======================
+
+        // Validate the personnel registry section header.
+        if (!std::getline(saveFile, line) ||
+            line != "[STAFF]")
+        {
+            return false;
+        }
+
+        // Read the number of saved employees.
+        int staffCount = 0;
+
+        if (!readResource("COUNT", staffCount) ||
+            staffCount < 0)
+        {
+            return false;
+        }
+
+        // Temporarily own the reconstructed personnel.
+        std::vector<std::unique_ptr<Staff>> savedStaff;
+
+        // Read each saved personnel record.
+        for (int i = 0; i < staffCount; ++i)
+        {
+            if (!std::getline(saveFile, line))
+            {
+                return false;
+            }
+
+            // Separate the personnel record into individual fields.
+            std::stringstream record(line);
+
+            std::string idText;
+            std::string staffType;
+            std::string staffName;
+            std::string costText;
+            std::string skillText;
+            std::string conditionText;
+
+            if (!std::getline(record, idText, '|') ||
+                !std::getline(record, staffType, '|') ||
+                !std::getline(record, staffName, '|') ||
+                !std::getline(record, costText, '|') ||
+                !std::getline(record, skillText, '|') ||
+                !std::getline(record, conditionText))
+            {
+                return false;
+            }
+
+            int staffID = 0;
+            int hiringCost = 0;
+            int skillLevel = 0;
+            int condition = 0;
+
+            // Parse the numerical personnel fields.
+            if (!Helper::TryParseInteger(idText, staffID) ||
+                !Helper::TryParseInteger(costText, hiringCost) ||
+                !Helper::TryParseInteger(skillText, skillLevel) ||
+                !Helper::TryParseInteger(conditionText, condition))
+            {
+                return false;
+            }
+
+            // Validate the saved personnel information.
+            if (staffID <= 0 ||
+                staffID >= (std::numeric_limits<int>::max)() - 1 ||
+                staffName.empty() ||
+                hiringCost < 0 ||
+                skillLevel < Staff::MIN_SKILL_LEVEL ||
+                skillLevel > Staff::MAX_SKILL_LEVEL ||
+                condition < 0 ||
+                condition > 100)
+            {
+                return false;
+            }
+
+            // Reject duplicate personnel IDs.
+            for (const auto& staff : savedStaff)
+            {
+                if (staff->getStaffId() == staffID)
+                {
+                    return false;
+                }
+            }
+
+            // Construct the correct derived staff object.
+            std::unique_ptr<Staff> staff = reconstructStaff(
+                staffType,
+                staffName,
+                hiringCost,
+                skillLevel
+            );
+
+            // Reject unrecognized staff specializations.
+            if (staff == nullptr)
+            {
+                return false;
+            }
+
+            // Restore the original employee ID and condition.
+            if (!staff->restoreStaffState(staffID, condition))
+            {
+                return false;
+            }
+
+            // Transfer ownership into the temporary roster.
+            savedStaff.push_back(std::move(staff));
+        }
+
+        // Validate the personnel registry section ending.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_STAFF]")
+        {
+            return false;
+        }
+
+        // ================= State Restoration ========================
+
+        // Restore the validated state into a temporary facility.
+        Facility restoredFacility;
+
+        if (!restoredFacility.restoreResources(
+            savedDay,
+            savedPower,
+            savedCredits,
+            savedStability,
+            savedResearch))
+        {
+            return false;
+        }
+
+        if (!restoredFacility.restoreAnomalies(savedAnomalies))
+        {
+            return false;
+        }
+
+        // Apply the validated resources to the existing facility.
+        facility.restoreResources(
             savedDay,
             savedPower,
             savedCredits,
             savedStability,
             savedResearch
         );
+
+        // Replace the existing anomaly registry.
+        if (!facility.restoreAnomalies(savedAnomalies))
+        {
+            return false;
+        }
+
+        // Transfer ownership of the reconstructed personnel.
+        return facility.restoreStaffRoster(
+            std::move(savedStaff)
+        );
+
     }
 }

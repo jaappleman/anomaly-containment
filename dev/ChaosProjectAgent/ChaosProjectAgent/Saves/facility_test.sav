@@ -7,3 +7,18 @@ CREDITS|2400
 STABILITY|75
 RESEARCH|80
 [END_FACILITY]
+[ANOMALIES]
+COUNT|3
+1|85
+2|60
+16|72
+[END_ANOMALIES]
+[STAFF]
+COUNT|6
+1|Researcher|Morgan|200|12|85
+3|Technician|Alex|150|8|70
+5|Containment Specialist|Jordan|200|15|60
+7|Security Officer|Casey|200|10|45
+9|Medical Officer|Riley|250|18|90
+12|Mission Specialist|Taylor|300|20|95
+[END_STAFF]

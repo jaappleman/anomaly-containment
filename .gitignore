@@ -454,3 +454,6 @@ FodyWeavers.xsd
 *.vsidx
 *.vs
 .DS_Store
+
+# Generated game save files
+/Saves/
