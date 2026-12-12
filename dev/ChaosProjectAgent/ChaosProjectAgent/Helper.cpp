@@ -14,7 +14,6 @@
 #include <cctype>
 #include <stdexcept>
 #include <iostream>
-#include <limits>
 #include <sstream>
 #include <iomanip>
 #include <cstddef>
@@ -53,39 +52,66 @@ namespace Helper
 )" << RESET;
     }
 
+    // Display the campaign banner.
+    void shutdownBanner()
+    {
+        std::cout << BLINK << CRIMSON << R"(   
+    $&&&&&&&&$ &&&&    $&&& &&&&    +&&& &&&&&&&&&&&& &&&&&&&&&&&& X&&&  &&&&&&&&&;    {&&&&&&&&&   
+   &&&&$$$$$x  &&&&    $&&& &&&&    +&&&  &&&&&&&&&&+  &&&&&&&&&&+ X&&&  &&&&&&&&&&&  x&&&&&&&&&}   
+   &&&&{______ &&&&$X$$&&&& &&&&    +&&&     &&&&         &&&&     X&&&  &&&+   X&&&X &&&&          
+   &&&&&&&&&&& &&&&&&&&&&&& &&&&    +&&&     &&&&         &&&&     X&&&  &&&+    &&&& &&&+   }&&&   
+          }&&& &&&&    &&&& $&&&X   +&&&     &&&&         &&&&     X&&&  &&&+    &&&& &&&{   +&&&}  
+   +&&&&&&&&&& &&&&    $&&&  &&&&&&&&&&&     &&&&         &&&&     X&&&  &&&+    &&&& &&&&&&&&&&&}  
+   &&&&&&&&&&& &&&&    X&&&   {&&&&&&&&&     &&&&         $&&&     +&&&  &&&{     &&& &&&&&&&&&&&   
+                                                                                                                          
+                      &&&&&&&&&.      &&&&&&&&&+   &&&$ &&&$ &&&& &&&&&&&&&&                        
+                      &&&&xx&&&&x   +&&&&&$&&&&&&  &&&$ &&&& &&&& &&&&&&&&&&&}                      
+                      &&&X   X&&&$ {&&&&     X&&&X &&&$ &&&& &&&& &&&&    &&&&                      
+                      &&&X    }&&&}{&&&{      &&&& &&&$ &&&& &&&& &&&&    X&&&                     
+                      &&&X     &&&X &&&&{    &&&&} &&&$ &&&&&&&&& &&&&    X&&&                     
+                      &&&&$$$$&&&&x {&&&&&&&&&&&$  &&&&&&&&&&&&$  &&&&    X&&&                     
+                      $&&&&&&&&&&&    x&&&&&&&&    &&&&&&&&&&&}   &&&$    }&&&                      
+                                                                                                    
+)" << RESET;
+    }
+
     // Display the C.H.A.O.S. organization emblem.
     void ChaosIcon()
     {
-        std::cout << BRICK_RED << R"(
-                        =@%                        
-                       @ @ @=                      
-                         @                         
-                         @                         
-       *@%%%             @             #%%@@       
-       *=+@              @              *@ @       
-       -:  %#            @            =@   #       
-             @=          @           @             
-               @:        @         @               
-                 @     -@@@+     @=                
-                  -@@%       +@%%                  
-                  -%           =%                  
-  :%             :@             =*             =+  
- @_______________@   )" << Helper::TANGERINE << R"(C H A O S)" << Helper::BRICK_RED << R"(   @_______________@:
- @"""""""""""""""@               @"""""""""""""""@:
-   %             :@             =*             =+  
-                  -%           =%                  
-                  =@@%       +@#%                  
-                .@     :#@%-     @+                
-               @.        @         @               
-             @=          @           @             
-       -:  %*            @            -@   #       
-       *=*@              @              +@.@       
-       *@@@@             @             @@@@@       
-                         @                         
-                         @                         
-                       @ @ @=                      
-                        :@#                        
-)" << RESET;
+        std::cout << CRIMSON << R"ART(
+                      @@
+                     @@@@
+                    @@@@@@
+                      @@
+      @@@@@           @@            @@@@@
+      @@@@            @@             @@@@
+      @@@@@           @@            @@@@@
+      @   @@@         @@          @@@   @
+            @@@    @@@@@@@@@    @@@
+              @@@@@@@@@@@@@@@@@@@
+               @@@           @@@
+              @@@             @@@
+             @@@               @@@
+  @         @@@                 @@@         @
+ @@        @@@                   @@@        @@
+@@@@@@@@@@@@@@)ART" << TANGERINE << R"ART(       CHAOS)ART" << CRIMSON << R"ART(       @@@@@@@@@@@@@@
+@@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
+ @@        @@@                   @@@        @@
+  @         @@@                 @@@         @
+             @@@               @@@
+              @@@             @@@
+               @@@           @@@
+              @@@@@@@@@@@@@@@@@@@
+            @@@    @@@@@@@@@    @@@
+      @   @@@         @@          @@@   @
+      @@@@@           @@            @@@@@
+      @@@@            @@             @@@@
+      @@@@@           @@            @@@@@
+                      @@
+                    @@@@@@
+                     @@@@
+                      @@
+)ART" << RESET;
     }
 
     // Display the anomaly containment menu emblem.
@@ -95,32 +121,78 @@ namespace Helper
 @@@@@@@@@@@@@@@@@@@@@@@@@#@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@*       @@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@+   )" << BLINK << LEMON << R"(@@})" << RESET << BRICK_RED << R"(   @@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@   )" << BLINK << LEMON << R"(@@@@})" << RESET << BRICK_RED << R"(  )@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@   )" << BLINK << LEMON << R"(@@@@})" << RESET << BRICK_RED << R"(  }@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@      )" << BLINK << LEMON << R"(@@})" << RESET << BRICK_RED << R"(      @@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@%     :@       @      @@@@@@@@@@@@@@@
-@@@@@@-  -@)     >@@@@@@   @@@@@@      )   ]@@@@@@@
-@@@@          [@@@@@@@@@   @@@@@@@@@-        :@@@@@
+@@@@@@-  -@}     >@@@@@@   @@@@@@      {   }@@@@@@@
+@@@@          {@@@@@@@@@   @@@@@@@@@-        :@@@@@
 @@@   )" << BLINK << LIME << R"(@@@@)" << RESET << BRICK_RED << R"(   @@@@@@@@@@@   @@@@@@@@@-   )" << BLINK << NEON_PURPLE << R"(@@@})" << RESET << BRICK_RED << R"(  <@@@@
 @@@   )" << BLINK << LIME << R"(@@@@)" << RESET << BRICK_RED << R"(    @@@@@@@@@@   @@@@@@@@@   )" << BLINK << NEON_PURPLE << R"({@@@})" << RESET << BRICK_RED << R"(  +@@@@
-@@@)             @@@@@@@   @@@@@@+            @@@@@
-@@@@@=    -@@@>     ]@@    +@@:     %@#     #@@@@@@
-@@@@@@}  :@@@@@@@]               @@@@@@@@   @@@@@@@
-@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   ]@@@@@@@@@@   @@@@@@@
-@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   [@@@@@@@@@@   @@@@@@@
-@@@@@@}  :@@@@@@@)               @@@@@@@@   @@@@@@@
-@@@@@@[   @@@@*     ]@@    *@@-     #          @@@@
+@@@{             @@@@@@@   @@@@@@+            @@@@@
+@@@@@=    -@@@>     }@@    +@@:     %@#     #@@@@@@
+@@@@@@}  :@@@@@@@}               @@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   }@@@@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   }@@@@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@}               @@@@@@@@   @@@@@@@
+@@@@@@[   @@@@*     }@@    *@@-     #          @@@@
 @@@@@            %@@@@@@   @@@@@@*              @@@
-@@@@   )" << BLINK << ELECTRIC_BLUE << R"((@@)" << RESET << BRICK_RED << R"(    @@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
+@@@@   )" << BLINK << ELECTRIC_BLUE << R"({@@)" << RESET << BRICK_RED << R"(    @@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
 @@@+  )" << BLINK << ELECTRIC_BLUE << R"({@@@@)" << RESET << BRICK_RED << R"(   @@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
-@@@@   )" << BLINK << ELECTRIC_BLUE << R"((@@)" << RESET << BRICK_RED << R"(    [@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
+@@@@   )" << BLINK << ELECTRIC_BLUE << R"({@@)" << RESET << BRICK_RED << R"(    }@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
 @@@@@            >@@@@@@   @@@@@@               @@@
 @@@@@@@@@@@@@@@      #       #      @*        +@@@@
-@@@@@@@@@@@@@@@@@@      )" << BLINK << PINK << R"((@)" << RESET << BRICK_RED << R"(       @@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@   )" << BLINK << PINK << R"(@@@@})" << RESET << BRICK_RED << R"(  )@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@      )" << BLINK << PINK << R"({@)" << RESET << BRICK_RED << R"(       @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@   )" << BLINK << PINK << R"(@@@@})" << RESET << BRICK_RED << R"(  }@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@+   )" << BLINK << PINK << R"(@@})" << RESET << BRICK_RED << R"(   @@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@>       @@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 )" << RESET;
+    }
+
+    void EmergencyBroadcastIcon()
+    {
+        std::cout << CRIMSON << R"ART(
+                      @@
+                     @@@@
+                    @@@@@@
+                      @@
+      @@@@@           @@            @@@@@
+      @@@@            @@             @@@@
+      @@@@@           @@            @@@@@
+      @   @@@         @@          @@@   @
+            @@@    @@@@@@@@@    @@@
+              @@@@@@@@@@@@@@@@@@@
+               @@@           @@@
+              @@@      @      @@@
+             @@@      @@@      @@@
+  @         @@@      @@ @@      @@@         @
+ @@        @@@      @@   @@      @@@        @@
+@@@@@@@@@@@@@@     @@)ART" << RESET << R"ART(  @)ART" << CRIMSON << R"ART(  @@     @@@@@@@@@@@@@@
+@@@@@@@@@@@@@@    @@)ART" << RESET << R"ART(   @)ART" << CRIMSON << R"ART(   @@    @@@@@@@@@@@@@@
+ @@        @@@   @@)ART" << RESET << R"ART(    @)ART" << CRIMSON << R"ART(    @@   @@@        @@
+  @         @@@ @@           @@ @@@         @
+             @@@@)ART" << RESET << R"ART(      @)ART" << CRIMSON << R"ART(      @@@@
+              @@@@@@@@@@@@@@@@@@@
+               @@@           @@@
+              @@@@@@@@@@@@@@@@@@@
+            @@@    @@@@@@@@@    @@@
+      @   @@@         @@          @@@   @
+      @@@@@           @@            @@@@@
+      @@@@            @@             @@@@
+      @@@@@           @@            @@@@@
+                      @@
+                    @@@@@@
+                     @@@@
+                      @@
+
+)ART";
+
+        std::cout << "          ! PRIORITY TRANSMISSION !\n\n"
+            << "          TERMINAL OVERRIDE ACTIVE\n"
+            << "     =====================================\n"
+            << "       DIRECTOR ACKNOWLEDGEMENT REQUIRED\n"
+            << "     =====================================\n"
+            << RESET;
     }
 
     // Display the anomaly containment title artwork.
@@ -331,6 +403,163 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 )" << RESET;
     }
 
+    //Display the large CHAOS foundation symbol
+    void ChaosFoundation()
+    {
+        std::cout << Helper::CRIMSON << R"ART(
+                                                 &&:
+                                               &&&&&&
+                                             &&  $&  &&
+                                                 $&
+                                                 $&
+                                                 $&
+              :&&&&&&&&&                         $&                         &&&&&&&&&&
+              .&&&&                              $&                              ;&&&&
+              .&x  &&X                           $&                            &&:  &&
+              .&x    &&;                         $&                          &&x    &&
+                       +&&                       $&                       X&&
+                          X&&                    $&                    +&&
+                             &&x                 $&                 &&;
+                                :&&            :X&&$+            &&&
+                                   x&&    +&&&&$;::;x&&&&&    x&&
+                                     $&&&&$              ;&&&&&
+                                     &&:                   :&&
+                                   x&;                       && 
+     X&X                          :&$                         &&                            &&
+   ;&&                           :&$                           &X                             $&&
+x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X         )ART" << TANGERINE << R"ART(C.H.A.O.S.)ART" << CRIMSON << R"ART(        &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+   .&&                           :&$                           &X                             &&&
+     +&X                          :&$                         &&                            &&
+                                   +&+                       && 
+                                     &&+                   &&$
+                                     &&&&&,             ,+&&&&&
+                                   X&&    ;&&&&$X++x$&&&&$    +&&
+                                +&&             :&&;             X&&
+                             &&+                 $&                 &&$
+                          &&X                    $&                    &&:
+                       X&&                       $&                       x&&
+              .&x    ;&&                         $&                         $&&     &&
+              .&x  &&.                           $&                           &&X   &&
+              .&&&&                              $&                              .&&&&
+              .&&&&&&&&&                         $&                         &&&&&&&&&&
+                                                 $&
+                                                 $&
+                                             &&  $&  &&
+                                               X&&&&&
+                                                 &
+)ART" << Helper::RESET;
+    }
+
+    // Display the restricted terminal access splash screen.
+    void RestrictedTerminalSplash()
+    {
+        // Display the classified system heading.
+        std::cout << CRIMSON << R"ART(
+================================================================================================================
+ C.H.A.O.S. // DIRECTORATE INTERNAL SYSTEMS                                                          RESTRICTED
+================================================================================================================
+)ART" << RESET;
+
+        // Display the institutional observation emblem.
+        std::cout << CRIMSON << R"ART(
+                                                    @@
+                                                   @@@@
+                                                  @@@@@@
+                                                    @@
+                                    @@@@@           @@            @@@@@
+                                    @@@@            @@             @@@@
+                                    @@@@@           @@            @@@@@
+                                    @   @@@         @@          @@@   @
+                                          @@@    @@@@@@@@@    @@@
+                                            @@@@@@@@@@@@@@@@@@@
+                                             @@@           @@@
+                                            @@@             @@@
+                                           @@@               @@@
+                                @         @@@                 @@@         @
+                               @@        @@@                   @@@        @@
+                              @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
+                              @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
+                               @@        @@@                   @@@        @@
+                                @         @@@                 @@@         @
+                                           @@@               @@@
+                                            @@@             @@@
+                                             @@@           @@@
+                                            @@@@@@@@@@@@@@@@@@@
+                                          @@@    @@@@@@@@@    @@@
+                                    @   @@@         @@          @@@   @
+                                    @@@@@           @@            @@@@@
+                                    @@@@            @@             @@@@
+                                    @@@@@           @@            @@@@@
+                                                    @@
+                                                  @@@@@@
+                                                   @@@@
+                                                    @@
+
+)ART" << RESET;
+
+        // Display diagnostic information beside the emblem.
+        MoveCursor(2, 6);
+        std::cout << "INTERFACE: UNLISTED";
+
+        MoveCursor(2, 7);
+        std::cout << "REGISTRY: NULL";
+
+        MoveCursor(2, 22);
+        std::cout << "AUDIT: DISABLED";
+
+        MoveCursor(2, 23);
+        std::cout << "ORIGIN: INTERNAL";
+
+        MoveCursor(87, 6);
+        std::cout << "IDENTITY: VERIFIED";
+
+        MoveCursor(87, 7);
+        std::cout << "ACCESS: ACCEPTED";
+
+        MoveCursor(87, 22);
+        std::cout << "CONNECTION: ACTIVE";
+
+        MoveCursor(87, 23);
+        std::cout << TANGERINE
+            << "OBSERVER: PRESENT"
+            << RESET;
+
+        // Display the restricted access designation.
+        MoveCursor(34, 16);
+
+        std::cout << CRIMSON
+            << "[ R E S T R I C T E D     A C C E S S ]"
+            << RESET;
+
+        
+
+        // Display the terminal footer.
+        MoveCursor(0, 38);
+
+        std::cout << CRIMSON
+            << "================================================================================================================"
+            << RESET;
+
+        // Print the notification over top of the horizontal divide, making it part of it like a changeable header
+        MoveCursor(29, 38);
+
+        std::cout
+            << "[ This session will not appear in facility records. ]";
+
+        MoveCursor(97, 40);
+
+        std::cout << "SESSION // 000";
+
+        MoveCursor(0, 42);
+
+        std::cout << CRIMSON
+            << "================================================================================================================"
+            << RESET;
+
+        // Position the cursor for the acknowledgement prompt.
+        MoveCursor(2, 40);
+    }
+
     // Display the Asphodel unlock artwork.
     void AsphodelUnlock()
     {
@@ -504,8 +733,8 @@ because they no longer can.
         }
 
         // Wait for the user to press ENTER.
-        std::cin.ignore(
-            (std::numeric_limits<std::streamsize>::max)(), '\n');
+        std::string input;
+        std::getline(std::cin, input);
     }
 
     // Pause and then clear the console window.
@@ -667,28 +896,24 @@ because they no longer can.
 
             return true;
         }
-        catch (const std::invalid_argument&)
+        catch (...)
         {
-            // The input does not contain a valid integer.
+            // catch all invalid input
             return false;
         }
-        catch (const std::out_of_range&)
-        {
-            // The integer exceeds the supported numeric range.
-            return false;
-        }
+        
     }
 
     // ================= Input Management =========================
 
     // Read and validate a numeric menu selection.
-    int ReadMenuChoice()
+    int ReadMenuChoice(bool allow_space_exit)
     {
         // Store the player's console input.
         std::string input;
 
-        // Read an entire line of input.
-        if (!std::getline(std::cin, input))
+        // Read input using the shared menu input handler.
+        if (!ReadMenuInput(input, allow_space_exit))
         {
             return -1;
         }
@@ -706,4 +931,64 @@ because they no longer can.
         return choice;
     }
 
+    // Read menu input with optional immediate Spacebar navigation.
+    bool ReadMenuInput(std::string& input, bool allow_space_exit)
+    {
+        // Clear any previously stored input.
+        input.clear();
+
+        // Preserve standard line-based input when Spacebar exit is disabled.
+        if (!allow_space_exit)
+        {
+            return static_cast<bool>(std::getline(std::cin, input));
+        }
+
+        // Read individual keyboard inputs.
+        while (true)
+        {
+            const int key = _getch();
+
+            // Ignore extended keyboard keys.
+            if (key == 0 || key == 224)
+            {
+                _getch();
+                continue;
+            }
+
+            // Return immediately when SPACE is pressed without existing input.
+            if (key == ' ' && input.empty())
+            {
+                input = "0";
+                return true;
+            }
+
+            // Finish entering the menu selection.
+            if (key == '\r')
+            {
+                std::cout << '\n';
+                return true;
+            }
+
+            // Allow the player to correct their input.
+            if (key == '\b')
+            {
+                if (!input.empty())
+                {
+                    input.pop_back();
+                    std::cout << "\b \b";
+                }
+
+                continue;
+            }
+
+            // Store and display printable characters.
+            if (key >= 32 && key <= 126)
+            {
+                input += static_cast<char>(key);
+                std::cout << static_cast<char>(key);
+            }
+        }
+    }
+
 }
+

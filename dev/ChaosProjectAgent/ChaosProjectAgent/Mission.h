@@ -8,6 +8,7 @@
 
 // ======================== Includes ==========================
 
+#include "DiscoveryTypes.h"
 #include <string>
 
 // ===================== Mission Outcomes =====================
@@ -40,16 +41,24 @@ private:
     int requiredStaff;
     int duration;
 
+
     // ===================== Mission Rewards ===================
 
     int creditReward;
     int researchReward;
+
+    // Stores outcome-dependent anomaly discovery probabilities.
+    DiscoveryRewardConfig discoveryReward;
+
 
     // ==================== Mission Status ====================
 
     int daysRemaining;
     bool isActive;
     bool isCompleted;
+
+    // Tracks whether mission reward processing has concluded.
+    bool rewardsProcessed;
 
 public:
     // ===================== Constructor ======================
@@ -63,8 +72,10 @@ public:
         int mission_duration,
         int credit_reward,
         int research_reward,
-        int mission_difficulty = 1
+        int mission_difficulty = 1,
+        DiscoveryRewardConfig discovery_reward = {}
     );
+
 
     // ===================== Getters ==========================
 
@@ -79,6 +90,9 @@ public:
 
     int getCreditReward() const;
     int getResearchReward() const;
+
+    // Retrieve the mission's anomaly discovery configuration.
+    const DiscoveryRewardConfig& getDiscoveryReward() const;
 
     int getDaysRemaining() const;
     bool getIsActive() const;
@@ -95,4 +109,15 @@ public:
 
     bool startMission();
     void advanceMission();
+
+    // ================= Reward Processing ========================
+
+    // Determine whether mission rewards have been processed.
+    bool getRewardsProcessed() const;
+
+    // Determine whether the mission is eligible for reward processing.
+    bool canProcessRewards() const;
+
+    // Mark mission reward processing as completed.
+    bool markRewardsProcessed();
 };

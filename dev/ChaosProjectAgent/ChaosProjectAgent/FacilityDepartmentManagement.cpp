@@ -246,7 +246,10 @@ bool Facility::isDepartmentBuilt(int department_type) const
 }
 
 
-bool Facility::startDepartmentConstruction(int department_type)
+// Attempt department construction and return a detailed result.
+DepartmentStartResult Facility::startDepartmentConstructionDetailed(
+    int department_type
+)
 {
     // ================= Validate Department Type ==============
 
@@ -255,14 +258,14 @@ bool Facility::startDepartmentConstruction(int department_type)
             sizeof(departmentSpecifications) /
             sizeof(departmentSpecifications[0])))
     {
-        return false;
+        return DepartmentStartResult::InvalidDepartment;
     }
 
     // ================= Check Department Status ==============
 
     if (isDepartmentBuilt(department_type))
     {
-        return false;
+        return DepartmentStartResult::AlreadyBuilt;
     }
 
     // Prevent duplicate construction projects.
@@ -270,15 +273,14 @@ bool Facility::startDepartmentConstruction(int department_type)
     {
         if (project->getDepartmentType() == department_type)
         {
-            return false;
+            return DepartmentStartResult::ProjectAlreadyActive;
         }
     }
 
     // Check whether department prerequisites are met.
     if (!areDepartmentPrerequisitesMet(department_type))
     {
-        std::cout << "Department prerequisites not met.\n";
-        return false;
+        return DepartmentStartResult::PrerequisitesNotMet;
     }
 
     // ================= Construction Requirements ============
@@ -291,9 +293,10 @@ bool Facility::startDepartmentConstruction(int department_type)
     int staff_required = specification.requiredStaff;
     int duration = specification.duration;
 
+    // Verify that sufficient construction funding is available.
     if (credits < cost)
     {
-        return false;
+        return DepartmentStartResult::InsufficientCredits;
     }
 
     // ================= Staff Assignment ====================
@@ -331,7 +334,7 @@ bool Facility::startDepartmentConstruction(int department_type)
             unassignStaffFromDepartment(staff_id);
         }
 
-        return false;
+        return DepartmentStartResult::InsufficientStaff;
     }
 
     // ================= Start Construction ================
@@ -349,9 +352,15 @@ bool Facility::startDepartmentConstruction(int department_type)
         )
     );
 
-    return true;
+    return DepartmentStartResult::Success;
 }
 
+// Attempt department construction and return a Boolean result.
+bool Facility::startDepartmentConstruction(int department_type)
+{
+    return startDepartmentConstructionDetailed(department_type)
+        == DepartmentStartResult::Success;
+}
 
 void Facility::processDepartmentConstruction()
 {

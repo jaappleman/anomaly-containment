@@ -80,6 +80,20 @@ enum class UpgradeStartResult
     AssignmentFailed
 };
 
+// ================= Department Start Result ================
+
+// Identify the result of attempting to start department construction.
+enum class DepartmentStartResult
+{
+    Success,
+    InvalidDepartment,
+    AlreadyBuilt,
+    ProjectAlreadyActive,
+    PrerequisitesNotMet,
+    InsufficientCredits,
+    InsufficientStaff
+};
+
 // ================= Daily Resource Changes ==================
 
 struct DailyResourceChanges
@@ -100,6 +114,7 @@ struct DailyResourceChanges
 class Facility
 {
 private:
+
     // ================= Facility Resources ====================
 
     int power;
@@ -150,6 +165,17 @@ private:
     std::vector<MissionAssignment> missionAssignments;
     std::vector<int> staffAssignedToMission;
 
+    // ================= Staff Roster Pagination =================
+
+    // Maximum number of staff members displayed per page.
+    static constexpr int STAFF_PER_PAGE = 5;
+
+    // Generate formatted roster information for a range of staff.
+    std::string generateStaffRosterRange(
+        int startIndex,
+        int endIndex
+    ) const;
+
 public:
     // ===================== Constructor ======================
 
@@ -199,7 +225,14 @@ public:
     int getDepartmentRequiredStaff(int department_type) const;
     int getDepartmentDuration(int department_type) const;
 
+    // Attempt department construction and return a Boolean result.
     bool startDepartmentConstruction(int department_type);
+
+    // Attempt department construction and return a detailed result.
+    DepartmentStartResult startDepartmentConstructionDetailed(
+        int department_type
+    );
+
     void processDepartmentConstruction();
     void completeDepartmentConstruction(int department_type);
 
@@ -264,16 +297,28 @@ public:
     // ================== Display Functions ====================
 
     void displayStatus() const;
-    void displayAnomalies(short startRow = 0) const;
+    // Display a page of registered anomalies.
+    void displayAnomalies(short startRow = 14, int page = 0) const;
+
+    // Retrieve the total number of anomaly registry pages.
+    int getAnomalyPageCount() const;
     void displayFacilityUpgrades() const;
 
     // ================= Staff Roster Presentation ================
 
+    // Return the total number of staff roster pages.
+    int getStaffRosterPageCount() const;
+    
     // Generate formatted information and assignment status for all staff.
     std::string generateStaffRoster() const;
+    std::string generateStaffRoster(int page) const;
 
     // Display the staff roster in the facility interface.
     void displayStaffRoster() const;
+    void displayStaffRoster(int page) const;
+
+    // Render formatted staff roster information in the right panel.
+    void renderStaffRoster(const std::string& roster) const;
 
     // ================= Daily Operations ======================
 

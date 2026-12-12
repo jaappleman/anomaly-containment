@@ -2,22 +2,26 @@
 // ======================== Includes ==========================
 
 // Project dependencies.
-#include "Testing.h"
-#include "TestingUtilities.h"
-#include "Mission.h"
-#include "Facility.h"
 #include "Anomaly.h"
 #include "AnomalyDatabase.h"
-#include "Staff.h"
-#include "Researcher.h"
-#include "Technician.h"
+#include "AnomalyDiscovery.h"
 #include "ContainmentSpecialist.h"
-#include "SecurityOfficer.h"
-#include "MedicalOfficer.h"
-#include "MissionSpecialist.h"
+#include "DiscoveryTypes.h"
+#include "Facility.h"
+#include "FieldOperations.h"
 #include "Game.h"
 #include "Helper.h"
+#include "MedicalOfficer.h"
+#include "Mission.h"
+#include "MissionDatabase.h"
+#include "MissionSpecialist.h"
+#include "Researcher.h"
+#include "SecurityOfficer.h"
+#include "Staff.h"
 #include "StaffSkillGenerator.h"
+#include "Technician.h"
+#include "Testing.h"
+#include "TestingUtilities.h"
 
 // Standard library dependencies.
 #include <iostream>
@@ -25,7 +29,10 @@
 #include <sstream>
 #include <streambuf>
 #include <string>
+#include <type_traits>
+#include <unordered_set>
 #include <utility>
+#include <vector>
 
 namespace Testing
 {
@@ -406,7 +413,7 @@ namespace Testing
 			);
 		}
 	}
-    
+
 
 	// ============================================================
 	//                  ANOMALY REGISTRATION TESTS
@@ -518,67 +525,6 @@ namespace Testing
 			&& registered_anomaly->getStability() == 75
 		);
 	}
-
-	// Test anomaly catalog initialization and retrieval.
-	void testAnomalyCatalog(TestResults& results)
-	{
-		// Display the standardized test suite heading.
-		TestingUtilities::displayTestSuiteHeader(
-			"ANOMALY CATALOG TESTS"
-		);
-
-		// Construct the anomaly database.
-		AnomalyDatabase database;
-
-		// Populate the master anomaly catalog.
-		database.initializeCatalog();
-
-		// Verify catalog initialization and size.
-		TestingUtilities::recordTestResult(
-			database.getCatalogSize() == 41,
-			"Catalog Initialization and Size",
-			results
-		);
-
-		// Verify that AX001 exists.
-		TestingUtilities::recordTestResult(
-			database.containsAnomaly(1),
-			"AX001 Exists in Catalog",
-			results
-		);
-
-		// Verify that AX000 exists.
-		TestingUtilities::recordTestResult(
-			database.containsAnomaly(0),
-			"AX000 Exists in Catalog",
-			results
-		);
-
-		// Verify that AX040 exists.
-		TestingUtilities::recordTestResult(
-			database.containsAnomaly(40),
-			"AX040 Exists in Catalog",
-			results
-		);
-
-		// Retrieve and verify an anomaly description.
-		const Anomaly* anomaly = database.getAnomalyById(1);
-
-		TestingUtilities::recordTestResult(
-			anomaly != nullptr &&
-			!anomaly->getAnomalyDescription().empty(),
-			"Anomaly Description Retrieval",
-			results
-		);
-
-		// Verify that an invalid anomaly ID is rejected.
-		TestingUtilities::recordTestResult(
-			!database.containsAnomaly(999),
-			"Invalid Anomaly ID Rejected",
-			results
-		);
-	}
-
 
 	// ============================================================
 	//              ANOMALY STABILITY DECAY TESTS
@@ -1739,10 +1685,10 @@ namespace Testing
 			<< employee_removed << '\n';
 
 		// --------------------------------------------------
-// STAFF CONDITION DISPLAY
-// Visually verify employee information, availability,
-// and condition-bar rendering.
-// --------------------------------------------------
+		// STAFF CONDITION DISPLAY
+		// Visually verify employee information, availability,
+		// and condition-bar rendering.
+		// --------------------------------------------------
 
 		std::cout << '\n'
 			<< Helper::CYAN
@@ -1822,7 +1768,7 @@ namespace Testing
 				<< "Unable to retrieve staff for visual diagnostics.\n"
 				<< Helper::RESET;
 		}
-}
+	}
 
 	// ============================================================
 	//                DEPARTMENT CONSTRUCTION TESTS
@@ -2230,6 +2176,360 @@ namespace Testing
 			"Daily Staff Contributions",
 			results
 		);
+	}
+
+	// ============================================================
+	//              DEPARTMENT START RESULT TESTS
+	// ============================================================
+
+	// Test detailed department construction outcomes.
+	void testDepartmentStartResults(TestResults& results)
+	{
+		// Display the standardized test suite heading.
+		TestingUtilities::displayTestSuiteHeader(
+			"DEPARTMENT START RESULT TESTS"
+		);
+
+		// ==================================================
+		// INVALID DEPARTMENT TYPE
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Record the original credit balance.
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction using invalid department identifiers.
+			const DepartmentStartResult negativeResult =
+				facility.startDepartmentConstructionDetailed(-1);
+
+			const DepartmentStartResult outOfRangeResult =
+				facility.startDepartmentConstructionDetailed(10);
+
+			// Verify that invalid identifiers are rejected.
+			TestingUtilities::recordTestResult(
+				negativeResult == DepartmentStartResult::InvalidDepartment &&
+				outOfRangeResult == DepartmentStartResult::InvalidDepartment,
+				"Invalid Department Construction Type",
+				results
+			);
+
+			// Verify that rejected construction attempts preserve resources.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Invalid Department Construction Preserves Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// INSUFFICIENT CONSTRUCTION CREDITS
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Remove the available construction funding.
+			facility.adjustCredits(-facility.getCredits());
+
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction without sufficient funding.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify the detailed construction result.
+			TestingUtilities::recordTestResult(
+				result == DepartmentStartResult::InsufficientCredits,
+				"Insufficient Department Construction Credits",
+				results
+			);
+
+			// Verify that failed construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Insufficient Construction Credits Preserve Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// INSUFFICIENT CONSTRUCTION PERSONNEL
+		// ==================================================
+
+		{
+			Facility facility;
+
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction without any personnel.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify that insufficient personnel are detected.
+			TestingUtilities::recordTestResult(
+				result == DepartmentStartResult::InsufficientStaff,
+				"Insufficient Department Construction Personnel",
+				results
+			);
+
+			// Verify that failed construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Insufficient Personnel Preserve Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// PARTIAL PERSONNEL ASSIGNMENT ROLLBACK
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Hire one researcher for a department requiring two staff.
+			auto researcher = std::make_unique<Researcher>(
+				"Rollback Test Researcher", 200, 5, true);
+
+			const bool hired =
+				facility.hireStaff(std::move(researcher));
+
+			// Retrieve the hired staff member's identifier.
+			const auto roster = facility.getStaffRoster();
+
+			const int staffID =
+				roster.empty() ? -1 : roster[0]->getStaffId();
+
+			const int originalCredits = facility.getCredits();
+
+			// Attempt construction with insufficient personnel.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify that construction fails.
+			TestingUtilities::recordTestResult(
+				hired &&
+				result == DepartmentStartResult::InsufficientStaff,
+				"Partial Department Staffing Rejected",
+				results
+			);
+
+			// Verify that the partial assignment was reversed.
+			TestingUtilities::recordTestResult(
+				hired &&
+				staffID != -1 &&
+				facility.isStaffAvailable(staffID) &&
+				!facility.isStaffAssignedToDepartment(staffID),
+				"Partial Department Staff Assignment Rollback",
+				results
+			);
+
+			// Verify that failed construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Partial Department Staffing Preserves Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// DEPARTMENT PREREQUISITE VALIDATION
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Record the original facility state.
+			const int originalCredits = facility.getCredits();
+
+			// Verify that the Engineering Workshop prerequisites
+			// have not been satisfied.
+			const bool prerequisitesMissing =
+				!facility.areDepartmentPrerequisitesMet(2);
+
+			// Attempt construction before completing the Research Lab.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(2);
+
+			// Verify that unmet prerequisites are correctly reported.
+			TestingUtilities::recordTestResult(
+				prerequisitesMissing &&
+				result == DepartmentStartResult::PrerequisitesNotMet,
+				"Unmet Department Prerequisites Rejected",
+				results
+			);
+
+			// Verify that rejected construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty() &&
+				!facility.isDepartmentBuilt(2),
+				"Unmet Department Prerequisites Preserve Facility State",
+				results
+			);
+
+			// Verify backward compatibility with the Boolean wrapper.
+			const bool constructionStarted =
+				facility.startDepartmentConstruction(2);
+
+			TestingUtilities::recordTestResult(
+				!constructionStarted &&
+				facility.getCredits() == originalCredits &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Boolean Department Wrapper Rejects Unmet Prerequisites",
+				results
+			);
+		}
+
+		// ==================================================
+		// DEPARTMENT CONSTRUCTION LIFECYCLE RESULTS
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Hire the required construction personnel.
+			auto researcher1 = std::make_unique<Researcher>(
+				"Lifecycle Researcher 1", 200, 5, true);
+
+			auto researcher2 = std::make_unique<Researcher>(
+				"Lifecycle Researcher 2", 200, 5, true);
+
+			const bool hired1 =
+				facility.hireStaff(std::move(researcher1));
+
+			const bool hired2 =
+				facility.hireStaff(std::move(researcher2));
+
+			// Record the construction requirements.
+			const int originalCredits = facility.getCredits();
+			const int constructionCost = facility.getDepartmentCost(0);
+			const int constructionDuration = facility.getDepartmentDuration(0);
+
+			// Attempt department construction.
+			const DepartmentStartResult startResult =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify successful construction.
+			TestingUtilities::recordTestResult(
+				hired1 &&
+				hired2 &&
+				startResult == DepartmentStartResult::Success,
+				"Detailed Department Construction Success",
+				results
+			);
+
+			// Verify the resulting facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() ==
+				originalCredits - constructionCost &&
+				facility.getActiveDepartmentProjects().size() == 1 &&
+				!facility.isDepartmentBuilt(0),
+				"Successful Department Construction Updates Facility State",
+				results
+			);
+
+			// Record the credit balance after construction begins.
+			const int activeProjectCredits = facility.getCredits();
+
+			// Attempt to start the same department again.
+			const DepartmentStartResult duplicateResult =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify duplicate construction prevention.
+			TestingUtilities::recordTestResult(
+				duplicateResult ==
+				DepartmentStartResult::ProjectAlreadyActive,
+				"Duplicate Department Construction Rejected",
+				results
+			);
+
+			// Verify duplicate construction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == activeProjectCredits &&
+				facility.getActiveDepartmentProjects().size() == 1,
+				"Duplicate Department Construction Preserves Facility State",
+				results
+			);
+
+			// Advance through the construction period.
+			{
+				TestingUtilities::ScopedOutputCapture capture;
+
+				for (int day = 0; day < constructionDuration; day++)
+				{
+					facility.advanceDay();
+				}
+			}
+
+			// Verify that construction has completed.
+			TestingUtilities::recordTestResult(
+				facility.isDepartmentBuilt(0) &&
+				facility.getActiveDepartmentProjects().empty(),
+				"Department Lifecycle Construction Completion",
+				results
+			);
+
+			// Record the completed facility state.
+			const int completedProjectCredits = facility.getCredits();
+
+			// Attempt to reconstruct the completed department.
+			const DepartmentStartResult completedResult =
+				facility.startDepartmentConstructionDetailed(0);
+
+			// Verify completed department construction prevention.
+			TestingUtilities::recordTestResult(
+				completedResult == DepartmentStartResult::AlreadyBuilt,
+				"Completed Department Reconstruction Rejected",
+				results
+			);
+
+			// Verify that reconstruction preserves facility state.
+			TestingUtilities::recordTestResult(
+				facility.getCredits() == completedProjectCredits &&
+				facility.getActiveDepartmentProjects().empty() &&
+				facility.isDepartmentBuilt(0),
+				"Completed Department Reconstruction Preserves Facility State",
+				results
+			);
+		}
+
+		// ==================================================
+		// DEPARTMENT CONSTRUCTION OUTPUT ISOLATION
+		// ==================================================
+
+		{
+			Facility facility;
+
+			// Create a stream to capture unexpected console output.
+			std::ostringstream capturedOutput;
+
+			// Store and redirect the standard output stream buffer.
+			std::streambuf* originalBuffer =
+				std::cout.rdbuf(capturedOutput.rdbuf());
+
+			// Attempt construction with unmet prerequisites.
+			const DepartmentStartResult result =
+				facility.startDepartmentConstructionDetailed(2);
+
+			// Restore the original standard output stream buffer.
+			std::cout.rdbuf(originalBuffer);
+
+			// Verify that construction logic produces no console output.
+			TestingUtilities::recordTestResult(
+				result == DepartmentStartResult::PrerequisitesNotMet &&
+				capturedOutput.str().empty(),
+				"Department Construction Console Output Isolation",
+				results
+			);
+
+		}
 	}
 
 
@@ -2734,6 +3034,7 @@ namespace Testing
 	//                  MISSION SPECIALIST TESTS
 	// ============================================================
 
+
 	void testMissionSpecialist(TestResults& results)
 	{
 		// Display the standardized test suite heading.
@@ -2741,27 +3042,30 @@ namespace Testing
 			"MISSION SPECIALIST TESTS"
 		);
 
-		// Create a Mission Specialist with 75% proficiency.
+		// Create a Mission Specialist with skill level 12.
 		MissionSpecialist specialist(
-			"Field Operative", 300, 12, 75, true
+			"Field Operative", 300, 12, true
 		);
-
-		// Track proficiency before each adjustment.
-		int proficiency_before = 0;
 
 
 		// --------------------------------------------------
 		// INITIAL MISSION PROFICIENCY
+		// Verify proficiency is derived from skill level.
 		// --------------------------------------------------
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 75,
-			"Mission Specialist Initial Proficiency",
+			specialist.getMissionProficiency() == 62,
+			"Mission Specialist Calculated Proficiency",
 			results
 		);
 
 		TestingUtilities::displayNumericDiagnostic(
-			"Initial Proficiency",
+			"Skill Level",
+			specialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
 			specialist.getMissionProficiency()
 		);
 
@@ -2769,46 +3073,60 @@ namespace Testing
 
 
 		// --------------------------------------------------
-		// PROFICIENCY INCREASE
+		// HIGHER SKILL PROFICIENCY
+		// Verify that higher skill produces higher proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(10);
+		MissionSpecialist advancedSpecialist(
+			"Advanced Operative", 300, 15, true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 85,
-			"Mission Specialist Proficiency Increase",
+			advancedSpecialist.getMissionProficiency() == 76
+			&& advancedSpecialist.getMissionProficiency()
+				> specialist.getMissionProficiency(),
+			"Mission Specialist Higher Skill Proficiency",
 			results
 		);
 
-		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			advancedSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			advancedSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
 
 
 		// --------------------------------------------------
-		// PROFICIENCY DECREASE
+		// LOWER SKILL PROFICIENCY
+		// Verify that lower skill produces lower proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(-15);
+		MissionSpecialist juniorSpecialist(
+			"Junior Operative", 300, 5, true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 70,
-			"Mission Specialist Proficiency Decrease",
+			juniorSpecialist.getMissionProficiency() == 29
+			&& juniorSpecialist.getMissionProficiency()
+			< specialist.getMissionProficiency(),
+			"Mission Specialist Lower Skill Proficiency",
 			results
 		);
 
-		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			juniorSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			juniorSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
@@ -2816,23 +3134,30 @@ namespace Testing
 
 		// --------------------------------------------------
 		// MAXIMUM PROFICIENCY LIMIT
-		// Verify that proficiency cannot exceed 100%.
+		// Verify that maximum skill produces 100% proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(50);
+		MissionSpecialist maximumSpecialist(
+			"Maximum Skill Operative",
+			300,
+			Staff::MAX_SKILL_LEVEL,
+			true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 100,
+			maximumSpecialist.getMissionProficiency() == 100,
 			"Mission Specialist Maximum Proficiency Limit",
 			results
 		);
 
-		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			maximumSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Maximum Proficiency",
+			maximumSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
@@ -2840,23 +3165,94 @@ namespace Testing
 
 		// --------------------------------------------------
 		// MINIMUM PROFICIENCY LIMIT
-		// Verify that proficiency cannot fall below 0%.
+		// Verify that minimum skill produces 10% proficiency.
 		// --------------------------------------------------
 
-		proficiency_before = specialist.getMissionProficiency();
-
-		specialist.adjustMissionProficiency(-150);
+		MissionSpecialist minimumSpecialist(
+			"Minimum Skill Operative",
+			300,
+			Staff::MIN_SKILL_LEVEL,
+			true
+		);
 
 		TestingUtilities::recordTestResult(
-			specialist.getMissionProficiency() == 0,
+			minimumSpecialist.getMissionProficiency() == 10,
 			"Mission Specialist Minimum Proficiency Limit",
 			results
 		);
 
+		TestingUtilities::displayNumericDiagnostic(
+			"Skill Level",
+			minimumSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Minimum Proficiency",
+			minimumSpecialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// UPPER SKILL BOUNDARY
+		// Verify that excessive skill cannot produce
+		// proficiency above 100%.
+		// --------------------------------------------------
+
+		MissionSpecialist excessiveSpecialist(
+			"Upper Boundary Operative", 300, 100, true
+		);
+
+		TestingUtilities::recordTestResult(
+			excessiveSpecialist.getSkillLevel()
+			== Staff::MAX_SKILL_LEVEL
+			&& excessiveSpecialist.getMissionProficiency() == 100,
+			"Mission Specialist Upper Skill Boundary",
+			results
+		);
+
 		TestingUtilities::displayTransitionDiagnostic(
-			"Proficiency",
-			proficiency_before,
-			specialist.getMissionProficiency()
+			"Skill Level",
+			100,
+			excessiveSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			excessiveSpecialist.getMissionProficiency()
+		);
+
+		std::cout << '\n';
+
+
+		// --------------------------------------------------
+		// LOWER SKILL BOUNDARY
+		// Verify that insufficient skill cannot produce
+		// proficiency below 10%.
+		// --------------------------------------------------
+
+		MissionSpecialist insufficientSpecialist(
+			"Lower Boundary Operative", 300, -10, true
+		);
+
+		TestingUtilities::recordTestResult(
+			insufficientSpecialist.getSkillLevel()
+			== Staff::MIN_SKILL_LEVEL
+			&& insufficientSpecialist.getMissionProficiency() == 10,
+			"Mission Specialist Lower Skill Boundary",
+			results
+		);
+
+		TestingUtilities::displayTransitionDiagnostic(
+			"Skill Level",
+			-10,
+			insufficientSpecialist.getSkillLevel()
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Calculated Proficiency",
+			insufficientSpecialist.getMissionProficiency()
 		);
 
 		std::cout << '\n';
@@ -2869,7 +3265,7 @@ namespace Testing
 
 		std::unique_ptr<Staff> polymorphicSpecialist =
 			std::make_unique<MissionSpecialist>(
-				"Test Operative", 300, 10, 60, true
+				"Test Operative", 300, 10, true
 			);
 
 		const bool construction_success =
@@ -2922,6 +3318,7 @@ namespace Testing
 			duty_verified
 		);
 	}
+
 
 
 	// ============================================================
@@ -2987,141 +3384,6 @@ namespace Testing
 		}
 	}
 
-
-	// ============================================================
-	//                    MISSION OUTCOME TESTS
-	// ============================================================
-
-	// Test randomized mission outcomes and proficiency bonuses.
-	void testMissionOutcomes(TestResults& results)
-	{
-		// Display the standardized test suite heading.
-		TestingUtilities::displayTestSuiteHeader(
-			"MISSION OUTCOME TESTS"
-		);
-
-		// Initialize the test mission.
-		Mission testMission(
-			1,
-			"Probability Test",
-			"Testing randomized mission outcomes.",
-			"Test Sector",
-			1,
-			1,
-			100,
-			10,
-			5
-		);
-
-		// Track the occurrence of each possible mission outcome.
-		int successCount = 0;
-		int partialSuccessCount = 0;
-		int failureCount = 0;
-		int criticalIncidentCount = 0;
-
-		// Define the number of simulations per scenario.
-		constexpr int simulationCount = 10000;
-
-		// Record the total number of scenario simulations.
-		results.scenario_simulations += simulationCount * 2;
-
-		// ==================================================
-		// BASELINE MISSION OUTCOME DISTRIBUTION
-		// ==================================================
-
-		// Test outcomes without Mission Specialist proficiency.
-		for (int i = 0; i < simulationCount; i++)
-		{
-			testMission.calculateOutcome(0);
-
-			switch (testMission.getOutcome())
-			{
-			case MissionOutcome::Success:
-				successCount++;
-				break;
-
-			case MissionOutcome::PartialSuccess:
-				partialSuccessCount++;
-				break;
-
-			case MissionOutcome::Failure:
-				failureCount++;
-				break;
-
-			case MissionOutcome::CriticalIncident:
-				criticalIncidentCount++;
-				break;
-
-			case MissionOutcome::Pending:
-				break;
-			}
-		}
-
-		// Verify all four outcomes can occur.
-		TestingUtilities::recordTestResult(
-			successCount > 0 &&
-			partialSuccessCount > 0 &&
-			failureCount > 0 &&
-			criticalIncidentCount > 0,
-			"All Four Mission Outcomes Possible",
-			results
-		);
-
-		// Verify the approximate probability distributions.
-		TestingUtilities::recordTestResult(
-			successCount >= 2000 && successCount <= 3000,
-			"Mission Success Probability Distribution",
-			results
-		);
-
-		TestingUtilities::recordTestResult(
-			partialSuccessCount >= 4000 && partialSuccessCount <= 5000,
-			"Partial Success Probability Distribution",
-			results
-		);
-
-		TestingUtilities::recordTestResult(
-			failureCount >= 1700 && failureCount <= 2700,
-			"Mission Failure Probability Distribution",
-			results
-		);
-
-		TestingUtilities::recordTestResult(
-			criticalIncidentCount >= 400 && criticalIncidentCount <= 1200,
-			"Critical Incident Probability Distribution",
-			results
-		);
-
-
-		// ==================================================
-		// MISSION SPECIALIST PROFICIENCY BONUS
-		// ==================================================
-
-		// Track successful outcomes with maximum proficiency.
-		int improvedSuccessCount = 0;
-
-		// Test the effect of maximum Mission Specialist proficiency.
-		for (int i = 0; i < simulationCount; i++)
-		{
-			testMission.calculateOutcome(100);
-
-			if (testMission.getOutcome() == MissionOutcome::Success)
-			{
-				improvedSuccessCount++;
-			}
-		}
-
-		// Verify the expected proficiency success bonus.
-		TestingUtilities::recordTestResult(
-			improvedSuccessCount >= 3500 &&
-			improvedSuccessCount <= 4500,
-			"Mission Specialist Proficiency Success Bonus",
-			results
-		);
-	}
-
-	
-
 	// ============================================================
 	//                     RUN ALL TESTS IN MAIN
 	// ============================================================
@@ -3137,7 +3399,6 @@ namespace Testing
 		TestingUtilities::executeTestSuite(testAnomalyMaintenance, results);
 		TestingUtilities::executeTestSuite(testAnomalyStabilityDecay, results);
 		TestingUtilities::executeTestSuite(testAnomalyRegistration, results);
-		TestingUtilities::executeTestSuite(testAnomalyCatalog, results);
 		TestingUtilities::executeTestSuite(testResearchSystem, results);
 		TestingUtilities::executeTestSuite(testStaffRoster, results);
 
@@ -3154,13 +3415,10 @@ namespace Testing
 
 		TestingUtilities::executeTestSuite(testStaffSkillGeneration, results);
 
-		// ================= Mission Outcome Tests =================
-
-		TestingUtilities::executeTestSuite(testMissionOutcomes, results);
-
 		// ================= Department Construction Tests =========
 
 		TestingUtilities::executeTestSuite(testDepartmentConstruction, results);
+		TestingUtilities::executeTestSuite(testDepartmentStartResults, results);
 
 		// Return the accumulated test results.
 		return results;

@@ -23,11 +23,6 @@ private:
     // Reference the existing facility instance.
     Facility& facility;
 
-    // ================= Artwork Presentation =================
-
-    // Display the full artwork for a selected anomaly.
-    void displayAnomalyArt(const std::string& anomalyID);
-
 public:
     // ===================== Constructor ======================
 
@@ -44,4 +39,13 @@ public:
 
     // Manage anomaly maintenance interactions.
     void performAnomalyMaintenance();
+
+    // ================= Artwork Presentation =================
+
+    // Display anomaly artwork in viewing or acquisition mode.
+    void displayAnomalyArt(
+        const std::string& anomalyID,
+        bool newly_acquired = false,
+        int starting_stability = -1
+    );
 };

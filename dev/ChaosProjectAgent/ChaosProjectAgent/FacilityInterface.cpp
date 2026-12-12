@@ -10,6 +10,8 @@
 #include "FacilityInterface.h"
 #include "Facility.h"
 #include "Helper.h"
+#include "Sound.h"
+#include "StaffInterface.h"
 
 #include <iostream>
 #include <string>
@@ -70,7 +72,7 @@ void FacilityInterface::manageFacilityUpgrades()
     {
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << i + 1 << ". " << upgradeNames[i]
+        std::cout << "[" << i + 1 << "] " << upgradeNames[i]
             << " | Cost: " << facility.getUpgradeCost(i)
             << " Credits";
 
@@ -101,12 +103,15 @@ void FacilityInterface::manageFacilityUpgrades()
     // Display the return option beneath the upgrade choices.
     Helper::MoveCursor(60, displayRow++);
 
-    std::cout << "5. Return to Main Menu";
+    std::cout << "[SPACE] Return";
 
     // Display the menu divider.
     Helper::MoveCursor(60, displayRow++);
     Helper::MoveCursor(60, displayRow++);
-    std::cout << "====================================================================";
+
+    std::cout << Helper::STEEL_BLUE
+        << "===================================================================="
+        << Helper::RESET;
 
     // Display current facility upgrade progress beneath the menu.
     facility.displayFacilityUpgrades();
@@ -115,11 +120,15 @@ void FacilityInterface::manageFacilityUpgrades()
     Helper::MoveCursor(60, displayRow + 1);
 
     std::cout << "Select an upgrade: ";
-    int choice = Helper::ReadMenuChoice();
+    // Read the upgrade selection with Spacebar navigation enabled.
+    const int choice = Helper::ReadMenuChoice(true);
 
-    if (choice == 5)
+    if (choice == 0)
     {
-        // Clear the right panel before returning to the main menu.
+        // Play dedicated return navigation audio.
+        Sound::Play("Sounds/keypress.wav");
+
+        // Clear the right panel.
         Helper::ClearRightPanel();
 
         // Restore the facility status display.
@@ -130,6 +139,9 @@ void FacilityInterface::manageFacilityUpgrades()
 
     if (choice < 1 || choice > 4)
     {
+        // Play failure audio for an invalid upgrade selection.
+        Sound::PlayReject();
+
         // Display the invalid selection message in the right panel.
         Helper::MoveCursor(60, 28);
 
@@ -148,6 +160,9 @@ void FacilityInterface::manageFacilityUpgrades()
 
     if (upgradeResult == UpgradeStartResult::Success)
     {
+        // Play confirmation audio for successful upgrade initiation.
+        Sound::PlayAccept();
+
         // Display the successful upgrade result.
         Helper::MoveCursor(60, 28);
 
@@ -157,6 +172,9 @@ void FacilityInterface::manageFacilityUpgrades()
     }
     else
     {
+        // Play failure audio for an unsuccessful upgrade attempt.
+        Sound::PlayReject();
+
         // Position the specific failure message in the right panel.
         Helper::MoveCursor(60, 28);
 
@@ -219,9 +237,8 @@ void FacilityInterface::manageFacilityUpgrades()
 // Manage facility department construction interactions.
 void FacilityInterface::manageFacilityDepartments()
 {
-    int choice = 0;
-
-    while (choice != 11)
+    // Keep the department menu open until the player returns.
+    while (true)
     {
         // Clear the previous department display.
         Helper::ClearRightPanel();
@@ -254,83 +271,32 @@ void FacilityInterface::manageFacilityDepartments()
         // Display the return option beneath the department information.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "[11] Return to Main Menu";
+        std::cout << "[SPACE] Return";
+
+        // Leave a blank row before the menu divider.
+        displayRow++;
 
         // Display the menu divider.
         Helper::MoveCursor(60, displayRow++);
-        Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "====================================================================";
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
 
         // Position the selection prompt beneath the menu.
         Helper::MoveCursor(60, displayRow + 1);
 
         std::cout << "Enter your choice: ";
 
-        // Read and validate the player's menu selection.
-        choice = Helper::ReadMenuChoice();
+        // Read the department selection with Spacebar navigation enabled.
+        const int choice = Helper::ReadMenuChoice(true);
 
-        // Handle invalid menu input.
-        if (choice == -1)
+        // Handle return navigation before validating department selections.
+        if (choice == 0)
         {
-            Helper::MoveCursor(60, displayRow + 2);
+            // Play dedicated return navigation audio.
+            Sound::Play("Sounds/keypress.wav");
 
-            std::cout << Helper::SCARLET
-                << "Invalid input. Please enter a valid department number."
-                << Helper::RESET;
-
-            continue;
-        }
-
-        if (choice >= 1 && choice <= 10)
-        {
-            int department_type = choice - 1;
-
-            if (facility.startDepartmentConstruction(department_type))
-            {
-                // Display the updated staff roster.
-                facility.displayStaffRoster();
-
-                // Display the successful construction message beneath the roster.
-                Helper::MoveCursor(60, displayRow + 2);
-
-                std::cout << Helper::EMERALD
-                    << "Department construction started successfully!"
-                    << Helper::RESET;
-
-                // Allow the player to read the construction result.
-                Helper::MoveCursor(60, displayRow + 4);
-
-                std::cout << "Press Enter to continue...";
-
-                std::string pauseInput;
-                std::getline(std::cin, pauseInput);
-            }
-            else
-            {
-                // Display the construction failure message.
-                Helper::MoveCursor(60, displayRow + 2);
-
-                std::cout << Helper::SCARLET
-                    << "Unable to start department construction."
-                    << Helper::RESET;
-
-                Helper::MoveCursor(60, displayRow + 3);
-
-                std::cout << "Check credits, available staff, "
-                    << "and department status.";
-
-                // Allow the player to read the construction failure.
-                Helper::MoveCursor(60, displayRow + 5);
-
-                std::cout << "Press Enter to continue...";
-
-                std::string pauseInput;
-                std::getline(std::cin, pauseInput);
-            }
-        }
-        else if (choice == 11)
-        {
             // Clear the right panel before returning to the main menu.
             Helper::ClearRightPanel();
 
@@ -339,8 +305,115 @@ void FacilityInterface::manageFacilityDepartments()
 
             return;
         }
+
+        // Handle invalid menu input.
+        if (choice == -1)
+        {
+            // Play failure audio for invalid input.
+            Sound::PlayReject();
+
+            Helper::MoveCursor(60, displayRow + 2);
+
+            std::cout << Helper::SCARLET
+                << "Invalid input. Please enter a valid department number."
+                << Helper::RESET;
+
+            // Allow the player to read the validation message.
+            Helper::MoveCursor(60, displayRow + 4);
+
+            std::cout << "Press Enter to continue...";
+
+            Helper::PauseConsoleWindow(true);
+
+            continue;
+        }
+
+        if (choice >= 1 && choice <= 10)
+        {
+            int department_type = choice - 1;
+
+            // Attempt construction and retrieve the detailed result.
+            const DepartmentStartResult result =
+                facility.startDepartmentConstructionDetailed(department_type);
+
+            if (result == DepartmentStartResult::Success)
+            {
+                // Play confirmation audio for successful construction.
+                Sound::PlayAccept();
+
+                // Clear the department selection interface.
+                Helper::ClearRightPanel();
+
+                // Refresh facility statistics after construction begins.
+                facility.displayStatus();
+
+                // Create a staff interface referencing the existing facility.
+                StaffInterface staffInterface(facility);
+
+                // Display the updated paginated staff roster with
+                // persistent construction confirmation.
+                staffInterface.displayStaffRoster(
+                    "Department construction started successfully!"
+                );
+            }
+            else
+            {
+                // Play failure audio for an unsuccessful construction attempt.
+                Sound::PlayReject();
+
+                // Position the construction failure message.
+                Helper::MoveCursor(60, displayRow + 2);
+
+                std::cout << Helper::SCARLET;
+
+                // Display the specific construction failure reason.
+                switch (result)
+                {
+                case DepartmentStartResult::InvalidDepartment:
+                    std::cout << "Invalid department selection.";
+                    break;
+
+                case DepartmentStartResult::AlreadyBuilt:
+                    std::cout << "This department has already been completed.";
+                    break;
+
+                case DepartmentStartResult::ProjectAlreadyActive:
+                    std::cout << "Department construction is already in progress.";
+                    break;
+
+                case DepartmentStartResult::PrerequisitesNotMet:
+                    std::cout << "Department prerequisites not met.";
+                    break;
+
+                case DepartmentStartResult::InsufficientCredits:
+                    std::cout << "Insufficient credits to start construction.";
+                    break;
+
+                case DepartmentStartResult::InsufficientStaff:
+                    std::cout << "Insufficient available personnel.";
+                    break;
+
+                default:
+                    std::cout << "Unable to start department construction.";
+                    break;
+                }
+
+                // Restore the default console color.
+                std::cout << Helper::RESET;
+
+                // Allow the player to read the construction failure.
+                Helper::MoveCursor(60, displayRow + 4);
+
+                std::cout << "Press Enter to continue...";
+
+                Helper::PauseConsoleWindow(true);
+            }
+        }
         else
         {
+            // Play failure audio for an invalid department selection.
+            Sound::PlayReject();
+
             // Display the invalid selection message in the right panel.
             Helper::MoveCursor(60, displayRow + 2);
 
@@ -353,8 +426,7 @@ void FacilityInterface::manageFacilityDepartments()
 
             std::cout << "Press Enter to continue...";
 
-            std::string pauseInput;
-            std::getline(std::cin, pauseInput);
+            Helper::PauseConsoleWindow(true);
         }
     }
 }

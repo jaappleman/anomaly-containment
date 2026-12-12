@@ -9,9 +9,10 @@
 
 // ======================== Includes ==========================
 
-#include <Windows.h>
-#include <string>
+#include <conio.h>
 #include <functional>
+#include <string>
+#include <Windows.h>
 
 // ===================== Helper Namespace =====================
 
@@ -105,11 +106,23 @@ namespace Helper
 	// Display the campaign banner
 	void campaignBanner();
 
+	// Display the shut down banner
+	void shutdownBanner();
+
 	// Display the C.H.A.O.S. organization emblem.
 	void ChaosIcon();
 
+	// Display the C.H.A.O.S. splash screen
+	void ChaosFoundation();
+
+	// Display the secret console splash screen
+	void RestrictedTerminalSplash();
+
 	// Display the anomaly containment menu emblem.
 	void AnomalyMenuIcon();
+
+	// Display the random event alert icon
+	void EmergencyBroadcastIcon();
 
 	// Display the anomaly containment title artwork.
 	void AnomalyTitle();
@@ -180,5 +193,6 @@ namespace Helper
 	// ================= Input Management =========================
 
 	// Read and validate a numeric menu selection.
-	int ReadMenuChoice();
+	int ReadMenuChoice(bool allow_space_exit = false);
+	bool ReadMenuInput(std::string& input, bool allow_space_exit = false);
 }

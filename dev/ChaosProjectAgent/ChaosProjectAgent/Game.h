@@ -13,6 +13,8 @@
 #include "Facility.h"
 #include "SecretConsole.h"
 #include "StaffInterface.h"
+#include "AnomalyDatabase.h"
+#include "AnomalyDiscovery.h"
 #include "AnomalyInterface.h"
 #include "FacilityInterface.h"
 #include "FieldOperations.h"
@@ -46,6 +48,7 @@ private:
 
     void processMenuAction(int choice, COORD& promptPosition);
     void displayCampaignBanner();
+    void displayShutDownBanner();
 
     // ================= Facility Management ==================
 
@@ -54,6 +57,16 @@ private:
     StaffInterface staffInterface;
     AnomalyInterface anomalyInterface;
     FacilityInterface facilityInterface;
+
+    // ================= Anomaly Management ===================
+
+    // Owns the persistent master anomaly catalog.
+    AnomalyDatabase anomalyDatabase;
+
+    // ================= Anomaly Discovery ====================
+
+    // Coordinates anomaly discovery and acquisition.
+    AnomalyDiscovery anomalyDiscovery;
 
     // ================= Field Operations ======================
 

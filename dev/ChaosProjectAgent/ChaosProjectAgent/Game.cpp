@@ -2,16 +2,19 @@
 // ======================== Includes ==========================
 
 #include "Game.h"
+#include "GameplayGuide.h"
 #include "ArtworkDebugConsole.h"
 #include "Helper.h"
 #include "AnomalyDatabase.h"
 #include "Anomaly.h"
+#include "Sound.h"
 
 #include <iostream>
 #include <string>
 #include <sstream>
-
+#include <iomanip>
 #include <Windows.h>
+#include "RandomEvent.h"
 
 // ============================================================
 // Game.cpp
@@ -89,9 +92,13 @@ Game::Game()
     : staffInterface(facility),
     anomalyInterface(facility),
     facilityInterface(facility),
-    fieldOperations(facility)
+    anomalyDiscovery(anomalyDatabase, facility),
+    fieldOperations(facility, anomalyDiscovery)
 {
     isRunning = true;
+
+    // Initialize the persistent master anomaly catalog.
+    anomalyDatabase.initializeCatalog();
 }
 
 // ================== Anomaly Discovery ========================
@@ -182,12 +189,36 @@ void Game::displayCampaignBanner()
     std::cout << Helper::RESET;
 }
 
+// Display the campaign banner within the right-hand panel.
+void Game::displayShutDownBanner()
+{
+    // Clear the right-hand panel.
+    Helper::ClearRightPanel();
+
+    // Capture the campaign banner output.
+    const std::string bannerOutput =
+        Helper::CaptureOutput(Helper::shutdownBanner);
+
+    // Render the banner while removing trailing whitespace.
+    Helper::RenderPositionedText(
+        bannerOutput,
+        60,
+        30,
+        true);
+
+    // Restore the default console formatting.
+    std::cout << Helper::RESET;
+}
+
 // Process the restricted Asphodel archive unlock.
 void Game::unlockAsphodel()
 {
     // Prevent the archive from being unlocked more than once.
     if (asphodelUnlocked)
     {
+        // Play failure audio for a repeated unlock attempt.
+        Sound::PlayReject();
+
         return;
     }
 
@@ -202,6 +233,9 @@ void Game::unlockAsphodel()
     // Verify that Asphodel exists in the master catalog.
     if (asphodel == nullptr)
     {
+        // Play failure audio for a missing catalog entry.
+        Sound::PlayReject();
+
         Helper::MoveCursor(60, 4);
 
         std::cout << Helper::SCARLET
@@ -216,6 +250,9 @@ void Game::unlockAsphodel()
     {
         if (!registerDiscoveredAnomaly(*asphodel))
         {
+            // Play failure audio for unsuccessful registration.
+            Sound::PlayReject();
+
             Helper::MoveCursor(60, 4);
 
             std::cout << Helper::SCARLET
@@ -228,6 +265,9 @@ void Game::unlockAsphodel()
 
     // Confirm Asphodel's successful unlock.
     asphodelUnlocked = true;
+
+    // Play Asphodel's restricted archive unlock audio.
+    Sound::Play("Sounds/AX008.wav");
 
     // Clear the right-hand panel.
     Helper::ClearRightPanel();
@@ -290,8 +330,7 @@ void Game::unlockAsphodel()
         << " to continue...";
 
     // Wait for the player to acknowledge the announcement.
-    std::string pauseInput;
-    std::getline(std::cin, pauseInput);
+    Helper::PauseConsoleWindow(true);
 
     // Clear the completed announcement.
     Helper::ClearRightPanel();
@@ -302,6 +341,14 @@ void Game::processMenuAction(
     int choice,
     COORD& menuInputPosition)
 {
+    // Play confirmation audio for standard menu selections.
+// Field Operations and shutdown handle their own audio.
+    if (choice >= 1 && choice <= 13 &&
+        choice != 11 && choice != 13)
+    {
+        Sound::PlayAccept();
+    }
+
     switch (choice)
     {
     case ASPHODEL_UNLOCK_CODE:
@@ -312,18 +359,43 @@ void Game::processMenuAction(
         break;
 
     case SECRET_CONSOLE_CODE:
+        // Switch to restricted terminal background music.
+        Sound::PlayMusic("Sounds/embracethechaos.wav", true);
+        Sound::SetMusicVolume(20);
+
+        // Play the restricted terminal activation sound.
+        Sound::Play("Sounds/chaos.wav");
+
         // Open the restricted terminal interface.
         secretConsole.run(asphodelUnlocked);
+
+        // Play the facility interface restoration sound.
+        Sound::Play("Sounds/reboot.wav");
+
+        // Restore the background music assigned to the current facility day.
+        Sound::PlayDailyMusic(facility.getCurrentDay());
 
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
         break;
 
     case ARTWORK_DEBUG_CODE:
+        // Play confirmation audio for developer archive access.
+        Sound::PlayAccept();
+        
+
         // Clear the main facility interface.
         Helper::ClearConsoleWindow();
+
         // Open the independent artwork debug console.
         ArtworkDebugConsole::run();
+
+        // Play the facility interface restoration sound.
+        Sound::Play("Sounds/reboot.wav");
+
+        // Restore the background music assigned to the current facility day.
+        Sound::PlayDailyMusic(facility.getCurrentDay());
+
         // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
         break;
@@ -379,18 +451,39 @@ void Game::processMenuAction(
         break;
 
     case 12:
-        // Display the campaign banner.
-        displayCampaignBanner();
+        // Open the C.H.A.O.S. Operations Guide.
+        const GameplayGuide gameplayGuide;
+        gameplayGuide.display();
+
+        // Restore the facility interface after closing the guide.
+        restoreMainMenu(menuInputPosition);
+
         break;
+    
 
     case 13:
         // Terminate the main game loop.
         isRunning = false;
+
         // Clear the right-hand panel.
         Helper::ClearRightPanel();
+        displayShutDownBanner();
         // Display the facility shutdown message.
         Helper::MoveCursor(60, 0);
-        std::cout << "Shutting down facility systems...";
+        std::cout << "Shutting down facility systems..."
+            << std::flush;
+
+        // Stop the facility background music.
+        Sound::StopMusic();
+
+        // Play the shutdown sound and wait for completion.
+        Sound::Play("Sounds/powerdown.wav", false);
+
+        break;
+
+    default:
+        // Play failure audio for an invalid menu selection.
+        Sound::PlayReject();
         break;
     }
 }
@@ -400,6 +493,9 @@ void Game::processMenuAction(
 // Run the main game loop.
 void Game::run()
 {
+    // Play the background music assigned to the current facility day.
+    Sound::PlayDailyMusic(facility.getCurrentDay());
+
     // Display the main menu once.
     displayMainMenu();
 
@@ -408,6 +504,15 @@ void Game::run()
 
     // Move the saved position to the beginning of the prompt.
     menuInputPosition.X = 0;
+
+    // ================= Temporary Guide Integration ==============
+
+    // Display the C.H.A.O.S. Operations Guide.
+    const GameplayGuide gameplayGuide;
+    gameplayGuide.display();
+
+    // Restore the main menu input prompt.
+    restoreMainMenuPrompt(menuInputPosition);
 
     // Continue processing actions while the game is running.
     while (isRunning)
@@ -456,7 +561,7 @@ void Game::displayMainMenu()
     std::cout << "9. Facility Upgrades\n";
     std::cout << "10. Facility Departments\n";
     std::cout << "11. Field Operations\n";
-    std::cout << "12. Start Campaign (Coming Soon)\n";
+    std::cout << "12. C.H.A.O.S. Operations Guide\n";
     std::cout << "13. Exit\n";
     std::cout << Helper::SCARLET << "==================================================\n" << Helper::RESET;
     std::cout << "Select an option: ";
@@ -494,12 +599,55 @@ void Game::advanceDay()
     // Process active mission progression.
     fieldOperations.processMissionProgress();
 
+    // Record the number of anomalies before mission reward processing.
+    const std::size_t previousAnomalyCount =
+        facility.getAnomalies().size();
+
     // Capture output generated by completed mission processing.
     const std::string missionReport =
         Helper::CaptureOutput([this]()
             {
                 fieldOperations.processCompletedMissions();
             });
+
+    // Retrieve the updated anomaly collection.
+    const std::vector<Anomaly>& collectedAnomalies =
+        facility.getAnomalies();
+
+    // Display each newly acquired anomaly.
+    for (std::size_t i = previousAnomalyCount;
+        i < collectedAnomalies.size(); ++i)
+    {
+        // Retrieve the newly acquired anomaly.
+        const Anomaly& anomaly = collectedAnomalies[i];
+
+        // Format the anomaly ID.
+        std::ostringstream formattedID;
+
+        formattedID << "AX"
+            << std::setfill('0')
+            << std::setw(3)
+            << anomaly.getAnomalyId();
+
+        // Display the acquisition artwork and starting stability.
+        anomalyInterface.displayAnomalyArt(
+            formattedID.str(),
+            true,
+            anomaly.getStability()
+        );
+    }
+
+    // Process a possible random facility event after
+    // all newly acquired anomalies have been displayed.
+    const bool randomEventOccurred =
+        RandomEvent::processDailyEvent(facility);
+
+    // Restore the main menu after any full-screen presentation.
+    if (collectedAnomalies.size() > previousAnomalyCount ||
+        randomEventOccurred)
+    {
+        displayMainMenu();
+    }
 
     // Capture the compact daily operations summary.
     const std::string summaryReport =
@@ -551,4 +699,7 @@ void Game::advanceDay()
         Helper::MoveCursor(60, summaryRow++);
         std::cout << "No missions completed today.";
     }
+
+    // Play the background music assigned to the new facility day.
+    Sound::PlayDailyMusic(facility.getCurrentDay());
 }

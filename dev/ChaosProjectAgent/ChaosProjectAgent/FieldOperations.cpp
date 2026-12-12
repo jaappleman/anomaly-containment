@@ -5,12 +5,15 @@
 #include "Staff.h"
 #include "MissionSpecialist.h"
 #include "Helper.h"
+#include "Sound.h"
+#include "Anomaly.h"
+#include "AnomalyDiscovery.h"
+#include "DiscoveryTypes.h"
 
 #include <iostream>
 #include <string>
 #include <vector>
 #include <sstream>
-#include <limits>
 #include <cstddef>
 
 // ============================================================
@@ -21,9 +24,14 @@
 
 // ===================== Constructor ==========================
 
-// Initialize Field Operations with the existing Facility.
-FieldOperations::FieldOperations(Facility& facility)
-    : facility(facility)
+// Initialize Field Operations with the existing Facility
+// and centralized anomaly discovery service.
+FieldOperations::FieldOperations(
+    Facility& facility_reference,
+    AnomalyDiscovery& anomaly_discovery
+)
+    : facility(facility_reference),
+    anomalyDiscovery(anomaly_discovery)
 {
 }
 
@@ -35,6 +43,9 @@ void FieldOperations::manageFieldOperations()
     // Verify that the Operations Center has been completed.
     if (!facility.isDepartmentBuilt(0))
     {
+        // Play failure audio for restricted Field Operations access.
+        Sound::PlayReject();
+
         // Display the access restriction in the right-hand panel.
         Helper::ClearRightPanel();
         Helper::MoveCursor(60, 0);
@@ -51,9 +62,11 @@ void FieldOperations::manageFieldOperations()
         return;
     }
 
-    int choice = 0;
+    // Play confirmation audio after Field Operations access is authorized.
+    Sound::PlayAccept();
 
-    while (choice != 3)
+    // Keep Field Operations open until the player returns.
+    while (true)
     {
         // Clear the previous Field Operations display.
         Helper::ClearRightPanel();
@@ -74,50 +87,60 @@ void FieldOperations::manageFieldOperations()
         std::cout << "[2] Active Missions";
 
         Helper::MoveCursor(60, 4);
-        std::cout << "[3] Return to Main Menu";
+        std::cout << "[SPACE] Return";
 
         // Display the menu divider.
         Helper::MoveCursor(60, 6);
 
-        std::cout << "====================================================================";
+        // Display the menu divider.
+        Helper::MoveCursor(60, 6);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
 
         // Position the selection prompt.
         Helper::MoveCursor(60, 8);
 
         std::cout << "Enter your choice: ";
 
-        // Read and validate the player's selection.
-        choice = Helper::ReadMenuChoice();
+        // Read the selection with Spacebar navigation enabled.
+        const int choice = Helper::ReadMenuChoice(true);
 
         switch (choice)
         {
         case 1:
+            // Play confirmation audio for opening the Mission Board.
+            Sound::PlayAccept();
+
             displayMissionBoard();
             break;
 
         case 2:
+            // Play confirmation audio for viewing active missions.
+            Sound::PlayAccept();
+
+            // Display active missions and handle return navigation.
             displayActiveMissions();
 
-            // Wait for the player to review the active missions.
-            {
-                COORD currentPosition = Helper::GetCursorPosition();
-
-                Helper::MoveCursor(60, currentPosition.Y + 2);
-
-                std::cout << "Press Enter to return to Field Operations...";
-
-                std::string pauseInput;
-                std::getline(std::cin, pauseInput);
-            }
             break;
 
-        case 3:
-            // Return to the main menu.
+        case 0:
+            // Play dedicated return navigation audio.
+            Sound::Play("Sounds/keypress.wav");
+
+            // Clear the right panel before returning.
             Helper::ClearRightPanel();
+
+            // Restore the facility status display.
             facility.displayStatus();
+
             return;
 
         default:
+            // Play failure audio for invalid menu input.
+            Sound::PlayReject();
+
             // Display invalid input feedback.
             Helper::MoveCursor(60, 9);
 
@@ -128,8 +151,7 @@ void FieldOperations::manageFieldOperations()
             Helper::MoveCursor(60, 11);
             std::cout << "Press Enter to continue...";
 
-            std::string pauseInput;
-            std::getline(std::cin, pauseInput);
+            Helper::PauseConsoleWindow(true);
             break;
         }
     }
@@ -186,7 +208,7 @@ void FieldOperations::displayMissionBoard()
         // Display the current page number.
         Helper::MoveCursor(60, 1);
 
-        std::cout << "Page " << currentPage + 1
+        std::cout << "Page: " << currentPage + 1
             << " of " << totalPages;
 
         // Determine which missions belong on this page.
@@ -274,53 +296,119 @@ void FieldOperations::displayMissionBoard()
         displayRow++;
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[1] << Previous Page";
+        std::cout << "[P] Previous Page";
 
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "[2] Next Page >>";
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "[3] Select a Mission";
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "[4] Return";
-
-        Helper::MoveCursor(60, displayRow + 1);
-        std::cout << "Enter your choice: ";
-
-        // Read and validate the player's selection.
-        int choice = Helper::ReadMenuChoice();
-
-        switch (choice)
+        if (currentPage == 0)
         {
-        case 1:
-            if (currentPage > 0)
-                currentPage--;
-            break;
-
-        case 2:
-            if (currentPage < totalPages - 1)
-                currentPage++;
-            break;
-
-        case 3:
-            selectMission();
-            break;
-
-        case 4:
-            return;
-
-        default:
-            Helper::MoveCursor(60, displayRow + 3);
-            std::cout << Helper::SCARLET
-                << "Invalid selection."
-                << Helper::RESET;
-
-            std::cin.ignore(
-                (std::numeric_limits<std::streamsize>::max)(), '\n');
-            std::cin.get();
-            break;
+            std::cout << " (Unavailable)";
         }
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[N] Next Page";
+
+        if (currentPage >= totalPages - 1)
+        {
+            std::cout << " (Unavailable)";
+        }
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[1] Select a Mission";
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[SPACE] Return";
+
+        // Display the navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
+
+        // Display the selection prompt.
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Select an option: ";
+
+        // Read numeric or alphabetic navigation input.
+        std::string input;
+
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            return;
+        }
+
+        // Return to Field Operations.
+        if (input == "0")
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            return;
+        }
+
+        // Navigate to the previous page.
+        if (input == "P" || input == "p")
+        {
+            if (currentPage > 0)
+            {
+                currentPage--;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+            }
+
+            continue;
+        }
+
+        // Navigate to the next page.
+        if (input == "N" || input == "n")
+        {
+            if (currentPage < totalPages - 1)
+            {
+                currentPage++;
+
+                Sound::Play("Sounds/pageturn.wav");
+            }
+            else
+            {
+                Sound::PlayReject();
+            }
+
+            continue;
+        }
+
+        // Open the mission selection interface.
+        if (input == "1")
+        {
+            Sound::PlayAccept();
+
+            selectMission();
+
+            continue;
+        }
+
+        // Play failure audio for invalid menu input.
+        Sound::PlayReject();
+
+        // Display invalid selection feedback.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::SCARLET
+            << "Invalid selection."
+            << Helper::RESET;
+
+        // Display the continuation prompt.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << "Press "
+            << Helper::BLINK
+            << Helper::SCARLET
+            << "ENTER"
+            << Helper::RESET
+            << " to continue...";
+
+        Helper::PauseConsoleWindow(true);
     }
 }
 
@@ -385,6 +473,49 @@ void FieldOperations::displayActiveMissions() const
         Helper::MoveCursor(60, displayRow++);
         std::cout << "There are currently no active missions.";
     }
+
+    // Leave spacing before the navigation options.
+    displayRow++;
+
+    // Display the return navigation option.
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "[SPACE] Return";
+
+    // Display the navigation divider.
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "===================================================================="
+        << Helper::RESET;
+
+    // Wait for the player to return to Field Operations.
+    while (true)
+    {
+        Helper::MoveCursor(60, displayRow);
+        std::cout << "Select an option: ";
+
+        const int choice = Helper::ReadMenuChoice(true);
+
+        if (choice == 0)
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            return;
+        }
+
+        // Reject unsupported navigation commands.
+        Sound::PlayReject();
+
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << Helper::SCARLET
+            << "Invalid selection. Press SPACE to return."
+            << Helper::RESET;
+
+        // Clear the previous input before displaying the prompt again.
+        Helper::MoveCursor(60, displayRow);
+        std::cout << std::string(110, ' ');
+    }
 }
 
 // ================= Mission Selection ========================
@@ -392,7 +523,6 @@ void FieldOperations::displayActiveMissions() const
 // Manage mission selection and deployment.
 void FieldOperations::selectMission()
 {
-    int missionID;
 
     // Preserve the Mission Board while displaying the selection prompt.
     COORD currentPosition = Helper::GetCursorPosition();
@@ -400,26 +530,57 @@ void FieldOperations::selectMission()
     // Position the mission ID prompt beneath the existing menu prompt.
     Helper::MoveCursor(60, currentPosition.Y + 1);
 
-    std::cout << "Enter the ID of the mission you wish to inspect: ";
-    std::cin >> missionID;
+    std::cout << "Enter Mission ID to inspect (or SPACE to return): ";
 
-    // Consume the remaining newline before continuing.
-    std::cin.ignore(
-        (std::numeric_limits<std::streamsize>::max)(), '\n');
+    // Read the mission ID with Spacebar navigation enabled.
+    const int missionID = Helper::ReadMenuChoice(true);
+
+    // Return to the Mission Board before validating the mission ID.
+    if (missionID == 0)
+    {
+        Sound::Play("Sounds/keypress.wav");
+
+        return;
+    }
 
     Mission* mission = missionDatabase.getMissionByID(missionID);
 
+    // Verify that the requested mission exists.
     if (mission == nullptr)
     {
-        std::cout << "\nInvalid mission ID.\n";
+        // Play failure audio for an invalid mission ID.
+        Sound::PlayReject();
+
+        short resultRow = Helper::GetCursorPosition().Y + 1;
+
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "Invalid mission ID."
+            << Helper::RESET;
+
         return;
     }
 
+    // Verify that the selected mission remains available.
     if (mission->getIsActive() || mission->getIsCompleted())
     {
-        std::cout << "\nThis mission is no longer available.\n";
+        // Play failure audio for an unavailable mission.
+        Sound::PlayReject();
+
+        short resultRow = Helper::GetCursorPosition().Y + 1;
+
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "This mission is no longer available."
+            << Helper::RESET;
+
         return;
     }
+
+    // Play confirmation audio for a valid mission selection.
+    Sound::PlayAccept();
 
     // Clear the Mission Board before displaying deployment details.
     Helper::ClearRightPanel();
@@ -457,7 +618,6 @@ void FieldOperations::selectMission()
     std::cout << "Research Reward: " << mission->getResearchReward();
 
     // Track the position of the deployment menu.
-    int choice;
     short deploymentRow = displayRow + 1;
 
     // Display the deployment menu heading.
@@ -475,7 +635,7 @@ void FieldOperations::selectMission()
 
     Helper::MoveCursor(60, deploymentRow++);
 
-    std::cout << "[2] Cancel";
+    std::cout << "[SPACE] Return";
 
     // Display the menu divider.
     Helper::MoveCursor(60, deploymentRow++);
@@ -489,23 +649,17 @@ void FieldOperations::selectMission()
 
     std::cout << "Enter your choice: ";
 
-    // Read the player's selection.
-    std::cin >> choice;
-
-    // Consume the remaining newline after reading the choice.
-    std::cin.ignore(
-        (std::numeric_limits<std::streamsize>::max)(), '\n');
+    // Read the deployment selection with Spacebar navigation enabled.
+    const int choice = Helper::ReadMenuChoice(true);
 
     switch (choice)
     {
     case 1:
+        // Play confirmation audio for opening staff assignment.
+        Sound::PlayAccept();
 
         // Assign the required staff members to the mission.
         assignMissionStaff(mission);
-
-        // Consume a leftover newline if staff assignment read input.
-        if (std::cin.peek() == '\n')
-            std::cin.ignore();
 
         // Check whether the assignment was cancelled or abandoned.
         if (!facility.hasMissionAssignment(mission->getMissionID()))
@@ -535,6 +689,9 @@ void FieldOperations::selectMission()
         // Attempt to deploy the mission.
         if (mission->startMission())
         {
+            // Play confirmation audio for successful deployment.
+            Sound::PlayAccept();
+
             short resultRow = Helper::GetCursorPosition().Y + 1;
 
             Helper::MoveCursor(60, resultRow++);
@@ -552,6 +709,9 @@ void FieldOperations::selectMission()
         }
         else
         {
+            // Play failure audio for unsuccessful deployment.
+            Sound::PlayReject();
+
             short resultRow = Helper::GetCursorPosition().Y + 1;
 
             Helper::MoveCursor(60, resultRow++);
@@ -562,18 +722,18 @@ void FieldOperations::selectMission()
 
         break;
 
-    case 2:
-    {
-        short resultRow = Helper::GetCursorPosition().Y + 1;
+    case 0:
+        // Play dedicated return navigation audio.
+        Sound::Play("Sounds/keypress.wav");
 
-        Helper::MoveCursor(60, resultRow++);
-        std::cout << "Mission selection cancelled.";
-
-        break;
-    }
+        // Return to the Mission Board without deploying the mission.
+        return;
 
     default:
     {
+        // Play failure audio for an invalid deployment selection.
+        Sound::PlayReject();
+
         short resultRow = Helper::GetCursorPosition().Y + 1;
 
         Helper::MoveCursor(60, resultRow++);
@@ -638,6 +798,9 @@ void FieldOperations::assignMissionStaff(Mission* mission)
 
     if (mission == nullptr)
     {
+        // Play failure audio for an invalid mission.
+        Sound::PlayReject();
+
         Helper::MoveCursor(60, displayRow++);
         std::cout << Helper::SCARLET
             << "Invalid mission." << Helper::RESET;
@@ -645,16 +808,17 @@ void FieldOperations::assignMissionStaff(Mission* mission)
     }
 
     // Register the mission assignment if one does not already exist.
-    if (!facility.hasMissionAssignment(mission->getMissionID()))
+    if (!facility.registerMissionAssignment(mission->getMissionID()))
     {
-        if (!facility.registerMissionAssignment(mission->getMissionID()))
-        {
-            Helper::MoveCursor(60, displayRow++);
-            std::cout << Helper::SCARLET
-                << "Unable to register mission assignment."
-                << Helper::RESET;
-            return;
-        }
+        // Play failure audio for unsuccessful assignment registration.
+        Sound::PlayReject();
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << Helper::SCARLET
+            << "Unable to register mission assignment."
+            << Helper::RESET;
+        return;
+        
     }
 
     // Clear the previous mission display.
@@ -690,34 +854,62 @@ void FieldOperations::assignMissionStaff(Mission* mission)
         // Continue beneath the available staff roster.
         displayRow = Helper::GetCursorPosition().Y + 1;
 
-        int staffID;
+        // Display the return navigation option.
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "[SPACE] Return";
+
+        // Display the navigation divider.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
 
         // Request the ID of a staff member to assign.
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "Enter a Staff ID to assign (0 to finish, -1 to abandon): ";
+        std::cout << "Enter Staff ID to assign: ";
 
-        std::cin >> staffID;
+        // Read input with Spacebar navigation enabled.
+        std::string input;
 
-        if (staffID == -1)
+        if (!Helper::ReadMenuInput(input, true))
         {
             abandonMissionAssignment(mission->getMissionID());
             return;
         }
 
-        if (staffID == 0)
+        // Validate the entered staff ID.
+        int staffID = 0;
+
+        if (!Helper::TryParseInteger(input, staffID))
         {
-            if (facility.getMissionAssignedStaffCount(mission->getMissionID()) == 0)
-            {
-                facility.unregisterMissionAssignment(mission->getMissionID());
-            }
+            // Play failure audio for invalid staff ID input.
+            Sound::PlayReject();
 
             Helper::MoveCursor(60, displayRow++);
-            std::cout << "Staff assignment finished.";
+
+            std::cout << Helper::SCARLET
+                << "Invalid input. Please enter a valid Staff ID."
+                << Helper::RESET;
+
+            continue;
+        }
+
+        // Cancel the assignment and release all assigned personnel.
+        if (staffID == 0 || staffID == -1)
+        {
+            abandonMissionAssignment(mission->getMissionID());
+
+            Sound::Play("Sounds/keypress.wav");
+
             return;
         }
 
         if (!facility.assignStaffToMission(mission->getMissionID(), staffID))
         {
+            // Play failure audio for unsuccessful staff assignment.
+            Sound::PlayReject();
+
             Helper::MoveCursor(60, displayRow++);
             std::cout << Helper::SCARLET
                 << "Unable to assign staff member. Check the ID and availability."
@@ -731,10 +923,16 @@ void FieldOperations::assignMissionStaff(Mission* mission)
             << Helper::RESET;
     }
 
-    // Confirm that all required mission staff have been assigned.
+    // Play confirmation audio for a successful staff assignment
+    // unless the final assignment will trigger deployment audio.
+    if (!hasRequiredMissionStaff(mission))
+    {
+        Sound::PlayAccept();
+    }
+
     Helper::MoveCursor(60, displayRow++);
     std::cout << Helper::EMERALD
-        << "All required mission staff have been assigned."
+        << "Staff member successfully assigned."
         << Helper::RESET;
 }
 
@@ -743,20 +941,53 @@ void FieldOperations::assignMissionStaff(Mission* mission)
 // Abandon the mission assignment and release assigned staff.
 void FieldOperations::abandonMissionAssignment(int missionID)
 {
+    // Position assignment results beneath the current prompt.
+    short resultRow = Helper::GetCursorPosition().Y + 1;
+
+    // Verify that a mission assignment exists.
     if (!facility.hasMissionAssignment(missionID))
     {
-        std::cout << "\nNo mission assignment exists to abandon.\n";
+        // Play failure audio when no assignment exists.
+        Sound::PlayReject();
+
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "No mission assignment exists to abandon."
+            << Helper::RESET;
+
         return;
     }
 
+    // Attempt to release the assigned staff.
     if (!facility.unregisterMissionAssignment(missionID))
     {
-        std::cout << "\nUnable to abandon mission assignment.\n";
+        // Play failure audio for unsuccessful abandonment.
+        Sound::PlayReject();
+
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "Unable to abandon mission assignment."
+            << Helper::RESET;
+
         return;
     }
 
-    std::cout << "\nMission assignment abandoned.\n";
-    std::cout << "All assigned staff have been released.\n";
+    // Play confirmation audio for successful abandonment.
+    Sound::PlayAccept();
+
+    // Confirm that the mission assignment was abandoned.
+    Helper::MoveCursor(60, resultRow++);
+
+    std::cout << Helper::YELLOW
+        << "Mission assignment abandoned."
+        << Helper::RESET;
+
+    // Confirm that assigned personnel have been released.
+    Helper::MoveCursor(60, resultRow++);
+
+    std::cout << "All assigned staff have been released.";
 }
 
 // ================= Mission Staffing Validation =============
@@ -772,6 +1003,8 @@ bool FieldOperations::hasRequiredMissionStaff(const Mission* mission) const
     return facility.getMissionAssignedStaffCount(mission->getMissionID())
         >= mission->getRequiredStaff();
 }
+
+
 
 // ================= Mission Progression ======================
 
@@ -812,6 +1045,56 @@ void FieldOperations::processMissionProgress()
     }
 }
 
+// Evaluate mission discovery and acquire an eligible anomaly.
+const Anomaly* FieldOperations::processMissionDiscovery(
+    const Mission& mission
+) const
+{
+    // Verify that the completed mission qualifies for discovery.
+    if (!anomalyDiscovery.isMissionDiscoveryEligible(mission))
+    {
+        return nullptr;
+    }
+
+    // Execute the independent mission discovery probability roll.
+    if (!anomalyDiscovery.rollMissionDiscovery(mission))
+    {
+        return nullptr;
+    }
+
+    // Select an eligible anomaly from the standard discovery pool.
+    const Anomaly* discoveredAnomaly =
+        anomalyDiscovery.selectRandomEligibleAnomaly(
+            DiscoveryPool::Standard
+        );
+
+    // Stop if no eligible anomaly remains.
+    if (discoveredAnomaly == nullptr)
+    {
+        return nullptr;
+    }
+
+    // Generate starting stability based on the mission outcome.
+    const int startingStability =
+        anomalyDiscovery.generateMissionStartingStability(mission);
+
+    // Reject invalid starting stability.
+    if (startingStability < 0 || startingStability > 100)
+    {
+        return nullptr;
+    }
+
+    // Register the discovered anomaly with the facility.
+    if (!anomalyDiscovery.acquireAnomaly(
+        *discoveredAnomaly, startingStability))
+    {
+        return nullptr;
+    }
+
+    // Return the master anomaly after successful acquisition.
+    return discoveredAnomaly;
+}
+
 // ================= Completed Mission Processing =============
 
 // Resolve completed missions and distribute their rewards.
@@ -819,18 +1102,41 @@ void FieldOperations::processCompletedMissions()
 {
     for (Mission& mission : missionDatabase.getMissions())
     {
+        // Ignore missions that have not completed.
         if (!mission.getIsCompleted())
         {
             continue;
         }
 
+        // Prevent previously processed missions from
+        // receiving duplicate rewards.
+        if (mission.getRewardsProcessed())
+        {
+            continue;
+        }
+
+        // Reject completed missions without an assignment record.
+        if (!facility.hasMissionAssignment(mission.getMissionID()))
+        {
+            continue;
+        }
+
+        // Reject completed missions with an incorrect personnel count.
+        if (facility.getMissionAssignedStaffCount(
+            mission.getMissionID()) != mission.getRequiredStaff())
+        {
+            continue;
+        }
+
+        // Calculate the mission outcome if it remains unresolved.
         if (mission.getOutcome() == MissionOutcome::Pending)
         {
             int totalProficiency = 0;
             int specialistCount = 0;
 
             std::vector<int> assignedStaffIDs =
-                facility.getMissionAssignedStaffIDs(mission.getMissionID());
+                facility.getMissionAssignedStaffIDs(
+                    mission.getMissionID());
 
             for (int staffID : assignedStaffIDs)
             {
@@ -841,7 +1147,9 @@ void FieldOperations::processCompletedMissions()
 
                 if (specialist != nullptr)
                 {
-                    totalProficiency += specialist->getMissionProficiency();
+                    totalProficiency +=
+                        specialist->getMissionProficiency();
+
                     specialistCount++;
                 }
             }
@@ -850,14 +1158,23 @@ void FieldOperations::processCompletedMissions()
 
             if (specialistCount > 0)
             {
-                averageProficiency = totalProficiency / specialistCount;
+                averageProficiency =
+                    totalProficiency / specialistCount;
             }
 
             mission.calculateOutcome(averageProficiency);
         }
 
+        // Verify that the mission qualifies for reward processing
+        // before modifying facility resources or assignments.
+        if (!mission.canProcessRewards())
+        {
+            continue;
+        }
+
         // Release assigned staff and remove the assignment record.
-        if (!facility.unregisterMissionAssignment(mission.getMissionID()))
+        if (!facility.unregisterMissionAssignment(
+            mission.getMissionID()))
         {
             continue;
         }
@@ -892,6 +1209,13 @@ void FieldOperations::processCompletedMissions()
         facility.adjustCredits(creditsEarned);
         facility.addResearchPoints(researchEarned);
 
+        // Evaluate the completed mission for anomaly discovery.
+        const Anomaly* discoveredAnomaly =
+            processMissionDiscovery(mission);
+
+        // Mark reward and discovery processing as completed.
+        mission.markRewardsProcessed();
+
         // Display the mission reward summary.
         std::cout << "\n"
             << "=============================="
@@ -908,7 +1232,18 @@ void FieldOperations::processCompletedMissions()
         std::cout << "Research Received: "
             << researchEarned << '\n';
 
-        std::cout << "Assigned staff have returned to the facility.\n";
+        std::cout
+            << "Assigned staff have returned to the facility.\n";
+
+        // Report a successfully acquired anomaly.
+        if (discoveredAnomaly != nullptr)
+        {
+            std::cout << Helper::EMERALD
+                << "Anomaly Acquired: "
+                << Helper::RESET
+                << discoveredAnomaly->getAnomalyName()
+                << '\n';
+        }
 
         std::cout << Helper::EMERALD
             << "===================================================================="

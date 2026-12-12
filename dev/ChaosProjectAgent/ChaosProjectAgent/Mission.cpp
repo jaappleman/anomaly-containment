@@ -1,11 +1,13 @@
 #include <utility>
 #include <random>
+#include <algorithm>
 #include "Mission.h"
 
 // ============================================================
 // Mission.cpp
 // Purpose: Implements mission initialization and data access.
 // ============================================================
+
 
 // ===================== Constructor ============================
 
@@ -18,7 +20,8 @@ Mission::Mission(
     int mission_duration,
     int credit_reward,
     int research_reward,
-    int mission_difficulty
+    int mission_difficulty,
+    DiscoveryRewardConfig discovery_reward
 )
     : missionID(id),
     missionName(std::move(name)),
@@ -30,11 +33,31 @@ Mission::Mission(
     duration(mission_duration),
     creditReward(credit_reward),
     researchReward(research_reward),
+
+    discoveryReward(discovery_reward),
     daysRemaining(mission_duration),
     isActive(false),
-    isCompleted(false)
+    isCompleted(false),
+    rewardsProcessed(false)
 {
+    // Restrict successful mission discovery probability
+    // to the permitted range of 0–100%.
+    discoveryReward.successChance = std::clamp(
+        discoveryReward.successChance,
+        0,
+        100
+    );
+
+    // Restrict partially successful mission discovery
+    // probability to the permitted range of 0–100%.
+    discoveryReward.partialSuccessChance = std::clamp(
+        discoveryReward.partialSuccessChance,
+        0,
+        100
+    );
 }
+
+
 
 // ===================== Getters ===============================
 
@@ -192,6 +215,14 @@ int Mission::getResearchReward() const
     return researchReward;
 }
 
+
+// Retrieve the mission's anomaly discovery configuration.
+const DiscoveryRewardConfig& Mission::getDiscoveryReward() const
+{
+    return discoveryReward;
+}
+
+
 int Mission::getDaysRemaining() const
 {
     return daysRemaining;
@@ -239,4 +270,63 @@ void Mission::advanceMission()
         isActive = false;
         isCompleted = true;
     }
+}
+
+// ================= Reward Processing ========================
+
+// Determine whether mission rewards have been processed.
+bool Mission::getRewardsProcessed() const
+{
+    return rewardsProcessed;
+}
+
+// Determine whether the mission is eligible for reward processing.
+bool Mission::canProcessRewards() const
+{
+    // Reject missions that have not completed.
+    if (!isCompleted)
+    {
+        return false;
+    }
+
+    // Reject missions that are still active.
+    if (isActive)
+    {
+        return false;
+    }
+
+    // Prevent repeated reward processing.
+    if (rewardsProcessed)
+    {
+        return false;
+    }
+
+    // Verify that the mission has a recognized resolved outcome.
+    switch (outcome)
+    {
+    case MissionOutcome::Success:
+    case MissionOutcome::PartialSuccess:
+    case MissionOutcome::Failure:
+    case MissionOutcome::CriticalIncident:
+        return true;
+
+    case MissionOutcome::Pending:
+    default:
+        return false;
+    }
+}
+
+// Mark mission reward processing as completed.
+bool Mission::markRewardsProcessed()
+{
+    // Verify that the mission qualifies for reward processing.
+    if (!canProcessRewards())
+    {
+        return false;
+    }
+
+    // Permanently mark this mission's rewards as processed.
+    rewardsProcessed = true;
+
+    return true;
 }

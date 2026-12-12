@@ -15,6 +15,8 @@
 
 class Facility;
 class Mission;
+class AnomalyDiscovery;
+class Anomaly;
 
 // ===================== Class Declaration ====================
 
@@ -25,6 +27,11 @@ private:
 
     // Reference to the existing Facility instance.
     Facility& facility;
+
+    // ================= Anomaly Discovery ====================
+
+    // Reference to the centralized anomaly discovery service.
+    AnomalyDiscovery& anomalyDiscovery;
 
     // ================= Mission Management ===================
 
@@ -44,10 +51,20 @@ private:
     void abandonMissionAssignment(int missionID);
     bool hasRequiredMissionStaff(const Mission* mission) const;
 
+    // ================= Mission Discovery Processing ==========
+
+    // Evaluate mission discovery and select an eligible anomaly.
+    const Anomaly* processMissionDiscovery(
+        const Mission& mission
+    ) const;
+
 public:
     // ===================== Constructor ======================
 
-    explicit FieldOperations(Facility& facility);
+    FieldOperations(
+        Facility& facility_reference,
+        AnomalyDiscovery& anomaly_discovery
+    );
 
     // ================= Field Operations =====================
 

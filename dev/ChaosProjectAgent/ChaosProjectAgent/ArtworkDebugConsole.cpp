@@ -10,6 +10,7 @@
 #include "AnomalyDatabase.h"
 #include "Helper.h"
 #include "Subject.h"
+#include "Sound.h"
 
 #include <iostream>
 #include <vector>
@@ -145,6 +146,9 @@ void ArtworkDebugConsole::run()
         // Return to the main facility menu.
         if (input == "Q" || input == "q")
         {
+            // Play confirmation audio for returning to the facility.
+            Sound::PlayAccept();
+
             return;
         }
 
@@ -155,9 +159,15 @@ void ArtworkDebugConsole::run()
             if (currentPage > 0)
             {
                 currentPage--;
+
+                // Play page navigation audio.
+                Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
+                // Play failure audio when the previous page is unavailable.
+                Sound::PlayReject();
+
                 validationMessage =
                     "Already displaying the first page.";
             }
@@ -172,9 +182,15 @@ void ArtworkDebugConsole::run()
             if (currentPage < totalPages - 1)
             {
                 currentPage++;
+
+                // Play page navigation audio.
+                Sound::Play("Sounds/pageturn.wav");
             }
             else
             {
+                // Play failure audio when the next page is unavailable.
+                Sound::PlayReject();
+
                 validationMessage =
                     "Already displaying the final page.";
             }
@@ -205,6 +221,9 @@ void ArtworkDebugConsole::run()
             std::isspace(static_cast<unsigned char>(input.back())) ||
             !Helper::TryParseInteger(input, selectedId))
         {
+            // Play failure audio for invalid anomaly ID input.
+            Sound::PlayReject();
+
             validationMessage = "Invalid anomaly ID.";
 
             continue;
@@ -217,11 +236,17 @@ void ArtworkDebugConsole::run()
         // Verify that the selected anomaly exists.
         if (selectedAnomaly == nullptr)
         {
+            // Play failure audio when the anomaly does not exist.
+            Sound::PlayReject();
+
             validationMessage =
                 "Anomaly not found in the master catalog.";
 
             continue;
         }
+
+        // Play dedicated artwork opening audio.
+        Sound::Play("Sounds/opendisplay.wav");
 
         // Generate the formatted anomaly identifier.
         const std::string formattedId =
