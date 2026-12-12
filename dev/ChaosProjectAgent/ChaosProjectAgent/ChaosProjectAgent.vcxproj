@@ -168,6 +168,7 @@
     <ClCompile Include="MissionSpecialist.cpp" />
     <ClCompile Include="RandomEvent.cpp" />
     <ClCompile Include="Researcher.cpp" />
+    <ClCompile Include="SaveSystem.cpp" />
     <ClCompile Include="SecretConsole.cpp" />
     <ClCompile Include="SecurityOfficer.cpp" />
     <ClCompile Include="Sound.cpp" />
@@ -210,6 +211,7 @@
     <ClInclude Include="MissionSpecialist.h" />
     <ClInclude Include="RandomEvent.h" />
     <ClInclude Include="Researcher.h" />
+    <ClInclude Include="SaveSystem.h" />
     <ClInclude Include="SecretConsole.h" />
     <ClInclude Include="SecurityOfficer.h" />
     <ClInclude Include="Sound.h" />

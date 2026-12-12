@@ -8,6 +8,7 @@
 #include "AnomalyDatabase.h"
 #include "Anomaly.h"
 #include "Sound.h"
+#include "SaveSystem.h"
 
 #include <iostream>
 #include <string>
@@ -493,6 +494,22 @@ void Game::processMenuAction(
 // Run the main game loop.
 void Game::run()
 {
+    // ================= Temporary Save System Test =================
+
+    if (SaveSystem::saveFacility(facility, "Saves/facility_test.sav"))
+    {
+        std::cout << "\nSave file created successfully.\n";
+    }
+    else
+    {
+        std::cout << "\nERROR: Unable to create save file.\n";
+    }
+
+    std::cout << "Press ENTER to continue...";
+    std::cin.get();
+
+    // ================= End Temporary Save System Test =============
+
     // Play the background music assigned to the current facility day.
     Sound::PlayDailyMusic(facility.getCurrentDay());
 
