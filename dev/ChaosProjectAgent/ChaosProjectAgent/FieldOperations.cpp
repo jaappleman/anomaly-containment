@@ -835,27 +835,47 @@ void FieldOperations::assignMissionStaff(Mission* mission)
         
     }
 
-    // Clear the previous mission display.
-    Helper::ClearRightPanel();
-
-    // Display the mission staff assignment heading.
-    Helper::MoveCursor(60, displayRow++);
-    std::cout << "======================================="
-        << Helper::STEEL_BLUE
-        << " MISSION STAFF ASSIGNMENT "
-        << Helper::RESET << "====";
-
-    Helper::MoveCursor(60, displayRow++);
-    std::cout << "Mission: " << mission->getMissionName();
-
-    Helper::MoveCursor(60, displayRow++);
-    std::cout << "Staff Required: "
-        << mission->getRequiredStaff();
+    // Store feedback between assignment attempts.
+    std::string assignmentMessage;
+    bool assignmentError = false;
 
     // Assign staff until the mission has its required personnel.
     while (facility.getMissionAssignedStaffCount(mission->getMissionID())
         < mission->getRequiredStaff())
     {
+        // Refresh the right-hand panel for each assignment attempt.
+        Helper::ClearRightPanel();
+
+        // Reset the output position.
+        displayRow = 0;
+
+        // Display the mission staff assignment heading.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "======================================="
+            << Helper::STEEL_BLUE
+            << " MISSION STAFF ASSIGNMENT "
+            << Helper::RESET << "====";
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Mission: " << mission->getMissionName();
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "Staff Required: "
+            << mission->getRequiredStaff();
+
+        // Display feedback from the previous assignment attempt.
+        if (!assignmentMessage.empty())
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << (assignmentError
+                ? Helper::SCARLET
+                : Helper::EMERALD)
+                << assignmentMessage
+                << Helper::RESET;
+        }
+
         // Display the current number of assigned staff.
         Helper::MoveCursor(60, displayRow++);
         std::cout << "Currently Assigned: "
@@ -900,11 +920,10 @@ void FieldOperations::assignMissionStaff(Mission* mission)
             // Play failure audio for invalid staff ID input.
             Sound::PlayReject();
 
-            Helper::MoveCursor(60, displayRow++);
+            assignmentMessage =
+                "Invalid input. Please enter a valid Staff ID.";
 
-            std::cout << Helper::SCARLET
-                << "Invalid input. Please enter a valid Staff ID."
-                << Helper::RESET;
+            assignmentError = true;
 
             continue;
         }
@@ -924,17 +943,18 @@ void FieldOperations::assignMissionStaff(Mission* mission)
             // Play failure audio for unsuccessful staff assignment.
             Sound::PlayReject();
 
-            Helper::MoveCursor(60, displayRow++);
-            std::cout << Helper::SCARLET
-                << "Unable to assign staff member. Check the ID and availability."
-                << Helper::RESET;
+            assignmentMessage =
+                "Unable to assign staff member. Check the ID and availability.";
+
+            assignmentError = true;
+
             continue;
         }
 
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << Helper::EMERALD
-            << "Staff member successfully assigned."
-            << Helper::RESET;
+        assignmentMessage =
+            "Staff member successfully assigned.";
+
+        assignmentError = false;
     }
 
     // Play confirmation audio for a successful staff assignment

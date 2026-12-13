@@ -27,16 +27,17 @@
 #include "SecurityOfficer.h"
 #include "Staff.h"
 #include "Technician.h"
-#include <memory>
 #include <algorithm>
-#include <vector>
-#include <string>
 #include <filesystem>
-#include <system_error>
 #include <fstream>
-#include <sstream>
-#include <utility>
 #include <limits>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <system_error>
+#include <utility>
+#include <vector>
+#include <Windows.h>
 
 // ================= Internal Helper Functions ===============
 
@@ -163,10 +164,41 @@ namespace SaveSystem
             }
         }
         
-        // Open the destination file for writing.
-        std::ofstream saveFile(file_path);
+        // Construct a temporary path beside the primary save file.
+        std::filesystem::path temporaryPath = savePath;
+        temporaryPath += ".tmp";
 
-        // Verify that the file opened successfully.
+        // Inspect the temporary save destination.
+        std::error_code pathError;
+
+        const auto temporaryStatus =
+            std::filesystem::symlink_status(
+                temporaryPath,
+                pathError
+            );
+
+        // Allow a nonexistent temporary file.
+        if (pathError &&
+            temporaryStatus.type() !=
+            std::filesystem::file_type::not_found)
+        {
+            return false;
+        }
+
+        // Reject existing destinations that are not regular files.
+        if (std::filesystem::exists(temporaryStatus) &&
+            !std::filesystem::is_regular_file(temporaryStatus))
+        {
+            return false;
+        }
+
+        // Open the temporary file without modifying the primary save.
+        std::ofstream saveFile(
+            temporaryPath,
+            std::ios::out | std::ios::trunc
+        );
+
+        // Verify that the temporary file opened successfully.
         if (!saveFile.is_open())
         {
             return false;
@@ -461,12 +493,48 @@ namespace SaveSystem
 
         saveFile << "[END_COMMUNICATIONS]\n";
 
-        // ================= Close file ========================
+        // ================= Atomic Save Commit ======================
 
-        // Close the file and verify successful writing.
+        // Flush and close the temporary save file.
+        saveFile.flush();
         saveFile.close();
 
-        return !saveFile.fail();
+        // Discard the temporary record if writing failed.
+        if (saveFile.fail())
+        {
+            std::error_code cleanupError;
+
+            std::filesystem::remove(
+                temporaryPath,
+                cleanupError
+            );
+
+            return false;
+        }
+
+        // Replace the primary save only after successful writing.
+        const BOOL replacementSuccessful = MoveFileExW(
+            temporaryPath.c_str(),
+            savePath.c_str(),
+            MOVEFILE_REPLACE_EXISTING |
+            MOVEFILE_WRITE_THROUGH
+        );
+
+        // Preserve the existing save if replacement fails.
+        if (!replacementSuccessful)
+        {
+            std::error_code cleanupError;
+
+            std::filesystem::remove(
+                temporaryPath,
+                cleanupError
+            );
+
+            return false;
+        }
+
+        // Confirm successful archival of the gameplay state.
+        return true;
     }
 
     // Load facility state using a temporary mission database.
@@ -1515,7 +1583,7 @@ namespace SaveSystem
 
         // ================= Narrative Continuity Validation ==========
 
-// Retrieve the first two scheduled AX000 transmissions.
+        // Retrieve the first two scheduled AX000 transmissions.
         const AX000Message* firstMessage =
             restoredSecretConsole.messageDatabase.getMessageByID(1);
 
