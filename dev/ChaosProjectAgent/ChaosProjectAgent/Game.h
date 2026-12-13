@@ -49,6 +49,8 @@ private:
     void processMenuAction(int choice, COORD& promptPosition);
     void displayCampaignBanner();
     void displayShutDownBanner();
+    void displayContinuityTop();
+    void displayContinuityMid();
 
     // ================= Facility Management ==================
 
@@ -84,8 +86,26 @@ private:
 
     // ================= Persistence Management ================
 
+    // Tracks whether the current campaign was restored from a save.
+    bool campaignRestored = false;
+
     // Save the complete current gameplay state.
     bool saveGame();
+
+    // Restore the complete saved gameplay state.
+    bool loadGame();
+
+    // Check whether a campaign save file exists.
+    bool hasSavedGame() const;
+
+    // Display the campaign selection interface.
+    void displayCampaignSelection() const;
+
+    // Display the restored campaign operational briefing.
+    void displayContinuityBriefing() const;
+
+    // Process campaign selection before entering gameplay.
+    bool selectCampaign();
 
 public:
     // ===================== Constructor ======================

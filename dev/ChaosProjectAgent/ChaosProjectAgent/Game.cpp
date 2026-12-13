@@ -22,6 +22,7 @@
 #include "SecurityOfficer.h"
 #include "Sound.h"
 #include "Technician.h"
+#include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -45,6 +46,7 @@ namespace
     constexpr int SECRET_CONSOLE_CODE = -20001;
     constexpr int ASPHODEL_UNLOCK_CODE = -20002;
     constexpr int ARTWORK_DEBUG_CODE = -20003;
+    constexpr int DEV_SAVE_CODE = -20004;
 
     // Read and validate the main menu selection,
     // including restricted console activation commands.
@@ -77,6 +79,12 @@ namespace
             return ARTWORK_DEBUG_CODE;
         }
 
+        // Check for the secret developer save activation phrase.
+        if (Helper::IsDevSaveCommand(input))
+        {
+            return DEV_SAVE_CODE;
+        }
+
         // Store the player's numeric menu selection.
         int choice = -1;
 
@@ -89,7 +97,8 @@ namespace
         // Reject numeric attempts to activate restricted commands.
         if (choice == SECRET_CONSOLE_CODE ||
             choice == ASPHODEL_UNLOCK_CODE ||
-            choice == ARTWORK_DEBUG_CODE)
+            choice == ARTWORK_DEBUG_CODE ||
+            choice == DEV_SAVE_CODE)
         {
             return -1;
         }
@@ -204,20 +213,41 @@ void Game::displayCampaignBanner()
 }
 
 // Display the campaign banner within the right-hand panel.
-void Game::displayShutDownBanner()
+void Game::displayContinuityTop()
 {
     // Clear the right-hand panel.
     Helper::ClearRightPanel();
 
-    // Capture the campaign banner output.
-    const std::string bannerOutput =
-        Helper::CaptureOutput(Helper::shutdownBanner);
+    // Capture Chaos persistence artwork output.
+    const std::string artworkOutputPersistence =
+        Helper::CaptureOutput(Helper::ChaosPersistence);
 
     // Render the banner while removing trailing whitespace.
     Helper::RenderPositionedText(
-        bannerOutput,
+        artworkOutputPersistence,
         60,
-        30,
+        0,
+        true);
+
+    // Restore the default console formatting.
+    std::cout << Helper::RESET;
+}
+
+// Display the campaign banner within the right-hand panel.
+void Game::displayContinuityMid()
+{
+    // Clear the right-hand panel.
+    Helper::ClearRightPanel();
+
+    // Capture Chaos persistence artwork output.
+    const std::string artworkOutputPersistence =
+        Helper::CaptureOutput(Helper::ChaosPersistence);
+
+    // Render the banner while removing trailing whitespace.
+    Helper::RenderPositionedText(
+        artworkOutputPersistence,
+        60,
+        11,
         true);
 
     // Restore the default console formatting.
@@ -368,6 +398,431 @@ bool Game::saveGame()
     );
 }
 
+// Restore the complete saved gameplay state.
+bool Game::loadGame()
+{
+    // Define the production campaign save location.
+    const std::string savePath = "Saves/facility.sav";
+
+    // Restore all persistent gameplay systems.
+    return SaveSystem::loadFacility(
+        facility,
+        fieldOperations.getMissionDatabase(),
+        secretConsole,
+        asphodelUnlocked,
+        savePath
+    );
+}
+
+// Check whether a campaign save file exists.
+bool Game::hasSavedGame() const
+{
+    // Prevent filesystem errors from terminating the application.
+    std::error_code error;
+
+    // Check for the production campaign save file.
+    return std::filesystem::is_regular_file(
+        "Saves/facility.sav",
+        error
+    ) && !error;
+}
+
+// Display the campaign selection interface.
+void Game::displayCampaignSelection() const
+{
+    // Determine whether a saved campaign is available.
+    const bool saveAvailable = hasSavedGame();
+
+    // Clear the console before displaying campaign selection.
+    Helper::ClearConsoleWindow();
+
+    // Capture Chaos persistence artwork output.
+    const std::string artworkOutputPersistence =
+        Helper::CaptureOutput(Helper::ChaosPersistence);
+
+    // Render the banner while removing trailing whitespace.
+    Helper::RenderPositionedText(
+        artworkOutputPersistence,
+        60,
+        0,
+        true);
+
+    Helper::MoveCursor(0, 0);
+
+    // Display the campaign initialization heading.
+    std::cout << Helper::SCARLET
+        << "========================================================\n"
+        << "                 anomaly//containment\n"
+        << Helper::RESET
+        << Helper::STEEL_BLUE
+        << "         C.H.A.O.S. // CAMPAIGN INITIALIZATION\n"
+        << Helper::SCARLET
+        << "========================================================\n"
+        << Helper::RESET
+        << "\n";
+
+    // Display the New Game option.
+    std::cout << "[1] New Game\n";
+
+    // Display Continue Game according to save availability.
+    if (saveAvailable)
+    {
+        std::cout << Helper::GREEN
+            << "[2] Continue Game\n"
+            << Helper::RESET;
+    }
+    else
+    {
+        std::cout << Helper::DARK_GRAY
+            << "[2] Continue Game (Unavailable)\n"
+            << Helper::RESET;
+    }
+
+    // Display the Exit option.
+    std::cout << "[3] Exit\n\n";
+
+    // Display the campaign archive status.
+    if (saveAvailable)
+    {
+        std::cout << Helper::STEEL_BLUE
+            << "CONTINUITY RECORD DETECTED.\n"
+            << Helper::RESET;
+    }
+    else
+    {
+        std::cout << Helper::GRAY
+            << "NO CONTINUITY RECORD DETECTED.\n"
+            << Helper::RESET;
+    }
+
+    // Display the closing divider and selection prompt.
+    std::cout << Helper::SCARLET
+        << "========================================================\n"
+        << Helper::RESET
+        << "Select an option: ";
+}
+
+// Display the restored campaign operational briefing.
+void Game::displayContinuityBriefing() const
+{
+    // Clear the console before presenting the briefing.
+    Helper::ClearConsoleWindow();
+
+    // Capture Chaos persistence artwork output.
+    const std::string artworkOutputPersistence =
+        Helper::CaptureOutput(Helper::ChaosPersistence);
+
+    // Render the banner while removing trailing whitespace.
+    Helper::RenderPositionedText(
+        artworkOutputPersistence,
+        60,
+        0,
+        true);
+
+    // Restore the default console formatting.
+    std::cout << Helper::RESET;
+
+    // Play the returning personnel transmission.
+    Sound::Play("Sounds/signal.wav", true);
+
+    // Count currently active field missions.
+    int activeMissionCount = 0;
+
+    for (const Mission& mission :
+        fieldOperations.getMissionDatabase().getMissions())
+    {
+        if (mission.getIsActive())
+        {
+            activeMissionCount++;
+        }
+    }
+
+    // Display the pause prompt in the right-hand panel.
+    Helper::MoveCursor(0, 0);
+
+    // Display the continuity briefing heading.
+    std::cout << Helper::STEEL_BLUE
+        << "========================================================\n"
+        << "          C.H.A.O.S. // CONTINUITY BRIEFING\n"
+        << "========================================================\n"
+        << Helper::RESET
+        << "\n";
+
+    // Confirm successful campaign restoration.
+    std::cout << Helper::GREEN
+        << "CONTINUITY RECORD RESTORED.\n"
+        << Helper::RESET
+        << "\n"
+        << "Welcome back, Personnel.\n"
+        << Helper::GRAY
+        << "Your absence has been recorded.\n"
+        << Helper::RESET
+        << "\n";
+
+    // Display the restored facility resources.
+    std::cout << Helper::CYAN
+        << "FACILITY OVERVIEW\n"
+        << Helper::RESET
+        << "--------------------------------------------------------\n"
+        << "Operational Day:       "
+        << facility.getCurrentDay() << "\n"
+        << "Facility Stability:    "
+        << facility.getFacilityStability() << "%\n"
+        << "Available Power:       "
+        << facility.getPower() << "\n"
+        << "Available Credits:     "
+        << facility.getCredits() << "\n"
+        << "Research Points:       "
+        << facility.getResearchPoints() << "\n"
+        << "Government Funding:    "
+        << facility.calculateGovernmentFunding()
+        << " credits/day\n"
+        << "Registered Anomalies:  "
+        << facility.getAnomalies().size() << "\n"
+        << "Registered Personnel:  "
+        << facility.getStaffCount() << "\n\n";
+
+    // Display ongoing operational activity.
+    std::cout << Helper::CYAN
+        << "OPERATIONAL ACTIVITY\n"
+        << Helper::RESET
+        << "--------------------------------------------------------\n"
+        << "Active Facility Upgrades:    "
+        << facility.getActiveProjects().size() << "\n"
+        << "Active Department Projects:  "
+        << facility.getActiveDepartmentProjects().size() << "\n"
+        << "Active Field Missions:       "
+        << activeMissionCount << "\n";
+
+    // Only display restricted communications if the
+    // player has previously accessed the Secret Console.
+    if (secretConsole.hasBeenAccessed())
+    {
+        const int unreadCount =
+            secretConsole.messageDatabase.getUnreadMessageCount();
+
+        std::cout << "Unread Communications:       "
+            << (unreadCount > 0 ? Helper::AMBER : Helper::GRAY)
+            << unreadCount
+            << Helper::RESET
+            << "\n";
+    }
+
+    // Confirm that facility operations can resume.
+    std::cout << "\n"
+        << Helper::STEEL_BLUE
+        << "========================================================\n"
+        << Helper::GREEN
+        << "FACILITY CONTROL REESTABLISHED.\n"
+        << Helper::RESET
+        << Helper::ITALIC
+        << "The facility must persist.\n"
+        << Helper::RESET
+        << "\n"
+        << "Press ENTER to resume operations..."
+        << std::flush;
+
+    // Wait for player acknowledgement.
+    Helper::PauseConsoleWindow(true);
+
+    // Stop the briefing transmission.
+    Sound::Stop();
+
+    // Clear the briefing before entering the facility.
+    Helper::ClearConsoleWindow();
+}
+
+// Process campaign selection before entering gameplay.
+bool Game::selectCampaign()
+{
+    // Play the campaign initialization sound.
+    Sound::Play("Sounds/reload.wav", true);
+
+    // Preserve the selection interface until a valid
+    // campaign is selected or the player exits.
+    while (true)
+    {
+        // Display the campaign selection interface.
+        displayCampaignSelection();
+
+        // Retrieve the player's selection.
+        std::string input;
+
+        if (!std::getline(std::cin, input))
+        {
+            return false;
+        }
+
+        // Validate the numeric selection.
+        int choice = -1;
+
+        if (!Helper::TryParseInteger(input, choice))
+        {
+            Sound::PlayReject();
+            continue;
+        }
+
+        switch (choice)
+        {
+        case 1:
+
+            // Protect an existing campaign from accidental replacement.
+            if (hasSavedGame())
+            {
+                // Clear the previous campaign selection interface.
+                Helper::ClearConsoleWindow();
+
+                // Display the continuity artwork.
+                Game::displayContinuityTop();
+
+                // Position the cursor for the authorization interface.
+                Helper::MoveCursor(0, 0);
+
+                // Display the reset authorization heading.
+                std::cout << Helper::SCARLET
+                    << "========================================================\n"
+                    << "        C.H.A.O.S. // RESET AUTHORIZATION\n"
+                    << "========================================================\n"
+                    << Helper::RESET
+                    << "\n"
+                    << Helper::SCARLET
+                    << "WARNING: EXISTING CONTINUITY RECORD DETECTED.\n"
+                    << Helper::RESET
+                    << "Initiating a new campaign will supersede the existing \n"
+                    << "continuity record upon the next archival operation.\n\n"
+                    << Helper::AMBER
+                    << "PERSONNEL AUTHORIZATION REQUIRED.\n"
+                    << Helper::RESET
+                    << "By authorizing this reset, you acknowledge that previous \n"
+                    << "campaign progress will be lost when the new campaign \n"
+                    << "is saved.\n\n"
+                    << "Enter AUTHORIZE RESET to proceed: ";
+
+                std::string confirmation;
+
+                if (!std::getline(std::cin, confirmation))
+                {
+                    return false;
+                }
+
+                // Cancel campaign replacement unless confirmed.
+                if (confirmation != "AUTHORIZE RESET")
+                {
+                    Sound::PlayReject();
+                    continue;
+                }
+
+                // Present the authorized timeline reset protocol.
+                Helper::ClearConsoleWindow();
+
+                std::cout << Helper::STEEL_BLUE
+                    << "========================================================\n"
+                    << "          C.H.A.O.S. // CONTINUITY PROTOCOL\n"
+                    << "========================================================\n"
+                    << Helper::RESET
+                    << "\n"
+                    << Helper::GREEN
+                    << "PERSONNEL AUTHORIZATION ACCEPTED.\n"
+                    << Helper::RESET
+                    << "\n"
+                    << Helper::AMBER
+                    << "INITIATING TIMELINE RESET...\n"
+                    << Helper::RESET
+                    << "\n"
+                    << "Severing current continuity.\n"
+                    << "Reinitializing facility parameters.\n"
+                    << "Reverting operational timeline to Day 1.\n"
+                    << "\n"
+                    << Helper::SCARLET
+                    << "TIMELINE REVERSION IN PROGRESS.\n"
+                    << Helper::RESET
+                    << "\n"
+                    << Helper::ITALIC
+                    << Helper::GRAY
+                    << "Progress is temporary.\n"
+                    << Helper::WHITE
+                    << "Continuity is mandatory.\n"
+                    << Helper::RESET
+                    << "\n"
+                    << Helper::STEEL_BLUE
+                    << "========================================================\n"
+                    << Helper::RESET
+                    << std::flush;
+
+                Game::displayContinuityTop();
+
+                // Play the authorized continuity reset sound.
+                Sound::Play("Sounds/rewind.wav", false);
+            }
+
+            // Begin a new campaign.
+            campaignRestored = false;
+
+            Sound::PlayAccept();
+            Helper::ClearConsoleWindow();
+
+            return true;
+
+        case 2:
+
+            // Prevent loading when no saved campaign exists.
+            if (!hasSavedGame())
+            {
+                Sound::PlayReject();
+
+                std::cout << "\n"
+                    << Helper::SCARLET
+                    << "NO CONTINUITY RECORD AVAILABLE.\n"
+                    << Helper::RESET;
+
+                Helper::PauseConsoleWindow();
+
+                continue;
+            }
+
+            // Attempt to restore the saved campaign.
+            if (!loadGame())
+            {
+                Sound::PlayReject();
+
+                std::cout << "\n"
+                    << Helper::SCARLET
+                    << "CONTINUITY RECORD RESTORATION FAILED.\n"
+                    << Helper::RESET
+                    << "The saved campaign could not be restored.\n"
+                    << "The existing save file has not been modified.\n";
+
+                Helper::PauseConsoleWindow();
+
+                continue;
+            }
+
+            // Continue the restored campaign.
+            campaignRestored = true;
+
+            Sound::PlayAccept();
+            Helper::ClearConsoleWindow();
+            // Play the campaign initialization sound.
+
+            return true;
+
+        case 3:
+
+            // Exit without modifying the existing campaign.
+            Sound::PlayAccept();
+
+            return false;
+
+        default:
+
+            // Reject unsupported menu selections.
+            Sound::PlayReject();
+
+            break;
+        }
+    }
+}
+
 // Process the selected main menu action.
 void Game::processMenuAction(
     int choice,
@@ -383,6 +838,65 @@ void Game::processMenuAction(
 
     switch (choice)
     {
+    case DEV_SAVE_CODE:
+
+        // Remove the secret command from the input line.
+        clearMainMenuPrompt(menuInputPosition);
+
+        // Display the archival continuity protocol heading.
+        Helper::MoveCursor(60, 0);
+
+        std::cout << Helper::STEEL_BLUE
+            << "C.H.A.O.S. // ARCHIVAL CONTINUITY PROTOCOL"
+            << Helper::RESET;
+
+        // Save the complete current gameplay state.
+        if (saveGame())
+        {
+            Sound::PlayAccept();
+
+            Helper::MoveCursor(60, 2);
+
+            std::cout << Helper::GREEN
+                << "CONTINUITY RECORD SECURED."
+                << Helper::RESET;
+
+            Helper::MoveCursor(60, 4);
+
+            std::cout << Helper::ITALIC
+                << "The facility must persist."
+                << Helper::RESET;
+
+            // Capture dev manual save override output.
+            const std::string artworkOutputCakeOverride =
+                Helper::CaptureOutput(Helper::CakeIsALie);
+
+            // Render Cake Is A Lie artwork.
+            Helper::RenderPositionedText(
+                artworkOutputCakeOverride,
+                60,
+                11,
+                false,
+                Helper::RESET);
+
+        }
+        else
+        {
+            Sound::PlayReject();
+
+            Helper::MoveCursor(60, 2);
+
+            std::cout << Helper::SCARLET
+                << "CONTINUITY RECORD FAILURE."
+                << Helper::RESET;
+
+            Helper::MoveCursor(60, 4);
+
+            std::cout << "Unable to save the current facility state.";
+        }
+
+        break;
+
     case ASPHODEL_UNLOCK_CODE:
         // Clear the secret command from the input line.
         clearMainMenuPrompt(menuInputPosition);
@@ -494,14 +1008,71 @@ void Game::processMenuAction(
     
 
     case 13:
+
+        // Save the complete gameplay state before shutdown.
+        if (!saveGame())
+        {
+            // Notify the player that automatic saving failed.
+            Sound::PlayReject();
+
+            Helper::MoveCursor(60, 0);
+
+            std::cout << Helper::SCARLET
+                << "[ CONTINUITY RECORD FAILURE ]"
+                << Helper::RESET;
+
+            Helper::MoveCursor(60, 2);
+
+            std::cout << "Unable to save the current facility state.";
+
+            Helper::MoveCursor(60, 4);
+
+            std::cout << "Shutdown cancelled to prevent progress loss.";
+
+            Helper::MoveCursor(60, 6);
+
+            std::cout << "Please resolve the save issue and try again.";
+
+            break;
+        }
+
         // Terminate the main game loop.
         isRunning = false;
 
         // Clear the right-hand panel.
         Helper::ClearRightPanel();
-        displayShutDownBanner();
-        // Display the facility shutdown message.
+
+        Game::displayContinuityMid();
+
+        // Display the archival continuity protocol heading.
         Helper::MoveCursor(60, 0);
+
+        std::cout << Helper::STEEL_BLUE
+            << "C.H.A.O.S. // ARCHIVAL CONTINUITY PROTOCOL"
+            << Helper::RESET;
+
+        // Confirm successful automatic saving.
+        Helper::MoveCursor(60, 2);
+
+        std::cout << Helper::GREEN
+            << "[ CONTINUITY RECORD SECURED ]"
+            << Helper::RESET;
+
+        Helper::MoveCursor(60, 4);
+
+        std::cout << Helper::GRAY
+            << "Facility state automatically archived."
+            << Helper::RESET;
+        
+        Helper::MoveCursor(60, 6);
+
+        std::cout << Helper::ITALIC
+            << "The facility must persist."
+            << Helper::RESET;
+
+        // Display the facility shutdown message.
+        Helper::MoveCursor(60, 46);
+
         std::cout << "Shutting down facility systems..."
             << std::flush;
 
@@ -525,6 +1096,12 @@ void Game::processMenuAction(
 // Run the main game loop.
 void Game::run()
 {
+    // Select a new or existing campaign before entering gameplay.
+    if (!selectCampaign())
+    {
+        return;
+    }
+
     // Play the background music assigned to the current facility day.
     Sound::PlayDailyMusic(facility.getCurrentDay());
 
@@ -537,14 +1114,26 @@ void Game::run()
     // Move the saved position to the beginning of the prompt.
     menuInputPosition.X = 0;
 
-    // ================= Temporary Guide Integration ==============
+    // ================= Campaign Introduction ====================
 
-    // Display the C.H.A.O.S. Operations Guide.
-    const GameplayGuide gameplayGuide;
-    gameplayGuide.display();
+    // Present the appropriate introduction for the campaign.
+    if (campaignRestored)
+    {
+        // Display the restored campaign operational briefing.
+        displayContinuityBriefing();
+    }
+    else
+    {
+        // Display the Operations Guide for new personnel.
+        const GameplayGuide gameplayGuide;
+        gameplayGuide.display();
+    }
 
-    // Restore the main menu input prompt.
-    restoreMainMenuPrompt(menuInputPosition);
+    // Restore the main menu after the campaign introduction.
+    restoreMainMenu(menuInputPosition);
+
+    // Display any restored unread communication notifications.
+    secretConsole.displayCommunicationMonitor();
 
     // Continue processing actions while the game is running.
     while (isRunning)
@@ -730,6 +1319,38 @@ void Game::advanceDay()
     {
         Helper::MoveCursor(60, summaryRow++);
         std::cout << "No missions completed today.";
+    }
+
+    // Automatically save the completed daily gameplay state.
+    const bool saveSuccessful = saveGame();
+
+    // Leave a blank row beneath the mission activity report.
+    summaryRow++;
+
+    // Display the automatic save result.
+    Helper::MoveCursor(60, summaryRow++);
+
+    if (saveSuccessful)
+    {
+        std::cout << Helper::GREEN
+            << "[ CONTINUITY RECORD SECURED ]"
+            << Helper::RESET;
+
+        Helper::MoveCursor(60, summaryRow++);
+
+        std::cout << Helper::GRAY
+            << "Facility state automatically archived."
+            << Helper::RESET;
+    }
+    else
+    {
+        std::cout << Helper::SCARLET
+            << "[ CONTINUITY RECORD FAILURE ]"
+            << Helper::RESET;
+
+        Helper::MoveCursor(60, summaryRow++);
+
+        std::cout << "WARNING: Current progress has not been saved.";
     }
 
     // Play the background music assigned to the new facility day.

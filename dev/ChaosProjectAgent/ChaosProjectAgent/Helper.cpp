@@ -76,122 +76,167 @@ namespace Helper
     }
 
     // Display the C.H.A.O.S. organization emblem.
-    void ChaosIcon()
+    void ChaosBlank()
     {
         std::cout << CRIMSON << R"ART(
-                      @@
-                     @@@@
-                    @@@@@@
-                      @@
-      @@@@@           @@            @@@@@
-      @@@@            @@             @@@@
-      @@@@@           @@            @@@@@
-      @   @@@         @@          @@@   @
-            @@@    @@@@@@@@@    @@@
-              @@@@@@@@@@@@@@@@@@@
-               @@@           @@@
-              @@@             @@@
-             @@@               @@@
-  @         @@@                 @@@         @
- @@        @@@                   @@@        @@
-@@@@@@@@@@@@@@)ART" << TANGERINE << R"ART(       CHAOS)ART" << CRIMSON << R"ART(       @@@@@@@@@@@@@@
-@@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
- @@        @@@                   @@@        @@
-  @         @@@                 @@@         @
-             @@@               @@@
-              @@@             @@@
-               @@@           @@@
-              @@@@@@@@@@@@@@@@@@@
-            @@@    @@@@@@@@@    @@@
-      @   @@@         @@          @@@   @
-      @@@@@           @@            @@@@@
-      @@@@            @@             @@@@
-      @@@@@           @@            @@@@@
-                      @@
-                    @@@@@@
-                     @@@@
-                      @@
+
+                                @@
+                               @@@@
+                              @@@@@@
+                                @@
+                @@@@@           @@            @@@@@
+                @@@@            @@             @@@@
+                @@@@@           @@            @@@@@
+                @   @@@         @@          @@@   @
+                      @@@    @@@@@@@@@    @@@
+                        @@@@@@@@@@@@@@@@@@@
+                         @@@           @@@
+                        @@@             @@@
+                       @@@               @@@
+            @         @@@                 @@@         @
+           @@        @@@                   @@@        @@
+          @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
+          @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
+           @@        @@@                   @@@        @@
+            @         @@@                 @@@         @
+                       @@@               @@@
+                        @@@             @@@
+                         @@@           @@@
+                        @@@@@@@@@@@@@@@@@@@
+                      @@@    @@@@@@@@@    @@@
+                @   @@@         @@          @@@   @
+                @@@@@           @@            @@@@@
+                @@@@            @@             @@@@
+                @@@@@           @@            @@@@@
+                                @@
+                              @@@@@@
+                               @@@@
+                                @@                                       
+                 
+)ART" << RESET;
+    }
+
+    // Display the C.H.A.O.S. organization emblem.
+    void ChaosFoundation()
+    {
+        std::cout << CRIMSON << R"ART(
+
+                                @@
+                               @@@@
+                              @@@@@@
+                                @@
+                @@@@@           @@            @@@@@
+                @@@@            @@             @@@@
+                @@@@@           @@            @@@@@
+                @   @@@         @@          @@@   @
+                      @@@    @@@@@@@@@    @@@
+                        @@@@@@@@@@@@@@@@@@@
+                         @@@           @@@
+                        @@@             @@@
+                       @@@               @@@
+            @         @@@                 @@@         @
+           @@        @@)ART" << RESET << R"ART( @@@ @ @ @@@ @@@ @@@ )ART" << CRIMSON << R"ART(@@        @@
+          @@@@@@@@@@@@@)ART" << RESET << R"ART( @   @_@ @_@ @ @ @_  )ART" << CRIMSON << R"ART(@@@@@@@@@@@@@
+          @@@@@@@@@@@@@)ART" << RESET << R"ART( @   @@@ @@@ @ @  "@ )ART" << CRIMSON << R"ART(@@@@@@@@@@@@@
+           @@        @@)ART" << RESET << R"ART( @@@ @ @ @ @ @@@ @@@ )ART" << CRIMSON << R"ART(@@        @@
+            @         @@@                 @@@         @
+                       @@@               @@@
+                        @@@             @@@
+                         @@@           @@@
+                        @@@@@@@@@@@@@@@@@@@
+                      @@@    @@@@@@@@@    @@@
+                @   @@@         @@          @@@   @
+                @@@@@           @@            @@@@@
+                @@@@            @@             @@@@
+                @@@@@           @@            @@@@@
+                                @@
+                              @@@@@@
+                               @@@@
+                                @@
+
 )ART" << RESET;
     }
 
     // Display the anomaly containment menu emblem.
     void AnomalyMenuIcon()
     {
-        std::cout << BRICK_RED << R"(
+        std::cout << BRICK_RED << R"ART(
 @@@@@@@@@@@@@@@@@@@@@@@@@#@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@*       @@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@+   )" << BLINK << LEMON << R"(@@})" << RESET << BRICK_RED << R"(   @@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@   )" << BLINK << LEMON << R"(@@@@})" << RESET << BRICK_RED << R"(  }@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@      )" << BLINK << LEMON << R"(@@})" << RESET << BRICK_RED << R"(      @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@+   )ART" << BLINK << LEMON << R"ART(@@})ART" << RESET << BRICK_RED << R"ART(   @@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@   )ART" << BLINK << LEMON << R"ART(@@@@})ART" << RESET << BRICK_RED << R"ART(  }@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@      )ART" << BLINK << LEMON << R"ART(@@})ART" << RESET << BRICK_RED << R"ART(      @@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@%     :@       @      @@@@@@@@@@@@@@@
-@@@@@@-  -@}     >@@@@@@   @@@@@@      {   }@@@@@@@
+@@@@@@{  }@}     >@@@@@@   @@@@@@     {@{  }@@@@@@@
 @@@@          {@@@@@@@@@   @@@@@@@@@-        :@@@@@
-@@@   )" << BLINK << LIME << R"(@@@@)" << RESET << BRICK_RED << R"(   @@@@@@@@@@@   @@@@@@@@@-   )" << BLINK << NEON_PURPLE << R"(@@@})" << RESET << BRICK_RED << R"(  <@@@@
-@@@   )" << BLINK << LIME << R"(@@@@)" << RESET << BRICK_RED << R"(    @@@@@@@@@@   @@@@@@@@@   )" << BLINK << NEON_PURPLE << R"({@@@})" << RESET << BRICK_RED << R"(  +@@@@
+@@@   )ART" << BLINK << LIME << R"ART(@@@@)ART" << RESET << BRICK_RED << R"ART(   @@@@@@@@@@@   @@@@@@@@@-   )ART" << BLINK << NEON_PURPLE << R"ART(@@@})ART" << RESET << BRICK_RED << R"ART(  <@@@@
+@@@   )ART" << BLINK << LIME << R"ART(@@@@)ART" << RESET << BRICK_RED << R"ART(    @@@@@@@@@@   @@@@@@@@@   )ART" << BLINK << NEON_PURPLE << R"ART({@@@})ART" << RESET << BRICK_RED << R"ART(  +@@@@
 @@@{             @@@@@@@   @@@@@@+            @@@@@
-@@@@@=    -@@@>     }@@    +@@:     %@#     #@@@@@@
+@@@@@=    -@@@\     }@@    +@@{     %@#     #@@@@@@
 @@@@@@}  :@@@@@@@}               @@@@@@@@   @@@@@@@
-@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   }@@@@@@@@@@   @@@@@@@
-@@@@@@}  :@@@@@@@@@@   )" << BLINK << SILVER << R"(@@@@)" << RESET << BRICK_RED << R"(   }@@@@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@@@@   )ART" << BLINK << SILVER << R"ART(@@@@)ART" << RESET << BRICK_RED << R"ART(   }@@@@@@@@@@   @@@@@@@
+@@@@@@}  :@@@@@@@@@@   )ART" << BLINK << SILVER << R"ART(@@@@)ART" << RESET << BRICK_RED << R"ART(   }@@@@@@@@@@   @@@@@@@
 @@@@@@}  :@@@@@@@}               @@@@@@@@   @@@@@@@
-@@@@@@[   @@@@*     }@@    *@@-     #          @@@@
+@@@@@@[   @@@@*     }@@    *@@{     #          @@@@
 @@@@@            %@@@@@@   @@@@@@*              @@@
-@@@@   )" << BLINK << ELECTRIC_BLUE << R"({@@)" << RESET << BRICK_RED << R"(    @@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
-@@@+  )" << BLINK << ELECTRIC_BLUE << R"({@@@@)" << RESET << BRICK_RED << R"(   @@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
-@@@@   )" << BLINK << ELECTRIC_BLUE << R"({@@)" << RESET << BRICK_RED << R"(    }@@@@@@@@@   @@@@@@@@@   )" << BLINK << ORANGE << R"(@@@@@@)" << RESET << BRICK_RED << R"(   @@@
-@@@@@            >@@@@@@   @@@@@@               @@@
+@@@@   )ART" << BLINK << ELECTRIC_BLUE << R"ART({@@)ART" << RESET << BRICK_RED << R"ART(    @@@@@@@@@@   @@@@@@@@@   )ART" << BLINK << ORANGE << R"ART(@@@@@@)ART" << RESET << BRICK_RED << R"ART(   @@@
+@@@+  )ART" << BLINK << ELECTRIC_BLUE << R"ART({@@@@)ART" << RESET << BRICK_RED << R"ART(   @@@@@@@@@@   @@@@@@@@@   )ART" << BLINK << ORANGE << R"ART(@@@@@@)ART" << RESET << BRICK_RED << R"ART(   @@@
+@@@@   )ART" << BLINK << ELECTRIC_BLUE << R"ART({@@)ART" << RESET << BRICK_RED << R"ART(    }@@@@@@@@@   @@@@@@@@@   )ART" << BLINK << ORANGE << R"ART(@@@@@@)ART" << RESET << BRICK_RED << R"ART(   @@@
+@@@@@            \@@@@@@   @@@@@@               @@@
 @@@@@@@@@@@@@@@      #       #      @*        +@@@@
-@@@@@@@@@@@@@@@@@@      )" << BLINK << PINK << R"({@)" << RESET << BRICK_RED << R"(       @@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@   )" << BLINK << PINK << R"(@@@@})" << RESET << BRICK_RED << R"(  }@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@+   )" << BLINK << PINK << R"(@@})" << RESET << BRICK_RED << R"(   @@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@      )ART" << BLINK << PINK << R"ART({@)ART" << RESET << BRICK_RED << R"ART(       @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@   )ART" << BLINK << PINK << R"ART(@@@@})ART" << RESET << BRICK_RED << R"ART(  }@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@+   )ART" << BLINK << PINK << R"ART(@@})ART" << RESET << BRICK_RED << R"ART(   @@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@>       @@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-)" << RESET;
+)ART" << RESET;
     }
 
     void EmergencyBroadcastIcon()
     {
         std::cout << CRIMSON << R"ART(
-                      @@
-                     @@@@
-                    @@@@@@
-                      @@
-      @@@@@           @@            @@@@@
-      @@@@            @@             @@@@
-      @@@@@           @@            @@@@@
-      @   @@@         @@          @@@   @
-            @@@    @@@@@@@@@    @@@
-              @@@@@@@@@@@@@@@@@@@
-               @@@           @@@
-              @@@      @      @@@
-             @@@      @@@      @@@
-  @         @@@      @@ @@      @@@         @
- @@        @@@      @@   @@      @@@        @@
-@@@@@@@@@@@@@@     @@)ART" << RESET << R"ART(  @)ART" << CRIMSON << R"ART(  @@     @@@@@@@@@@@@@@
-@@@@@@@@@@@@@@    @@)ART" << RESET << R"ART(   @)ART" << CRIMSON << R"ART(   @@    @@@@@@@@@@@@@@
- @@        @@@   @@)ART" << RESET << R"ART(    @)ART" << CRIMSON << R"ART(    @@   @@@        @@
-  @         @@@ @@           @@ @@@         @
-             @@@@)ART" << RESET << R"ART(      @)ART" << CRIMSON << R"ART(      @@@@
-              @@@@@@@@@@@@@@@@@@@
-               @@@           @@@
-              @@@@@@@@@@@@@@@@@@@
-            @@@    @@@@@@@@@    @@@
-      @   @@@         @@          @@@   @
-      @@@@@           @@            @@@@@
-      @@@@            @@             @@@@
-      @@@@@           @@            @@@@@
-                      @@
-                    @@@@@@
-                     @@@@
-                      @@
 
+                           @@
+                          @@@@
+                         @@@@@@
+                           @@
+           @@@@@           @@            @@@@@
+           @@@@            @@             @@@@
+           @@@@@           @@            @@@@@
+           @   @@@         @@          @@@   @
+                 @@@    @@@@@@@@@    @@@
+                   @@@@@@@@@@@@@@@@@@@
+                    @@@     )ART" << BRIGHT_ORANGE << R"ART(@)ART" << CRIMSON << R"ART(     @@@
+                   @@@     )ART" << BRIGHT_ORANGE << R"ART(@@@)ART" << CRIMSON << R"ART(     @@@
+                  @@@     )ART" << BRIGHT_ORANGE << R"ART(@@ @@)ART" << CRIMSON << R"ART(     @@@
+       @         @@@     )ART" << BRIGHT_ORANGE << R"ART(@@   @@)ART" << CRIMSON << R"ART(     @@@         @
+      @@        @@@     )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART( @ @)ART" << RESET << BRIGHT_ORANGE << R"ART( @@)ART" << CRIMSON << R"ART(     @@@        @@
+     @@@@@@@@@@@@@@    )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(  @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(  @@)ART" << CRIMSON << R"ART(    @@@@@@@@@@@@@@
+     @@@@@@@@@@@@@@   )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(   @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(   @@)ART" << CRIMSON << R"ART(   @@@@@@@@@@@@@@
+      @@        @@@  )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(    @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(    @@)ART" << CRIMSON << R"ART(  @@@        @@
+       @         @@@)ART" << BRIGHT_ORANGE << R"ART(@@             @@)ART" << CRIMSON << R"ART(@@@         @
+                  @)ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(      @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(      @@)ART" << CRIMSON << R"ART(@
+                  )ART" << BRIGHT_ORANGE << R"ART(@@@@@@@@@@@@@@@@@@@@@)ART" << CRIMSON << R"ART(
+                    @@@           @@@
+                   @@@@@@@@@@@@@@@@@@@
+                 @@@    @@@@@@@@@    @@@
+           @   @@@         @@          @@@   @
+           @@@@@           @@            @@@@@
+           @@@@            @@             @@@@
+           @@@@@           @@            @@@@@
+                           @@
+                         @@@@@@
+                          @@@@
+                           @@
+
+          =====================================
 )ART";
 
-        std::cout << "          ! PRIORITY TRANSMISSION !\n\n"
-            << "          TERMINAL OVERRIDE ACTIVE\n"
-            << "     =====================================\n"
-            << "       DIRECTOR ACKNOWLEDGEMENT REQUIRED\n"
-            << "     =====================================\n"
+        std::cout << BLINK << "               ! PRIORITY TRANSMISSION !\n\n" << RESET << CRIMSON
+            << "               TERMINAL OVERRIDE ACTIVE\n"
+            << "          =====================================\n"
+            << "            DIRECTOR ACKNOWLEDGEMENT REQUIRED\n"
+            << "          =====================================\n"
             << RESET;
     }
 
@@ -403,51 +448,81 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 )" << RESET;
     }
 
-    //Display the large CHAOS foundation symbol
-    void ChaosFoundation()
+    void CakeIsALie()
     {
-        std::cout << Helper::CRIMSON << R"ART(
-                                                 &&:
-                                               &&&&&&
-                                             &&  $&  &&
-                                                 $&
-                                                 $&
-                                                 $&
-              :&&&&&&&&&                         $&                         &&&&&&&&&&
-              .&&&&                              $&                              ;&&&&
-              .&x  &&X                           $&                            &&:  &&
-              .&x    &&;                         $&                          &&x    &&
-                       +&&                       $&                       X&&
-                          X&&                    $&                    +&&
-                             &&x                 $&                 &&;
-                                :&&            :X&&$+            &&&
-                                   x&&    +&&&&$;::;x&&&&&    x&&
-                                     $&&&&$              ;&&&&&
-                                     &&:                   :&&
-                                   x&;                       && 
-     X&X                          :&$                         &&                            &&
-   ;&&                           :&$                           &X                             $&&
-x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X         )ART" << TANGERINE << R"ART(C.H.A.O.S.)ART" << CRIMSON << R"ART(        &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-   .&&                           :&$                           &X                             &&&
-     +&X                          :&$                         &&                            &&
-                                   +&+                       && 
-                                     &&+                   &&$
-                                     &&&&&,             ,+&&&&&
-                                   X&&    ;&&&&$X++x$&&&&$    +&&
-                                +&&             :&&;             X&&
-                             &&+                 $&                 &&$
-                          &&X                    $&                    &&:
-                       X&&                       $&                       x&&
-              .&x    ;&&                         $&                         $&&     &&
-              .&x  &&.                           $&                           &&X   &&
-              .&&&&                              $&                              .&&&&
-              .&&&&&&&&&                         $&                         &&&&&&&&&&
-                                                 $&
-                                                 $&
-                                             &&  $&  &&
-                                               X&&&&&
-                                                 &
-)ART" << Helper::RESET;
+        std::cout << RESET << R"ART(
+                           .                  #-                     *#     +: .                    
+                      :   .=  :     .=:       +:   @:  .  *@       :@*    : %# :                    
+                          :+    .  @*   = .   +:  @     ..#     -  ::     . #+ :                    
+                          .-  :   .=    :     %-               .:  :-. :--= *:.=-=.:.               
+                      .-= .= :.-+*%%*%%##*=-: @=----. .....                 *=                      
+                           :                  @=                            @% .                    
+                   +:      -               :  *-                       :=:  *- :  =*                
+                    :-    .=     =@      @#   *:  @#   .      )ART" << LEMON << R"ART("@)ART" << RESET << R"ART(      :@+    =- : ++                 
+                          :*     -     -.-    #: =      :     ::     *      %# : .                  
+                          :* :                @-              -:            %#                      
+                          .=                  @:       = .+::@%+@::-.=      +.                      
+                           -             :    *.     @@@=.@* .@@: %+ =%@:   +: .                    
+                           :           @#   . +. :#  +@@@@@@@@@@@@@@@@@@:   -  .  *-      =         
+                 .:::= *@@@@@@@* @@@*@:       :      -               -      .  . .                  
+              %@@@@*  +***=..==--=@==@=              ##-:::..   . ..::=#       .                    
+             +@#@@@@ @@@@@*-@@@@@#@#*@=        *%#%#.:    .:.--:-  .   ..=####*+=*:                 
+             *@@@@@:       . ;@@*#@= :     *#@@@@@@-+%:               -@+ @@@@@@@@@.                
+             -@#@#   )ART" << SOFT_PINK << R"ART(..)ART" << RESET << R"ART(   )ART" << PINK << R"ART(..)ART" << RESET << R"ART(     @@@%@ @@    =     .-+*%@@@*-             *@@@@@@@@-@@@                
+              @@@{   )ART" << SOFT_PINK << R"ART(@@@.@@@)ART" << RESET << R"ART(   --.: @@                                *.  #*  %@%@@@=               
+              @@@{  )ART" << SOFT_PINK << R"ART({@@@@@@@})ART" << RESET << R"ART(  =@@#@.@*    ==                                      -=                
+              @%@{   )ART" << SOFT_PINK << R"ART({@@@@@})ART" << RESET << R"ART(   =@@%@ @#*   :-                                      ##                
+              --:=     )ART" << SOFT_PINK << R"ART(@@@)ART" << RESET << R"ART(     **=-  @#   **   .                                  ##                
+             *@@@@@.         *@@@#@@+@+  .*+                                      #*                
+             +=@@@@@ @@@@@#:@@+@@@@%=  =+.*+          -        .:       :         +#                
+      -+:    -@@@@@@ %@@@@@:@@@@@#@+ -:   **  :-=+*#%#-.      =*:.:---..:        .#% .  .           
+  .-:   :     .=#..:-:..        .  +=...*+::-:.    *=::-----.=*-    .::=#+==+=:.  -+     .=         
+           :=-. .::::. :*%+:.   -*- ..=@-:.      :%:   .:--:-@=:       :#-:-:.    .:       =        
+        .=   .::-===-=%@-     .@=:-=+@#+-:.     -%  .::-===-@-+        -%---==-:   %       .+       
+         .-=+**+-. %%%.      @..-+*@@#+-.      =*  .-++**+=@++.       .+@#***+-.   =*      ..*      
+                .#*+     .+@*++==+@-.         +* .-===--:.+@:@       :-+@+--:.      @.    ..  =     
+)ART";
+    }
+
+    //Display the large CHAOS foundation symbol
+    void ChaosPersistence()
+    {
+        std::cout << CRIMSON << R"ART(
+
+                                                    @@
+                                                   @@@@
+                                                  @@@@@@
+                                                    @@
+                                    @@@@@           @@            @@@@@
+                                    @@@@            @@             @@@@
+                                    @@@@@           @@            @@@@@
+                                    @   @@@         @@          @@@   @
+                                          @@@    @@@@@@@@@    @@@
+                                            @@@@@@@@@@@@@@@@@@@
+                                             @@@           @@@
+                                            @@@             @@@
+                                           @@@               @@@
+                                @         @@@                 @@@         @
+                               @@        @@@    )ART" << BLINK << BRIGHT_ORANGE << R"ART(@@@@   @@@@)ART" << RESET << CRIMSON << R"ART(    @@@        @@
+                              @@@@@@@@@@@@@@  )ART" << BLINK << BRIGHT_ORANGE << R"ART(@@    @@     @@)ART" << RESET << CRIMSON << R"ART(  @@@@@@@@@@@@@@
+                              @@@@@@@@@@@@@@  )ART" << BLINK << BRIGHT_ORANGE << R"ART(@@     @@    @@)ART" << RESET << CRIMSON << R"ART(  @@@@@@@@@@@@@@
+                               @@        @@@    )ART" << BLINK << BRIGHT_ORANGE << R"ART(@@@@   @@@@)ART" << RESET << CRIMSON << R"ART(    @@@        @@
+                                @         @@@                 @@@         @
+                                           @@@               @@@
+                                            @@@             @@@
+                                             @@@           @@@
+                                            @@@@@@@@@@@@@@@@@@@
+                                          @@@    @@@@@@@@@    @@@
+                                    @   @@@         @@          @@@   @
+                                    @@@@@           @@            @@@@@
+                                    @@@@            @@             @@@@
+                                    @@@@@           @@            @@@@@
+                                                    @@
+                                                  @@@@@@
+                                                   @@@@
+                                                    @@
+
+)ART" << RESET;
     }
 
     // Display the restricted terminal access splash screen.
@@ -634,6 +709,12 @@ because they no longer can.
     bool IsArtworkDebugCommand(const std::string& input)
     {
         return toLowercase(input) == "letmesee";
+    }
+
+    // Check for the secret developer save activation phrase.
+    bool IsDevSaveCommand(const std::string& input)
+    {
+        return toLowercase(input) == "thecakeisalie";
     }
 
     // ================= Console Utilities =======================

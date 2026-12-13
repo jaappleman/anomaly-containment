@@ -99,7 +99,7 @@ void SecretConsole::run(bool asphodelUnlocked)
 
     std::cout << Helper::CRIMSON;
 
-    Helper::ChaosIcon();
+    Helper::ChaosFoundation();
 
     std::cout << Helper::RESET;
 

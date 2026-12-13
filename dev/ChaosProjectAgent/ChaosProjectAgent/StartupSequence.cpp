@@ -390,7 +390,7 @@ namespace StartupSequence
     {
        
         // Display the C.H.A.O.S. artwork.
-        Helper::ChaosIcon();
+        Helper::ChaosFoundation();
 
         // Initialize the user environment.
         if (!skipLoading)
