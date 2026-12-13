@@ -109,6 +109,17 @@ struct DailyResourceChanges
     int researchGenerated = 0;
 };
 
+// ================= Saved Upgrade Project ====================
+
+// Stores the persistent state of an active upgrade project.
+struct SavedUpgradeProject
+{
+    int upgradeType;
+    int targetLevel;
+    int daysRemaining;
+    std::vector<int> assignedStaffIds;
+};
+
 // ===================== Class Declaration ====================
 
 class Facility
@@ -346,6 +357,12 @@ public:
     // Replace the personnel roster with validated saved staff.
     bool restoreStaffRoster(
         std::vector<std::unique_ptr<Staff>> saved_staff
+    );
+
+    // Restore completed upgrade levels and active construction.
+    bool restoreFacilityUpgrades(
+        const std::vector<int>& saved_levels,
+        const std::vector<SavedUpgradeProject>& saved_projects
     );
 
     // ================= Daily Operations Reporting ===============

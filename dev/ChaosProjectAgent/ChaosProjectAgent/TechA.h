@@ -106,7 +106,11 @@ X;;.       +X&&&&$$$x.      ;&&&&+X&&&&&&&&&&&&&&&&&$&x&&&&&&&$X$&&&&&Xx:;: +&&&
 
 [AT000]     The Vessel
 
-A riveted tank, older than the facility and chained in place in a sealed room. The hazard symbol was painted on after it arrived, not before. It leaks constantly and never runs empty. Something inside is restless, and the dents in the steel are pointing outward.
+A riveted tank, older than the facility and chained in place in a sealed room. The hazard symbol was 
+painted on after it arrived, not before. It leaks constantly and never runs empty. 
+
+Something inside is restless, and the dents in the steel are pointing outward.
+
 )";
     }
 
@@ -169,9 +173,14 @@ A riveted tank, older than the facility and chained in place in a sealed room. T
                          -:                                                                         
                                                                                                     
 
-[AT001]     TX-10: SHADOW STAKES
-Class: Containment · Clearance: REDFour iron stakes driven through a target's shadow. The target is frozen in place, whether it's human or anomalous, for as long as the stakes stay in.
-Cost: The shadow doesn't stay pinned forever. Pulling the stakes out lets the target move again, and nobody has checked what the shadow does.
+[AT001]     Shadow Stakes
+
+Four iron stakes driven through a target's shadow. The target is frozen in place, whether it's human 
+or anomalous, for as long as the stakes stay in.
+
+Cost: The shadow doesn't stay pinned forever. Pulling the stakes out lets the target move again, 
+and nobody has checked what the shadow does.
+
 )";
     }
 
@@ -234,9 +243,14 @@ Cost: The shadow doesn't stay pinned forever. Pulling the stakes out lets the ta
                                                                                                     
                                                                                                       
 
-[AT002]     TX-08: CARRY-ON
-Class: Spatial Transport · Clearance: REDA suitcase with a staircase inside it. Operators walk down into it and come out of any other suitcase in the network, anywhere in the world.
-Cost: The stairs have more steps every trip. Something else lives on them, and it has started holding the top step.
+[AT002]     Carry-On
+
+A suitcase with a staircase inside it. Operators walk down into it and come out of any other suitcase 
+in the network, anywhere in the world.
+
+Cost: The stairs have more steps every trip. Something else lives on them, and it has started holding 
+the top step.
+
 )";
     }
 
@@ -299,9 +313,13 @@ Cost: The stairs have more steps every trip. Something else lives on them, and i
                                                                                                     
                                                                                                     
 
-[AT003]     TX-05: MUTE BOX
-Class: Countermeasure · Clearance: REDA field radio with its speaker sewn shut. It sends out silence. Within 50 metres, entities that hunt by sound go deaf, and so do alarms, screams and gunfire.
+[AT003]     Mute Box
+
+Class: Countermeasure · Clearance: REDA field radio with its speaker sewn shut. It sends out silence. 
+Within 50 metres, entities that hunt by sound go deaf, and so do alarms, screams and gunfire.
+
 Cost: The stitches loosen a little every time it's used. Nobody knows what the mouth will say first.
+
 )";
     }
 
@@ -364,13 +382,13 @@ Cost: The stitches loosen a little every time it's used. Nobody knows what the m
                                        ==:        ..                                                
                                                                                                     
 
-[AT004]     The Umbilical Drone
+[AT004]     Umbilical Drone
 
 A scout drone powered by its pilot's own body through a living cord. 
 It never runs out of charge and can't be jammed, because nothing electronic 
 links it to the pilot.
 
-If the cord is cut, the drone keeps flying. The pilot doesn't wake up.
+Cost: If the cord is cut, the drone keeps flying. The pilot doesn't wake up.
 
 )";
     }
@@ -440,7 +458,7 @@ This lantern runs on a small captured entity instead of a flame.
 As long as it's caged, other anomalies won't enter its light. 
 They recognise what happened to it.
 
-The creature grips the bars harder every hour. 
+Cost: The creature grips the bars harder every hour. 
 Logs show that each time a lantern breaks, 
 the creature inside is a little bigger than the one before.
 
@@ -506,9 +524,14 @@ the creature inside is a little bigger than the one before.
                                #@@@@@@@+                   =@@@@@@@@                                
                                                                                                     
 
-[AT006]     TX-01: PANOPTIC SUIT
-Class: Recon Armor · Clearance: REDThis sealed suit is studded with living eyes. The wearer sees in every direction at once, through walls, and into reflections where entities hide. Nothing can sneak up on them.
-Cost: The eyes keep watching after the suit comes off. Former wearers can't sleep because they never stop seeing the inside of the locker.
+[AT006]     Panoptic Suit
+
+This sealed suit is studded with living eyes. The wearer sees in every direction at once, 
+through walls, and into reflections where entities hide. Nothing can sneak up on them.
+
+Cost: The eyes keep watching after the suit comes off. Former wearers can't sleep because 
+they never stop seeing the inside of the locker.
+
 )";
     }
 
@@ -571,9 +594,15 @@ Cost: The eyes keep watching after the suit comes off. Former wearers can't slee
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-[AT007]     TX-07: CARDIAC REACTOR
-Class: Facility Power · Clearance: BLACKThis heart is the size of a vehicle, and it powers the entire facility on one beat a minute. It has never needed fuel.
-Cost: The staff's pulses have slowly synced to it. If it stops, analysts aren't sure the staff's hearts will keep going.
+[AT007]     Cardiac Reactor
+
+This heart is the size of a vehicle, and it powers the entire facility on one beat a minute. 
+
+It has never needed fuel.
+
+Cost: The staff's pulses have slowly synced to it. If it stops, analysts aren't sure the staff's 
+hearts will keep going.
+
 )";
     }
 
@@ -636,9 +665,14 @@ Cost: The staff's pulses have slowly synced to it. If it stops, analysts aren't 
                               @@@@@@@@@-                    :@@@@@@@@@                              
                                                                                                     
 
-[AT008]     TX-06: HAND-ASSIST EXOFRAME
-Class: Heavy Armor · Clearance: BLACKA power frame with no motors. The hands holding its joints move it, with enough strength to bend containment doors.
-Cost: The hands decide where the frame goes. Pilots report that it sometimes leans toward Sublevel 6 and won't straighten up.
+[AT008]     Hand-Assist Exoframe
+
+A power frame with no motors. The hands holding its joints move it, with enough strength 
+to bend containment doors.
+
+Cost: The hands decide where the frame goes. Pilots report that it sometimes leans toward 
+Sublevel 6 and won't straighten up.
+
 )";
     }
 
@@ -701,9 +735,14 @@ Cost: The hands decide where the frame goes. Pilots report that it sometimes lea
                                                                                                     
                                                                                                     
 
-[AT009]     TX-15: NEEDLE CROWN
-Class: Neural Interface · Clearance: BLACKA steel ring of inward-pointing needles. Whoever wears it sees ten minutes into the future and can think in the language the anomalies use.
-Cost: The future it shows is always slightly worse than the last one. Wearers are now booked for one session each, and nobody has asked for a second.
+[AT009]     Needle Crown
+
+A steel ring of inward-pointing needles. Whoever wears it sees ten minutes into the future and can 
+think in the language the anomalies use.
+
+Cost: The future it shows is always slightly worse than the last one. Wearers are now booked for one 
+session each, and nobody has asked for a second.
+
 )";
     }
 
@@ -766,9 +805,14 @@ Cost: The future it shows is always slightly worse than the last one. Wearers ar
                                                                                                     
                                                                                                     
 
-[AT010]     TX-20: WIDOW'S VEIL
-Class: Concealment · Clearance: REDA mourning shroud that makes the wearer completely invisible to every entity in the facility. Operators have walked right past The Attendant in it.
-Cost: It also hides the wearer from the living. Three operators have taken the veil off and found that their families had already held the funeral.
+[AT010]     Widow's Veil
+
+A mourning shroud that makes the wearer completely invisible to every entity in the facility. 
+Operators have walked right past The Attendant in it.
+
+Cost: It also hides the wearer from the living. Three operators have taken the veil off and 
+found that their families had already held the funeral.
+
 )";
     }
 
@@ -831,9 +875,14 @@ Cost: It also hides the wearer from the living. Three operators have taken the v
                   .:+%@@@%+.   .-:                    +:    =%@@@@*=:=-.            :=#%@@@+:       
        .-+#%@@@@@#=:.     .=-.                           :+       .:-*%@@@@@@@%=  :         :*@@@#- 
 
-[AT011]     TX-30: BOTTLED DAWN
-Class: Power / Weapon · Clearance: BLACKA small screaming sun sealed in a glass dome on an iron base. Cabled into the grid, it powers a whole wing. With the cables pulled and the dome opened, it burns out anything within 200 metres, anomaly or human.
-Cost: It's awake, and it's in pain. It screams louder when it's switched to full output, and staff on that wing say the sound has started forming words.
+[AT011]     Bottled Dawn
+
+A small screaming sun sealed in a glass dome on an iron base. Cabled into the grid, it powers a whole wing. 
+With the cables pulled and the dome opened, it burns out anything within 200 metres, anomaly or human.
+
+Cost: It's awake, and it's in pain. It screams louder when it's switched to full output, and staff on that 
+wing say the sound has started forming words.
+
 )";
     }
 
@@ -896,9 +945,15 @@ Cost: It's awake, and it's in pain. It screams louder when it's switched to full
                                                                                                     
                                                                                                     
 
-[AT012]     TX-29: LIVING MAP
-Class: Navigation · Clearance: AMBERA map drawn on stitched hide and nailed to the table, with an open eye at the centre. It redraws itself every hour to show the facility as it really is, including corridors that weren't there yesterday and every entity currently loose.
-Cost: The eye doesn't show where you are. It shows where you'll be when something finds you. Cartographers have noticed it's been looking at the same room for a week.
+[AT012]     Living Map
+
+A map drawn on stitched hide and nailed to the table, with an open eye at the centre. It redraws itself 
+every hour to show the facility as it really is, including corridors that weren't there yesterday and 
+every entity currently loose.
+
+Cost: The eye doesn't show where you are. It shows where you'll be when something finds you. Cartographers 
+have noticed it's been looking at the same room for a week.
+
 )";
     }
 
@@ -961,9 +1016,14 @@ Cost: The eye doesn't show where you are. It shows where you'll be when somethin
                                                                                                     
                                                                                                     
 
-[AT013]     TX-28: CENTIPEDE CARRIER
-Class: Transport · Clearance: REDAn armoured troop carrier that walks on a long row of human legs. It climbs stairs, crosses rubble and walks straight up shaft walls, and it never makes a sound. It reaches places no vehicle ever could.
-Cost: It needs new legs. The motor pool doesn't say where they come from. Crews who ride it say the walk feels familiar, like a commute they used to make.
+[AT013]     Centipede Carrier
+
+An armoured troop carrier that walks on a long row of human legs. It climbs stairs, crosses rubble and 
+walks straight up shaft walls, and it never makes a sound. It reaches places no vehicle ever could.
+
+Cost: It needs new legs. The motor pool doesn't say where they come from. Crews who ride it say the walk 
+feels familiar, like a commute they used to make.
+
 )";
     }
 
@@ -1026,9 +1086,16 @@ Cost: It needs new legs. The motor pool doesn't say where they come from. Crews 
                                                                                                     
                                                                                                     
 
-[AT014]     TX-27: TRUTH BRIDLE
-Class: Interrogation · Clearance: BLACKAn iron cage mask covered in engraved eyes, with a padlocked plate over the mouth. Lock it onto any person or entity and it can't lie. Every answer comes out true, and so does everything it was trying not to say.
-Cost: The engraved eyes are new. There were four in 1971 and there are dozens now, one for every interrogation. Interrogators have noticed the mask watches them during the questions.
+[AT014]     Truth Bridle
+
+An iron cage mask covered in engraved eyes, with a padlocked plate over the mouth. 
+Lock it onto any person or entity and it can't lie. Every answer comes out true, 
+and so does everything it was trying not to say.
+
+Cost: The engraved eyes are new. There were four in 1971 and there are dozens now, 
+one for every interrogation. Interrogators have noticed the mask watches them during 
+the questions.
+
 )";
     }
 
@@ -1091,9 +1158,14 @@ Cost: The engraved eyes are new. There were four in 1971 and there are dozens no
                                                      .=:  @                                         
                                                          ..:-:::                                    
 
-[AT015]     TX-26: BLACK DOSE
-Class: Combat Stimulant · Clearance: BLACKA syringe of solid black fluid. One injection and the operator can't be hurt by anything anomalous for an hour. Claws pass through them, and whispers don't reach them.
-Cost: The syringe throws a shadow of a tall, thin thing with long fingers. After the injection, so does the operator. Their shadow keeps getting taller, and it no longer moves when they do.
+[AT015]     Black Dose
+
+A syringe of solid black fluid. One injection and the operator can't be hurt by anything anomalous 
+for an hour. Claws pass through them, and whispers don't reach them.
+
+Cost: The syringe throws a shadow of a tall, thin thing with long fingers. After the injection, 
+so does the operator. Their shadow keeps getting taller, and it no longer moves when they do.
+
 )";
     }
 
@@ -1156,9 +1228,15 @@ Cost: The syringe throws a shadow of a tall, thin thing with long fingers. After
                                                          .=:.                                       
                                                                                                     
 
-[AT016]     TX-25: REFLECTOR
-Class: Capture Shield · Clearance: BLACKA riot shield with a mirrored face. Anything that looks into it gets pulled into the glass and stays there, pressed against the inside, screaming without sound. It's the fastest capture method the facility has.
-Cost: The shield is never empty, and nobody remembers putting the current occupant in. The holder's own reflection has started to fade from every other mirror they pass.
+[AT016]     Reflector
+
+A riot shield with a mirrored face. Anything that looks into it gets pulled into the glass and 
+stays there, pressed against the inside, screaming without sound. It's the fastest capture method 
+the facility has.
+
+Cost: The shield is never empty, and nobody remembers putting the current occupant in. The holder's 
+own reflection has started to fade from every other mirror they pass.
+
 )";
     }
 
@@ -1221,9 +1299,14 @@ Cost: The shield is never empty, and nobody remembers putting the current occupa
                                                                                                     
                                                                                                     
 
-[AT017]     TX-24: WARDSTONE
-Class: Perimeter Defense · Clearance: REDA stone obelisk covered in carved, screaming faces. Plant it in the ground and no entity will cross the circle around it, however hungry it is. One stone keeps a whole squad safe overnight.
-Cost: Each stone gains one new carved face every time it's used. The newest face always belongs to whoever planted it. Field teams now draw straws.
+[AT017]     Wardstone
+
+A stone obelisk covered in carved, screaming faces. Plant it in the ground and no entity will cross 
+the circle around it, however hungry it is. One stone keeps a whole squad safe overnight.
+
+Cost: Each stone gains one new carved face every time it's used. The newest face always belongs to 
+whoever planted it. Field teams now draw straws.
+
 )";
     }
 
@@ -1286,9 +1369,16 @@ Cost: Each stone gains one new carved face every time it's used. The newest face
                                                                                                     
                                                                                                     
 
-[AT018]     TX-23: DOORSTOP
-Class: Breaching · Clearance: REDA free-standing door on folding metal legs. Set it down anywhere, open it, and you step through into any room you can picture, including sealed containment cells and rooms that were bricked up decades ago.
-Cost: It's never fully closed. There's always a pair of clawed hands holding the edge from the other side, and on every trip they hold on a little longer before letting the operator through.
+[AT018]     DOORSTOP
+
+A free-standing door on folding metal legs. Set it down anywhere, open it, and you step 
+through into any room you can picture, including sealed containment cells and rooms that 
+were bricked up decades ago.
+
+Cost: It's never fully closed. There's always a pair of clawed hands holding the edge from 
+the other side, and on every trip they hold on a little longer before letting 
+the operator through.
+
 )";
     }
 
@@ -1351,9 +1441,15 @@ Cost: It's never fully closed. There's always a pair of clawed hands holding the
                                                                                                     
                                                                                                     
 
-[AT019]     TX-22: THIRD ARM
-Class: Field Augment · Clearance: REDA tactical pack with a long clawed arm growing from the top. Once it's strapped on, the arm reloads, holds doors, catches falling operators and grabs at things the wearer hasn't noticed yet. Its reflexes are faster than any human's.
-Cost: The arm has its own opinions. It has started pointing at people in the canteen, and every one of them has been reassigned within a month.
+[AT019]     Third Arm
+
+A tactical pack with a long clawed arm growing from the top. Once it's strapped on, 
+the arm reloads, holds doors, catches falling operators and grabs at things the wearer 
+hasn't noticed yet. Its reflexes are faster than any human's.
+
+Cost: The arm has its own opinions. It has started pointing at people in the canteen, 
+and every one of them has been reassigned within a month.
+
 )";
     }
 
@@ -1416,9 +1512,16 @@ Cost: The arm has its own opinions. It has started pointing at people in the can
                                                  === .* @                                           
                                                      @++@@*                                         
 
-[AT020]     TX-21: STILLWATCH
-Class: Temporal · Clearance: BLACKA pocket watch with a living eye where the dial should be, on a chain of small bones. When the wearer blinks at the same moment as the eye, time stops for three seconds for everything except them. That's enough to cross a corridor, disarm a guard or step out of something's reach.
-Cost: Each second costs the wearer a year of their life. Operators who carry one for long look older than their fathers, and the eye in the watch never ages at all.Edit
+[AT020]     Still Watch
+
+A pocket watch with a living eye where the dial should be, on a chain of small bones. 
+When the wearer blinks at the same moment as the eye, time stops for three seconds for 
+everything except them. That's enough to cross a corridor, disarm a guard or step out 
+of something's reach.
+
+Cost: Each second costs the wearer a year of their life. Operators who carry one for 
+long look older than their fathers, and the eye in the watch never ages at all.
+
 )";
     }
 
@@ -1481,9 +1584,15 @@ Cost: Each second costs the wearer a year of their life. Operators who carry one
                    @@@@*                                                     %@%                    
                                                                                                     
 
-[AT021]     TX-19: SECOND WIND
-Class: Life Support · Clearance: AMBERA gas mask that breathes through two living lungs instead of filters. The wearer can survive anywhere: vacuum, spore clouds, flooded sublevels, rooms where the air has turned hostile.
-Cost: The lungs are always someone's. Each time the mask is issued, a member of staff develops a dry cough and wakes up gasping at the exact moment the wearer inhales.
+[AT021]     Second Wind
+
+A gas mask that breathes through two living lungs instead of filters. The wearer can 
+survive anywhere: vacuum, spore clouds, flooded sublevels, rooms where the air has 
+turned hostile.
+
+Cost: The lungs are always someone's. Each time the mask is issued, a member of staff 
+develops a dry cough and wakes up gasping at the exact moment the wearer inhales.
+
 )";
     }
 
@@ -1546,9 +1655,16 @@ Cost: The lungs are always someone's. Each time the mask is issued, a member of 
                                                                                                     
                                                                                                     
 
-[AT022]     TX-11: CHORUS HORN
-Class: Sonic Weapon · Clearance: BLACKA tripod-mounted horn whose bell is lined with rows of human teeth. When it fires, everything in front of it hears its own name screamed in a thousand voices, and anything with a mind stops. Entities flee from it, and walls crack.
-Cost: Every round costs the horn one tooth, and it grows them back overnight. Crews have stopped counting their own teeth after firing drills because the numbers don't add up.
+[AT022]     Chorus Horn
+
+A tripod-mounted horn whose bell is lined with rows of human teeth. When it fires, 
+everything in front of it hears its own name screamed in a thousand voices, and 
+anything with a mind stops. Entities flee from it, and walls crack.
+
+Cost: Every round costs the horn one tooth, and it grows them back overnight. 
+Crews have stopped counting their own teeth after firing drills because the numbers 
+don't add up.
+
 )";
     }
 
@@ -1611,9 +1727,15 @@ Cost: Every round costs the horn one tooth, and it grows them back overnight. Cr
                                                                                                     
                                                                                                     
 
-[AT023]     TX-31: SURROGATE
-Class: Damage Transfer · Clearance: REDThis is a stitched burlap effigy with a valid staff ID badge clipped to its lanyard. Any wound the badge holder takes in the field goes to the doll instead: a claw, a bullet, a fall down a shaft. The nails in its chest are injuries the operators never felt.
-Cost: Every time the doll heals, it looks a little more like its operator. Last month it stood up in the armoury and walked to the badge holder's locker.
+[AT023]     Surrogate
+
+This is a stitched burlap effigy with a valid staff ID badge clipped to its lanyard. Any wound 
+the badge holder takes in the field goes to the doll instead: a claw, a bullet, a fall down a shaft. 
+The nails in its chest are injuries the operators never felt.
+
+Cost: Every time the doll heals, it looks a little more like its operator. Last month it stood up in 
+the armoury and walked to the badge holder's locker.
+
 )";
     }
 
@@ -1674,9 +1796,16 @@ Cost: Every time the doll heals, it looks a little more like its operator. Last 
                 @@@@@@%=                                                   +%@@*@@@*                
                                                                                                     
                                                                                                     
-    [AT024]     TX-33: RECKONER
-Class: Predictive Analysis · Clearance: BLACKAn abacus strung with human teeth. Slide the beads and it works out the odds of anything: whether a containment will hold, whether a mission will come back, which corridor is safe. It's never been wrong.
-Cost: It only does subtraction. Every answer it gives removes one tooth from someone on staff, and there's a sum it keeps working on overnight with nobody touching it.                                                                                                
+[AT024]     Reckoner
+
+An abacus strung with human teeth. Slide the beads and it works out the odds of anything: 
+whether a containment will hold, whether a mission will come back, which corridor is safe. 
+
+It's never been wrong.
+
+Cost: It only does subtraction. Every answer it gives removes one tooth from someone on staff, 
+and there's a sum it keeps working on overnight with nobody touching it.
+                                                                                              
 )"; 
     }
 
@@ -1739,9 +1868,15 @@ Cost: It only does subtraction. Every answer it gives removes one tooth from som
                                                                                                     
                                                                                                     
 
-[AT025]     TX-34: BLACK CANOPY
-Class: Environmental Shield · Clearance: REDAn umbrella with long finger bones for ribs. It shields whoever holds it from anything falling from above: anomalous rain, spores, ash, things that drop from ceilings. The fingers close tighter when something heavy hits the canopy.
-Cost: The rain that runs off it isn't water. Anyone standing outside the canopy during a downpour is still there when it stops, but quieter, and facing the umbrella.
+[AT025]     Black Canopy
+
+An umbrella with long finger bones for ribs. It shields whoever holds it from anything falling 
+from above: anomalous rain, spores, ash, things that drop from ceilings. The fingers close 
+tighter when something heavy hits the canopy.
+
+Cost: The rain that runs off it isn't water. Anyone standing outside the canopy during a downpour 
+is still there when it stops, but quieter, and facing the umbrella.
+
 )";
     }
 
@@ -1804,9 +1939,17 @@ Cost: The rain that runs off it isn't water. Anyone standing outside the canopy 
                                                                                                     
                                                                                                     
 
-[AT026]     TX-35: VESSEL CHAIR
-Class: Entity Transport · Clearance: BLACKA restraint chair that moves an entity out of its cell and into a strapped-in volunteer, so it can be walked anywhere in the facility without breaching. The volunteer stays calm. The entity stays put.
-Cost: Transfers out of the volunteer aren't always complete. Former volunteers pass every medical exam, but they stand behind other people's chairs now and rest their hands on their shoulders.
+[AT026]     Dark Passenger
+
+A restraint chair that moves an entity out of its cell and into a strapped-in volunteer, 
+so it can be walked anywhere in the facility without breaching. 
+
+The volunteer stays calm. The entity stays put.
+
+Cost: Transfers out of the volunteer aren't always complete. Former volunteers pass every 
+medical exam, but they stand behind other people's chairs now 
+and rest their hands on their shoulders.
+
 )";
     }
 
@@ -1869,9 +2012,14 @@ Cost: Transfers out of the volunteer aren't always complete. Former volunteers p
                                                                                                     
                                                                                                     
 
-[AT027]     TX-36: LULLABY
-Class: Mass Sedation · Clearance: REDA gramophone that plays a record cut in the shape of a fingerprint. Every entity in earshot falls asleep for the length of the side, and the containment teams use that time to make repairs.
-Cost: The fingerprint belongs to someone. A hand comes out of the horn and points at whoever should turn the record over next, and it has never pointed at the same person twice.
+[AT027]     LULLABY
+
+A gramophone that plays a record cut in the shape of a fingerprint. Every entity in earshot falls 
+asleep for the length of the side, and the containment teams use that time to make repairs.
+
+Cost: The fingerprint belongs to someone. A hand comes out of the horn and points at whoever should 
+turn the record over next, and it has never pointed at the same person twice.
+
 )";
     }
 
@@ -1934,9 +2082,17 @@ Cost: The fingerprint belongs to someone. A hand comes out of the horn and point
                                                                                                     
                                                                                                     
 
-[AT028]     TX-38: LURE JAR
-Class: Decoy · Clearance: REDA sealed mason jar holding a pair of disembodied lips. Unscrew the lid and it calls out in the voice of whatever the nearest entity wants most, and the entity follows that voice anywhere. It's perfect for clearing a corridor.
-Cost: It also calls to the operator in the voice they miss most. The tag on the neck was blank when the jar was issued, and now it has a name on it.
+[AT028]     Lure Jar
+
+Class: Decoy · Clearance: REDA sealed mason jar holding a pair of disembodied lips. Unscrew the lid 
+and it calls out in the voice of whatever the nearest entity wants most, and the entity follows that 
+voice anywhere. 
+
+It's perfect for clearing a corridor.
+
+Cost: It also calls to the operator in the voice they miss most. The tag on the neck was blank when 
+the jar was issued, and now it has a name on it.
+
 )";
     }
 
@@ -1999,9 +2155,14 @@ Cost: It also calls to the operator in the voice they miss most. The tag on the 
 @%@@@@@@@@@##== .%@@@@@@@@*:  %@@@@@@@@#@@@+@@=@@  :  =@@@@@@@@@@@@@@@@@@@@@@@@@*.%@@@@@@@@@@@@=.   
 @@@@:       @@@%@@@@@@@@%%    :  :%@@@@@@@*@@@%@@@@@@@+@@@@@@@%#%#@@@@@#%%@@@@@@@@@@@@@@=     :*@@@@
 
-[AT029]     TX-39: RECALL
-Class: Facility Override · Clearance: BLACKA transmission mast built from stacked ribcages. In a full breach it broadcasts one order, and every escaped entity in range walks back to its cell and shuts the door behind it.
-Cost: The mast gets one rib taller with every broadcast. Staff working near it hear the order in their sleep, and the night shift keeps finding their dormitory doors closed from the outside.
+[AT029]     Recall
+
+A transmission mast built from stacked ribcages. In a full breach it broadcasts one order, and every 
+escaped entity in range walks back to its cell and shuts the door behind it.
+
+Cost: The mast gets one rib taller with every broadcast. Staff working near it hear the order in their 
+sleep, and the night shift keeps finding their dormitory doors closed from the outside.
+
 )";
     }
 
@@ -2064,9 +2225,16 @@ Cost: The mast gets one rib taller with every broadcast. Staff working near it h
                                        =@@@@@                                                       
                                                                                                     
 
-[AT030]     TX-14: VIEWING CASKET
-Class: Containment · Clearance: REDA padlocked casket with a glass lid. It holds any entity indefinitely, and nothing has ever broken out. The glass lets researchers study the occupant safely.
-Cost: The occupant studies them back. Every researcher assigned to the casket has started letting their hair grow long, and none of them can say why.
+[AT030]     Viewing Casket
+
+A padlocked casket with a glass lid. It holds any entity indefinitely, 
+and nothing has ever broken out. 
+
+The glass lets researchers study the occupant safely.
+
+Cost: The occupant studies them back. Every researcher assigned to the casket 
+has started letting their hair grow long, and none of them can say why.
+
 )";
     }
 
@@ -2129,7 +2297,7 @@ Cost: The occupant studies them back. Every researcher assigned to the casket ha
                                                                                                     
                                                                                                     
 
-[AT031]     The Slow Connection
+[AT031]     Slow, steady Connection
 
 A 180-year-old tortoise has a working antenna growing out of its shell. Within three metres of it, 
 the facility Wi-Fi gets full bars, even on Sublevel 6. 
@@ -2138,7 +2306,7 @@ IT schedules updates around where it walks, and it can't be unplugged because it
 
 It is heading for the main exit at 0.3 metres a day and will reach the gate in 2031. 
 
-Nobody knows what disconnects when it leaves, and every router in the building has quietly started following it.
+Cost: Nobody knows what disconnects when it leaves, and every router in the building has quietly started following it.
 
 )";
     }
@@ -2202,7 +2370,7 @@ Nobody knows what disconnects when it leaves, and every router in the building h
                                           .:=@@@@+# *#=-:::.::::::-====@@+=:.                       
                                           .::@@@@@-%@*=-::......:::--===@=-:.                       
 
-[AT032]     HELIOTROPE
+[AT032]     Heliotrope
 
 A sunflower grows out of bare concrete in Hydroponics Bay H-2, a room that hasn't had working lights since 2016. 
 
@@ -2210,6 +2378,8 @@ Its head turns a few degrees an hour until it faces one member of staff. That pe
 always of ordinary causes. All staff have since been moved out of its line of sight. 
 
 For the past nine days it has been facing the observation camera.
+
+Cost: Natural death of the target within 72 hours.
 
 )";
     }
@@ -2275,7 +2445,14 @@ For the past nine days it has been facing the observation camera.
 
 [AT033]     Asterism
 
-A 17th-century star atlas sits in Archive Vault V-4. Its constellations rearrange every night into the outline of one gaunt face with its mouth open. Each morning the face is drawn a little larger, as if it's coming toward the pages. Astronomers have confirmed that the real night sky above the facility now shows the same face, faintly. In the latest edition of the atlas, the face takes up both pages, and the book can no longer be closed.
+A 17th-century star atlas sits in Archive Vault V-4. Its constellations rearrange every night into 
+the outline of one gaunt face with its mouth open. Each morning the face is drawn a little larger, 
+as if it's coming toward the pages. Astronomers have confirmed that the real night sky above the 
+facility now shows the same face, faintly. In the latest edition of the atlas, the face takes up 
+both pages, and the book can no longer be closed.
+
+Cost: Undetermined.
+
 )";
     }
 
@@ -2340,13 +2517,59 @@ A 17th-century star atlas sits in Archive Vault V-4. Its constellations rearrang
 
 [AT034]     Missing Sock
 
-A single argyle sock hangs on the clothesline in Laundry Room L-1. It always matches whatever sock the person looking at it has lost, pattern included. If staff peg their own odd sock next to it, the pair is back together by morning. So far 3,118 pairs have been reunited. When a researcher asked where lost socks actually go, the sock lifted its toe and pointed at the floor drain. Facilities has declined to look.
+A single argyle sock hangs on the clothesline in Laundry Room L-1. It always matches whatever sock 
+the person looking at it has lost, pattern included. If staff peg their own odd sock next to it, 
+the pair is back together by morning. So far 3,118 pairs have been reunited. 
+
+When a researcher asked where lost socks actually go, the sock lifted its toe and pointed at the 
+floor drain. Facilities has declined to look.
+
+Cost: Undetermined.
+
 )";
     }
 
     inline void AT035()
     {
         std::cout << R"(
+                                                                                                    
+                                                                                                    
+                                                                                         &x         
+                                                                                        ;&&::       
+                                                                                     $: :&X+;+;     
+                                                                                     :$&&$ &&+;$    
+                                                                                    x :X$; :+X&&;   
+                                                                                     +x&&+X::  XX   
+                                                                                   +&Xxx: x :  ::   
+                                                                                  X +&&$+$  ;       
+                                                                                & .x&&X::+ ;:       
+                                                                             ;X :$$X+ +x:+  .       
+       ++ +&X::x;::  :                                                    .&; :&&+X;+X :   :        
+    +$   .&&:X&&x : X .    x&+   &&:   ;+                           ;   $:.:&&;XX:;xX: :x           
+    $X: :&&&;&&&.  ;X+;&$X;+&&;:;$&$  .X&;  +&:  ;&;  :X   +&  +&;  X$.+&&&:+++::&+   .;:           
+    ;;  X&+x;+;X+X:.;;; +;+X&+ :$&$.:X&&X ;$&&$ :+&&;;+&&;:+&X.X&&X:$&&x:;X+.+&$ :. :;$X            
+     + :+;:;:  :. :.++: :;x;X::+:X+ $+:X::X;$X::$&&$ x&&&.:&&&+:X:+:::&x:+&&+ +.  : :;x++           
+    ;X::&&:;:   ; :+ x++XX ::X +&&& .$&&  X$&+ XX +;;&; +:X& :::;x&; &x; :X   : :+ :$ &&;           
+       ;$$:;.. ::: x  x;;:  :.:++;  +$+;  &$X+ +$&&; x$&&. $&X:.$&:::x;+:    :.:  :X: &&;+          
+       :+++ .:.    :;  X;:xx;         ;&;.+x;. X$X: :&&:  +$:;: .  ::+:;  ;;     ;+ ; &&:X          
+       ...; ;;:+    :;   $        ;;  . ;      :+.  +.        . +::   :+        ;X  ; &&:x+         
+       .::; ;; :x     +;   ;&;+;:;   :;+X:         .++::x+;::;X.     :x+;      +x   ; &&.;$         
+       +$$X:.;   +.        .;        ::;;.                           .;;::    x;    +:&$; +         
+      &&x+X&; .  .:;.   ...........;;;&& ;:::::::::::::::::::::::::::; $$;:;:::::;;:.::+X++xX       
+     X&&+;&&&x     :               ; +&&                               $&: ;          X&X. :&&:     
+   X&&&$:                          :$$$$+                             x$$$$           .    :$&&&X   
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+[AX035]     Spine Rig
+
+A machined column of vertebra plates, grown from the antlered custodian's ceiling grooves. 
+Inserted into an anomaly, it lets the facility send a single simple command down the spine. 
+
+Inserted into a staff member, it lets the facility do the same thing faster.
+
+Cost: It will gradually fuse with the existing spine and will no longer be removable.
 
 )";
     }
@@ -2354,6 +2577,42 @@ A single argyle sock hangs on the clothesline in Laundry Room L-1. It always mat
     inline void AT036()
     {
         std::cout << R"(
+                                                                                                    
+                                                               .X;;;.                               
+                                             ;;. .+            ;+ +xXXXXXXx+;.                      
+                                           .++X;;;:+.        :  . X  :  ::;+;:                      
+                                        x:x; .;;  .++        :  : X..X :; ++ :                      
+                                         +x    +:  .;+       :x$X X .X:.;..X :                      
+                                        :X+    +. ;  +:;+;+X+;:+X X..:  . :. :                      
+                                    :$+ :+X   :X+  x$ :::.:  :  : X;+++xXXXX+:                      
+                                    ;&$;.       :;xX&+       :  : X          :                      
+                                   x;+             $X ;;     ;$$X X:;.;:;;.X :                      
+                                    X:             +X.    :  ;XXX X:;.X.:; + :                      
+                                 . :X.              +;      +: .: X:;.;::: ; :                      
+                                 +XXX: $         ;+ +$x+   .::  : X;;;;++++++:                      
+                                .   :::.+        $ ;    .  + :  : X     :    :                      
+                               x&&&+ +.;:        +.;:+&&&X+  :X$X X.:& ;X +X :                      
+                                :X; $+; :       ..:++:;$;   :+.;x X..X::+.:$ :                      
+                                +&+ x               x;;&+  + :  : X          :                      
+                                +&X&$    ;xXX$X+    +&x&+    ::+X X:...:::;;+:                      
+                                ;X;:x   :;:::::;;   +;;X+   :+;xX X.         :                      
+                                 X; +.  .+     :.   ; ;$    :; .; X..++. ::  :                      
+                                 X; :x  +.      +  ;; ;$   +:+ .: X..xX: ;;. :                      
+                                 x;  +:.:.     .:..x. ;$. + +: .: X  :;. +x: :                      
+                                 x;;x++x;+     ;+x+;+;+X;;;: : .: X  ;:   . .:                      
+                               :+$+  ;.  ;     :  :;  ;&;; .::.:: X+;:.::+xXX;                      
+                             +&+;;; +    XX$$$Xx    ;:;;:+&+   .:.X:    ::;::+X:                    
+                           ++X;&&&&&$XX&&&&&&&&&&$$X$&&&&$x+X;    :.                                
+                          .                                                                         
+                         .Xx;;+++++++++++++++++++++++++++++.X++                                     
+                         :::::::::::::::::::::::::::::::::::::.                                     
+                                                                                                    
+[AT036]     Severance Seat
+
+A restraint chair wired to a switch cabinet, modeled on the marionette strings. 
+A volunteer sits in it and their silhouette is copied into solid form. The copy works the shift. 
+
+Cost: The volunteer wakes up in the chair, tired, with no memory of the day and no desire to ask.
 
 )";
     }
@@ -2361,6 +2620,43 @@ A single argyle sock hangs on the clothesline in Laundry Room L-1. It always mat
     inline void AT037()
     {
         std::cout << R"(
+                                                .;;:.                                               
+                                               .+;;X+:                                              
+                                             .+;xX.:+;::                                            
+                                        ..  :;:+:   :+;::.                                          
+                                   .;+;;;;;++;x+:    :x:::.                                         
+                                  ++X$XXXx+XX;+..::+: :x:;:                                         
+                                 ;+$x.    ;x:X++;:. .:+X;;:.                                        
+                      .::;:      +;:+:   .;:;X:::+X+;+++:;;:::..         :;:::                      
+                     .:..;:      ;;.;+;::;+:++++:.    .;x;;;...:;+;:     ::; :.                     
+                     :: ;;;.     ;X;:;+::;;:xX:         :+:;$X+;::::;:   ::+..:.                    
+                   .:;:+&x;;: .;+;;Xx+;+::;.X;           ;+:.+: .:x+;X;.:;+&X:;;.                   
+                  +X  :X&;;+:;+x:+;.;;::++;.X:           :xx:.;:   .:x+;;+;&X;  +X                  
+                  :;  :;.;;+;x++x;.  :+:.:x;x;.         .++:+;:;: :xx++++;::;;  ;:                  
+                  :+: :;:;:;:  :+:;$+:.;x;;:+X+.       .+x;..;+x$+::x: .::;:;; .+:                  
+                 .;:;:;x:;;.    :;:;+:::+xx:;x+X+::::;+XXXx;::;;;+;:.    ;;:+;:::;.                 
+                 ;;;: :$X;:        ::;;:::;;:X:::++;...;+:;:;++x++       ::+$;  +:;.                
+                :;:.: :$&X;              .;X;+;;;..:;X+x;::   :x+;       ;;&$;  ;:;;                
+               .+:..: :$&X+:              .;+;x .;X;:.;+;XX+::+X+       .+;&$;  :.:+:               
+              ;$;: :;:;x+x+;               :;:;;    :xXxx;::;++:        :+++++::; :;$+              
+             ;$::..:  ;+.X$;:               :;:+;   :+;::....          .;x&.;+  ::.::$;             
+            :$;:: :.  +X;X$+;                .;;+$:;;;:.               :;X&:Xx.  :..::$:            
+           .x+:: ::  .xX;X$++.                 .+;:X;.                 ;+X&;xX:  .: ::;x:           
+          .x++: ::;;;+$X;:.:;;:                 .x:;                 .;::.:;x$+;;;:: :;+x:          
+        ::::::;;;;;++++X;:  .X&x:              ;;:.:;.             :+$$:  .;+++++;;;;;;:::::        
+       ::    ;.     .+;+;.:::::xx++;+++++++++++::::::;++++++++++++++x;...:.;+;+.     .;    .:       
+      .:    .:.      :+:;:;:::::::;;:::::::::::::::::::::::::::::+:::::::;:;:+:       ::    :.      
+     .;;;;;;+X+++++++xXxXX:.. .. ...  .  .  .       .   .  .  . .. .. ....xX+Xx+++++++X+;;;;;;.     
+    :::::::;            ;&::::::::::::::::::::::::::::::::::::::::::::::::$x            :::::::;    
+    :;;;;;;;;;;;;;;;;;;;+:                                                .+;;;;;;;;;;;;;;;;;;;:    
+                                                                                                    
+[AT037]     Gimbal of Unfinished Rooms
+
+Three glass rings on a heavy cradle, derived from the descending stair. Turning the rings changes 
+what a doorway opens onto. Set all three to the same axis and a corridor now ends somewhere in the 
+facility that has not been built yet.
+
+Cost: Undetermined.
 
 )";
     }
@@ -2368,6 +2664,71 @@ A single argyle sock hangs on the clothesline in Laundry Room L-1. It always mat
     inline void AT038()
     {
         std::cout << R"(
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                               ...::;;+XX$&&&&&&&&&&&&&&&&&$$Xx+;::..                               
+                         :&$X&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X$&:                         
+                        .&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.                        
+                        .&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.                        
+                          :&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&:                          
+                           X&&&&$  &+X                        ++&  $&&&&$                           
+                            &&&&  $;X                 X :X     ;+&  &&&&                            
+                            +&&+ ;XX       +           $$X;     Xx; +&&+                            
+                            ;&&; $;+    : $&.+        $&&$      ;:$ ;&&;                            
+                            x&&+ $::     $&&+           &&      .:& +&&x                            
+                            $&&X $;      .&&$ ;&&&&;    :&;.     :& $&&$                            
+                            &&&& +X       &&  &&&&&&:  :+&&:     XX &&&&                            
+                            &$&&  &.     +&:   &&&&&X+X+&&X      &  &&$&                            
+                           .&$&&  xX    .&&X.   ;&&&&&&&&$x:    XX  &&$&.                           
+                           :&$&&   $+X.: x&&&$&&$&&&&&&&&&&&+$X+$   &&$&:                           
+                           :&&&&.   $xX&&&&&&&&&&&&&&&&&&&&&&Xx$    &&$&;                           
+                           ;&&&&.    +&:&&&&&&&&&&&&&&&&&&&&:&+    .&&$&+                           
+                           x&&&&+      XX+&&&&&&&&&&&&&&&&+x$      ;&&$$X                           
+                           $$&&&X        $Xx&&&&&&&&&&&&Xx&        X&&&$$                           
+                           .&$&&           X+$&&&&&&&&$+X           &&$&.                           
+                            :&&:             $:$&&&&$.&             :&&:                            
+                           :&&&&.             ;;+&&$;;             .&&&&:                           
+                          .&+&&&&              $+X& $              &&&&+&.                          
+                          ;&;&&&&.             $ x$:&             .&&&&;&;                          
+                           .+++x              X;+;& :$              ++++.                           
+                            $$$$            +$  ..+X  $;            $$$$.                           
+                            &&&&          ;&     Xx.:   &:          &&&&                            
+                           $$&&&X       :&.       ++     .&.       X&&&$$                           
+                           $$&&&x      $+X       x.       $+X      +&&&$X                           
+                           x&&&&;    :&;X        :+.       X+$:    ;&&&&+                           
+                           ;&&&&.   xXXX         :;         X$X+    &&&&;                           
+                           :&&&&   xx$$           +;.        $$xx   &&&&:                           
+                           .&&&&  +$+           .:$$           x$;  &&&&.                           
+                            &&&&  &:.           .&X .          .:&  &&&&                            
+                            &&&& +X            x.$$;             X+ &&&&                            
+                            $&&$ $;           :X&X&$+..          ;X &&&$                            
+                            X&&X $;           $&&&&&X$           ;$ X&&x                            
+                            +&&+ X;.       $;&&&&&&&&&$         .+x +&&;                            
+                            ;&&: .$;     ;X&&&&&&&&&&&&&X$ :    X$  +&&;                            
+                           :&&&&. Xx; x$&&&$&&&&&&&&&&&&&&&$;. ++$ .&&&&:                           
+                            &&&&   $+&&&&&&&&&&&&&&&&&&&&&&&&&&;&   &&&&                            
+                           &&&&&& X&&+;$$$$$$$$$XXXXXXXXXXXXX;+&&X &&&&&&                           
+                          :&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&:                          
+                        +&&&$&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&+                        
+                        ;&&x&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&X&&+                        
+                         :&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&:                         
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+[AT038]     Turn-over Rate
+
+An antique hourglass with turned wooden pillars, found on a desk in Records Sublevel B. 
+A figure is in the upper bulb, buried to the shoulders and reaching up. The sand is draining, 
+so the figure should be rising. It keeps sinking. When the last grain falls, the glass turns 
+itself over and the upper bulb holds a new occupant. Each time, the previous occupant is missing 
+from the staff roster. The glass is never wrong about who is next. Do not check the time near it.
+
+Cost: Increases staff turn-over with each turn over.
 
 )";
     }
@@ -2375,6 +2736,43 @@ A single argyle sock hangs on the clothesline in Laundry Room L-1. It always mat
     inline void AT039()
     {
         std::cout << R"(
+                                                                                                    
+                               .+XXX.::                                                             
+                    :$$;+;;;;;;$&&&&x :;;;;;;;$&;+.                                                 
+                    ;X;:;::::::$&$$$+:;;::::::X+:;.                                                 
+                     .::       .;xX; ::        ::                                                   
+                                ;$X. :.               :X+::::::;X.                                  
+                      .:++:    .+X+:.:.    :+;:.  :+x:     .::;;::::;x;:::                          
+                     ;;;;$X:::X$$$&&+:::::X$;;;++;:    ;X&&&$$X+x$&&&$+;;;+                         
+                     +++.&X   $&&&&&:    :&&:.x;;   :x$xX+:.:.   .::++$$X;;;                        
+                     +++x$X;:;$$XXxxxxx+;+&$Xx+++  x&$+:  +;           ;X&&:+                       
+                      ;XX ::    ;X$; ;:   .+$X :..$&X:    x&X           :;$&x;.                     
+                      +&$ ::    ;$$: ::    X&$ ::X$+:      +$             ;X$+;                     
+                      +&$ ::    x$x. :.    X&$ :X$+:        $x             +XX;;                    
+                      +&$ ::   .++++.;:    X&$ ;$&;         :$;             X&+;                    
+                      +&$ ::   X&&&X:;+:   X&$ ;$X;          xX+.           +&+;                    
+                      +&$ ::  .$&&&X  :;   X&$ ;$$;          :;;+X$X+: ;    x&+;                    
+                      +&$ ::  .$&&&x  :;   X&$ ;$&+                 .:x&&+ ;X&;;                    
+                      +&$ :;$&&&&&&&;    ;:X&$ :+$X;                      .+X+:;                    
+                      +&$ ::;;+;+X+;;+;;+:.X&$ ::+&$;.                   :x&X:;:                    
+                      +&$ :: ::;+XX+++::.. X&$ ;: ;&&+:                .+$&$:;.                     
+                     +$&$$$+$&&&&&&&+    ;X&$$X$x. .X&X+;.           ;;X&&; .;.                     
+                     +Xx.&X.X&&&&&&&+::::+$&:.$;+.   .+$&&$++x++xx+X&&&+:   .;.                     
+                     +.  &X               ;$:   +.      .;+xX$$x$$Xx;:      .;.                     
+                    ;X::;&X               ;$:X+::+                       +++::;.                    
+                   X&&;                             ::::::::::::::::::::::::::::+                   
+                .+++;;::::::::::::::::::::::::::::::::::::::::::::::::::::::::;+++;.                
+                :+;X;::                                                      ;:x+:;:                
+                :+:::::    :::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:    ;::::;:                
+                                                                                                    
+                                                                                                    
+[AT039]     Time Press
+
+A screw press fused to a clock, reverse-engineered from the hour hand. It compresses a 
+duration into a physical object. One hour of a person's life becomes a flat disc the 
+size of a coin, and the person does not notice the missing hour until they check a mirror.
+
+Cost: The subject's reflection will no longer look back.
 
 )";
     }
@@ -2382,6 +2780,62 @@ A single argyle sock hangs on the clothesline in Laundry Room L-1. It always mat
     inline void AT040()
     {
         std::cout << R"(
+                .&&&&    X :;           &  &$&+&&&&&&&+&&  &:             ;;  &&&&                  
+                 &&&&;   .X:;           & ;+  :+xxXx+;  ;; &;             X  +&&&                   
+                  &&&$    ;$$       :XX+x :&X;X&&&$&&&x$&. &$xX;         :+  &&&&                   
+                 :$        .&    :X  X X  ;$&&&&&&&&&&&&&+  :$ x +x     .X   &&&&                   
+                  X&&&$      ;&;+$+: &&&&&&&&&&&&&&&&&&&&&&&&&&+ +;;+  X;   ;&&&&                   
+                   &&&&&+      x:X&&X&&&&X.      X&       +&&&&&X&X  &:    :&&&&                    
+                    &&&$+$;    &&&&$:+&;         +$          +&;x&&&&+   :&&&$x;                    
+                     :$x&&&&&X&&$     +$  ;$+.   ;+    :XX. ;X;    x&&X&&&&&&$                      
+                         :$&&&x&&    +;&X  :&+&&&&&&&&&&&   && +   ;&;&&&&&:                        
+                          : &:  X&  ;X x:X&$+:.:++x+;:.;X&&;; .&  X&   &::;                         
+                          $ ;   : x&+$ ;;&&&&&&&&&&&&&&&&&&X.+:&:$ +   ; :+                         
+                          $      &&&X$.&&&;&&&&&&&&&&&&&&&&&&X:&:&&.      X                         
+                          $  ;&  X&$XX:&X&&Xx      &&  :&&&&&$.&;&$+  $   $                         
+                         ;;   X;&;&X$x:&&:    +&&X;        X&& &;&+X+ &   $                         
+                         $   +  &&&x&+;&.    &:             +& &+&&&  x.  $                         
+                        ;+   &  $&&+&;+:    $                : &+&&&   &  $                         
+                        &   ;:  &&&;&;+    ;                ;: &x&&&   :+ X                         
+                       $    &   &&&;&:x  +:                :&+ &X&&&    x;Xx                        
+                      $.   X    x$X:& X:&.                XX ; $X+$x.    X:X:                       
+                     &    +; X&&  ::& $&&  :          &X     &.X$.  +&&   & x+                      
+                   ;X.;xx&&&&&&   +:& &&;        XX;        xX X$.   x&&&&$+::$.                    
+            :X&&&&&&&&&x$&&&&&    +;& &&:     $&&.       .&+x$:+& :   &&$&&&&&&&& x&&X:             
+        ;&&&&&&&&;&$x;:x   &&:    ;+& &&&:.+;&&$.     .x&$  +&;;& $    &&   :+X&&;&&&&&&&&&.        
+       &&&&&.    $.       &&$    x:X$ &&&&;X&&&+.+&&&& :: .&&&+;& &     &&.      X:  :$&&&&&X       
+      &&&&X              &&&     &     .&&&&&&&&&&&&&&&&&&&&x     &     x&&             :&&&&       
+     &&&&&              $&&     :&&& :+ &&&&&&&&&&&&&&&&&&&&: + X&&;     $&&             &&&&&      
+     &&&&:             x&&;   $&&&;  :+.$$x;::..    ..::;+$$: X   &&&&    &&$             $&&&      
+    .&&&&;            +&&X  x&&&&    ;:   &&&&&&&&&&&&&;&&.   X    x&&&&  ;&&$           :&&&&+     
+    &&&&&            +&   ;&&&&.     +:.+X&&$&&&&&&&&&&&$&X+: X      &&&&X   $&           &&&&&     
+    &&&&&    X.+::;::&x..&&&&&:.    x&&&&&&&&&&&&&&&&&&&;&&&&&&&     .&&&&&:.;&::$::$:x   x&&&&:    
+   x&&&&;  x;$       &  :&&&&&     &&+&&&&&:&&&&&&:&&&&&&&&&&&&;&.    $&&&&x  &+      X+&  &&&&&    
+   &&&&& +;&        $+  $&&&&X   :&&:&&&&&&$&&&&&; +&&&&&$&&&&&X+&X   :&&&&&  .&        $Xx&&&&&.   
+  :Xx$&.$$        ; $   $$X:X   ;$$:$$+$&$$&:&&&&X;&&&&&.&&X&&&x&$:$   X$$;$;  &: :       X&&:&$x  ;
+++&&&&&+&$$$$$$&&+                       .x: ::::.:.::::  +                        +&&$$$$$&&;&&&X+X
+                                         +X ;+++++++++++;  x                                        
+                                       :.+ ..............  ;+                                       
+
+[AT040]     Perpetual Engine
+
+A four-story reactor on the lowest sublevel, built from forty years of field data on how contained 
+entities bend energy, space and attention. Nobody understands what's inside its central chamber, 
+but it is stable. It needs no fuel. It runs the entire containment grid by itself: every cell lock, 
+every seal, every light in the facility.
+
+Operation: The vortex stays stable only while a living operator stands on the platform at the foot 
+of the stairs and watches it. A shift is four hours. No operator has ever managed to look away early.
+
+Cost: The engine doesn't burn fuel. It burns the operator. Each shift, it takes their memories first, 
+starting with the oldest. After that it takes other people's memories of them. Operators who reach 
+the end of their service don't die. They're forgotten. Their badges stop scanning, their families set 
+one place fewer at dinner, and the staff roster shows a position that has been empty since it was created.
+
+Shutdown: Shutdown has been proposed three times. Every simulation ends the same way: every containment 
+cell opens in the same second.
+
+The facility has never run short of operators. It has run short of people who remember hiring them.
 
 )";
     }

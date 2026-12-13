@@ -9,62 +9,57 @@
 // ======================== Includes ==========================
 
 #include "Helper.h"
-#include "TechA.h"
 
 // ====================== Tech Namespace ======================
 
 namespace Tech
 {
+    // ================= Tech ASCII Art ==================
+
+    void AT000();
+    void AT001();
+    void AT001();
+    void AT002();
+    void AT003();
+    void AT004();
+    void AT005();
+    void AT006();
+    void AT007();
+    void AT008();
+    void AT009();
+    void AT010();
+    void AT011();
+    void AT012();
+    void AT013();
+    void AT014();
+    void AT015();
+    void AT016();
+    void AT017();
+    void AT018();
+    void AT019();
+    void AT020();
+    void AT021();
+    void AT022();
+    void AT023();
+    void AT024();
+    void AT025();
+    void AT026();
+    void AT027();
+    void AT028();
+    void AT029();
+    void AT030();
+    void AT031();
+    void AT032();
+    void AT033();
+    void AT034();
+    void AT035();
+    void AT036();
+    void AT037();
+    void AT038();
+    void AT039();
+    void AT040();
+
     // ================= Anomaly Tech Selector ==================
 
-
-    inline void displaySubject(const std::string& techID)
-    {
-        // Validate the Tech ID format.
-        if (techID.length() != 5 ||
-            techID.substr(0, 2) != "AT" ||
-            !std::all_of(techID.begin() + 2, techID.end(),
-                [](unsigned char character)
-                {
-                    return std::isdigit(character);
-                }))
-        {
-            std::cout << "Invalid anomaly artwork ID.\n";
-            return;
-        }
-
-        // Convert the numeric portion of the ID.
-        int techNumber = std::stoi(techID.substr(2));
-
-        // Route to the corresponding artwork function.
-        switch(techNumber)
-        {
-
-        case 1: AT001(); break;
-        case 2: AT002(); break;
-        case 3: AT003(); break;
-        case 4: AT004(); break;
-        case 5: AT005(); break;
-        case 6: AT006(); break;
-        case 7: AT007(); break;
-        case 8: AT008(); break;
-        case 9: AT009(); break;
-        case 10: AT010(); break;
-        case 11: AT011(); break;
-        case 12: AT012(); break;
-        case 13: AT013(); break;
-        case 14: AT014(); break;
-        case 15: AT015(); break;
-        case 16: AT016(); break;
-        case 17: AT017(); break;
-        case 18: AT018(); break;
-        case 19: AT019(); break;
-        case 20: AT020(); break;
-
-        default:
-            std::cout << "Anomaly tech not found.\n";
-            break;
-        }
-    }
-    
+    void displaySubject(const std::string& techID);    
 }

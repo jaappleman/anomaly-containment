@@ -20,6 +20,8 @@
 #include "SecurityOfficer.h"
 #include "MedicalOfficer.h"
 #include "MissionSpecialist.h"
+#include "FacilityProject.h"
+#include "FacilityUpgrade.h"
 #include <memory>
 #include <algorithm>
 #include <vector>
@@ -211,6 +213,76 @@ namespace SaveSystem
 
         // Mark the end of the personnel registry section.
         saveFile << "[END_STAFF]\n";
+
+        // ================= Completed Upgrade Levels =================
+
+// Write the completed upgrade levels.
+        saveFile << "[UPGRADE_LEVELS]\n";
+
+        // Record the current level of each upgrade.
+        constexpr int upgradeCount = 4;
+
+        saveFile << "COUNT|" << upgradeCount << '\n';
+
+        for (int i = 0; i < upgradeCount; ++i)
+        {
+            saveFile << i
+                << '|'
+                << facility.getUpgradeLevel(i)
+                << '\n';
+        }
+
+        saveFile << "[END_UPGRADE_LEVELS]\n";
+
+        // ================= Active Upgrade Projects ==================
+
+        // Retrieve the facility's active projects.
+        const std::vector<const FacilityProject*> projects =
+            facility.getActiveProjects();
+
+        // Collect active facility upgrade projects.
+        std::vector<const FacilityUpgrade*> activeUpgrades;
+
+        for (const FacilityProject* project : projects)
+        {
+            const FacilityUpgrade* upgrade =
+                dynamic_cast<const FacilityUpgrade*>(project);
+
+            if (upgrade != nullptr)
+            {
+                activeUpgrades.push_back(upgrade);
+            }
+        }
+
+        // Write the active upgrade section.
+        saveFile << "[ACTIVE_UPGRADES]\n";
+
+        saveFile << "COUNT|" << activeUpgrades.size() << '\n';
+
+        // Serialize each active upgrade project.
+        for (const FacilityUpgrade* upgrade : activeUpgrades)
+        {
+            const std::vector<int>& assignedStaff =
+                upgrade->getAssignedStaffIds();
+
+            saveFile << upgrade->getUpgradeType()
+                << '|'
+                << upgrade->getUpgradeLevel()
+                << '|'
+                << upgrade->getDaysRemaining()
+                << '|'
+                << assignedStaff.size();
+
+            // Write the IDs of all assigned personnel.
+            for (int staffID : assignedStaff)
+            {
+                saveFile << '|' << staffID;
+            }
+
+            saveFile << '\n';
+        }
+
+        saveFile << "[END_ACTIVE_UPGRADES]\n";
 
         // ================= Close file ========================
 
@@ -519,11 +591,205 @@ namespace SaveSystem
             return false;
         }
 
+        // ================= Completed Upgrade Levels =================
+
+// Validate the upgrade levels section header.
+        if (!std::getline(saveFile, line) ||
+            line != "[UPGRADE_LEVELS]")
+        {
+            return false;
+        }
+
+        // Validate the number of saved upgrade levels.
+        constexpr int upgradeCount = 4;
+        int savedUpgradeCount = 0;
+
+        if (!readResource("COUNT", savedUpgradeCount) ||
+            savedUpgradeCount != upgradeCount)
+        {
+            return false;
+        }
+
+        // Temporarily store completed upgrade levels.
+        std::vector<int> savedUpgradeLevels(upgradeCount, -1);
+
+        // Read each completed upgrade level.
+        for (int i = 0; i < savedUpgradeCount; ++i)
+        {
+            if (!std::getline(saveFile, line))
+            {
+                return false;
+            }
+
+            const std::size_t separator = line.find('|');
+
+            if (separator == std::string::npos)
+            {
+                return false;
+            }
+
+            int upgradeType = 0;
+            int upgradeLevel = 0;
+
+            // Parse the upgrade type and completed level.
+            if (!Helper::TryParseInteger(
+                line.substr(0, separator), upgradeType) ||
+                !Helper::TryParseInteger(
+                    line.substr(separator + 1), upgradeLevel))
+            {
+                return false;
+            }
+
+            // Validate the saved upgrade information.
+            if (upgradeType < 0 ||
+                upgradeType >= upgradeCount ||
+                upgradeLevel < 0 ||
+                upgradeLevel > 3)
+            {
+                return false;
+            }
+
+            // Reject duplicate upgrade level records.
+            if (savedUpgradeLevels[upgradeType] != -1)
+            {
+                return false;
+            }
+
+            savedUpgradeLevels[upgradeType] = upgradeLevel;
+        }
+
+        // Validate the upgrade levels section ending.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_UPGRADE_LEVELS]")
+        {
+            return false;
+        }
+
+        // ================= Active Upgrade Projects ==================
+
+        // Validate the active upgrade section header.
+        if (!std::getline(saveFile, line) ||
+            line != "[ACTIVE_UPGRADES]")
+        {
+            return false;
+        }
+
+        // Read the number of active upgrade projects.
+        int activeUpgradeCount = 0;
+
+        if (!readResource("COUNT", activeUpgradeCount) ||
+            activeUpgradeCount < 0 ||
+            activeUpgradeCount > upgradeCount)
+        {
+            return false;
+        }
+
+        // Temporarily store active upgrade records.
+        std::vector<SavedUpgradeProject> savedUpgradeProjects;
+
+        // Read each active upgrade project.
+        for (int i = 0; i < activeUpgradeCount; ++i)
+        {
+            if (!std::getline(saveFile, line))
+            {
+                return false;
+            }
+
+            // Reject records ending with an empty field.
+            if (line.empty() || line.back() == '|')
+            {
+                return false;
+            }
+
+            std::stringstream record(line);
+
+            std::string typeText;
+            std::string levelText;
+            std::string daysText;
+            std::string staffCountText;
+
+            // Extract the project's fixed fields.
+            if (!std::getline(record, typeText, '|') ||
+                !std::getline(record, levelText, '|') ||
+                !std::getline(record, daysText, '|') ||
+                !std::getline(record, staffCountText, '|'))
+            {
+                return false;
+            }
+
+            SavedUpgradeProject saved{};
+            int assignedStaffCount = 0;
+
+            // Parse the numerical project fields.
+            if (!Helper::TryParseInteger(
+                typeText, saved.upgradeType) ||
+                !Helper::TryParseInteger(
+                    levelText, saved.targetLevel) ||
+                !Helper::TryParseInteger(
+                    daysText, saved.daysRemaining) ||
+                !Helper::TryParseInteger(
+                    staffCountText, assignedStaffCount))
+            {
+                return false;
+            }
+
+            // Validate the upgrade type.
+            if (saved.upgradeType < 0 ||
+                saved.upgradeType >= upgradeCount)
+            {
+                return false;
+            }
+
+            // Validate the assigned personnel count.
+            if (assignedStaffCount !=
+                facility.getUpgradeRequiredStaff(saved.upgradeType) ||
+                assignedStaffCount <= 0 ||
+                assignedStaffCount > staffCount)
+            {
+                return false;
+            }
+
+            // Read each assigned staff ID.
+            for (int j = 0; j < assignedStaffCount; ++j)
+            {
+                std::string staffIDText;
+                int staffID = 0;
+
+                if (!std::getline(record, staffIDText, '|') ||
+                    !Helper::TryParseInteger(staffIDText, staffID) ||
+                    staffID <= 0)
+                {
+                    return false;
+                }
+
+                saved.assignedStaffIds.push_back(staffID);
+            }
+
+            // Reject unexpected additional fields.
+            std::string extraField;
+
+            if (std::getline(record, extraField, '|'))
+            {
+                return false;
+            }
+
+            // Store the parsed upgrade project.
+            savedUpgradeProjects.push_back(std::move(saved));
+        }
+
+        // Validate the active upgrade section ending.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_ACTIVE_UPGRADES]")
+        {
+            return false;
+        }
+
         // ================= State Restoration ========================
 
-        // Restore the validated state into a temporary facility.
+// Reconstruct the saved state inside a temporary facility.
         Facility restoredFacility;
 
+        // Restore facility resources.
         if (!restoredFacility.restoreResources(
             savedDay,
             savedPower,
@@ -534,30 +800,31 @@ namespace SaveSystem
             return false;
         }
 
+        // Restore the anomaly registry.
         if (!restoredFacility.restoreAnomalies(savedAnomalies))
         {
             return false;
         }
 
-        // Apply the validated resources to the existing facility.
-        facility.restoreResources(
-            savedDay,
-            savedPower,
-            savedCredits,
-            savedStability,
-            savedResearch
-        );
-
-        // Replace the existing anomaly registry.
-        if (!facility.restoreAnomalies(savedAnomalies))
+        // Restore the personnel registry.
+        if (!restoredFacility.restoreStaffRoster(
+            std::move(savedStaff)))
         {
             return false;
         }
 
-        // Transfer ownership of the reconstructed personnel.
-        return facility.restoreStaffRoster(
-            std::move(savedStaff)
-        );
+        // Restore completed upgrades and active construction.
+        if (!restoredFacility.restoreFacilityUpgrades(
+            savedUpgradeLevels,
+            savedUpgradeProjects))
+        {
+            return false;
+        }
+
+        // Transfer the reconstructed state into the existing facility.
+        facility = std::move(restoredFacility);
+
+        return true;
 
     }
 }

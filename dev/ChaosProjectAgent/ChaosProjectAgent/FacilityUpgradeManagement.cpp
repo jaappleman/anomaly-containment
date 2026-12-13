@@ -1,10 +1,9 @@
 #include "Facility.h"
-
 #include "FacilityProject.h"
 #include "FacilityUpgrade.h"
 #include "Staff.h"
 #include "Helper.h"
-
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <utility>
@@ -246,6 +245,143 @@ void Facility::completeFacilityUpgrade(int upgrade_type)
             break;
         }
     }
+}
+
+// ================= Upgrade State Restoration ================
+
+// Restore completed upgrade levels and active construction.
+bool Facility::restoreFacilityUpgrades(
+    const std::vector<int>& saved_levels,
+    const std::vector<SavedUpgradeProject>& saved_projects
+)
+{
+    // Validate the number of saved upgrade levels.
+    if (saved_levels.size() != facilityUpgradeLevels.size())
+    {
+        return false;
+    }
+
+    // Validate all completed upgrade levels.
+    for (int level : saved_levels)
+    {
+        if (level < 0 || level > 3)
+        {
+            return false;
+        }
+    }
+
+    // Prepare temporary project and personnel registries.
+    std::vector<std::unique_ptr<FacilityProject>> restoredProjects;
+    std::vector<int> restoredAssignments;
+    std::vector<int> restoredUpgradeTypes;
+
+    // Reconstruct each saved active upgrade.
+    for (const SavedUpgradeProject& saved : saved_projects)
+    {
+        const int type = saved.upgradeType;
+
+        // Validate the upgrade type.
+        if (type < 0 ||
+            type >= static_cast<int>(saved_levels.size()))
+        {
+            return false;
+        }
+
+        // Prevent duplicate active upgrade projects.
+        if (std::find(
+            restoredUpgradeTypes.begin(),
+            restoredUpgradeTypes.end(),
+            type) != restoredUpgradeTypes.end())
+        {
+            return false;
+        }
+
+        // Validate the target upgrade level.
+        if (saved_levels[type] >= 3 ||
+            saved.targetLevel != saved_levels[type] + 1)
+        {
+            return false;
+        }
+
+        // Retrieve the authoritative upgrade specifications.
+        const UpgradeSpecification& specification =
+            upgradeSpecifications[type];
+
+        // Validate the remaining construction duration.
+        if (saved.daysRemaining <= 0 ||
+            saved.daysRemaining > specification.duration)
+        {
+            return false;
+        }
+
+        // Validate the number of assigned personnel.
+        if (saved.assignedStaffIds.size() !=
+            static_cast<std::size_t>(specification.requiredStaff))
+        {
+            return false;
+        }
+
+        // Validate each assigned staff member.
+        for (int staffID : saved.assignedStaffIds)
+        {
+            // Reject nonexistent personnel.
+            if (findStaffById(staffID) == nullptr)
+            {
+                return false;
+            }
+
+            // Prevent duplicate personnel assignments.
+            if (std::find(
+                restoredAssignments.begin(),
+                restoredAssignments.end(),
+                staffID) != restoredAssignments.end())
+            {
+                return false;
+            }
+
+            // Prevent conflicting assignments.
+            if (isStaffAssignedToDepartment(staffID) ||
+                isStaffAssignedToMission(staffID))
+            {
+                return false;
+            }
+
+            restoredAssignments.push_back(staffID);
+        }
+
+        // Reconstruct the upgrade using its original specifications.
+        std::unique_ptr<FacilityUpgrade> restoredUpgrade =
+            std::make_unique<FacilityUpgrade>(
+                specification.upgradeName,
+                saved_levels[type],
+                specification.creditCost,
+                specification.requiredStaff,
+                specification.duration,
+                type,
+                saved.assignedStaffIds
+            );
+
+        // Restore the saved construction progress.
+        if (!restoredUpgrade->restoreProjectProgress(
+            saved.daysRemaining))
+        {
+            return false;
+        }
+
+        // Register the reconstructed project.
+        restoredProjects.push_back(std::move(restoredUpgrade));
+        restoredUpgradeTypes.push_back(type);
+    }
+
+    // Apply the validated upgrade state.
+    facilityUpgradeLevels = saved_levels;
+    activeProjects = std::move(restoredProjects);
+    staffAssignedToUpgrade = std::move(restoredAssignments);
+
+    // Discard outdated daily upgrade reports.
+    dailyUpgradeProgress.clear();
+
+    return true;
 }
 
 // ================= Upgrade Information ======================

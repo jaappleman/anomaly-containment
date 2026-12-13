@@ -595,6 +595,29 @@ void Game::run()
     // Transfer personnel into the test facility.
     testFacility.restoreStaffRoster(std::move(testStaff));
 
+    // ================= Test Upgrade State =======================
+
+// Define completed upgrade levels.
+    const std::vector<int> testUpgradeLevels =
+    {
+        2, 1, 0, 0
+    };
+
+    // Define active upgrade projects.
+    const std::vector<SavedUpgradeProject> testUpgradeProjects =
+    {
+        { 0, 3, 1,{ 1, 3 } },
+        { 2, 1, 4,{ 5, 7, 9 } }
+    };
+
+    // Restore the test upgrade state.
+    if (!testFacility.restoreFacilityUpgrades(
+        testUpgradeLevels,
+        testUpgradeProjects))
+    {
+        std::cout << "TEST UPGRADE SETUP FAILED\n";
+    }
+
     // Save the test facility.
     if (SaveSystem::saveFacility(testFacility, testPath))
     {
@@ -609,6 +632,11 @@ void Game::run()
         // Remove all personnel before loading.
         testFacility.restoreStaffRoster(
             std::vector<std::unique_ptr<Staff>>{}
+        );
+        // Clear upgrade levels and active construction.
+        testFacility.restoreFacilityUpgrades(
+            std::vector<int>{ 0, 0, 0, 0 },
+            std::vector<SavedUpgradeProject>{}
         );
 
         // Restore the previously saved resources.
@@ -677,6 +705,113 @@ void Game::run()
                         << specialist->getMissionProficiency()
                         << "/100\n";
                 }
+            }
+
+            // ================= Restored Upgrade Levels ==================
+
+            std::cout << "\nRESTORED UPGRADE LEVELS\n";
+
+            for (int i = 0; i < 4; ++i)
+            {
+                std::cout << "Upgrade Type: " << i
+                    << " | Level: "
+                    << testFacility.getUpgradeLevel(i)
+                    << "/3\n";
+            }
+
+            // ================= Restored Active Upgrades =================
+
+            std::cout << "\nRESTORED ACTIVE UPGRADES\n";
+
+            const auto restoredProjects =
+                testFacility.getActiveProjects();
+
+            std::cout << "Active Projects: "
+                << restoredProjects.size() << '\n';
+
+            for (const FacilityProject* project : restoredProjects)
+            {
+                const FacilityUpgrade* upgrade =
+                    dynamic_cast<const FacilityUpgrade*>(project);
+
+                if (upgrade == nullptr)
+                {
+                    continue;
+                }
+
+                std::cout << upgrade->getProjectName()
+                    << " | Target Level: "
+                    << upgrade->getUpgradeLevel()
+                    << " | Days Remaining: "
+                    << upgrade->getDaysRemaining()
+                    << "/"
+                    << upgrade->getTotalDuration()
+                    << '\n';
+
+                std::cout << "Assigned Staff: ";
+
+                for (int staffID : upgrade->getAssignedStaffIds())
+                {
+                    std::cout << staffID << " ";
+                }
+
+                std::cout << '\n';
+            }
+
+            // ================= Restored Staff Availability ==============
+
+            std::cout << "\nRESTORED STAFF AVAILABILITY\n";
+
+            for (const Staff* staff : testFacility.getStaffRoster())
+            {
+                std::cout << "ID: " << staff->getStaffId()
+                    << " | " << staff->getStaffName()
+                    << " | "
+                    << (testFacility.isStaffAvailable(staff->getStaffId())
+                        ? "Available"
+                        : "Assigned")
+                    << '\n';
+            }
+
+            // ================= Post-Load Upgrade Progression ============
+
+            std::cout << "\nPOST-LOAD UPGRADE PROGRESSION\n";
+
+            // Advance construction by one day.
+            testFacility.processFacilityUpgrades();
+
+            // Verify the completed upgrade level.
+            std::cout << "\nPower Infrastructure Level: "
+                << testFacility.getUpgradeLevel(0)
+                << "/3\n";
+
+            // Verify remaining active construction.
+            const auto remainingProjects =
+                testFacility.getActiveProjects();
+
+            std::cout << "Remaining Active Projects: "
+                << remainingProjects.size() << '\n';
+
+            for (const FacilityProject* project : remainingProjects)
+            {
+                std::cout << project->getProjectName()
+                    << " | Days Remaining: "
+                    << project->getDaysRemaining()
+                    << '\n';
+            }
+
+            // Verify personnel release and retained assignments.
+            std::cout << "\nPOST-COMPLETION STAFF AVAILABILITY\n";
+
+            for (const Staff* staff : testFacility.getStaffRoster())
+            {
+                std::cout << "ID: " << staff->getStaffId()
+                    << " | " << staff->getStaffName()
+                    << " | "
+                    << (testFacility.isStaffAvailable(staff->getStaffId())
+                        ? "Available"
+                        : "Assigned")
+                    << '\n';
             }
         }
         else
