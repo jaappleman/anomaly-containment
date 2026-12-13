@@ -3,7 +3,7 @@
 
 #include "FacilityDepartmentProject.h"
 #include "Staff.h"
-
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -435,7 +435,174 @@ void Facility::completeDepartmentConstruction(int department_type)
     std::cout << "Department ID: " << department_type << "\n";
 }
 
+// ================= Department State Restoration ============
 
+bool Facility::restoreFacilityDepartments(
+    const std::vector<bool>& saved_departments,
+    const std::vector<SavedDepartmentProject>& saved_projects
+)
+{
+    // Validate the size of the saved department registry.
+    if (saved_departments.size() !=
+        facilityDepartmentsBuilt.size())
+    {
+        return false;
+    }
+
+    // Validate prerequisites against the saved department state.
+    auto prerequisitesMet = [&](int departmentType)
+        {
+            const DepartmentPrerequisite& prerequisites =
+                departmentPrerequisites[departmentType];
+
+            if (prerequisites.prerequisite1 != -1 &&
+                !saved_departments[prerequisites.prerequisite1])
+            {
+                return false;
+            }
+
+            if (prerequisites.prerequisite2 != -1 &&
+                !saved_departments[prerequisites.prerequisite2])
+            {
+                return false;
+            }
+
+            return true;
+        };
+
+    // Validate prerequisites for all completed departments.
+    for (int i = 0;
+        i < static_cast<int>(saved_departments.size());
+        ++i)
+    {
+        if (saved_departments[i] && !prerequisitesMet(i))
+        {
+            return false;
+        }
+    }
+
+    // Temporarily store reconstructed department projects.
+    std::vector<std::unique_ptr<FacilityDepartmentProject>>
+        restoredProjects;
+
+    std::vector<int> restoredAssignments;
+    std::vector<int> restoredDepartmentTypes;
+
+    // Validate and reconstruct each active project.
+    for (const SavedDepartmentProject& saved : saved_projects)
+    {
+        const int type = saved.departmentType;
+
+        // Validate the department type.
+        if (type < 0 ||
+            type >= static_cast<int>(saved_departments.size()))
+        {
+            return false;
+        }
+
+        // Reject construction of an already completed department.
+        if (saved_departments[type])
+        {
+            return false;
+        }
+
+        // Reject duplicate construction projects.
+        if (std::find(
+            restoredDepartmentTypes.begin(),
+            restoredDepartmentTypes.end(),
+            type) != restoredDepartmentTypes.end())
+        {
+            return false;
+        }
+
+        // Validate construction prerequisites.
+        if (!prerequisitesMet(type))
+        {
+            return false;
+        }
+
+        // Retrieve the authoritative department specification.
+        const DepartmentSpecification& specification =
+            departmentSpecifications[type];
+
+        // Validate remaining construction duration.
+        if (saved.daysRemaining <= 0 ||
+            saved.daysRemaining > specification.duration)
+        {
+            return false;
+        }
+
+        // Validate the required number of assigned personnel.
+        if (saved.assignedStaffIds.size() !=
+            static_cast<std::size_t>(specification.requiredStaff))
+        {
+            return false;
+        }
+
+        // Validate every assigned employee.
+        for (int staffID : saved.assignedStaffIds)
+        {
+            // Reject unregistered personnel.
+            if (findStaffById(staffID) == nullptr)
+            {
+                return false;
+            }
+
+            // Reject duplicate personnel assignments.
+            if (std::find(
+                restoredAssignments.begin(),
+                restoredAssignments.end(),
+                staffID) != restoredAssignments.end())
+            {
+                return false;
+            }
+
+            // Reject conflicting assignments to other systems.
+            if (isStaffAssignedToUpgrade(staffID) ||
+                isStaffAssignedToMission(staffID))
+            {
+                return false;
+            }
+
+            restoredAssignments.push_back(staffID);
+        }
+
+        // Reconstruct the department construction project.
+        auto restoredProject =
+            std::make_unique<FacilityDepartmentProject>(
+                specification.departmentName,
+                specification.creditCost,
+                specification.requiredStaff,
+                specification.duration,
+                type,
+                saved.assignedStaffIds
+            );
+
+        // Restore the original construction progress.
+        if (!restoredProject->restoreProjectProgress(
+            saved.daysRemaining))
+        {
+            return false;
+        }
+
+        // Transfer ownership into the temporary project registry.
+        restoredProjects.push_back(std::move(restoredProject));
+
+        restoredDepartmentTypes.push_back(type);
+    }
+
+    // Apply the validated department state.
+    facilityDepartmentsBuilt = saved_departments;
+
+    activeDepartmentProjects = std::move(restoredProjects);
+
+    staffAssignedToDepartment = std::move(restoredAssignments);
+
+    // Clear temporary daily construction reporting.
+    dailyDepartmentProgress.clear();
+
+    return true;
+}
 
 void Facility::displayFacilityDepartments() const
 {

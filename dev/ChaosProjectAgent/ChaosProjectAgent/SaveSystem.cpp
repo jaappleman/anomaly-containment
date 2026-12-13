@@ -1,5 +1,4 @@
 
-
 // ============================================================
 // SaveSystem.cpp
 // Purpose: Implements file input and output for persistent
@@ -8,20 +7,21 @@
 
 // ======================== Includes ==========================
 
-#include "SaveSystem.h"
-#include "Facility.h"
-#include "Helper.h"
 #include "Anomaly.h"
 #include "AnomalyDatabase.h"
-#include "Staff.h"
-#include "Researcher.h"
-#include "Technician.h"
 #include "ContainmentSpecialist.h"
-#include "SecurityOfficer.h"
-#include "MedicalOfficer.h"
-#include "MissionSpecialist.h"
+#include "Facility.h"
+#include "FacilityDepartmentProject.h"
 #include "FacilityProject.h"
 #include "FacilityUpgrade.h"
+#include "Helper.h"
+#include "MedicalOfficer.h"
+#include "MissionSpecialist.h"
+#include "Researcher.h"
+#include "SaveSystem.h"
+#include "SecurityOfficer.h"
+#include "Staff.h"
+#include "Technician.h"
 #include <memory>
 #include <algorithm>
 #include <vector>
@@ -283,6 +283,60 @@ namespace SaveSystem
         }
 
         saveFile << "[END_ACTIVE_UPGRADES]\n";
+
+        // ================= Completed Departments ====================
+
+// Write the permanent department construction states.
+        saveFile << "[DEPARTMENTS]\n";
+
+        constexpr int departmentCount = 10;
+
+        saveFile << "COUNT|" << departmentCount << '\n';
+
+        // Record whether each department has been constructed.
+        for (int i = 0; i < departmentCount; ++i)
+        {
+            saveFile << i
+                << '|'
+                << (facility.isDepartmentBuilt(i) ? 1 : 0)
+                << '\n';
+        }
+
+        saveFile << "[END_DEPARTMENTS]\n";
+
+        // ================= Active Department Projects ===============
+
+        // Retrieve active department construction projects.
+        const std::vector<const FacilityDepartmentProject*> departments =
+            facility.getActiveDepartmentProjects();
+
+        // Write the active department construction section.
+        saveFile << "[ACTIVE_DEPARTMENTS]\n";
+
+        saveFile << "COUNT|" << departments.size() << '\n';
+
+        // Serialize each active department construction project.
+        for (const FacilityDepartmentProject* department : departments)
+        {
+            const std::vector<int>& assignedStaff =
+                department->getAssignedStaffIds();
+
+            saveFile << department->getDepartmentType()
+                << '|'
+                << department->getDaysRemaining()
+                << '|'
+                << assignedStaff.size();
+
+            // Write the IDs of all assigned personnel.
+            for (int staffID : assignedStaff)
+            {
+                saveFile << '|' << staffID;
+            }
+
+            saveFile << '\n';
+        }
+
+        saveFile << "[END_ACTIVE_DEPARTMENTS]\n";
 
         // ================= Close file ========================
 
@@ -593,7 +647,7 @@ namespace SaveSystem
 
         // ================= Completed Upgrade Levels =================
 
-// Validate the upgrade levels section header.
+        // Validate the upgrade levels section header.
         if (!std::getline(saveFile, line) ||
             line != "[UPGRADE_LEVELS]")
         {
@@ -784,9 +838,201 @@ namespace SaveSystem
             return false;
         }
 
+        // ================= Completed Departments ====================
+
+// Validate the department registry section header.
+        if (!std::getline(saveFile, line) ||
+            line != "[DEPARTMENTS]")
+        {
+            return false;
+        }
+
+        // Validate the number of saved department records.
+        constexpr int departmentCount = 10;
+        int savedDepartmentCount = 0;
+
+        if (!readResource("COUNT", savedDepartmentCount) ||
+            savedDepartmentCount != departmentCount)
+        {
+            return false;
+        }
+
+        // Temporarily store department construction states.
+        std::vector<bool> savedDepartments(departmentCount, false);
+
+        // Track which department records have been encountered.
+        std::vector<bool> recordedDepartments(departmentCount, false);
+
+        // Read each department construction state.
+        for (int i = 0; i < savedDepartmentCount; ++i)
+        {
+            if (!std::getline(saveFile, line))
+            {
+                return false;
+            }
+
+            const std::size_t separator = line.find('|');
+
+            if (separator == std::string::npos)
+            {
+                return false;
+            }
+
+            int departmentType = 0;
+            int builtState = 0;
+
+            // Parse the department type and construction state.
+            if (!Helper::TryParseInteger(
+                line.substr(0, separator), departmentType) ||
+                !Helper::TryParseInteger(
+                    line.substr(separator + 1), builtState))
+            {
+                return false;
+            }
+
+            // Validate the department type and construction state.
+            if (departmentType < 0 ||
+                departmentType >= departmentCount ||
+                (builtState != 0 && builtState != 1))
+            {
+                return false;
+            }
+
+            // Reject duplicate department records.
+            if (recordedDepartments[departmentType])
+            {
+                return false;
+            }
+
+            recordedDepartments[departmentType] = true;
+            savedDepartments[departmentType] = (builtState == 1);
+        }
+
+        // Validate the department registry section ending.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_DEPARTMENTS]")
+        {
+            return false;
+        }
+
+        // ================= Active Department Projects ===============
+
+        // Validate the active department section header.
+        if (!std::getline(saveFile, line) ||
+            line != "[ACTIVE_DEPARTMENTS]")
+        {
+            return false;
+        }
+
+        // Read the number of active department projects.
+        int activeDepartmentCount = 0;
+
+        if (!readResource("COUNT", activeDepartmentCount) ||
+            activeDepartmentCount < 0 ||
+            activeDepartmentCount > departmentCount)
+        {
+            return false;
+        }
+
+        // Temporarily store active department records.
+        std::vector<SavedDepartmentProject> savedDepartmentProjects;
+
+        // Read each active department project.
+        for (int i = 0; i < activeDepartmentCount; ++i)
+        {
+            if (!std::getline(saveFile, line))
+            {
+                return false;
+            }
+
+            // Reject empty records and trailing separators.
+            if (line.empty() || line.back() == '|')
+            {
+                return false;
+            }
+
+            std::stringstream record(line);
+
+            std::string typeText;
+            std::string daysText;
+            std::string staffCountText;
+
+            // Extract the project's fixed fields.
+            if (!std::getline(record, typeText, '|') ||
+                !std::getline(record, daysText, '|') ||
+                !std::getline(record, staffCountText, '|'))
+            {
+                return false;
+            }
+
+            SavedDepartmentProject saved{};
+            int assignedStaffCount = 0;
+
+            // Parse the numerical project fields.
+            if (!Helper::TryParseInteger(
+                typeText, saved.departmentType) ||
+                !Helper::TryParseInteger(
+                    daysText, saved.daysRemaining) ||
+                !Helper::TryParseInteger(
+                    staffCountText, assignedStaffCount))
+            {
+                return false;
+            }
+
+            // Validate the department type.
+            if (saved.departmentType < 0 ||
+                saved.departmentType >= departmentCount)
+            {
+                return false;
+            }
+
+            // Validate the assigned personnel count.
+            if (assignedStaffCount !=
+                facility.getDepartmentRequiredStaff(saved.departmentType) ||
+                assignedStaffCount <= 0 ||
+                assignedStaffCount > staffCount)
+            {
+                return false;
+            }
+
+            // Read each assigned staff ID.
+            for (int j = 0; j < assignedStaffCount; ++j)
+            {
+                std::string staffIDText;
+                int staffID = 0;
+
+                if (!std::getline(record, staffIDText, '|') ||
+                    !Helper::TryParseInteger(staffIDText, staffID) ||
+                    staffID <= 0)
+                {
+                    return false;
+                }
+
+                saved.assignedStaffIds.push_back(staffID);
+            }
+
+            // Reject unexpected additional fields.
+            std::string extraField;
+
+            if (std::getline(record, extraField, '|'))
+            {
+                return false;
+            }
+
+            // Store the parsed department project.
+            savedDepartmentProjects.push_back(std::move(saved));
+        }
+
+        // Validate the active department section ending.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_ACTIVE_DEPARTMENTS]")
+        {
+            return false;
+        }
+
         // ================= State Restoration ========================
 
-// Reconstruct the saved state inside a temporary facility.
+        // Reconstruct the saved state inside a temporary facility.
         Facility restoredFacility;
 
         // Restore facility resources.
@@ -817,6 +1063,14 @@ namespace SaveSystem
         if (!restoredFacility.restoreFacilityUpgrades(
             savedUpgradeLevels,
             savedUpgradeProjects))
+        {
+            return false;
+        }
+
+        // Restore completed departments and active construction.
+        if (!restoredFacility.restoreFacilityDepartments(
+            savedDepartments,
+            savedDepartmentProjects))
         {
             return false;
         }

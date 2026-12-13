@@ -11,14 +11,14 @@
 
 // ======================== Includes ==========================
 
-#include <vector>
-#include <memory>
-#include <string>
-
 #include "Anomaly.h"
 #include "Staff.h"
 #include "FacilityUpgrade.h"
 #include "FacilityDepartmentProject.h"
+
+#include <memory>
+#include <string>
+#include <vector>
 
 // Forward declaration of the MissionSpecialist class.
 class MissionSpecialist;
@@ -116,6 +116,14 @@ struct SavedUpgradeProject
 {
     int upgradeType;
     int targetLevel;
+    int daysRemaining;
+    std::vector<int> assignedStaffIds;
+};
+
+// Stores persistent department construction information.
+struct SavedDepartmentProject
+{
+    int departmentType;
     int daysRemaining;
     std::vector<int> assignedStaffIds;
 };
@@ -363,6 +371,12 @@ public:
     bool restoreFacilityUpgrades(
         const std::vector<int>& saved_levels,
         const std::vector<SavedUpgradeProject>& saved_projects
+    );
+
+    // Restore completed departments and active construction.
+    bool restoreFacilityDepartments(
+        const std::vector<bool>& saved_departments,
+        const std::vector<SavedDepartmentProject>& saved_projects
     );
 
     // ================= Daily Operations Reporting ===============

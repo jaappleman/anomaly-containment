@@ -606,8 +606,7 @@ void Game::run()
     // Define active upgrade projects.
     const std::vector<SavedUpgradeProject> testUpgradeProjects =
     {
-        { 0, 3, 1,{ 1, 3 } },
-        { 2, 1, 4,{ 5, 7, 9 } }
+        { 0, 3, 1,{ 1, 3 } }
     };
 
     // Restore the test upgrade state.
@@ -616,6 +615,38 @@ void Game::run()
         testUpgradeProjects))
     {
         std::cout << "TEST UPGRADE SETUP FAILED\n";
+    }
+
+    // ================= Test Department State ====================
+
+// Define completed department construction states.
+    const std::vector<bool> testDepartments =
+    {
+        true,   // Operations Center
+        true,   // Research Laboratory
+        false,  // Engineering Workshop
+        false,  // Personnel Quarters
+        false,  // Medical Wing
+        false,  // Secure Storage
+        false,  // Containment Monitoring
+        false,  // Intelligence Division
+        false,  // Advanced Development Division
+        false   // Facility Expansion
+    };
+
+    // Define active department construction projects.
+    const std::vector<SavedDepartmentProject> testDepartmentProjects =
+    {
+        { 2, 1,{ 5, 7 } },
+        { 7, 4,{ 9, 12 } }
+    };
+
+    // Restore the test department state.
+    if (!testFacility.restoreFacilityDepartments(
+        testDepartments,
+        testDepartmentProjects))
+    {
+        std::cout << "TEST DEPARTMENT SETUP FAILED\n";
     }
 
     // Save the test facility.
@@ -628,6 +659,11 @@ void Game::run()
         // Clear the anomaly registry before loading.
         testFacility.restoreAnomalies(
             std::vector<Anomaly>{}
+        );
+        // Clear completed departments and active construction.
+        testFacility.restoreFacilityDepartments(
+            std::vector<bool>(10, false),
+            std::vector<SavedDepartmentProject>{}
         );
         // Remove all personnel before loading.
         testFacility.restoreStaffRoster(
@@ -773,6 +809,50 @@ void Game::run()
                     << '\n';
             }
 
+            // ================= Restored Departments =====================
+
+            std::cout << "\nRESTORED DEPARTMENT STATES\n";
+
+            for (int i = 0; i < 10; ++i)
+            {
+                std::cout << "Department ID: " << i
+                    << " | "
+                    << (testFacility.isDepartmentBuilt(i)
+                        ? "Completed"
+                        : "Not Built")
+                    << '\n';
+            }
+
+            // ================= Restored Active Departments ==============
+
+            std::cout << "\nRESTORED ACTIVE DEPARTMENTS\n";
+
+            const auto restoredDepartments =
+                testFacility.getActiveDepartmentProjects();
+
+            std::cout << "Active Department Projects: "
+                << restoredDepartments.size() << '\n';
+
+            for (const FacilityDepartmentProject* project :
+                restoredDepartments)
+            {
+                std::cout << project->getProjectName()
+                    << " | Days Remaining: "
+                    << project->getDaysRemaining()
+                    << "/"
+                    << project->getTotalDuration()
+                    << '\n';
+
+                std::cout << "Assigned Staff: ";
+
+                for (int staffID : project->getAssignedStaffIds())
+                {
+                    std::cout << staffID << " ";
+                }
+
+                std::cout << '\n';
+            }
+
             // ================= Post-Load Upgrade Progression ============
 
             std::cout << "\nPOST-LOAD UPGRADE PROGRESSION\n";
@@ -802,6 +882,50 @@ void Game::run()
 
             // Verify personnel release and retained assignments.
             std::cout << "\nPOST-COMPLETION STAFF AVAILABILITY\n";
+
+            for (const Staff* staff : testFacility.getStaffRoster())
+            {
+                std::cout << "ID: " << staff->getStaffId()
+                    << " | " << staff->getStaffName()
+                    << " | "
+                    << (testFacility.isStaffAvailable(staff->getStaffId())
+                        ? "Available"
+                        : "Assigned")
+                    << '\n';
+            }
+
+            // ================= Post-Load Department Progression =========
+
+            std::cout << "\nPOST-LOAD DEPARTMENT PROGRESSION\n";
+
+            // Advance restored department construction by one day.
+            testFacility.processDepartmentConstruction();
+
+            // Verify Engineering Workshop completion.
+            std::cout << "\nEngineering Workshop: "
+                << (testFacility.isDepartmentBuilt(2)
+                    ? "Completed"
+                    : "Not Built")
+                << '\n';
+
+            // Retrieve remaining department construction projects.
+            const auto remainingDepartments =
+                testFacility.getActiveDepartmentProjects();
+
+            std::cout << "Remaining Department Projects: "
+                << remainingDepartments.size() << '\n';
+
+            for (const FacilityDepartmentProject* project :
+                remainingDepartments)
+            {
+                std::cout << project->getProjectName()
+                    << " | Days Remaining: "
+                    << project->getDaysRemaining()
+                    << '\n';
+            }
+
+            // Verify personnel availability after department completion.
+            std::cout << "\nPOST-DEPARTMENT STAFF AVAILABILITY\n";
 
             for (const Staff* staff : testFacility.getStaffRoster())
             {
