@@ -34,6 +34,12 @@ bool SecretConsole::hasBeenAccessed() const
     return secretConsoleAccessed;
 }
 
+// Restore the saved restricted console access state.
+void SecretConsole::restoreAccessState(bool saved_accessed)
+{
+    secretConsoleAccessed = saved_accessed;
+}
+
 // ================= Transmission Delivery ====================
 
 // Process Asphodel's initial communication transmission.

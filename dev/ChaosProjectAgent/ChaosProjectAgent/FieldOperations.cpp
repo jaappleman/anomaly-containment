@@ -35,6 +35,20 @@ FieldOperations::FieldOperations(
 {
 }
 
+// ================= Mission Database Access ===================
+
+// Provide access to the mission database.
+MissionDatabase& FieldOperations::getMissionDatabase()
+{
+    return missionDatabase;
+}
+
+// Provide read-only access to the mission database.
+const MissionDatabase& FieldOperations::getMissionDatabase() const
+{
+    return missionDatabase;
+}
+
 // ================= Field Operations Interface ===============
 
 // Manage the Field Operations interface.

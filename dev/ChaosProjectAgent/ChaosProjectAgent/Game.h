@@ -82,6 +82,11 @@ private:
     bool registerDiscoveredAnomaly(const Anomaly& anomaly);
     void unlockAsphodel();
 
+    // ================= Persistence Management ================
+
+    // Save the complete current gameplay state.
+    bool saveGame();
+
 public:
     // ===================== Constructor ======================
 

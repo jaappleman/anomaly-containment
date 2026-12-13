@@ -33,4 +33,10 @@ public:
 
     bool getIsDelivered() const;
     void markAsDelivered();
+
+    // Restore the saved delivery and read states.
+    bool restoreMessageState(
+        bool saved_is_delivered,
+        bool saved_has_been_read
+    );
 };

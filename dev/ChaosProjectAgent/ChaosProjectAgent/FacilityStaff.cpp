@@ -467,6 +467,88 @@ std::vector<int> Facility::getMissionAssignedStaffIDs(int mission_id) const
     return {};
 }
 
+// ================= Mission Assignment Restoration ============
+
+bool Facility::restoreMissionAssignments(
+    const std::vector<MissionAssignment>& saved_assignments
+)
+{
+    // Temporarily store validated mission assignments.
+    std::vector<MissionAssignment> restoredAssignments;
+    std::vector<int> restoredStaffIDs;
+    std::vector<int> restoredMissionIDs;
+
+    // Field Operations requires a completed Operations Center.
+    if (!saved_assignments.empty() && !isDepartmentBuilt(0))
+    {
+        return false;
+    }
+
+    // Validate each saved mission assignment.
+    for (const MissionAssignment& saved : saved_assignments)
+    {
+        // Reject invalid mission IDs.
+        if (saved.missionID <= 0)
+        {
+            return false;
+        }
+
+        // Reject duplicate mission assignment records.
+        if (std::find(
+            restoredMissionIDs.begin(),
+            restoredMissionIDs.end(),
+            saved.missionID) != restoredMissionIDs.end())
+        {
+            return false;
+        }
+
+        // Reject mission assignments without personnel.
+        if (saved.assignedStaffIDs.empty())
+        {
+            return false;
+        }
+
+        // Validate each assigned employee.
+        for (int staffID : saved.assignedStaffIDs)
+        {
+            // Reject unregistered personnel.
+            if (findStaffById(staffID) == nullptr)
+            {
+                return false;
+            }
+
+            // Reject duplicate personnel assignments.
+            if (std::find(
+                restoredStaffIDs.begin(),
+                restoredStaffIDs.end(),
+                staffID) != restoredStaffIDs.end())
+            {
+                return false;
+            }
+
+            // Reject conflicting construction assignments.
+            if (isStaffAssignedToUpgrade(staffID) ||
+                isStaffAssignedToDepartment(staffID))
+            {
+                return false;
+            }
+
+            // Register the validated personnel assignment.
+            restoredStaffIDs.push_back(staffID);
+        }
+
+        // Store the validated mission assignment.
+        restoredAssignments.push_back(saved);
+        restoredMissionIDs.push_back(saved.missionID);
+    }
+
+    // Apply both synchronized assignment registries.
+    missionAssignments = std::move(restoredAssignments);
+    staffAssignedToMission = std::move(restoredStaffIDs);
+
+    return true;
+}
+
 // =================== Staff Display ==========================
 
 // Calculate the total number of staff roster pages.

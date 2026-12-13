@@ -66,6 +66,12 @@ public:
         AnomalyDiscovery& anomaly_discovery
     );
 
+    // Provide access to the mission database.
+    MissionDatabase& getMissionDatabase();
+
+    // Provide read-only access to the mission database.
+    const MissionDatabase& getMissionDatabase() const;
+
     // ================= Field Operations =====================
 
     void manageFieldOperations();
@@ -74,5 +80,6 @@ public:
 
     void processMissionProgress();
     void processCompletedMissions();
+
 };
 

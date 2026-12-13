@@ -9,6 +9,8 @@
 
 #include "Anomaly.h"
 #include "AnomalyDatabase.h"
+#include "AX000Message.h"
+#include "AX000MessageDatabase.h"
 #include "ContainmentSpecialist.h"
 #include "Facility.h"
 #include "FacilityDepartmentProject.h"
@@ -16,9 +18,12 @@
 #include "FacilityUpgrade.h"
 #include "Helper.h"
 #include "MedicalOfficer.h"
+#include "Mission.h"
+#include "MissionDatabase.h"
 #include "MissionSpecialist.h"
 #include "Researcher.h"
 #include "SaveSystem.h"
+#include "SecretConsole.h"
 #include "SecurityOfficer.h"
 #include "Staff.h"
 #include "Technician.h"
@@ -96,11 +101,45 @@ namespace
 
 namespace SaveSystem
 {
-    // Save the current facility state to a file.
+    // Save facility state using a default mission database.
     bool saveFacility(
         const Facility& facility,
         const std::string& file_path
     )
+    {
+        const MissionDatabase missionDatabase;
+
+        return saveFacility(
+            facility,
+            missionDatabase,
+            file_path
+        );
+    }
+
+    // Save the facility and mission database.
+    bool saveFacility(
+        const Facility& facility,
+        const MissionDatabase& mission_database,
+        const std::string& file_path)
+    {
+        const SecretConsole secretConsole;
+
+        return saveFacility(
+            facility,
+            mission_database,
+            secretConsole,
+            false,
+            file_path
+        );
+    }
+
+    // Save the complete persistent gameplay state.
+    bool saveFacility(
+        const Facility& facility,
+        const MissionDatabase& mission_database,
+        const SecretConsole& secret_console,
+        bool asphodel_unlocked,
+        const std::string& file_path)
     {
         // Determine the directory containing the save file.
         const std::filesystem::path savePath(file_path);
@@ -216,7 +255,7 @@ namespace SaveSystem
 
         // ================= Completed Upgrade Levels =================
 
-// Write the completed upgrade levels.
+        // Write the completed upgrade levels.
         saveFile << "[UPGRADE_LEVELS]\n";
 
         // Record the current level of each upgrade.
@@ -284,9 +323,11 @@ namespace SaveSystem
 
         saveFile << "[END_ACTIVE_UPGRADES]\n";
 
+        
+
         // ================= Completed Departments ====================
 
-// Write the permanent department construction states.
+        // Write the permanent department construction states.
         saveFile << "[DEPARTMENTS]\n";
 
         constexpr int departmentCount = 10;
@@ -338,6 +379,88 @@ namespace SaveSystem
 
         saveFile << "[END_ACTIVE_DEPARTMENTS]\n";
 
+        // ================= Mission Registry ========================
+
+        // Retrieve all registered mission definitions and states.
+        const std::vector<Mission>& missions =
+            mission_database.getMissions();
+
+        // Write the mission registry section.
+        saveFile << "[MISSIONS]\n";
+
+        // Record the number of missions.
+        saveFile << "COUNT|" << missions.size() << '\n';
+
+        // Serialize each mission's persistent state.
+        for (const Mission& mission : missions)
+        {
+            // Retrieve personnel assigned to this mission.
+            const std::vector<int> assignedStaff =
+                facility.getMissionAssignedStaffIDs(
+                    mission.getMissionID()
+                );
+
+            // Write the mission state and assigned personnel count.
+            saveFile << mission.getMissionID()
+                << '|'
+                << mission.getDaysRemaining()
+                << '|'
+                << (mission.getIsActive() ? 1 : 0)
+                << '|'
+                << (mission.getIsCompleted() ? 1 : 0)
+                << '|'
+                << static_cast<int>(mission.getOutcome())
+                << '|'
+                << (mission.getRewardsProcessed() ? 1 : 0)
+                << '|'
+                << assignedStaff.size();
+
+            // Write the IDs of assigned personnel.
+            for (int staffID : assignedStaff)
+            {
+                saveFile << '|' << staffID;
+            }
+
+            saveFile << '\n';
+        }
+
+        // Mark the end of the mission registry section.
+        saveFile << "[END_MISSIONS]\n";
+
+        // ================= Restricted Communications ===============
+
+        saveFile << "[COMMUNICATIONS]\n";
+
+        // Preserve restricted console access.
+        saveFile << "CONSOLE_ACCESSED|"
+            << (secret_console.hasBeenAccessed() ? 1 : 0)
+            << '\n';
+
+        // Preserve Asphodel's unlock state.
+        saveFile << "ASPHODEL_UNLOCKED|"
+            << (asphodel_unlocked ? 1 : 0)
+            << '\n';
+
+        // Retrieve the registered communication transmissions.
+        const std::vector<AX000Message>& messages =
+            secret_console.messageDatabase.getMessages();
+
+        // Record the number of registered transmissions.
+        saveFile << "COUNT|" << messages.size() << '\n';
+
+        // Preserve each transmission's delivery and read states.
+        for (const AX000Message& message : messages)
+        {
+            saveFile << message.getMessageID()
+                << '|'
+                << (message.getIsDelivered() ? 1 : 0)
+                << '|'
+                << (message.getHasBeenRead() ? 1 : 0)
+                << '\n';
+        }
+
+        saveFile << "[END_COMMUNICATIONS]\n";
+
         // ================= Close file ========================
 
         // Close the file and verify successful writing.
@@ -346,11 +469,46 @@ namespace SaveSystem
         return !saveFile.fail();
     }
 
-    // Load facility resources from a saved game file.
+    // Load facility state using a temporary mission database.
     bool loadFacility(
         Facility& facility,
         const std::string& file_path
     )
+    {
+        MissionDatabase missionDatabase;
+
+        return loadFacility(
+            facility,
+            missionDatabase,
+            file_path
+        );
+    }
+
+    // Restore the facility and mission database.
+    bool loadFacility(
+        Facility& facility,
+        MissionDatabase& mission_database,
+        const std::string& file_path)
+    {
+        SecretConsole secretConsole;
+        bool asphodelUnlocked = false;
+
+        return loadFacility(
+            facility,
+            mission_database,
+            secretConsole,
+            asphodelUnlocked,
+            file_path
+        );
+    }
+
+    // Restore the complete persistent gameplay state.
+    bool loadFacility(
+        Facility& facility,
+        MissionDatabase& mission_database,
+        SecretConsole& secret_console,
+        bool& asphodel_unlocked,
+        const std::string& file_path)
     {
         // Open the saved game file for reading.
         std::ifstream saveFile(file_path);
@@ -840,7 +998,7 @@ namespace SaveSystem
 
         // ================= Completed Departments ====================
 
-// Validate the department registry section header.
+        // Validate the department registry section header.
         if (!std::getline(saveFile, line) ||
             line != "[DEPARTMENTS]")
         {
@@ -1030,6 +1188,379 @@ namespace SaveSystem
             return false;
         }
 
+        // ================= Mission Registry ========================
+
+        // Validate the mission registry section header.
+        if (!std::getline(saveFile, line) ||
+            line != "[MISSIONS]")
+        {
+            return false;
+        }
+
+        // Create a temporary mission database for restoration.
+        MissionDatabase restoredMissionDatabase;
+
+        // Read and validate the number of saved missions.
+        int savedMissionCount = 0;
+
+        if (!readResource("COUNT", savedMissionCount) ||
+            savedMissionCount != static_cast<int>(
+                restoredMissionDatabase.getMissions().size()))
+        {
+            return false;
+        }
+
+        // Track restored mission IDs and personnel assignments.
+        std::vector<int> restoredMissionIDs;
+        std::vector<MissionAssignment> savedMissionAssignments;
+
+        // Read each saved mission record.
+        for (int i = 0; i < savedMissionCount; ++i)
+        {
+            if (!std::getline(saveFile, line) ||
+                line.empty() ||
+                line.back() == '|')
+            {
+                return false;
+            }
+
+            std::stringstream record(line);
+
+            int missionID = 0;
+            int daysRemaining = 0;
+            int activeState = 0;
+            int completedState = 0;
+            int outcomeState = 0;
+            int rewardsProcessed = 0;
+            int assignedStaffCount = 0;
+
+            // Read an individual integer field.
+            auto readField = [&](int& value)
+                {
+                    std::string field;
+
+                    return std::getline(record, field, '|') &&
+                        Helper::TryParseInteger(field, value);
+                };
+
+            // Parse the mission's persistent fields.
+            if (!readField(missionID) ||
+                !readField(daysRemaining) ||
+                !readField(activeState) ||
+                !readField(completedState) ||
+                !readField(outcomeState) ||
+                !readField(rewardsProcessed) ||
+                !readField(assignedStaffCount))
+            {
+                return false;
+            }
+
+            // Validate Boolean fields.
+            if ((activeState != 0 && activeState != 1) ||
+                (completedState != 0 && completedState != 1) ||
+                (rewardsProcessed != 0 && rewardsProcessed != 1))
+            {
+                return false;
+            }
+
+            // Validate the mission outcome.
+            if (outcomeState < static_cast<int>(MissionOutcome::Pending) ||
+                outcomeState > static_cast<int>(MissionOutcome::CriticalIncident))
+            {
+                return false;
+            }
+
+            // Retrieve the corresponding mission definition.
+            Mission* mission =
+                restoredMissionDatabase.getMissionByID(missionID);
+
+            if (mission == nullptr)
+            {
+                return false;
+            }
+
+            // Reject duplicate mission records.
+            if (std::find(
+                restoredMissionIDs.begin(),
+                restoredMissionIDs.end(),
+                missionID) != restoredMissionIDs.end())
+            {
+                return false;
+            }
+
+            // Restore and validate the mission's lifecycle state.
+            if (!mission->restoreMissionState(
+                daysRemaining,
+                activeState == 1,
+                completedState == 1,
+                static_cast<MissionOutcome>(outcomeState),
+                rewardsProcessed == 1))
+            {
+                return false;
+            }
+
+            // Started missions require a completed Operations Center.
+            if ((activeState == 1 || completedState == 1) &&
+                !savedDepartments[0])
+            {
+                return false;
+            }
+
+            // Active and unprocessed completed missions retain personnel.
+            const bool requiresPersonnel =
+                activeState == 1 ||
+                (completedState == 1 && rewardsProcessed == 0);
+
+            const int expectedStaffCount =
+                requiresPersonnel ? mission->getRequiredStaff() : 0;
+
+            // Validate the assigned personnel count.
+            if (assignedStaffCount != expectedStaffCount ||
+                assignedStaffCount < 0 ||
+                assignedStaffCount > staffCount)
+            {
+                return false;
+            }
+
+            MissionAssignment assignment{};
+            assignment.missionID = missionID;
+
+            // Read assigned personnel IDs.
+            for (int j = 0; j < assignedStaffCount; ++j)
+            {
+                int staffID = 0;
+
+                if (!readField(staffID) || staffID <= 0)
+                {
+                    return false;
+                }
+
+                assignment.assignedStaffIDs.push_back(staffID);
+            }
+
+            // Reject unexpected additional fields.
+            std::string extraField;
+
+            if (std::getline(record, extraField, '|'))
+            {
+                return false;
+            }
+
+            // Store missions that retain personnel assignments.
+            if (requiresPersonnel)
+            {
+                savedMissionAssignments.push_back(
+                    std::move(assignment)
+                );
+            }
+
+            restoredMissionIDs.push_back(missionID);
+        }
+
+        // Validate the mission registry section ending.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_MISSIONS]")
+        {
+            return false;
+        }
+
+        // ================= Restricted Communications ===============
+
+        // Verify the restricted communications section.
+        if (!std::getline(saveFile, line) ||
+            line != "[COMMUNICATIONS]")
+        {
+            return false;
+        }
+
+        // Store the saved restricted access flags.
+        int savedConsoleAccessed = 0;
+        int savedAsphodelUnlocked = 0;
+
+        // Read and validate restricted access flags.
+        if (!readResource("CONSOLE_ACCESSED", savedConsoleAccessed) ||
+            !readResource("ASPHODEL_UNLOCKED", savedAsphodelUnlocked))
+        {
+            return false;
+        }
+
+        if ((savedConsoleAccessed != 0 && savedConsoleAccessed != 1) ||
+            (savedAsphodelUnlocked != 0 && savedAsphodelUnlocked != 1))
+        {
+            return false;
+        }
+
+        // Construct an independent restricted console.
+        SecretConsole restoredSecretConsole;
+
+        restoredSecretConsole.restoreAccessState(
+            savedConsoleAccessed == 1
+        );
+
+        // Retrieve the expected transmission count.
+        const auto expectedMessageCount =
+            restoredSecretConsole.messageDatabase.getMessages().size();
+
+        // Read and validate the saved transmission count.
+        int savedMessageCount = 0;
+
+        if (!readResource("COUNT", savedMessageCount) ||
+            savedMessageCount != static_cast<int>(expectedMessageCount))
+        {
+            return false;
+        }
+
+        // Track restored message IDs to prevent duplicate records.
+        std::vector<int> restoredMessageIDs;
+
+        // Reconstruct individual transmission states.
+        for (int i = 0; i < savedMessageCount; ++i)
+        {
+            if (!std::getline(saveFile, line) ||
+                line.empty() ||
+                line.back() == '|')
+            {
+                return false;
+            }
+
+            std::stringstream record(line);
+
+            int messageID = 0;
+            int deliveredState = 0;
+            int readState = 0;
+
+            // Read and validate an integer record field.
+            auto readField = [&](int& value)
+                {
+                    std::string field;
+
+                    return std::getline(record, field, '|') &&
+                        Helper::TryParseInteger(field, value);
+                };
+
+            // Read the transmission record.
+            if (!readField(messageID) ||
+                !readField(deliveredState) ||
+                !readField(readState))
+            {
+                return false;
+            }
+
+            // Reject invalid Boolean values.
+            if ((deliveredState != 0 && deliveredState != 1) ||
+                (readState != 0 && readState != 1))
+            {
+                return false;
+            }
+
+            // Reject unexpected record fields.
+            std::string extraField;
+
+            if (std::getline(record, extraField, '|'))
+            {
+                return false;
+            }
+
+            // Reject duplicate transmission records.
+            if (std::find(
+                restoredMessageIDs.begin(),
+                restoredMessageIDs.end(),
+                messageID) != restoredMessageIDs.end())
+            {
+                return false;
+            }
+
+            // Retrieve the original transmission definition.
+            AX000Message* message =
+                restoredSecretConsole.messageDatabase.getMessageByID(
+                    messageID
+                );
+
+            if (message == nullptr)
+            {
+                return false;
+            }
+
+            // Delivered messages require previous console access.
+            if (deliveredState == 1 && savedConsoleAccessed == 0)
+            {
+                return false;
+            }
+
+            // AX008 transmissions require Asphodel to be unlocked.
+            if (deliveredState == 1 &&
+                message->getSenderID() == "AX008" &&
+                savedAsphodelUnlocked == 0)
+            {
+                return false;
+            }
+
+            // Restore the validated transmission state.
+            if (!message->restoreMessageState(
+                deliveredState == 1,
+                readState == 1))
+            {
+                return false;
+            }
+
+            restoredMessageIDs.push_back(messageID);
+        }
+
+        // Verify the end of the restricted communications section.
+        if (!std::getline(saveFile, line) ||
+            line != "[END_COMMUNICATIONS]")
+        {
+            return false;
+        }
+
+        // ================= Narrative Continuity Validation ==========
+
+// Retrieve the first two scheduled AX000 transmissions.
+        const AX000Message* firstMessage =
+            restoredSecretConsole.messageDatabase.getMessageByID(1);
+
+        const AX000Message* secondMessage =
+            restoredSecretConsole.messageDatabase.getMessageByID(2);
+
+        // Verify that the scheduled transmissions exist.
+        if (firstMessage == nullptr || secondMessage == nullptr)
+        {
+            return false;
+        }
+
+        // The first transmission cannot arrive before Day 2.
+        if (firstMessage->getIsDelivered() && savedDay < 2)
+        {
+            return false;
+        }
+
+        // The second transmission requires Day 5 and a read first message.
+        if (secondMessage->getIsDelivered() &&
+            (savedDay < 5 || !firstMessage->getHasBeenRead()))
+        {
+            return false;
+        }
+
+        // Asphodel's unlock requires AX008 in the anomaly registry.
+        if (savedAsphodelUnlocked == 1)
+        {
+            bool asphodelRegistered = false;
+
+            for (const Anomaly& anomaly : savedAnomalies)
+            {
+                if (anomaly.getAnomalyId() == 8)
+                {
+                    asphodelRegistered = true;
+                    break;
+                }
+            }
+
+            if (!asphodelRegistered)
+            {
+                return false;
+            }
+        }
+
         // ================= State Restoration ========================
 
         // Reconstruct the saved state inside a temporary facility.
@@ -1075,8 +1606,18 @@ namespace SaveSystem
             return false;
         }
 
-        // Transfer the reconstructed state into the existing facility.
+        // Restore mission personnel assignments.
+        if (!restoredFacility.restoreMissionAssignments(
+            savedMissionAssignments))
+        {
+            return false;
+        }
+
+        // Commit the validated persistent gameplay state.
         facility = std::move(restoredFacility);
+        mission_database = std::move(restoredMissionDatabase);
+        secret_console = std::move(restoredSecretConsole);
+        asphodel_unlocked = (savedAsphodelUnlocked == 1);
 
         return true;
 

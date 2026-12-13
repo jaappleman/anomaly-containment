@@ -60,4 +60,22 @@ void AX000Message::markAsDelivered()
     isDelivered = true;
 }
 
+// Restore the saved communication state.
+bool AX000Message::restoreMessageState(
+    bool saved_is_delivered,
+    bool saved_has_been_read)
+{
+    // An undelivered transmission cannot have been read.
+    if (saved_has_been_read && !saved_is_delivered)
+    {
+        return false;
+    }
+
+    // Restore the validated communication state.
+    isDelivered = saved_is_delivered;
+    hasBeenRead = saved_has_been_read;
+
+    return true;
+}
+
 

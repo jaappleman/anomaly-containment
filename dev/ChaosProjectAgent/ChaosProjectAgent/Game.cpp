@@ -1,28 +1,34 @@
 
 // ======================== Includes ==========================
 
+#include "Anomaly.h"
+#include "AnomalyDatabase.h"
+#include "AnomalyDiscovery.h"
+#include "ArtworkDebugConsole.h"
+#include "AX000Message.h"
+#include "ContainmentSpecialist.h"
+#include "FieldOperations.h"
 #include "Game.h"
 #include "GameplayGuide.h"
-#include "ArtworkDebugConsole.h"
 #include "Helper.h"
-#include "AnomalyDatabase.h"
-#include "Anomaly.h"
-#include "Sound.h"
-#include "SaveSystem.h"
-#include "Researcher.h"
-#include "Technician.h"
-#include "ContainmentSpecialist.h"
-#include "SecurityOfficer.h"
 #include "MedicalOfficer.h"
+#include "Mission.h"
+#include "MissionDatabase.h"
 #include "MissionSpecialist.h"
-#include <memory>
-#include <utility>
-#include <iostream>
-#include <string>
-#include <sstream>
-#include <iomanip>
-#include <Windows.h>
 #include "RandomEvent.h"
+#include "Researcher.h"
+#include "SaveSystem.h"
+#include "SecretConsole.h"
+#include "SecurityOfficer.h"
+#include "Sound.h"
+#include "Technician.h"
+#include <iomanip>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <Windows.h>
 
 // ============================================================
 // Game.cpp
@@ -344,6 +350,24 @@ void Game::unlockAsphodel()
     Helper::ClearRightPanel();
 }
 
+// ================= Persistence Management ===================
+
+// Save the complete current gameplay state.
+bool Game::saveGame()
+{
+    // Define the production campaign save location.
+    const std::string savePath = "Saves/facility.sav";
+
+    // Save all persistent gameplay systems.
+    return SaveSystem::saveFacility(
+        facility,
+        fieldOperations.getMissionDatabase(),
+        secretConsole,
+        asphodelUnlocked,
+        savePath
+    );
+}
+
 // Process the selected main menu action.
 void Game::processMenuAction(
     int choice,
@@ -501,458 +525,6 @@ void Game::processMenuAction(
 // Run the main game loop.
 void Game::run()
 {
-    // ================= Temporary Save/Load Test =================
-
-    const std::string testPath = "Saves/facility_test.sav";
-
-    // Create an independent facility for persistence testing.
-    Facility testFacility;
-
-    // Assign distinctive resource values.
-    testFacility.restoreResources(
-        8,      // Current day
-        125,    // Power
-        2400,   // Credits
-        75,     // Facility stability
-        80      // Research points
-    );
-
-    // Initialize the master anomaly catalog.
-    AnomalyDatabase testDatabase;
-    testDatabase.initializeCatalog();
-
-    // Create a distinctive anomaly registry for testing.
-    std::vector<Anomaly> testAnomalies;
-
-    testAnomalies.emplace_back(
-        1,
-        "The Whispering Archive",
-        "Test anomaly.",
-        85
-    );
-
-    testAnomalies.emplace_back(
-        2,
-        "The Forgotten Signal",
-        "Test anomaly.",
-        60
-    );
-
-    // Retrieve an additional anomaly from the master catalog.
-    const Anomaly* definition =
-        testDatabase.getAnomalyById(16);
-
-    if (definition != nullptr)
-    {
-        testAnomalies.emplace_back(
-            definition->getAnomalyId(),
-            definition->getAnomalyName(),
-            definition->getAnomalyDescription(),
-            72
-        );
-    }
-
-    // Replace the test facility's default registry.
-    testFacility.restoreAnomalies(testAnomalies);
-
-    // ================= Personnel Persistence Test ==============
-
-    // Construct all six staff specializations.
-    std::vector<std::unique_ptr<Staff>> testStaff;
-
-    testStaff.push_back(
-        std::make_unique<Researcher>("Morgan", 200, 12, true)
-    );
-
-    testStaff.push_back(
-        std::make_unique<Technician>("Alex", 150, 8, true)
-    );
-
-    testStaff.push_back(
-        std::make_unique<ContainmentSpecialist>("Jordan", 200, 15, true)
-    );
-
-    testStaff.push_back(
-        std::make_unique<SecurityOfficer>("Casey", 200, 10, true)
-    );
-
-    testStaff.push_back(
-        std::make_unique<MedicalOfficer>("Riley", 250, 18, true)
-    );
-
-    testStaff.push_back(
-        std::make_unique<MissionSpecialist>("Taylor", 300, 20, true)
-    );
-
-    // Assign distinctive IDs and condition values.
-    testStaff[0]->restoreStaffState(1, 85);
-    testStaff[1]->restoreStaffState(3, 70);
-    testStaff[2]->restoreStaffState(5, 60);
-    testStaff[3]->restoreStaffState(7, 45);
-    testStaff[4]->restoreStaffState(9, 90);
-    testStaff[5]->restoreStaffState(12, 95);
-
-    // Transfer personnel into the test facility.
-    testFacility.restoreStaffRoster(std::move(testStaff));
-
-    // ================= Test Upgrade State =======================
-
-// Define completed upgrade levels.
-    const std::vector<int> testUpgradeLevels =
-    {
-        2, 1, 0, 0
-    };
-
-    // Define active upgrade projects.
-    const std::vector<SavedUpgradeProject> testUpgradeProjects =
-    {
-        { 0, 3, 1,{ 1, 3 } }
-    };
-
-    // Restore the test upgrade state.
-    if (!testFacility.restoreFacilityUpgrades(
-        testUpgradeLevels,
-        testUpgradeProjects))
-    {
-        std::cout << "TEST UPGRADE SETUP FAILED\n";
-    }
-
-    // ================= Test Department State ====================
-
-// Define completed department construction states.
-    const std::vector<bool> testDepartments =
-    {
-        true,   // Operations Center
-        true,   // Research Laboratory
-        false,  // Engineering Workshop
-        false,  // Personnel Quarters
-        false,  // Medical Wing
-        false,  // Secure Storage
-        false,  // Containment Monitoring
-        false,  // Intelligence Division
-        false,  // Advanced Development Division
-        false   // Facility Expansion
-    };
-
-    // Define active department construction projects.
-    const std::vector<SavedDepartmentProject> testDepartmentProjects =
-    {
-        { 2, 1,{ 5, 7 } },
-        { 7, 4,{ 9, 12 } }
-    };
-
-    // Restore the test department state.
-    if (!testFacility.restoreFacilityDepartments(
-        testDepartments,
-        testDepartmentProjects))
-    {
-        std::cout << "TEST DEPARTMENT SETUP FAILED\n";
-    }
-
-    // Save the test facility.
-    if (SaveSystem::saveFacility(testFacility, testPath))
-    {
-        std::cout << "\nSAVE SUCCESSFUL\n";
-
-        // Change every resource before loading.
-        testFacility.restoreResources(1, 10, 50, 20, 0);
-        // Clear the anomaly registry before loading.
-        testFacility.restoreAnomalies(
-            std::vector<Anomaly>{}
-        );
-        // Clear completed departments and active construction.
-        testFacility.restoreFacilityDepartments(
-            std::vector<bool>(10, false),
-            std::vector<SavedDepartmentProject>{}
-        );
-        // Remove all personnel before loading.
-        testFacility.restoreStaffRoster(
-            std::vector<std::unique_ptr<Staff>>{}
-        );
-        // Clear upgrade levels and active construction.
-        testFacility.restoreFacilityUpgrades(
-            std::vector<int>{ 0, 0, 0, 0 },
-            std::vector<SavedUpgradeProject>{}
-        );
-
-        // Restore the previously saved resources.
-        if (SaveSystem::loadFacility(testFacility, testPath))
-        {
-            std::cout << "\nLOAD SUCCESSFUL\n\n";
-
-            std::cout << "Day: "
-                << testFacility.getCurrentDay() << '\n';
-
-            std::cout << "Power: "
-                << testFacility.getPower() << '\n';
-
-            std::cout << "Credits: "
-                << testFacility.getCredits() << '\n';
-
-            std::cout << "Stability: "
-                << testFacility.getFacilityStability() << '\n';
-
-            std::cout << "Research: "
-                << testFacility.getResearchPoints() << '\n';
-
-            // Display the restored anomaly registry.
-            std::cout << "\nRESTORED ANOMALY REGISTRY\n";
-
-            std::cout << "Registered Anomalies: "
-                << testFacility.getAnomalies().size()
-                << '\n';
-
-            for (const Anomaly& anomaly :
-                testFacility.getAnomalies())
-            {
-                std::cout << "ID: "
-                    << anomaly.getAnomalyId()
-                    << " | Name: "
-                    << anomaly.getAnomalyName()
-                    << " | Stability: "
-                    << anomaly.getStability()
-                    << '\n';
-            }
-
-            // Display the reconstructed personnel roster.
-            std::cout << "\nRESTORED PERSONNEL REGISTRY\n";
-
-            std::cout << "Registered Staff: "
-                << testFacility.getStaffCount()
-                << '\n';
-
-            for (const Staff* staff : testFacility.getStaffRoster())
-            {
-                std::cout << "ID: " << staff->getStaffId()
-                    << " | Name: " << staff->getStaffName()
-                    << " | Type: " << staff->getStaffType()
-                    << " | Cost: " << staff->getHiringCost()
-                    << " | Skill: " << staff->getSkillLevel()
-                    << " | Condition: " << staff->getStaffCondition()
-                    << '\n';
-
-                // Verify the reconstructed MissionSpecialist object.
-                const MissionSpecialist* specialist =
-                    dynamic_cast<const MissionSpecialist*>(staff);
-
-                if (specialist != nullptr)
-                {
-                    std::cout << "Mission Proficiency: "
-                        << specialist->getMissionProficiency()
-                        << "/100\n";
-                }
-            }
-
-            // ================= Restored Upgrade Levels ==================
-
-            std::cout << "\nRESTORED UPGRADE LEVELS\n";
-
-            for (int i = 0; i < 4; ++i)
-            {
-                std::cout << "Upgrade Type: " << i
-                    << " | Level: "
-                    << testFacility.getUpgradeLevel(i)
-                    << "/3\n";
-            }
-
-            // ================= Restored Active Upgrades =================
-
-            std::cout << "\nRESTORED ACTIVE UPGRADES\n";
-
-            const auto restoredProjects =
-                testFacility.getActiveProjects();
-
-            std::cout << "Active Projects: "
-                << restoredProjects.size() << '\n';
-
-            for (const FacilityProject* project : restoredProjects)
-            {
-                const FacilityUpgrade* upgrade =
-                    dynamic_cast<const FacilityUpgrade*>(project);
-
-                if (upgrade == nullptr)
-                {
-                    continue;
-                }
-
-                std::cout << upgrade->getProjectName()
-                    << " | Target Level: "
-                    << upgrade->getUpgradeLevel()
-                    << " | Days Remaining: "
-                    << upgrade->getDaysRemaining()
-                    << "/"
-                    << upgrade->getTotalDuration()
-                    << '\n';
-
-                std::cout << "Assigned Staff: ";
-
-                for (int staffID : upgrade->getAssignedStaffIds())
-                {
-                    std::cout << staffID << " ";
-                }
-
-                std::cout << '\n';
-            }
-
-            // ================= Restored Staff Availability ==============
-
-            std::cout << "\nRESTORED STAFF AVAILABILITY\n";
-
-            for (const Staff* staff : testFacility.getStaffRoster())
-            {
-                std::cout << "ID: " << staff->getStaffId()
-                    << " | " << staff->getStaffName()
-                    << " | "
-                    << (testFacility.isStaffAvailable(staff->getStaffId())
-                        ? "Available"
-                        : "Assigned")
-                    << '\n';
-            }
-
-            // ================= Restored Departments =====================
-
-            std::cout << "\nRESTORED DEPARTMENT STATES\n";
-
-            for (int i = 0; i < 10; ++i)
-            {
-                std::cout << "Department ID: " << i
-                    << " | "
-                    << (testFacility.isDepartmentBuilt(i)
-                        ? "Completed"
-                        : "Not Built")
-                    << '\n';
-            }
-
-            // ================= Restored Active Departments ==============
-
-            std::cout << "\nRESTORED ACTIVE DEPARTMENTS\n";
-
-            const auto restoredDepartments =
-                testFacility.getActiveDepartmentProjects();
-
-            std::cout << "Active Department Projects: "
-                << restoredDepartments.size() << '\n';
-
-            for (const FacilityDepartmentProject* project :
-                restoredDepartments)
-            {
-                std::cout << project->getProjectName()
-                    << " | Days Remaining: "
-                    << project->getDaysRemaining()
-                    << "/"
-                    << project->getTotalDuration()
-                    << '\n';
-
-                std::cout << "Assigned Staff: ";
-
-                for (int staffID : project->getAssignedStaffIds())
-                {
-                    std::cout << staffID << " ";
-                }
-
-                std::cout << '\n';
-            }
-
-            // ================= Post-Load Upgrade Progression ============
-
-            std::cout << "\nPOST-LOAD UPGRADE PROGRESSION\n";
-
-            // Advance construction by one day.
-            testFacility.processFacilityUpgrades();
-
-            // Verify the completed upgrade level.
-            std::cout << "\nPower Infrastructure Level: "
-                << testFacility.getUpgradeLevel(0)
-                << "/3\n";
-
-            // Verify remaining active construction.
-            const auto remainingProjects =
-                testFacility.getActiveProjects();
-
-            std::cout << "Remaining Active Projects: "
-                << remainingProjects.size() << '\n';
-
-            for (const FacilityProject* project : remainingProjects)
-            {
-                std::cout << project->getProjectName()
-                    << " | Days Remaining: "
-                    << project->getDaysRemaining()
-                    << '\n';
-            }
-
-            // Verify personnel release and retained assignments.
-            std::cout << "\nPOST-COMPLETION STAFF AVAILABILITY\n";
-
-            for (const Staff* staff : testFacility.getStaffRoster())
-            {
-                std::cout << "ID: " << staff->getStaffId()
-                    << " | " << staff->getStaffName()
-                    << " | "
-                    << (testFacility.isStaffAvailable(staff->getStaffId())
-                        ? "Available"
-                        : "Assigned")
-                    << '\n';
-            }
-
-            // ================= Post-Load Department Progression =========
-
-            std::cout << "\nPOST-LOAD DEPARTMENT PROGRESSION\n";
-
-            // Advance restored department construction by one day.
-            testFacility.processDepartmentConstruction();
-
-            // Verify Engineering Workshop completion.
-            std::cout << "\nEngineering Workshop: "
-                << (testFacility.isDepartmentBuilt(2)
-                    ? "Completed"
-                    : "Not Built")
-                << '\n';
-
-            // Retrieve remaining department construction projects.
-            const auto remainingDepartments =
-                testFacility.getActiveDepartmentProjects();
-
-            std::cout << "Remaining Department Projects: "
-                << remainingDepartments.size() << '\n';
-
-            for (const FacilityDepartmentProject* project :
-                remainingDepartments)
-            {
-                std::cout << project->getProjectName()
-                    << " | Days Remaining: "
-                    << project->getDaysRemaining()
-                    << '\n';
-            }
-
-            // Verify personnel availability after department completion.
-            std::cout << "\nPOST-DEPARTMENT STAFF AVAILABILITY\n";
-
-            for (const Staff* staff : testFacility.getStaffRoster())
-            {
-                std::cout << "ID: " << staff->getStaffId()
-                    << " | " << staff->getStaffName()
-                    << " | "
-                    << (testFacility.isStaffAvailable(staff->getStaffId())
-                        ? "Available"
-                        : "Assigned")
-                    << '\n';
-            }
-        }
-        else
-        {
-            std::cout << "\nLOAD FAILED\n";
-        }
-    }
-    else
-    {
-        std::cout << "\nSAVE FAILED\n";
-    }
-
-    std::cout << "\nPress ENTER to continue...";
-    std::cin.get();
-
-    // ================= End Temporary Save/Load Test =============
-
     // Play the background music assigned to the current facility day.
     Sound::PlayDailyMusic(facility.getCurrentDay());
 

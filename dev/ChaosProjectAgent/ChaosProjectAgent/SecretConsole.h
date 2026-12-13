@@ -24,9 +24,6 @@ private:
     // Record that the Secret Console has been accessed.
     void markAsAccessed();
 
-    // Determine whether the Secret Console has been accessed.
-    bool hasBeenAccessed() const;
-
     // ================= Communication Displays ===================
 
     // Display unread transmissions or previously read messages.
@@ -40,7 +37,17 @@ private:
 public:
     // ===================== Constructor ======================
 
+    // ===================== Constructor ======================
+
     SecretConsole();
+
+    // ================= Console Access Management ============
+
+    // Determine whether the Secret Console has been accessed.
+    bool hasBeenAccessed() const;
+
+    // Restore the saved restricted console access state.
+    void restoreAccessState(bool saved_accessed);
 
     // ================= Console Navigation =======================
 
@@ -56,8 +63,6 @@ public:
 
     // Process scheduled anomaly communications.
     void processDailyCommunications(int currentDay);
-
-    
 
     // ================= Communication Management =============
 

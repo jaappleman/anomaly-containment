@@ -379,6 +379,11 @@ public:
         const std::vector<SavedDepartmentProject>& saved_projects
     );
 
+    // Restore mission personnel assignments.
+    bool restoreMissionAssignments(
+        const std::vector<MissionAssignment>& saved_assignments
+    );
+
     // ================= Daily Operations Reporting ===============
 
     // Retrieve daily department construction progress.

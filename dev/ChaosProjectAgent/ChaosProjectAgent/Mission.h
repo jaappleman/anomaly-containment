@@ -120,4 +120,15 @@ public:
 
     // Mark mission reward processing as completed.
     bool markRewardsProcessed();
+
+    // ================= State Restoration =======================
+
+    // Restore persistent mission status and progression.
+    bool restoreMissionState(
+        int saved_days_remaining,
+        bool saved_is_active,
+        bool saved_is_completed,
+        MissionOutcome saved_outcome,
+        bool saved_rewards_processed
+    );
 };
