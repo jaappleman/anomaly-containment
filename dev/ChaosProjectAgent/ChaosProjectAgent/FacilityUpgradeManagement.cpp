@@ -451,12 +451,12 @@ void Facility::displayFacilityUpgrades() const
     };
 
     // Position the upgrade information beneath the selection menu.
-    Helper::MoveCursor(60, 29);
+    Helper::MoveCursor(60, 28);
 
     std::cout << "========= COMPLETED UPGRADE LEVELS ========";
 
     // Display current upgrade levels.
-    short displayRow = 31;
+    short displayRow = 30;
 
     for (int i = 0; i < static_cast<int>(facilityUpgradeLevels.size()); i++)
     {

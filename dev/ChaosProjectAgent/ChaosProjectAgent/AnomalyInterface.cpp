@@ -48,7 +48,7 @@ void AnomalyInterface::displayAnomalyRegistry()
         const int totalPages = facility.getAnomalyPageCount();
 
         // Display the current page of registered anomalies.
-        facility.displayAnomalies(14, currentPage);
+        facility.displayAnomalies(12, currentPage);
 
         // Position navigation beneath the anomaly entries.
         short displayRow = Helper::GetCursorPosition().Y + 1;
@@ -61,30 +61,29 @@ void AnomalyInterface::displayAnomalyRegistry()
             << " of "
             << totalPages;
 
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "\tNothing escapes observation."
+            << Helper::RESET;
+
         // Display previous-page navigation.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "[1] Previous Page";
+        std::cout << " [1] Previous Page";
 
         if (currentPage == 0)
         {
-            std::cout << " (Unavailable)";
+            std::cout << Helper::ITALIC << " (None)" << Helper::RESET;
         }
 
-        // Display next-page navigation.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[2] Next Page";
+        std::cout << " [2] Next Page";
 
         if (currentPage >= totalPages - 1)
         {
-            std::cout << " (Unavailable)";
+            std::cout << Helper::ITALIC << " (None)" << Helper::RESET;
         }
 
-        // Display return navigation.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[SPACE] Return";
+        std::cout << " [SPACE] Return";
 
         // Display the standard navigation divider.
         Helper::MoveCursor(60, displayRow++);
@@ -245,7 +244,7 @@ void AnomalyInterface::displayAnomalyViewer()
 {
     // Define the right-hand panel position.
     constexpr short panelStart = 60;
-    constexpr short panelTop = 14;
+    constexpr short panelTop = 12;
 
     // Retrieve the collected anomalies.
     const std::vector<Anomaly>& anomalies =
@@ -434,7 +433,7 @@ void AnomalyInterface::performAnomalyMaintenance()
         const int totalPages = facility.getAnomalyPageCount();
 
         // Display the current page of registered anomalies.
-        facility.displayAnomalies(14, currentPage);
+        facility.displayAnomalies(12, currentPage);
 
         // Position navigation beneath the anomaly entries.
         short displayRow = Helper::GetCursorPosition().Y + 1;
@@ -447,30 +446,29 @@ void AnomalyInterface::performAnomalyMaintenance()
             << " of "
             << totalPages;
 
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "\tContainment precedes comprehension."
+            << Helper::RESET;
+
         // Display previous-page navigation.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "[P] Previous Page";
+        std::cout << " [P] Previous Page";
 
         if (currentPage == 0)
         {
-            std::cout << " (Unavailable)";
+            std::cout << Helper::ITALIC << " (None)" << Helper::RESET;
         }
 
-        // Display next-page navigation.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[N] Next Page";
+        std::cout << " [N] Next Page";
 
         if (currentPage >= totalPages - 1)
         {
-            std::cout << " (Unavailable)";
+            std::cout << Helper::ITALIC << " (None)" << Helper::RESET;
         }
 
-        // Display return navigation.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[SPACE] Return";
+        std::cout << " [SPACE] Return";
 
         // Display the standard navigation divider.
         Helper::MoveCursor(60, displayRow++);

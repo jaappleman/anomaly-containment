@@ -247,7 +247,7 @@ void Game::displayContinuityMid()
     Helper::RenderPositionedText(
         artworkOutputPersistence,
         60,
-        11,
+        8,
         true);
 
     // Restore the default console formatting.
@@ -554,7 +554,8 @@ void Game::displayContinuityBriefing() const
         << Helper::RESET
         << "\n"
         << "Welcome back, Personnel.\n"
-        << Helper::GRAY
+        << Helper::STEEL_BLUE
+        << Helper::ITALIC
         << "Your absence has been recorded.\n"
         << Helper::RESET
         << "\n";
@@ -738,7 +739,7 @@ bool Game::selectCampaign()
                     << Helper::RESET
                     << "\n"
                     << Helper::ITALIC
-                    << Helper::GRAY
+                    << Helper::STEEL_BLUE
                     << "Progress is temporary.\n"
                     << Helper::WHITE
                     << "Continuity is mandatory.\n"
@@ -829,7 +830,7 @@ void Game::processMenuAction(
     COORD& menuInputPosition)
 {
     // Play confirmation audio for standard menu selections.
-// Field Operations and shutdown handle their own audio.
+    // Field Operations and shutdown handle their own audio.
     if (choice >= 1 && choice <= 13 &&
         choice != 11 && choice != 13)
     {
@@ -1070,8 +1071,16 @@ void Game::processMenuAction(
             << "The facility must persist."
             << Helper::RESET;
 
-        // Display the facility shutdown message.
+        // Display the Foundation's shutdown doctrine.
         Helper::MoveCursor(60, 46);
+
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Operations cease. The mission does not."
+            << Helper::RESET;
+
+        // Display the facility shutdown message.
+        Helper::MoveCursor(60, 48);
 
         std::cout << "Shutting down facility systems..."
             << std::flush;
@@ -1171,6 +1180,13 @@ void Game::displayMainMenu()
 {
     Helper::AnomalyMenuIcon();
     std::cout << Helper::SCARLET << "\n========================== anomaly//containment ==\n" << Helper::RESET;
+
+    // Display the Foundation's official motto.
+    std::cout << Helper::STEEL_BLUE
+        << Helper::ITALIC
+        << "Order through understanding.\n"
+        << Helper::RESET;
+
     std::cout << "1. View Facility Status\n";
     std::cout << "2. View Anomaly Status\n";
     std::cout << "3. View Anomaly Art\n";

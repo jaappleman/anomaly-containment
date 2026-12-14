@@ -78,40 +78,37 @@ void StaffInterface::displayStaffRoster(
         short displayRow =
             Helper::GetCursorPosition().Y + 0;
 
-        // Display the current page and total page count.
-        Helper::MoveCursor(60, displayRow);
+        // Display the Foundation's personnel doctrine.
+        Helper::MoveCursor(60, displayRow++);
 
         std::cout << "Page: "
             << currentPage + 1
             << " of "
             << totalPages;
-
-        displayRow++;
+        
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "\tIndividuals serve. The institution endures."
+            << Helper::RESET;
 
         // Display previous page navigation.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "[1] Previous Page";
+        std::cout << " [1] Previous Page";
 
         if (currentPage == 0)
         {
-            std::cout << " (Unavailable)";
+            std::cout << " (None)";
         }
 
-        // Display next page navigation.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[2] Next Page";
+        std::cout << " [2] Next Page";
 
         if (currentPage >= totalPages - 1)
         {
-            std::cout << " (Unavailable)";
+            std::cout << " (None)";
         }
 
-        // Display the return option.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[SPACE] Return";
+        std::cout << " [SPACE] Return";
 
         // Display the navigation divider.
         Helper::MoveCursor(60, displayRow++);
@@ -482,27 +479,21 @@ void StaffInterface::dismissStaff()
         // Display previous page navigation.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "[P] Previous Page";
+        std::cout << " [P] Previous Page";
 
         if (currentPage == 0)
         {
-            std::cout << " (Unavailable)";
+            std::cout << " (None)";
         }
 
-        // Display next page navigation.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[N] Next Page";
+        std::cout << " [N] Next Page";
 
         if (currentPage >= totalPages - 1)
         {
-            std::cout << " (Unavailable)";
+            std::cout << " (None)";
         }
 
-        // Display the return option.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "[SPACE] Return";
+        std::cout << " [SPACE] Return";
 
         // Display the navigation divider.
         Helper::MoveCursor(60, displayRow++);

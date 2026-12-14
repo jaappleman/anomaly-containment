@@ -392,6 +392,13 @@ namespace StartupSequence
         // Display the C.H.A.O.S. artwork.
         Helper::ChaosFoundation();
 
+        // Display the Foundation's continuity doctrine.
+        std::cout << "\n"
+            << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Every beginning is a continuation.\n"
+            << Helper::RESET;
+
         // Initialize the user environment.
         if (!skipLoading)
         {

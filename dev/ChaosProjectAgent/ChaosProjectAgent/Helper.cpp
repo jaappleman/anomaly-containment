@@ -80,38 +80,38 @@ namespace Helper
     {
         std::cout << CRIMSON << R"ART(
 
-                                @@
-                               @@@@
-                              @@@@@@
-                                @@
-                @@@@@           @@            @@@@@
-                @@@@            @@             @@@@
-                @@@@@           @@            @@@@@
-                @   @@@         @@          @@@   @
-                      @@@    @@@@@@@@@    @@@
-                        @@@@@@@@@@@@@@@@@@@
-                         @@@           @@@
-                        @@@             @@@
-                       @@@               @@@
-            @         @@@                 @@@         @
-           @@        @@@                   @@@        @@
-          @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
-          @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
-           @@        @@@                   @@@        @@
-            @         @@@                 @@@         @
-                       @@@               @@@
-                        @@@             @@@
-                         @@@           @@@
-                        @@@@@@@@@@@@@@@@@@@
-                      @@@    @@@@@@@@@    @@@
-                @   @@@         @@          @@@   @
-                @@@@@           @@            @@@@@
-                @@@@            @@             @@@@
-                @@@@@           @@            @@@@@
-                                @@
-                              @@@@@@
-                               @@@@
-                                @@                                       
+                           @@
+                          @@@@
+                         @@@@@@
+                           @@
+           @@@@@           @@            @@@@@
+           @@@@            @@             @@@@
+           @@@@@           @@            @@@@@
+           @   @@@         @@          @@@   @
+                 @@@    @@@@@@@@@    @@@
+                   @@@@@@@@@@@@@@@@@@@
+                    @@@           @@@
+                   @@@             @@@
+                  @@@               @@@
+       @         @@@                 @@@         @
+      @@        @@@                   @@@        @@
+     @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
+     @@@@@@@@@@@@@@                   @@@@@@@@@@@@@@
+      @@        @@@                   @@@        @@
+       @         @@@                 @@@         @
+                  @@@               @@@
+                   @@@             @@@
+                    @@@           @@@
+                   @@@@@@@@@@@@@@@@@@@
+                 @@@    @@@@@@@@@    @@@
+           @   @@@         @@          @@@   @
+           @@@@@           @@            @@@@@
+           @@@@            @@             @@@@
+           @@@@@           @@            @@@@@
+                           @@
+                         @@@@@@
+                          @@@@
+                           @@                                       
                  
 )ART" << RESET;
     }
@@ -205,18 +205,18 @@ namespace Helper
            @@@@@           @@            @@@@@
            @   @@@         @@          @@@   @
                  @@@    @@@@@@@@@    @@@
-                   @@@@@@@@@@@@@@@@@@@
-                    @@@     )ART" << BRIGHT_ORANGE << R"ART(@)ART" << CRIMSON << R"ART(     @@@
-                   @@@     )ART" << BRIGHT_ORANGE << R"ART(@@@)ART" << CRIMSON << R"ART(     @@@
-                  @@@     )ART" << BRIGHT_ORANGE << R"ART(@@ @@)ART" << CRIMSON << R"ART(     @@@
-       @         @@@     )ART" << BRIGHT_ORANGE << R"ART(@@   @@)ART" << CRIMSON << R"ART(     @@@         @
-      @@        @@@     )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART( @ @)ART" << RESET << BRIGHT_ORANGE << R"ART( @@)ART" << CRIMSON << R"ART(     @@@        @@
-     @@@@@@@@@@@@@@    )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(  @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(  @@)ART" << CRIMSON << R"ART(    @@@@@@@@@@@@@@
-     @@@@@@@@@@@@@@   )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(   @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(   @@)ART" << CRIMSON << R"ART(   @@@@@@@@@@@@@@
-      @@        @@@  )ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(    @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(    @@)ART" << CRIMSON << R"ART(  @@@        @@
-       @         @@@)ART" << BRIGHT_ORANGE << R"ART(@@             @@)ART" << CRIMSON << R"ART(@@@         @
-                  @)ART" << BRIGHT_ORANGE << R"ART(@@)ART" << BLINK << CRIMSON << R"ART(      @ @)ART" << RESET << BRIGHT_ORANGE << R"ART(      @@)ART" << CRIMSON << R"ART(@
-                  )ART" << BRIGHT_ORANGE << R"ART(@@@@@@@@@@@@@@@@@@@@@)ART" << CRIMSON << R"ART(
+                   @@@@@@@@@)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@@@@@@@@@
+                    @@@    )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(     @@@
+                   @@@    )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@ @)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(     @@@
+                  @@@    )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@   @)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(     @@@
+       @         @@@    )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@)ART" << BLINK << CRIMSON << R"ART(  @  )ART" << RESET << CRIMSON << R"ART(@)ART" << BLINK << RESET << R"ART(@)ART" << CRIMSON << R"ART(     @@@         @
+      @@        @@@    )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@)ART" << BLINK << CRIMSON << R"ART(   @   )ART" << RESET << CRIMSON << R"ART(@)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(     @@@        @@
+     @@@@@@@@@@@@@@   )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@)ART" << BLINK << CRIMSON << R"ART(    @    )ART" << RESET << CRIMSON << R"ART(@)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(    @@@@@@@@@@@@@@
+     @@@@@@@@@@@@@@  )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@           @)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(   @@@@@@@@@@@@@@
+      @@        @@@ )ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@)ART" << BLINK << CRIMSON << R"ART(      @      )ART" << RESET << CRIMSON << R"ART(@)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(  @@@        @@
+       @         @@)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@               @)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@@@
+                 @)ART" << RESET << R"ART(@)ART" << CRIMSON << R"ART(@@@@@@@@@@@@@@@@@@@)ART" << BLINK << RESET << R"ART(@)ART" << CRIMSON << R"ART(@
+                 )ART" << RESET << R"ART(@@@@@@@@@@@@@@@@@@@@@@@)ART" << CRIMSON << R"ART(
                     @@@           @@@
                    @@@@@@@@@@@@@@@@@@@
                  @@@    @@@@@@@@@    @@@

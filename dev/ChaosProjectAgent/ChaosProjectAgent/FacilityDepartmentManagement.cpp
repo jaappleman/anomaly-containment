@@ -604,101 +604,95 @@ bool Facility::restoreFacilityDepartments(
     return true;
 }
 
+// Display departments and their contextual construction requirements.
 void Facility::displayFacilityDepartments() const
 {
-    // Define department names.
-    const std::string departmentNames[] =
-    {
-        "Operations Center",
-        "Research Laboratory",
-        "Engineering Workshop",
-        "Personnel Quarters",
-        "Medical Wing",
-        "Secure Storage",
-        "Containment Monitoring",
-        "Intelligence Division",
-        "Advanced Development Division",
-        "Facility Expansion"
-    };
-
-    // Define department prerequisites.
-    const std::string departmentPrerequisiteNames[] =
-    {
-        "None",
-        "None",
-        "Research Laboratory",
-        "None",
-        "Personnel Quarters",
-        "Operations Center",
-        "Research Laboratory",
-        "Operations Center",
-        "Engineering Workshop + Containment Monitoring",
-        "Intelligence Division + Advanced Development Division"
-    };
-
-
-    // Display each department using a compact two-line layout.
-
-    // Display each department using a compact two-line layout.
     for (int i = 0; i < 10; i++)
     {
-        // Display the department name and unlock information.
+        // Display the department name.
         std::cout << "[" << i + 1 << "] "
-            << departmentNames[i];
+            << departmentSpecifications[i].departmentName;
 
-        // Display the department's unlock status.
-        if (areDepartmentPrerequisitesMet(i))
+        // Display completed departments using a single line.
+        if (isDepartmentBuilt(i))
         {
-            std::cout << " | Unlock: AVAILABLE\n";
-        }
-        else
-        {
-            std::cout << " | Unlock: LOCKED"
-                << " | Requires: "
-                << departmentPrerequisiteNames[i]
-                << "\n";
+            std::cout << " | COMPLETED\n";
+            continue;
         }
 
-        // Display construction requirements on the second line.
+        // Display outstanding prerequisites for locked departments.
+        if (!areDepartmentPrerequisitesMet(i))
+        {
+            std::cout << " | Unlock: LOCKED\n";
+            std::cout << "    Requires: ";
+
+            const DepartmentPrerequisite& prerequisites =
+                departmentPrerequisites[i];
+
+            bool requirementDisplayed = false;
+
+            // Display the first outstanding prerequisite.
+            if (prerequisites.prerequisite1 != -1 &&
+                !isDepartmentBuilt(prerequisites.prerequisite1))
+            {
+                std::cout << departmentSpecifications[
+                    prerequisites.prerequisite1].departmentName;
+
+                requirementDisplayed = true;
+            }
+
+            // Display the second outstanding prerequisite.
+            if (prerequisites.prerequisite2 != -1 &&
+                !isDepartmentBuilt(prerequisites.prerequisite2))
+            {
+                if (requirementDisplayed)
+                {
+                    std::cout << " + ";
+                }
+
+                std::cout << departmentSpecifications[
+                    prerequisites.prerequisite2].departmentName;
+            }
+
+            std::cout << "\n";
+
+            // Skip construction details until prerequisites are met.
+            continue;
+        }
+
+        // Confirm that department prerequisites have been met.
+        std::cout << " | Unlock: AVAILABLE\n";
+
+        bool constructionActive = false;
+
+        // Display only construction status for active projects.
+        for (const auto& project : activeDepartmentProjects)
+        {
+            if (project->getDepartmentType() == i)
+            {
+                constructionActive = true;
+
+                std::cout << "    Status: UNDER CONSTRUCTION"
+                    << " (" << project->getDaysRemaining()
+                    << " days remaining)\n";
+
+                break;
+            }
+        }
+
+        // Skip construction requirements for active projects.
+        if (constructionActive)
+        {
+            continue;
+        }
+
+        // Display requirements for departments awaiting construction.
         std::cout << "    Cost: "
             << getDepartmentCost(i)
             << " credits | Staff: "
             << getDepartmentRequiredStaff(i)
             << " | Duration: "
             << getDepartmentDuration(i)
-            << " days | Status: ";
-
-        // Display the current construction status.
-        if (isDepartmentBuilt(i))
-        {
-            std::cout << "COMPLETED\n";
-        }
-        else
-        {
-            bool constructionActive = false;
-
-            // Check whether this department is under construction.
-            for (const auto& project : activeDepartmentProjects)
-            {
-                if (project->getDepartmentType() == i)
-                {
-                    constructionActive = true;
-
-                    std::cout << "UNDER CONSTRUCTION"
-                        << " (" << project->getDaysRemaining()
-                        << " days remaining)";
-
-                    break;
-                }
-            }
-
-            // Display NOT BUILT when construction has not started.
-            if (!constructionActive)
-            {
-                std::cout << "NOT BUILT";
-            }
-
-            std::cout << "\n";
-        }
+            << " days | Status: NOT BUILT\n";
     }
 }

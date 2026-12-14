@@ -49,6 +49,9 @@ bool RandomEvent::processDailyEvent(Facility& facility)
     std::string eventDescription;
     std::ostringstream consequences;
 
+    // Limit individual anomaly entries in emergency broadcasts.
+    constexpr int maxDisplayedAnomalies = 15;
+
     // Automatically display positive signs for resource gains.
     consequences << std::showpos;
 
@@ -63,7 +66,7 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "UNEXPECTED APPROPRIATION";
 
         eventDescription =
-            "An unanticipated government funding allocation "
+            "An unanticipated government funding allocation \n"
             "has been approved.\n\n"
             "No explanation accompanies the authorization.\n"
             "The originating department could not be identified.";
@@ -83,9 +86,9 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "RESIDUAL RESONANCE";
 
         eventDescription =
-            "An unexplained energy fluctuation has replenished "
+            "An unexplained energy fluctuation has replenished \n"
             "the facility's power reserves.\n\n"
-            "Engineering personnel have confirmed that the "
+            "Engineering personnel have confirmed that the \n"
             "energy originated from an unknown source.";
 
         const int previousPower = facility.getPower();
@@ -103,9 +106,9 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "SCIENTIFIC BREAKTHROUGH";
 
         eventDescription =
-            "Previously unrelated research observations have "
+            "Previously unrelated research observations have \n"
             "produced an unexpected scientific advancement.\n\n"
-            "Several theoretical models have been validated "
+            "Several theoretical models have been validated \n"
             "without conventional experimentation.";
 
         const int previousResearch =
@@ -124,9 +127,9 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "STRUCTURAL EQUILIBRIUM";
 
         eventDescription =
-            "Facility monitoring systems report an unexplained "
+            "Facility monitoring systems report an unexplained \n"
             "improvement in structural integrity.\n\n"
-            "Previously documented structural irregularities "
+            "Previously documented structural irregularities \n"
             "appear to have corrected themselves.";
 
         const int previousStability =
@@ -146,13 +149,15 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "THE QUIET INTERVAL";
 
         eventDescription =
-            "All registered anomalies have entered an unusual "
+            "All registered anomalies have entered an unusual \n"
             "period of synchronized inactivity.\n\n"
-            "Containment monitoring systems report improved "
+            "Containment monitoring systems report improved \n"
             "stability throughout the facility.\n\n"
             "The reason for this collective behavior is unknown.";
 
-        // Apply the stability improvement to every anomaly.
+        int affectedAnomalies = 0;
+
+        // Apply the stability improvement to every registered anomaly.
         for (const Anomaly& registeredAnomaly :
             facility.getAnomalies())
         {
@@ -169,18 +174,48 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
             anomaly->adjustStability(10);
 
-            consequences << std::noshowpos
-                << "AX"
-                << std::setfill('0')
-                << std::setw(3)
-                << anomaly->getAnomalyId()
-                << std::setfill(' ')
-                << " | "
-                << anomaly->getAnomalyName()
-                << " | Stability: "
-                << std::showpos
-                << anomaly->getStability() - previousStability
-                << " percentage points\n";
+            const int stabilityChange =
+                anomaly->getStability() - previousStability;
+
+            // Skip anomalies whose stability did not change.
+            if (stabilityChange == 0)
+            {
+                continue;
+            }
+
+            affectedAnomalies++;
+
+            // Display only the first 15 affected anomalies.
+            if (affectedAnomalies <= maxDisplayedAnomalies)
+            {
+                consequences << std::noshowpos
+                    << "AX"
+                    << std::setfill('0')
+                    << std::setw(3)
+                    << anomaly->getAnomalyId()
+                    << std::setfill(' ')
+                    << " | "
+                    << anomaly->getAnomalyName()
+                    << " | Stability: "
+                    << std::showpos
+                    << stabilityChange
+                    << " percentage points\n";
+            }
+        }
+
+        // Summarize the total number of affected anomalies.
+        consequences << std::noshowpos
+            << "\nTotal Anomalies Improved: "
+            << affectedAnomalies << "\n";
+
+        // Notify the director when additional entries are omitted.
+        if (affectedAnomalies > maxDisplayedAnomalies)
+        {
+            consequences
+                << "Display limited to "
+                << maxDisplayedAnomalies << " anomalies.\n"
+                << "Stability improvements applied to all eligible \n"
+                << "registered anomalies.\n";
         }
 
         break;
@@ -191,9 +226,9 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "EMERGENCY EXPENDITURE";
 
         eventDescription =
-            "An unexpected infrastructure fault has required "
+            "An unexpected infrastructure fault has required \n"
             "immediate emergency expenditure.\n\n"
-            "The necessary funds have been withdrawn from "
+            "The necessary funds have been withdrawn from \n"
             "the facility's operational budget.";
 
         const int previousCredits = facility.getCredits();
@@ -211,10 +246,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "THE BLACKOUT";
 
         eventDescription =
-            "An unidentified electrical disturbance has "
+            "An unidentified electrical disturbance has \n"
             "depleted the facility's power reserves.\n\n"
-            "Engineering personnel report that several "
-            "monitoring systems briefly recorded impossible "
+            "Engineering personnel report that several \n"
+            "monitoring systems briefly recorded impossible \n"
             "electrical readings.";
 
         const int previousPower = facility.getPower();
@@ -232,7 +267,7 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "CORRUPTED RECORDS";
 
         eventDescription =
-            "Several research archives now contain "
+            "Several research archives now contain \n"
             "contradictory and unintelligible information.\n\n"
             "Affected records have been quarantined.\n"
             "Recovery of the original information has failed.";
@@ -260,9 +295,9 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "STRUCTURAL DISPLACEMENT";
 
         eventDescription =
-            "Internal facility measurements no longer "
+            "Internal facility measurements no longer \n"
             "correspond to the original architectural plans.\n\n"
-            "Several corridors have inexplicably changed "
+            "Several corridors have inexplicably changed \n"
             "dimensions.\n\n"
             "The origin of this phenomenon remains unknown.";
 
@@ -283,13 +318,15 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         eventName = "CONTAINMENT RESONANCE";
 
         eventDescription =
-            "An unidentified frequency has propagated "
+            "An unidentified frequency has propagated \n"
             "throughout the containment sectors.\n\n"
-            "Monitoring equipment has registered a simultaneous "
+            "Monitoring equipment has registered a simultaneous \n"
             "deterioration in anomaly stability.\n\n"
             "The source of the transmission remains unidentified.";
 
-        // Apply the stability penalty to every anomaly.
+        int affectedAnomalies = 0;
+
+        // Apply the stability penalty to every registered anomaly.
         for (const Anomaly& registeredAnomaly :
             facility.getAnomalies())
         {
@@ -306,18 +343,48 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
             anomaly->adjustStability(-10);
 
-            consequences << std::noshowpos
-                << "AX"
-                << std::setfill('0')
-                << std::setw(3)
-                << anomaly->getAnomalyId()
-                << std::setfill(' ')
-                << " | "
-                << anomaly->getAnomalyName()
-                << " | Stability: "
-                << std::showpos
-                << anomaly->getStability() - previousStability
-                << " percentage points\n";
+            const int stabilityChange =
+                anomaly->getStability() - previousStability;
+
+            // Skip anomalies whose stability did not change.
+            if (stabilityChange == 0)
+            {
+                continue;
+            }
+
+            affectedAnomalies++;
+
+            // Display only the first 15 affected anomalies.
+            if (affectedAnomalies <= maxDisplayedAnomalies)
+            {
+                consequences << std::noshowpos
+                    << "AX"
+                    << std::setfill('0')
+                    << std::setw(3)
+                    << anomaly->getAnomalyId()
+                    << std::setfill(' ')
+                    << " | "
+                    << anomaly->getAnomalyName()
+                    << " | Stability: "
+                    << std::showpos
+                    << stabilityChange
+                    << " percentage points\n";
+            }
+        }
+
+        // Summarize the total number of affected anomalies.
+        consequences << std::noshowpos
+            << "\nTotal Anomalies Destabilized: "
+            << affectedAnomalies << "\n";
+
+        // Notify the director when additional entries are omitted.
+        if (affectedAnomalies > maxDisplayedAnomalies)
+        {
+            consequences
+                << "Display limited to "
+                << maxDisplayedAnomalies << " anomalies.\n"
+                << "Stability penalties applied to all eligible \n"
+                << "registered anomalies.\n";
         }
 
         break;
@@ -350,7 +417,13 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         << "================== C.H.A.O.S. EMERGENCY BROADCAST =================="
         << Helper::RESET;
 
-    displayRow++;
+    // Display the Foundation's emergency operations doctrine.
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << Helper::ITALIC
+        << "Order is maintained, not guaranteed."
+        << Helper::RESET;
 
     // Display the terminal override notification.
     Helper::MoveCursor(panelStart, displayRow++);

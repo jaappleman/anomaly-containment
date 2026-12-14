@@ -99,7 +99,7 @@ void SecretConsole::run(bool asphodelUnlocked)
 
     std::cout << Helper::CRIMSON;
 
-    Helper::ChaosFoundation();
+    Helper::ChaosBlank();
 
     std::cout << Helper::RESET;
 
@@ -118,6 +118,15 @@ void SecretConsole::run(bool asphodelUnlocked)
         std::cout << "====================================="
             << " C.H.A.O.S. INTERNAL TERMINAL "
             << "====";
+
+        // Display the Foundation's restricted access doctrine.
+        Helper::MoveCursor(panelStart, 1);
+
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Not all knowledge is authorized."
+            << Helper::RESET
+            << Helper::CRIMSON;
 
         Helper::MoveCursor(panelStart, 2);
         std::cout << "RESTRICTED ACCESS";
@@ -173,6 +182,15 @@ void SecretConsole::run(bool asphodelUnlocked)
             std::cout << "=============================================="
                 << " SYSTEM DIAGNOSTICS "
                 << "====";
+
+            // Display the Foundation's verification doctrine.
+            Helper::MoveCursor(panelStart, 1);
+
+            std::cout << Helper::STEEL_BLUE
+                << Helper::ITALIC
+                << "Trust nothing. Verify everything."
+                << Helper::RESET
+                << Helper::CRIMSON;
 
             Helper::MoveCursor(panelStart, 2);
             std::cout << "Facility connection: ACTIVE";

@@ -66,34 +66,46 @@ void GameplayGuide::displayPage(
         break;
 
     case 1:
-        displayAnomalyContainment(displayRow);
+        displayFoundationDoctrines(displayRow);
         break;
 
     case 2:
-        displayFacilityResources(displayRow);
+        displayInstitutionalAuthority(displayRow);
         break;
 
     case 3:
-        displayPersonnelManagement(displayRow);
+        displayAnomalyContainment(displayRow);
         break;
 
     case 4:
-        displayFacilityDevelopment(displayRow);
+        displayFacilityResources(displayRow);
         break;
 
     case 5:
-        displayAnomalyResearch(displayRow);
+        displayPersonnelManagement(displayRow);
         break;
 
     case 6:
-        displayFieldOperations(displayRow);
+        displayFacilityDevelopment(displayRow);
         break;
 
     case 7:
-        displayDailyOperations(displayRow);
+        displayAnomalyResearch(displayRow);
         break;
 
     case 8:
+        displayFieldOperations(displayRow);
+        break;
+
+    case 9:
+        displayDailyOperations(displayRow);
+        break;
+
+    case 10:
+        displayArchivalContinuity(displayRow);
+        break;
+
+    case 11:
         displayDirectorProcedures(displayRow);
         break;
 
@@ -209,6 +221,247 @@ void GameplayGuide::displayIntroduction(
         << Helper::RESET;
 }
 
+// Establish the four foundational doctrines of C.H.A.O.S.
+void GameplayGuide::displayFoundationDoctrines(
+        short& displayRow
+    ) const
+{
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 02 // FOUNDATION OPERATIONAL DOCTRINES"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "The Foundation operates under four immutable doctrines.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "These principles govern every authorized operation.";
+
+    displayRow++;
+
+    // Doctrine I: Observation.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE I // OBSERVE"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Nothing escapes observation."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Document the unexpected. Recognize deviations.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Never mistake the absence of evidence";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "for the absence of an anomaly.";
+
+    displayRow++;
+
+    // Doctrine II: Understanding.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE II // UNDERSTAND"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Knowledge is acquired. Certainty is earned."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Question assumptions. Verify findings.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Understanding is a responsibility, not a privilege.";
+
+    displayRow++;
+
+    // Doctrine III: Containment.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE III // CONTAIN"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Containment precedes comprehension."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Maintain operational stability.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Scientific advancement must never compromise containment.";
+
+    displayRow++;
+
+    // Doctrine IV: Continuity.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE IV // ENDURE"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Progress is temporary. Continuity is mandatory."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Preserve operational knowledge. Prepare for uncertainty.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Ensure the continuation of the Foundation's mission.";
+
+    displayRow++;
+
+    // Reinforce the Foundation's central directive.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::SCARLET
+        << Helper::BOLD
+        << "THE FACILITY MUST PERSIST."
+        << Helper::RESET;
+}
+
+// Establish the authority and responsibilities of a Facility Director.
+void GameplayGuide::displayInstitutionalAuthority(
+    short& displayRow
+) const
+{
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 03 // INSTITUTIONAL AUTHORITY AND RESPONSIBILITY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    // Establish the limitations of directorial authority.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Your appointment confers authority.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "It does not confer certainty.";
+
+    displayRow++;
+
+    // Explain directorial accountability.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DIRECTORIAL ACCOUNTABILITY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Every authorized operation becomes part of facility history.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Your decisions determine its stability, development,";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "and continued existence.";
+
+    displayRow++;
+
+    // Establish institutional responsibilities.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "INSTITUTIONAL RESPONSIBILITY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Personnel must be protected.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Resources must be preserved.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Anomalies must be contained.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Knowledge must be verified.";
+
+    displayRow++;
+
+    // Introduce Foundation information governance.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "INFORMATION GOVERNANCE"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::AMBER
+        << "Not all knowledge is authorized."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Information may be incomplete, contradictory, or unreliable.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "An official designation does not guarantee understanding.";
+
+    displayRow++;
+
+    // Reinforce responsible decision-making.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::YELLOW
+        << "DIRECTOR ADVISORY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "The Foundation does not require certainty.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "It requires responsible decisions in its absence.";
+
+    displayRow++;
+
+    // Display the closing institutional doctrine.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << Helper::ITALIC
+        << "Individuals serve. The institution endures."
+        << Helper::RESET;
+}
+
 // Explain anomalies and their containment requirements.
 void GameplayGuide::displayAnomalyContainment(
     short& displayRow
@@ -217,7 +470,7 @@ void GameplayGuide::displayAnomalyContainment(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 02 // ANOMALIES AND CONTAINMENT"
+        << "SECTION 04 // ANOMALIES AND CONTAINMENT"
         << Helper::RESET;
 
     displayRow++;
@@ -332,7 +585,7 @@ void GameplayGuide::displayFacilityResources(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 03 // FACILITY RESOURCES AND FUNDING"
+        << "SECTION 05 // FACILITY RESOURCES AND FUNDING"
         << Helper::RESET;
 
     displayRow++;
@@ -447,7 +700,7 @@ void GameplayGuide::displayPersonnelManagement(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 04 // PERSONNEL MANAGEMENT"
+        << "SECTION 06 // PERSONNEL MANAGEMENT"
         << Helper::RESET;
 
     displayRow++;
@@ -562,7 +815,7 @@ void GameplayGuide::displayFacilityDevelopment(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 05 // FACILITY DEVELOPMENT"
+        << "SECTION 07 // FACILITY DEVELOPMENT"
         << Helper::RESET;
 
     displayRow++;
@@ -682,7 +935,7 @@ void GameplayGuide::displayAnomalyResearch(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 06 // ANOMALY RESEARCH"
+        << "SECTION 08 // ANOMALY RESEARCH"
         << Helper::RESET;
 
     displayRow++;
@@ -795,7 +1048,7 @@ void GameplayGuide::displayFieldOperations(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 07 // FIELD OPERATIONS"
+        << "SECTION 09 // FIELD OPERATIONS"
         << Helper::RESET;
 
     displayRow++;
@@ -933,7 +1186,7 @@ void GameplayGuide::displayDailyOperations(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 08 // DAILY OPERATIONS"
+        << "SECTION 10 // DAILY OPERATIONS"
         << Helper::RESET;
 
     displayRow++;
@@ -1038,6 +1291,140 @@ void GameplayGuide::displayDailyOperations(
     displayRow++;
 }
 
+// Explain campaign persistence and continuity procedures.
+void GameplayGuide::displayArchivalContinuity(
+    short& displayRow
+) const
+{
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 11 // ARCHIVAL CONTINUITY PROTOCOL"
+        << Helper::RESET;
+
+    displayRow++;
+
+    // Establish the importance of operational continuity.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Operational continuity is a fundamental requirement";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "of the Foundation.";
+
+    displayRow++;
+
+    // Explain automatic campaign saving.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "AUTOMATIC ARCHIVAL OPERATIONS"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Facility progress is automatically archived following";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "each operational day and upon authorized shutdown.";
+
+    displayRow++;
+
+    // Explain successful archival notifications.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::EMERALD
+        << "[ CONTINUITY RECORD SECURED ]"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "The current facility state has been successfully archived.";
+
+    displayRow++;
+
+    // Explain unsuccessful archival notifications.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::SCARLET
+        << "[ CONTINUITY RECORD FAILURE ]"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Current progress has not been archived.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Resolve the archival failure before terminating operations.";
+
+    displayRow++;
+
+    // Explain campaign restoration.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "CONTINUITY RESTORATION"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Select Continue Game during campaign initialization";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "to restore an existing continuity record.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Returning Directors receive an operational briefing";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "before resuming facility command.";
+
+    displayRow++;
+
+    // Explain authorized campaign resets.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::AMBER
+        << "TIMELINE RESET AUTHORIZATION"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Initiating a new campaign requires authorization";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "when an existing continuity record is detected.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Subsequent archival operations supersede the previous record.";
+
+    displayRow++;
+
+    // Reinforce the Doctrine of Continuity.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::GRAY
+        << Helper::ITALIC
+        << "Progress is temporary."
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << Helper::ITALIC
+        << "Continuity is mandatory."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::SCARLET
+        << Helper::BOLD
+        << "THE FACILITY MUST PERSIST."
+        << Helper::RESET;
+}
+
 // Explain recommended Director procedures and conclude orientation.
 void GameplayGuide::displayDirectorProcedures(
     short& displayRow
@@ -1047,7 +1434,7 @@ void GameplayGuide::displayDirectorProcedures(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 09 // DIRECTOR PROCEDURES"
+        << "SECTION 12 // DIRECTOR PROCEDURES"
         << Helper::RESET;
 
     displayRow++;

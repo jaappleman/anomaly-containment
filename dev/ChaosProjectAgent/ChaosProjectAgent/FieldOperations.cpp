@@ -93,6 +93,14 @@ void FieldOperations::manageFieldOperations()
             << " FIELD OPERATIONS "
             << Helper::RESET << "====";
 
+        // Display the Foundation's Field Operations doctrine.
+        Helper::MoveCursor(60, 1);
+
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Beyond the perimeter, certainty ends."
+            << Helper::RESET;
+
         // Display the available Field Operations options.
         Helper::MoveCursor(60, 2);
         std::cout << "[1] Mission Board";
@@ -225,6 +233,11 @@ void FieldOperations::displayMissionBoard()
         std::cout << "Page: " << currentPage + 1
             << " of " << totalPages;
 
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "\tBeyond the perimeter, certainty ends."
+            << Helper::RESET;
+
         // Determine which missions belong on this page.
         int firstMission = currentPage * missionsPerPage;
         int lastMission = firstMission + missionsPerPage;
@@ -310,26 +323,26 @@ void FieldOperations::displayMissionBoard()
         displayRow++;
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[P] Previous Page";
+        std::cout << " [P] Previous Page";
 
         if (currentPage == 0)
         {
-            std::cout << " (Unavailable)";
+            std::cout << " (None)";
         }
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[N] Next Page";
+        std::cout << " [N] Next Page";
 
         if (currentPage >= totalPages - 1)
         {
-            std::cout << " (Unavailable)";
+            std::cout << " (None)";
         }
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[1] Select a Mission";
+        std::cout << " [1] Select a Mission";
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "[SPACE] Return";
+        std::cout << " [SPACE] Return";
 
         // Display the navigation divider.
         Helper::MoveCursor(60, displayRow++);
@@ -488,8 +501,12 @@ void FieldOperations::displayActiveMissions() const
         std::cout << "There are currently no active missions.";
     }
 
-    // Leave spacing before the navigation options.
-    displayRow++;
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << Helper::ITALIC
+        << "Beyond the perimeter, certainty ends."
+        << Helper::RESET;
 
     // Display the return navigation option.
     Helper::MoveCursor(60, displayRow++);
@@ -537,7 +554,6 @@ void FieldOperations::displayActiveMissions() const
 // Manage mission selection and deployment.
 void FieldOperations::selectMission()
 {
-
     // Preserve the Mission Board while displaying the selection prompt.
     COORD currentPosition = Helper::GetCursorPosition();
 

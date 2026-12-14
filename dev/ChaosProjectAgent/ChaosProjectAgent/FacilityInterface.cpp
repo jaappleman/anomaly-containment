@@ -58,15 +58,23 @@ void FacilityInterface::manageFacilityUpgrades()
     }
 
     // Position the facility upgrades heading in the right-hand panel.
-    Helper::MoveCursor(60, 14);
+    Helper::MoveCursor(60, 12);
 
     std::cout << "============================================="
         << Helper::STEEL_BLUE
         << " FACILITY UPGRADES "
         << Helper::RESET << "====\n";
 
+    // Display the Foundation's infrastructure doctrine.
+    Helper::MoveCursor(60, 13);
+
+    std::cout << Helper::STEEL_BLUE
+        << Helper::ITALIC
+        << "Infrastructure is the architecture of survival."
+        << Helper::RESET;
+
     // Display upgrade options and their requirements in the right panel.
-    short displayRow = 16;
+    short displayRow = 14;
 
     for (int i = 0; i < 4; i++)
     {
@@ -143,7 +151,7 @@ void FacilityInterface::manageFacilityUpgrades()
         Sound::PlayReject();
 
         // Display the invalid selection message in the right panel.
-        Helper::MoveCursor(60, 28);
+        Helper::MoveCursor(60, 27);
 
         std::cout << Helper::SCARLET
             << "Invalid upgrade selection."
@@ -164,7 +172,7 @@ void FacilityInterface::manageFacilityUpgrades()
         Sound::PlayAccept();
 
         // Display the successful upgrade result.
-        Helper::MoveCursor(60, 28);
+        Helper::MoveCursor(60, 27);
 
         std::cout << Helper::EMERALD
             << "Facility upgrade project started successfully!"
@@ -176,7 +184,7 @@ void FacilityInterface::manageFacilityUpgrades()
         Sound::PlayReject();
 
         // Position the specific failure message in the right panel.
-        Helper::MoveCursor(60, 28);
+        Helper::MoveCursor(60, 27);
 
         // Identify the reason the upgrade could not start.
         switch (upgradeResult)
@@ -260,6 +268,14 @@ void FacilityInterface::manageFacilityDepartments()
             << Helper::STEEL_BLUE
             << " FACILITY DEPARTMENTS "
             << Helper::RESET << "====";
+
+        // Display the Foundation's development doctrine.
+        Helper::MoveCursor(60, 13);
+
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Every foundation supports a greater purpose."
+            << Helper::RESET;
 
         // Render department information and retrieve the next display row.
         short displayRow =
