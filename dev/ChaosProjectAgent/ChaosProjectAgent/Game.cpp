@@ -1187,15 +1187,15 @@ void Game::displayMainMenu()
         << "Order through understanding.\n"
         << Helper::RESET;
 
-    std::cout << "1. View Facility Status\n";
-    std::cout << "2. View Anomaly Status\n";
-    std::cout << "3. View Anomaly Art\n";
-    std::cout << "4. View Staff Roster\n";
-    std::cout << "5. Hire Staff\n";
-    std::cout << "6. Dismiss Staff\n";
-    std::cout << "7. Perform Anomaly Maintenance\n";
-    std::cout << "8. Advance Day\n";
-    std::cout << "9. Facility Upgrades\n";
+    std::cout << " 1. View Facility Status\n";
+    std::cout << " 2. View Anomaly Status\n";
+    std::cout << " 3. View Anomaly Art\n";
+    std::cout << " 4. View Staff Roster\n";
+    std::cout << " 5. Hire Staff\n";
+    std::cout << " 6. Dismiss Staff\n";
+    std::cout << " 7. Perform Anomaly Maintenance\n";
+    std::cout << " 8. Advance Day\n";
+    std::cout << " 9. Facility Upgrades\n";
     std::cout << "10. Facility Departments\n";
     std::cout << "11. Field Operations\n";
     std::cout << "12. C.H.A.O.S. Operations Guide\n";
@@ -1304,7 +1304,10 @@ void Game::advanceDay()
         Helper::RenderPositionedText(
             summaryReport,
             60,
-            12);
+            11);
+
+    // Leave a blank row beneath the daily summary.
+    summaryRow++;
 
     // Display completed mission results beneath the daily summary.
     Helper::MoveCursor(60, summaryRow++);
@@ -1313,15 +1316,31 @@ void Game::advanceDay()
         << "MISSION ACTIVITY"
         << Helper::RESET;
 
+    // Render the captured mission completion reports.
     std::istringstream missionInput(missionReport);
     std::string missionLine;
+
     bool missionResultsFound = false;
+    bool missionSeparatorPending = false;
 
     while (std::getline(missionInput, missionLine))
     {
+        // Preserve separation between individual mission reports.
         if (missionLine.empty())
         {
+            if (missionResultsFound)
+            {
+                missionSeparatorPending = true;
+            }
+
             continue;
+        }
+
+        // Insert a blank row between completed missions.
+        if (missionSeparatorPending)
+        {
+            summaryRow++;
+            missionSeparatorPending = false;
         }
 
         missionResultsFound = true;
@@ -1336,6 +1355,16 @@ void Game::advanceDay()
         Helper::MoveCursor(60, summaryRow++);
         std::cout << "No missions completed today.";
     }
+
+    // Leave a blank row before the completion banner.
+    summaryRow++;
+
+    // Display the final daily operations completion banner.
+    Helper::MoveCursor(60, summaryRow++);
+
+    std::cout << Helper::EMERALD
+        << "================ DAILY OPERATIONS COMPLETE ================"
+        << Helper::RESET;
 
     // Automatically save the completed daily gameplay state.
     const bool saveSuccessful = saveGame();

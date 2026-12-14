@@ -1,8 +1,85 @@
 # Changelog
 
 All notable development changes to **anomaly//containment** are documented here. Entries are grouped by course milestone, with the most recent changes first.
+## Week 4 / Milestone 4 - Unreleased
 
-## [Milestone 3] - 2026-12-11
+### Added
+
+- Implemented persistent campaign save and load functionality through a dedicated SaveSystem module.
+- Added serialization and restoration of facility resources, registered anomalies, personnel, facility upgrades, department construction, active missions, mission assignments, and restricted communications.
+- Added campaign selection interface with New Game, Continue Game, and Exit options.
+- Implemented automatic campaign saving after daily operations and before application shutdown.
+- Added a hidden developer command for manually saving campaign progress.
+- Implemented atomic save-file replacement using temporary files to reduce the risk of overwriting existing campaign data during unsuccessful saves.
+- Added save-file validation and controlled handling of unsuccessful save and load operations.
+- Introduced the C.H.A.O.S. Continuity Briefing, displaying restored facility resources, personnel, projects, missions, and communication activity.
+- Added campaign reset authorization requiring explicit player confirmation before starting a replacement campaign.
+- Added dedicated campaign restoration, timeline reset, and shutdown presentation with customized artwork and audio.
+- Added institutional slogans throughout the facility interface to strengthen thematic consistency.
+- Implemented automatic daily anomaly stabilization by available Containment Specialists.
+- Implemented automatic daily personnel treatment by available Medical Officers.
+- Added daily anomaly stability restoration, net anomaly stability changes, and personnel condition restoration to operational reporting.
+### Changed
+
+- Expanded the interactive C.H.A.O.S. Operations Guide to twelve pages, including institutional doctrines, authority, archival continuity, and director procedures.
+- Improved campaign initialization, restoration, and shutdown transitions.
+- Refined anomaly registry, maintenance, and artwork interfaces to display anomalies in ascending designation order without modifying their acquisition order.
+- Improved department construction listings to distinguish completed, available, locked, and active construction projects.
+- Refined department prerequisite displays to identify only outstanding requirements.
+- Limited individual anomaly entries in emergency broadcasts to fifteen while preserving event effects across the entire eligible anomaly collection.
+- Improved mission personnel assignment presentation and condensed staff listings.
+- Restored amber highlighting and individual mission proficiency displays for Mission Specialists.
+- Prioritized the lowest-stability anomaly during automatic containment maintenance.
+- Prioritized the lowest-condition eligible employee during automatic medical treatment.
+- Improved personnel name validation through whitespace trimming, length restrictions, and invalid-character detection.
+- Maintained independent music and sound effect playback throughout campaign management and operational interfaces.
+- Prioritized focused regression testing and live gameplay verification over unnecessary expansion of the automated testing framework.
+### Fixed
+
+- Corrected missing daily Containment Specialist contributions.
+- Corrected missing daily Medical Officer contributions.
+- Corrected incomplete reporting of specialized personnel contributions.
+- Resolved repeated mission personnel listings and overlapping assignment interface output.
+- Corrected campaign reset and continuity presentation positioning.
+- Prevented unsuccessful save operations from triggering normal application shutdown.
+- Added protection against duplicate mission reward processing following campaign restoration.
+- Preserved personnel assignments and project progression across save and load operations.
+- Prevented empty and whitespace-only personnel names during recruitment.
+- Prevented personnel names containing save-file delimiters or embedded control characters.
+- Addressed console layout concerns associated with excessively long personnel names and large anomaly collections.
+### Testing and Verification
+
+- Maintained successful compilation throughout persistence implementation and final gameplay refinements.
+- Verified campaign serialization and restoration using populated facility data.
+- Verified restoration of resources, anomalies, personnel, upgrade levels, active construction projects, mission states, personnel assignments, and restricted communications.
+- Verified continued project and mission progression following campaign restoration.
+- Verified mission reward processing and personnel release without duplicate rewards.
+- Verified automatic saving after daily operations and application shutdown.
+- Verified controlled save failure handling and successful saving after removing a temporary-file obstruction.
+- Verified campaign selection, restoration briefing, and reset authorization interfaces.
+- Verified automatic containment maintenance during extended live gameplay, including a recorded daily restoration of 28 stability points against 16 points of decay, resulting in a net improvement of 12 points.
+- Verified Medical Officer integration through successful compilation and live operational reporting.
+- Verified Mission Specialist highlighting and proficiency presentation with eighteen registered personnel.
+- Verified rejection of invalid personnel name inputs.
+- Continued extended campaign testing beyond 200 in-game days.
+### Deferred / Future Development
+
+- Expanded narrative progression and Project Continuity.
+- Continuity Engine construction and anomaly-dependent technological development.
+- Advanced anomaly research and intelligence investigations.
+- Expanded restricted communications and narrative discovery systems.
+- Additional facility infrastructure benefits and long-term gameplay balancing.
+- Pagination for larger personnel assignment and anomaly artwork collections.
+- Advanced save-file backup, recovery, and integrity verification.
+- Additional post-course gameplay expansion and architectural refinement.
+### Remaining Milestone Tasks
+
+- Complete final application verification and capture submission screenshots.
+- Update repository documentation and professional portfolio materials.
+- Record the final project showcase video.
+- Complete final development commits, GitHub issue documentation, and milestone pull request.
+- Prepare and submit the completed course project.
+## Week 3 / Milestone 3 - 2026-12-11
 
 ### Added
 

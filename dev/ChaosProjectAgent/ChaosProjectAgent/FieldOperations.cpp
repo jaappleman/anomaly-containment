@@ -803,11 +803,32 @@ void FieldOperations::displayAvailableMissionStaff() const
 
         availableStaffFound = true;
 
+        // Identify Mission Specialists through their derived type.
+        const MissionSpecialist* specialist =
+            dynamic_cast<const MissionSpecialist*>(staff);
+
         Helper::MoveCursor(60, displayRow++);
+
+        // Highlight personnel trained for field operations.
+        if (specialist != nullptr)
+        {
+            std::cout << Helper::AMBER;
+        }
+
+        // Display shared personnel information.
         std::cout << "ID: " << staff->getStaffId()
             << " | Name: " << staff->getStaffName()
             << " | Skill: " << staff->getSkillLevel()
             << " | Condition: " << staff->getStaffCondition();
+
+        // Display additional Mission Specialist information.
+        if (specialist != nullptr)
+        {
+            std::cout << " | Mission Proficiency: "
+                << specialist->getMissionProficiency()
+                << "%"
+                << Helper::RESET;
+        }
     }
 
     // Display a message if no staff are available.
@@ -1229,9 +1250,7 @@ void FieldOperations::processCompletedMissions()
             continue;
         }
 
-        // Display the mission outcome.
-        std::cout << "Mission Outcome: "
-            << mission.getOutcomeName() << '\n';
+        
 
         // Calculate mission rewards based on the outcome.
         int creditsEarned = 0;
@@ -1266,22 +1285,67 @@ void FieldOperations::processCompletedMissions()
         // Mark reward and discovery processing as completed.
         mission.markRewardsProcessed();
 
-        // Display the mission reward summary.
-        std::cout << "\n"
-            << "=============================="
-            << Helper::EMERALD
-            << " MISSION REWARDS "
-            << Helper::RESET << "====\n";
+        // Display the mission name and color-coded outcome.
+        std::cout << mission.getMissionName() << " | ";
 
-        std::cout << "Mission: "
-            << mission.getMissionName() << '\n';
+        switch (mission.getOutcome())
+        {
+        case MissionOutcome::Success:
+            std::cout << Helper::EMERALD
+                << "SUCCESS";
+            break;
 
-        std::cout << "Credits Received: "
-            << creditsEarned << '\n';
+        case MissionOutcome::PartialSuccess:
+            std::cout << Helper::AMBER
+                << "PARTIAL SUCCESS";
+            break;
 
-        std::cout << "Research Received: "
-            << researchEarned << '\n';
+        case MissionOutcome::Failure:
+            std::cout << Helper::SCARLET
+                << "FAILURE";
+            break;
 
+        case MissionOutcome::CriticalIncident:
+            std::cout << Helper::SCARLET
+                << "CRITICAL INCIDENT";
+            break;
+
+        case MissionOutcome::Pending:
+            std::cout << Helper::WHITE
+                << "PENDING";
+            break;
+        }
+
+        std::cout << Helper::RESET << '\n';
+
+        // Display numerical changes using consistent colors and signs.
+        const auto displayChange = [](int value)
+            {
+                if (value > 0)
+                {
+                    std::cout << Helper::EMERALD << "+" << value;
+                }
+                else if (value < 0)
+                {
+                    std::cout << Helper::SCARLET << value;
+                }
+                else
+                {
+                    std::cout << Helper::WHITE << "0";
+                }
+
+                std::cout << Helper::RESET;
+            };
+
+        // Display compact mission rewards.
+        std::cout << "Credits: ";
+        displayChange(creditsEarned);
+
+        std::cout << " | Research: ";
+        displayChange(researchEarned);
+        std::cout << '\n';
+
+        // Confirm the release of assigned personnel.
         std::cout
             << "Assigned staff have returned to the facility.\n";
 
@@ -1295,8 +1359,7 @@ void FieldOperations::processCompletedMissions()
                 << '\n';
         }
 
-        std::cout << Helper::EMERALD
-            << "===================================================================="
-            << Helper::RESET << '\n';
+        // Separate individual completed mission reports.
+        std::cout << '\n';
     }
 }

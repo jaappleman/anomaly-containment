@@ -12,11 +12,11 @@
 #include "Helper.h"
 #include "Subject.h"
 #include "Sound.h"
-
+#include <algorithm>
+#include <cctype>
 #include <iostream>
 #include <string>
 #include <vector>
-#include <cctype>
 
 // ===================== Constructor ==========================
 
@@ -260,6 +260,28 @@ void AnomalyInterface::displayAnomalyViewer()
         return;
     }
 
+    // Create a temporary collection of non-owning anomaly pointers.
+    std::vector<const Anomaly*> sortedAnomalies;
+
+    sortedAnomalies.reserve(anomalies.size());
+
+    // Store the address of each collected anomaly.
+    for (const Anomaly& anomaly : anomalies)
+    {
+        sortedAnomalies.push_back(&anomaly);
+    }
+
+    // Sort the display collection by ascending anomaly ID.
+    std::sort(
+        sortedAnomalies.begin(),
+        sortedAnomalies.end(),
+        [](const Anomaly* first, const Anomaly* second)
+        {
+            return first->getAnomalyId() <
+                second->getAnomalyId();
+        }
+    );
+
     // Store the validation message between selection attempts.
     bool invalidSelection = false;
 
@@ -282,11 +304,11 @@ void AnomalyInterface::displayAnomalyViewer()
         // Leave a blank row beneath the heading.
         displayRow++;
 
-        // Display collected anomalies with selection numbers.
-        for (const Anomaly& anomaly : anomalies)
+        // Display collected anomalies in ascending designation order.
+        for (const Anomaly* anomaly : sortedAnomalies)
         {
             // Retrieve the numeric anomaly ID.
-            const int numericID = anomaly.getAnomalyId();
+            const int numericID = anomaly->getAnomalyId();
 
             // Generate the formatted anomaly designation.
             const std::string anomalyID =
@@ -298,7 +320,7 @@ void AnomalyInterface::displayAnomalyViewer()
             // Display the anomaly selection entry.
             std::cout << numericID << " - "
                 << anomalyID << " - "
-                << anomaly.getAnomalyName();
+                << anomaly->getAnomalyName();
         }
 
         // Display the menu divider.

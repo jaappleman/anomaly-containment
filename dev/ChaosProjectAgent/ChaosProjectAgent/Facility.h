@@ -99,13 +99,12 @@ enum class DepartmentStartResult
 struct DailyResourceChanges
 {
     int creditsReceived = 0;
-
     int powerConsumed = 0;
     int powerRestored = 0;
-
     int stabilityRestored = 0;
     int stabilityPenalties = 0;
-
+    int anomalyStabilityRestored = 0;
+    int staffConditionRestored = 0;
     int researchGenerated = 0;
 };
 

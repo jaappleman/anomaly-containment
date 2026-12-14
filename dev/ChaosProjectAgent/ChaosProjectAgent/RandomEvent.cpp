@@ -50,7 +50,7 @@ bool RandomEvent::processDailyEvent(Facility& facility)
     std::ostringstream consequences;
 
     // Limit individual anomaly entries in emergency broadcasts.
-    constexpr int maxDisplayedAnomalies = 15;
+    constexpr int maxDisplayedAnomalies = 10;
 
     // Automatically display positive signs for resource gains.
     consequences << std::showpos;

@@ -17,10 +17,11 @@
 #include "MedicalOfficer.h"
 #include "MissionSpecialist.h"
 #include "StaffSkillGenerator.h"
-
+#include <algorithm>
+#include <cctype>
 #include <iostream>
-#include <string>
 #include <memory>
+#include <string>
 #include <utility>
 
 // ===================== Constructor ==========================
@@ -299,24 +300,70 @@ void StaffInterface::hireStaff()
 
     // Display the name prompt in the right-hand panel.
     Helper::MoveCursor(60, displayRow + 1);
-    std::cout << "Enter the staff member's name: ";
+    std::cout << "Enter the staff member's name (1-30 characters): ";
+
+    // Define the maximum permitted staff name length.
+    constexpr std::size_t maxNameLength = 30;
 
     // Collect the staff member's name.
-    if (!std::getline(std::cin, staffName) || staffName.empty())
+    const bool nameInputSuccessful =
+        static_cast<bool>(std::getline(std::cin, staffName));
+
+    // Remove leading whitespace.
+    staffName.erase(
+        staffName.begin(),
+        std::find_if(
+            staffName.begin(),
+            staffName.end(),
+            [](unsigned char character)
+            {
+                return !std::isspace(character);
+            }
+        )
+    );
+
+    // Remove trailing whitespace.
+    staffName.erase(
+        std::find_if(
+            staffName.rbegin(),
+            staffName.rend(),
+            [](unsigned char character)
+            {
+                return !std::isspace(character);
+            }
+        ).base(),
+        staffName.end()
+    );
+
+    // Detect characters incompatible with saving or console display.
+    const bool containsInvalidCharacters = std::any_of(
+        staffName.begin(),
+        staffName.end(),
+        [](unsigned char character)
+        {
+            return character == '|' ||
+                std::iscntrl(character);
+        }
+    );
+
+    // Validate the processed staff name.
+    if (!nameInputSuccessful ||
+        staffName.empty() ||
+        staffName.length() > maxNameLength ||
+        containsInvalidCharacters)
     {
         // Play failure audio for invalid staff name input.
         Sound::PlayReject();
 
-        // Display the invalid name message in the right-hand panel.
         // Clear the name prompt from the right-hand panel.
         Helper::MoveCursor(60, displayRow + 1);
         std::cout << std::string(119, ' ');
 
-        // Display the invalid name message on the cleared row.
+        // Display the validation message.
         Helper::MoveCursor(60, displayRow + 1);
 
         std::cout << Helper::SCARLET
-            << "Invalid staff name."
+            << "Invalid staff name. Use 1-30 characters without '|'."
             << Helper::RESET;
 
         return;

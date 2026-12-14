@@ -90,7 +90,7 @@ void Facility::displayStatus() const
 }
 
 
-// Display a page of registered anomalies.
+// Display a page of registered anomalies in designation order.
 void Facility::displayAnomalies(short startRow, int page) const
 {
     constexpr int anomaliesPerPage = 10;
@@ -118,16 +118,40 @@ void Facility::displayAnomalies(short startRow, int page) const
         return;
     }
 
+    // Create a temporary collection of non-owning anomaly pointers.
+    std::vector<const Anomaly*> sortedAnomalies;
+
+    sortedAnomalies.reserve(anomalies.size());
+
+    // Store the address of each registered anomaly.
+    for (const Anomaly& anomaly : anomalies)
+    {
+        sortedAnomalies.push_back(&anomaly);
+    }
+
+    // Sort the display collection by ascending anomaly ID.
+    std::sort(
+        sortedAnomalies.begin(),
+        sortedAnomalies.end(),
+        [](const Anomaly* first, const Anomaly* second)
+        {
+            return first->getAnomalyId() <
+                second->getAnomalyId();
+        }
+    );
+
     // Calculate the range of anomalies on the current page.
     const int startIndex = page * anomaliesPerPage;
-    const int anomalyCount = static_cast<int>(anomalies.size());
 
-    // Display the anomalies belonging to the current page.
+    const int anomalyCount =
+        static_cast<int>(sortedAnomalies.size());
+
+    // Display the sorted anomalies belonging to the current page.
     for (int i = startIndex;
         i < anomalyCount && i < startIndex + anomaliesPerPage;
         ++i)
     {
-        anomalies[i].displayInfo();
+        sortedAnomalies[i]->displayInfo();
     }
 }
 

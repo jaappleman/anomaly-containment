@@ -1,21 +1,20 @@
+#include "ContainmentSpecialist.h"
 #include "Facility.h"
-
-#include "Staff.h"
-#include "Researcher.h"
-#include "Technician.h"
-#include "SecurityOfficer.h"
-#include "MissionSpecialist.h"
 #include "Helper.h"
-
+#include "MedicalOfficer.h"
+#include "MissionSpecialist.h"
+#include "Researcher.h"
+#include "SecurityOfficer.h"
+#include "Staff.h"
+#include "Technician.h"
 #include <algorithm>
-#include <sstream>
 #include <iostream>
-#include <utility>
 #include <memory>
-#include <vector>
+#include <sstream>
 #include <string>
 #include <streambuf>
-
+#include <utility>
+#include <vector>
 #include <Windows.h>
 
 // ============================================================
@@ -574,8 +573,6 @@ std::string Facility::generateStaffRoster() const
     );
 }
 
-
-
 // Generate formatted information for a specific staff roster page.
 std::string Facility::generateStaffRoster(int page) const
 {
@@ -602,7 +599,6 @@ std::string Facility::generateStaffRoster(int page) const
     // Generate the formatted staff records for this page.
     return generateStaffRosterRange(startIndex, endIndex);
 }
-
 
 // Generate formatted information and assignment status
 // for a specified range of staff members.
@@ -786,6 +782,111 @@ void Facility::processStaffContributions()
             contribution.contributionAmount =
                 officer->respondToSecurityThreat(*this);
         }
+
+        // Containment Specialists stabilize registered anomalies.
+        else if (ContainmentSpecialist* specialist =
+            dynamic_cast<ContainmentSpecialist*>(staff.get()))
+        {
+            // Track the anomaly requiring the most urgent maintenance.
+            Anomaly* targetAnomaly = nullptr;
+
+            // Identify the anomaly with the lowest stability.
+            for (Anomaly& anomaly : anomalies)
+            {
+                // Skip fully stabilized anomalies.
+                if (anomaly.getStability() >= 100)
+                {
+                    continue;
+                }
+
+                // Prioritize anomalies with lower stability.
+                if (targetAnomaly == nullptr ||
+                    anomaly.getStability() < targetAnomaly->getStability())
+                {
+                    targetAnomaly = &anomaly;
+                }
+            }
+
+            // Skip the contribution if no maintenance is required.
+            if (targetAnomaly == nullptr)
+            {
+                continue;
+            }
+
+            // Record the stability before maintenance.
+            const int previousStability =
+                targetAnomaly->getStability();
+
+            // Perform automatic anomaly stabilization.
+            specialist->stabilizeAnomaly(
+                *this,
+                targetAnomaly->getAnomalyId()
+            );
+
+            // Record the actual stability restored.
+            contribution.specialization = "Containment Specialist";
+
+            contribution.contributionAmount =
+                targetAnomaly->getStability() - previousStability;
+        }
+
+        // Medical Officers restore personnel condition.
+        else if (MedicalOfficer* medic =
+            dynamic_cast<MedicalOfficer*>(staff.get()))
+        {
+            // Track the staff member requiring treatment.
+            Staff* targetStaff = nullptr;
+
+            // Identify the staff member with the lowest condition.
+            for (const auto& personnel : staffRoster)
+            {
+                // Prevent Medical Officers from treating themselves.
+                if (personnel.get() == medic)
+                {
+                    continue;
+                }
+
+                // Skip personnel in perfect condition.
+                if (personnel->getStaffCondition() >= 100)
+                {
+                    continue;
+                }
+
+                // Skip personnel currently assigned to field missions.
+                if (isStaffAssignedToMission(personnel->getStaffId()))
+                {
+                    continue;
+                }
+
+                // Prioritize personnel with the lowest condition.
+                if (targetStaff == nullptr ||
+                    personnel->getStaffCondition() <
+                    targetStaff->getStaffCondition())
+                {
+                    targetStaff = personnel.get();
+                }
+            }
+
+            // Skip treatment if no eligible personnel require it.
+            if (targetStaff == nullptr)
+            {
+                continue;
+            }
+
+            // Record the condition before treatment.
+            const int previousCondition =
+                targetStaff->getStaffCondition();
+
+            // Perform medical treatment.
+            medic->treatStaff(*targetStaff);
+
+            // Record the actual condition restored.
+            contribution.specialization = "Medical Officer";
+
+            contribution.contributionAmount =
+                targetStaff->getStaffCondition() - previousCondition;
+        }
+
         else
         {
             // Skip staff specializations without daily contributions.
@@ -809,6 +910,16 @@ void Facility::processStaffContributions()
         else if (contribution.specialization == "Security Officer")
         {
             dailyResourceChanges.stabilityRestored +=
+                contribution.contributionAmount;
+        }
+        else if (contribution.specialization == "Containment Specialist")
+        {
+            dailyResourceChanges.anomalyStabilityRestored +=
+                contribution.contributionAmount;
+        }
+        else if (contribution.specialization == "Medical Officer")
+        {
+            dailyResourceChanges.staffConditionRestored +=
                 contribution.contributionAmount;
         }
     }
