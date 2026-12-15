@@ -150,10 +150,16 @@
     <ClCompile Include="SaveSystem.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Tech.cpp">
+    <ClCompile Include="TechArt.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Engineer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Tech.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TechDatabase.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -242,7 +248,7 @@
     <ClInclude Include="StaffSkillGenerator.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Tech.h">
+    <ClInclude Include="TechArt.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AX000Message.h">
@@ -291,6 +297,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Engineer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tech.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TechDatabase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,4 +1,5 @@
 #include "Engineer.h"
+#include "Tech.h"
 #include <iostream>
 
 // ============================================================
@@ -29,4 +30,28 @@ void Engineer::performDuty()
     std::cout << getStaffName()
         << " is developing facility technology. Skill Level: "
         << getSkillLevel() << '\n';
+}
+
+// ================= Technology Development ===================
+
+// Apply engineering skill toward technology development.
+// Return the actual number of development points contributed.
+int Engineer::developTech(Tech& tech)
+{
+    // Reject technologies that are not under development.
+    if (!tech.getIsUnderDevelopment() ||
+        tech.getIsUnlocked())
+    {
+        return 0;
+    }
+
+    // Record development progress before the contribution.
+    const int previousProgress =
+        tech.getDevelopmentProgress();
+
+    // Apply the Engineer's skill level as development points.
+    tech.advanceDevelopment(getSkillLevel());
+
+    // Return the actual development points contributed.
+    return tech.getDevelopmentProgress() - previousProgress;
 }

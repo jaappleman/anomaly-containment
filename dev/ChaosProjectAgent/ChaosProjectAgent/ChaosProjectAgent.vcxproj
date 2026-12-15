@@ -184,6 +184,8 @@
     <ClCompile Include="SubjectD.cpp" />
     <ClCompile Include="SubjectE.cpp" />
     <ClCompile Include="Tech.cpp" />
+    <ClCompile Include="TechArt.cpp" />
+    <ClCompile Include="TechDatabase.cpp" />
     <ClCompile Include="Technician.cpp" />
     <ClCompile Include="Testing.cpp" />
     <ClCompile Include="TestingUtilities.cpp" />
@@ -231,6 +233,8 @@
     <ClInclude Include="SubjectIconD.h" />
     <ClInclude Include="SubjectIconE.h" />
     <ClInclude Include="Tech.h" />
+    <ClInclude Include="TechArt.h" />
+    <ClInclude Include="TechDatabase.h" />
     <ClInclude Include="Technician.h" />
     <ClInclude Include="Testing.h" />
     <ClInclude Include="TestingUtilities.h" />

@@ -13,7 +13,7 @@
 
 // ================= Forward Declarations ====================
 
-class Facility;
+class Tech;
 
 // ===================== Class Declaration ====================
 
@@ -43,6 +43,7 @@ public:
 
     // ================= Technology Development ===============
 
-    // Develop and unlock facility technology.
-    // Implementation will be added with the technology system.
+    // Apply engineering skill toward technology development.
+    // Return the actual number of development points contributed.
+    int developTech(Tech& tech);
 };
