@@ -7,6 +7,7 @@
 // ======================== Includes ==========================
 
 #include "StaffInterface.h"
+#include "Engineer.h"
 #include "Facility.h"
 #include "Helper.h"
 #include "Sound.h"
@@ -229,6 +230,9 @@ void StaffInterface::hireStaff()
     Helper::MoveCursor(60, displayRow++);
     std::cout << "[6] Mission Specialist (300 Credits)";
 
+    Helper::MoveCursor(60, displayRow++);
+    std::cout << "[7] Engineer (350 Credits)";
+
     // Display the return navigation option.
     Helper::MoveCursor(60, displayRow++);
     std::cout << "[SPACE] Return";
@@ -277,6 +281,9 @@ void StaffInterface::hireStaff()
         hiringCost = 300;
         break;
 
+    case 7:
+        hiringCost = 350;
+        break;
 
     default:
         // Play failure audio for an invalid specialization.
@@ -420,6 +427,11 @@ void StaffInterface::hireStaff()
 
     case 6:
         newStaff = std::make_unique<MissionSpecialist>(
+            staffName, hiringCost, skillLevel);
+        break;
+
+    case 7:
+        newStaff = std::make_unique<Engineer>(
             staffName, hiringCost, skillLevel);
         break;
     }

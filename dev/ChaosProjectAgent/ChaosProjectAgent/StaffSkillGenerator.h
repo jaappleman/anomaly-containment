@@ -25,7 +25,8 @@ private:
         CONTAINMENT_SPECIALIST = 3,
         SECURITY_OFFICER = 4,
         MEDICAL_OFFICER = 5,
-        MISSION_SPECIALIST = 6
+        MISSION_SPECIALIST = 6,
+        ENGINEER = 7
     };
 
     // ================= Skill Generation Rules =================

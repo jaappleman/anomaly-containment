@@ -153,6 +153,9 @@
     <ClCompile Include="Tech.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Engineer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Helper.h">
@@ -285,6 +288,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SaveSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engineer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

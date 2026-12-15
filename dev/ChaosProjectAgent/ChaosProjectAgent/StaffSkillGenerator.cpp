@@ -38,6 +38,11 @@ int StaffSkillGenerator::calculateUpgradeBonus(
     case RESEARCHER:
         bonus += researchLevel * 2;
         break;
+
+    case ENGINEER:
+        bonus += powerLevel;
+        bonus += researchLevel;
+        break;
     }
 
     return bonus;
@@ -131,6 +136,18 @@ int StaffSkillGenerator::calculateDepartmentBonus(
         if (intelligenceDivision)
         {
             bonus += 3;
+        }
+        break;
+
+    case ENGINEER:
+        if (engineeringWorkshop)
+        {
+            bonus += 3;
+        }
+
+        if (researchLab)
+        {
+            bonus += 2;
         }
         break;
     }

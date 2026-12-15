@@ -148,6 +148,7 @@
     <ClCompile Include="AX000Message.cpp" />
     <ClCompile Include="AX000MessageDatabase.cpp" />
     <ClCompile Include="ContainmentSpecialist.cpp" />
+    <ClCompile Include="Engineer.cpp" />
     <ClCompile Include="Facility.cpp" />
     <ClCompile Include="FacilityDepartmentManagement.cpp" />
     <ClCompile Include="FacilityDepartmentProject.cpp" />
@@ -197,6 +198,7 @@
     <ClInclude Include="AX000MessageDatabase.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
     <ClInclude Include="DiscoveryTypes.h" />
+    <ClInclude Include="Engineer.h" />
     <ClInclude Include="Facility.h" />
     <ClInclude Include="FacilityDepartmentProject.h" />
     <ClInclude Include="FacilityInterface.h" />

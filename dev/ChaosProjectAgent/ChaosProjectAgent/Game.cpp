@@ -7,6 +7,7 @@
 #include "ArtworkDebugConsole.h"
 #include "AX000Message.h"
 #include "ContainmentSpecialist.h"
+#include "Engineer.h"
 #include "FieldOperations.h"
 #include "Game.h"
 #include "GameplayGuide.h"
