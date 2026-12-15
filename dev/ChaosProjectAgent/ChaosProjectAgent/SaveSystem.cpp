@@ -12,6 +12,7 @@
 #include "AX000Message.h"
 #include "AX000MessageDatabase.h"
 #include "ContainmentSpecialist.h"
+#include "Engineer.h"
 #include "Facility.h"
 #include "FacilityDepartmentProject.h"
 #include "FacilityProject.h"
@@ -89,6 +90,13 @@ namespace
         if (staff_type == "Mission Specialist")
         {
             return std::make_unique<MissionSpecialist>(
+                staff_name, hiring_cost, skill_level, true
+            );
+        }
+
+        if (staff_type == "Engineer")
+        {
+            return std::make_unique<Engineer>(
                 staff_name, hiring_cost, skill_level, true
             );
         }

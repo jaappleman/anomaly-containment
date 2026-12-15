@@ -3,7 +3,7 @@ VERSION|1
 [FACILITY]
 DAY|18
 POWER|82
-CREDITS|1881
+CREDITS|1531
 STABILITY|100
 RESEARCH|165
 [END_FACILITY]
@@ -16,7 +16,7 @@ COUNT|5
 11|50
 [END_ANOMALIES]
 [STAFF]
-COUNT|10
+COUNT|11
 1|Technician|Joshua|150|6|100
 2|Technician|Tony|150|7|100
 3|Technician|Dan|150|3|100
@@ -27,6 +27,7 @@ COUNT|10
 8|Mission Specialist|Blake|300|9|100
 9|Mission Specialist|Brock|300|9|100
 10|Medical Officer|Bridget|250|5|100
+11|Engineer|Liam|350|11|100
 [END_STAFF]
 [UPGRADE_LEVELS]
 COUNT|4
