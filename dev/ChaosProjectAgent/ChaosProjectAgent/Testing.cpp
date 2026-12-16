@@ -8,7 +8,7 @@
 #include "ContainmentSpecialist.h"
 #include "DiscoveryTypes.h"
 #include "Facility.h"
-#include "FieldOperations.h"
+#include "FieldOps.h"
 #include "Game.h"
 #include "Helper.h"
 #include "MedicalOfficer.h"
@@ -24,6 +24,7 @@
 #include "TestingUtilities.h"
 
 // Standard library dependencies.
+#include <algorithm>
 #include <iostream>
 #include <memory>
 #include <sstream>
@@ -1834,7 +1835,7 @@ namespace Testing
 
 		// Verify the remaining facility credits.
 		bool correct_credit_balance =
-			facility.getCredits() == 700;
+			facility.getCredits() == 300;
 
 		// Verify that construction is not already complete.
 		bool correct_department_status =
@@ -3336,7 +3337,16 @@ namespace Testing
 		Facility testFacility;
 
 		// Define the available staff specializations.
-		const int specializations[] = { 1, 2, 3, 4, 5, 6 };
+		const int specializations[] =
+		{
+			StaffSkillGenerator::RESEARCHER,
+			StaffSkillGenerator::TECHNICIAN,
+			StaffSkillGenerator::CONTAINMENT_SPECIALIST,
+			StaffSkillGenerator::SECURITY_OFFICER,
+			StaffSkillGenerator::MEDICAL_OFFICER,
+			StaffSkillGenerator::MISSION_SPECIALIST,
+			StaffSkillGenerator::ENGINEER
+		};
 
 		const std::string specializationNames[] =
 		{
@@ -3345,14 +3355,24 @@ namespace Testing
 			"Containment Specialist",
 			"Security Officer",
 			"Medical Officer",
-			"Mission Specialist"
+			"Mission Specialist",
+			"Engineer"
 		};
+
+		// Define the number of available specializations.
+		constexpr int SPECIALIZATION_COUNT = 7;
 
 		// Define the number of simulations per specialization.
 		constexpr int SIMULATION_COUNT = 1000;
 
+		// Define the expected baseline skill boundaries.
+		constexpr int EXPECTED_MINIMUM_SKILL = 3;
+		constexpr int EXPECTED_MAXIMUM_SKILL = 8;
+
+		// ================= Baseline Skill Generation ============
+
 		// Test each staff specialization.
-		for (int i = 0; i < 6; i++)
+		for (int i = 0; i < SPECIALIZATION_COUNT; i++)
 		{
 			bool testPassed = true;
 
@@ -3368,7 +3388,8 @@ namespace Testing
 				results.scenario_simulations++;
 
 				// Verify the baseline skill range.
-				if (skill < 3 || skill > 8)
+				if (skill < EXPECTED_MINIMUM_SKILL ||
+					skill > EXPECTED_MAXIMUM_SKILL)
 				{
 					testPassed = false;
 					break;
@@ -3381,6 +3402,745 @@ namespace Testing
 				specializationNames[i] + " Baseline Skill Generation",
 				results
 			);
+		}
+
+		// ================= Exhaustive Upgrade Bonus Tests ==========
+
+		// Define the maximum supported facility upgrade level.
+		constexpr int MAX_UPGRADE_LEVEL = 3;
+
+		// Define the expected recruitment bonus per upgrade level.
+		//
+		// Column order:
+		// Power Infrastructure
+		// Containment Systems
+		// Structural Infrastructure
+		// Research Laboratories
+		//
+		// Row order matches the specialization array.
+		constexpr int EXPECTED_UPGRADE_BONUSES[7][4] =
+		{
+			{ 0, 0, 1, 2 }, // Researcher
+			{ 2, 0, 1, 0 }, // Technician
+			{ 0, 2, 1, 0 }, // Containment Specialist
+			{ 0, 0, 1, 0 }, // Security Officer
+			{ 0, 0, 1, 0 }, // Medical Officer
+			{ 0, 0, 1, 0 }, // Mission Specialist
+			{ 1, 0, 1, 1 }  // Engineer
+		};
+
+		// Test every upgrade configuration for each specialization.
+		for (int i = 0; i < SPECIALIZATION_COUNT; i++)
+		{
+			bool testPassed = true;
+
+			for (int power = 0; power <= MAX_UPGRADE_LEVEL; power++)
+			{
+				for (int containment = 0;
+					containment <= MAX_UPGRADE_LEVEL;
+					containment++)
+				{
+					for (int structural = 0;
+						structural <= MAX_UPGRADE_LEVEL;
+						structural++)
+					{
+						for (int research = 0;
+							research <= MAX_UPGRADE_LEVEL;
+							research++)
+						{
+							// Calculate the independently expected bonus.
+							int expectedBonus =
+								power * EXPECTED_UPGRADE_BONUSES[i][0] +
+								containment * EXPECTED_UPGRADE_BONUSES[i][1] +
+								structural * EXPECTED_UPGRADE_BONUSES[i][2] +
+								research * EXPECTED_UPGRADE_BONUSES[i][3];
+
+							// Retrieve the actual recruitment bonus.
+							int actualBonus =
+								StaffSkillGenerator::calculateUpgradeBonus(
+									specializations[i],
+									power,
+									containment,
+									structural,
+									research
+								);
+
+							// Record the deterministic evaluation.
+							results.deterministic_checks++;
+
+							// Verify the calculated recruitment bonus.
+							if (actualBonus != expectedBonus)
+							{
+								testPassed = false;
+							}
+						}
+					}
+				}
+			}
+
+			// Record the exhaustive specialization test result.
+			TestingUtilities::recordTestResult(
+				testPassed,
+				specializationNames[i] +
+				" Exhaustive Upgrade Bonuses",
+				results
+			);
+		}
+
+		// ================= Exhaustive Department Bonus Tests =======
+
+		// Define the number of available facility departments.
+		constexpr int DEPARTMENT_COUNT = 10;
+
+		// Define the number of possible department configurations.
+		constexpr int DEPARTMENT_CONFIGURATIONS =
+			1 << DEPARTMENT_COUNT;
+
+		// Define the expected recruitment bonuses for each department.
+		//
+		// Column order:
+		// 0 - Operations Center
+		// 1 - Research Laboratory
+		// 2 - Engineering Workshop
+		// 3 - Personnel Quarters
+		// 4 - Medical Wing
+		// 5 - Secure Storage
+		// 6 - Containment Monitoring
+		// 7 - Intelligence Division
+		// 8 - Advanced Development
+		// 9 - Facility Expansion
+		//
+		// Row order matches the specialization array.
+		constexpr int EXPECTED_DEPARTMENT_BONUSES[7][10] =
+		{
+			{ 0, 3, 0, 1, 0, 0, 0, 0, 2, 1 }, // Researcher
+			{ 0, 0, 3, 1, 0, 0, 0, 0, 2, 1 }, // Technician
+			{ 0, 0, 0, 1, 0, 0, 3, 0, 2, 1 }, // Containment Specialist
+			{ 0, 0, 0, 1, 0, 3, 0, 2, 2, 1 }, // Security Officer
+			{ 0, 0, 0, 1, 3, 0, 0, 0, 2, 1 }, // Medical Officer
+			{ 3, 0, 0, 1, 0, 0, 0, 3, 2, 1 }, // Mission Specialist
+			{ 0, 2, 3, 1, 0, 0, 0, 0, 2, 1 }  // Engineer
+		};
+
+		// Test every department configuration for each specialization.
+		for (int i = 0; i < SPECIALIZATION_COUNT; i++)
+		{
+			bool testPassed = true;
+
+			for (int configuration = 0;
+				configuration < DEPARTMENT_CONFIGURATIONS;
+				configuration++)
+			{
+				// Store the completion state of each department.
+				bool departments[DEPARTMENT_COUNT] = {};
+
+				// Initialize the independently expected bonus.
+				int expectedBonus = 0;
+
+				// Decode the department configuration.
+				for (int department = 0;
+					department < DEPARTMENT_COUNT;
+					department++)
+				{
+					// Determine whether the department is completed.
+					departments[department] =
+						(configuration & (1 << department)) != 0;
+
+					// Apply the expected bonus for completed departments.
+					if (departments[department])
+					{
+						expectedBonus +=
+							EXPECTED_DEPARTMENT_BONUSES[i][department];
+					}
+				}
+
+				// Retrieve the actual recruitment bonus.
+				int actualBonus =
+					StaffSkillGenerator::calculateDepartmentBonus(
+						specializations[i],
+						departments[0],
+						departments[1],
+						departments[2],
+						departments[3],
+						departments[4],
+						departments[5],
+						departments[6],
+						departments[7],
+						departments[8],
+						departments[9]
+					);
+
+				// Record the deterministic evaluation.
+				results.deterministic_checks++;
+
+				// Verify the calculated recruitment bonus.
+				if (actualBonus != expectedBonus)
+				{
+					testPassed = false;
+				}
+			}
+
+			// Record the exhaustive specialization test result.
+			TestingUtilities::recordTestResult(
+				testPassed,
+				specializationNames[i] +
+				" Exhaustive Department Bonuses",
+				results
+			);
+		}
+
+		// ================= Skill Configuration Tests ===============
+
+		// Verify the configured recruitment skill rules.
+		TestingUtilities::recordTestResult(
+			StaffSkillGenerator::BASE_SKILL == 5,
+			"Recruitment Base Skill Configuration",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			StaffSkillGenerator::MIN_RANDOM_VARIATION == -2,
+			"Minimum Random Talent Configuration",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			StaffSkillGenerator::MAX_RANDOM_VARIATION == 3,
+			"Maximum Random Talent Configuration",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			StaffSkillGenerator::MIN_SKILL == 1,
+			"Minimum Recruitment Skill Configuration",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			StaffSkillGenerator::MAX_SKILL == 20,
+			"Maximum Recruitment Skill Configuration",
+			results
+		);
+
+		// ================= Skill Boundary Tests ====================
+
+		// Define an individual skill generation test scenario.
+		struct SkillBoundaryScenario
+		{
+			std::string testName;
+			int totalBonus;
+			int expectedMinimum;
+			int expectedMaximum;
+		};
+
+		// Define the expected skill ranges independently of
+		// the production skill generation constants.
+		const SkillBoundaryScenario skillScenarios[] =
+		{
+			{
+				"Minimum Skill Clamping",
+				-20, 1, 1
+			},
+			{
+				"Partial Minimum Skill Clamping",
+				-4, 1, 4
+			},
+			{
+				"Baseline Random Talent Boundaries",
+				0, 3, 8
+			},
+			{
+				"Moderate Recruitment Bonus Boundaries",
+				5, 8, 13
+			},
+			{
+				"High Recruitment Bonus Boundaries",
+				10, 13, 18
+			},
+			{
+				"Partial Maximum Skill Clamping",
+				15, 18, 20
+			},
+			{
+				"Maximum Skill Clamping",
+				17, 20, 20
+			},
+			{
+				"Excessive Recruitment Bonus Clamping",
+				100, 20, 20
+			}
+		};
+
+		// Verify randomized skill generation for each scenario.
+		for (const SkillBoundaryScenario& scenario : skillScenarios)
+		{
+			bool testPassed = true;
+
+			for (int roll = 0; roll < SIMULATION_COUNT; roll++)
+			{
+				// Generate a skill using the specified recruitment bonus.
+				int skill = StaffSkillGenerator::finalizeSkill(
+					scenario.totalBonus
+				);
+
+				// Record the completed simulation.
+				results.scenario_simulations++;
+
+				// Verify the independently expected skill boundaries.
+				if (skill < scenario.expectedMinimum ||
+					skill > scenario.expectedMaximum)
+				{
+					testPassed = false;
+				}
+			}
+
+			// Record the skill boundary test result.
+			TestingUtilities::recordTestResult(
+				testPassed,
+				scenario.testName,
+				results
+			);
+		}
+
+		// ================= Facility Integration Tests ==============
+
+		// Define an individual facility recruitment scenario.
+		struct FacilityRecruitmentScenario
+		{
+			std::string scenarioName;
+			std::vector<int> upgradeLevels;
+			std::vector<bool> completedDepartments;
+			int expectedBonuses[7];
+		};
+
+		// Define independent facility development configurations.
+		//
+		// Upgrade order:
+		// Power, Containment, Structural, Research,
+		// Advanced Upgrade 1-4.
+		//
+		// Expected bonus order:
+		// Researcher, Technician, Containment Specialist,
+		// Security Officer, Medical Officer, Mission Specialist,
+		// Engineer.
+		const FacilityRecruitmentScenario facilityScenarios[] =
+		{
+			{
+				"Power Infrastructure Development",
+				{ 2, 0, 0, 0, 0, 0, 0, 0 },
+				std::vector<bool>(10, false),
+				{ 0, 4, 0, 0, 0, 0, 2 }
+			},
+			{
+				"Containment Systems Development",
+				{ 0, 2, 0, 0, 0, 0, 0, 0 },
+				std::vector<bool>(10, false),
+				{ 0, 0, 4, 0, 0, 0, 0 }
+			},
+			{
+				"Structural Infrastructure Development",
+				{ 0, 0, 2, 0, 0, 0, 0, 0 },
+				std::vector<bool>(10, false),
+				{ 2, 2, 2, 2, 2, 2, 2 }
+			},
+			{
+				"Research Laboratories Development",
+				{ 0, 0, 0, 2, 0, 0, 0, 0 },
+				std::vector<bool>(10, false),
+				{ 4, 0, 0, 0, 0, 0, 2 }
+			},
+			{
+				"Advanced Upgrade Recruitment Isolation",
+				{ 0, 0, 0, 0, 3, 3, 3, 3 },
+				std::vector<bool>(10, false),
+				{ 0, 0, 0, 0, 0, 0, 0 }
+			},
+			{
+				"Department Development",
+				std::vector<int>(8, 0),
+				{
+					true, true, true, true, true,
+					true, true, true, true, true
+				},
+				{ 7, 7, 7, 9, 7, 10, 9 }
+			},
+			{
+				"Combined Facility Development",
+				{ 2, 1, 1, 2, 0, 0, 0, 0 },
+				{
+					true, true, true, true, false,
+					false, false, false, false, false
+				},
+				{ 9, 9, 4, 2, 2, 5, 11 }
+			},
+			{
+				"Maximum Facility Development",
+				{ 3, 3, 3, 3, 3, 3, 3, 3 },
+				std::vector<bool>(10, true),
+				{ 16, 16, 16, 12, 10, 13, 18 }
+			}
+		};
+
+		// Verify recruitment against restored facility development.
+		for (const FacilityRecruitmentScenario& scenario :
+			facilityScenarios)
+		{
+			// Create an independent facility for each scenario.
+			Facility integrationFacility;
+
+			// Restore the completed facility upgrade levels.
+			bool upgradesRestored =
+				integrationFacility.restoreFacilityUpgrades(
+					scenario.upgradeLevels,
+					{}
+				);
+
+			// Restore the completed facility departments.
+			bool departmentsRestored =
+				integrationFacility.restoreFacilityDepartments(
+					scenario.completedDepartments,
+					{}
+				);
+
+			// Verify that the integration scenario was initialized.
+			bool restorationSuccessful =
+				upgradesRestored && departmentsRestored;
+
+			TestingUtilities::recordTestResult(
+				restorationSuccessful,
+				scenario.scenarioName + " State Restoration",
+				results
+			);
+
+			// Prevent invalid configurations from producing
+			// misleading recruitment test results.
+			if (!restorationSuccessful)
+			{
+				continue;
+			}
+
+			// Test recruitment for every staff specialization.
+			for (int i = 0; i < SPECIALIZATION_COUNT; i++)
+			{
+				bool testPassed = true;
+
+				// Calculate the independently expected skill range.
+				int expectedMinimum = std::clamp(
+					3 + scenario.expectedBonuses[i],
+					1,
+					20
+				);
+
+				int expectedMaximum = std::clamp(
+					8 + scenario.expectedBonuses[i],
+					1,
+					20
+				);
+
+				// Verify randomized recruitment skill generation.
+				for (int roll = 0; roll < SIMULATION_COUNT; roll++)
+				{
+					int skill = StaffSkillGenerator::generateSkill(
+						integrationFacility,
+						specializations[i]
+					);
+
+					// Record the completed simulation.
+					results.scenario_simulations++;
+
+					// Verify the expected recruitment skill range.
+					if (skill < expectedMinimum ||
+						skill > expectedMaximum)
+					{
+						testPassed = false;
+					}
+				}
+
+				// Record the specialization integration result.
+				TestingUtilities::recordTestResult(
+					testPassed,
+					scenario.scenarioName + " - " +
+					specializationNames[i],
+					results
+				);
+			}
+		}
+
+		// ================= Active Construction Isolation Tests =====
+
+// Create an independent facility for construction testing.
+		Facility constructionFacility;
+
+		// Establish sufficient resources for simultaneous construction.
+		bool resourcesRestored =
+			constructionFacility.restoreResources(
+				1,      // Current day
+				100,    // Power
+				10000,  // Credits
+				100,    // Facility stability
+				0       // Research points
+			);
+
+		// Create the five personnel required for both projects.
+		bool personnelHired = true;
+
+		for (int i = 0; i < 5; i++)
+		{
+			auto researcher = std::make_unique<Researcher>(
+				"Construction Researcher " + std::to_string(i + 1),
+				200,
+				5,
+				true
+			);
+
+			if (!constructionFacility.hireStaff(std::move(researcher)))
+			{
+				personnelHired = false;
+			}
+		}
+
+		// Verify the controlled construction environment.
+		bool constructionSetupSuccessful =
+			resourcesRestored && personnelHired;
+
+		TestingUtilities::recordTestResult(
+			constructionSetupSuccessful,
+			"Recruitment Construction Test Setup",
+			results
+		);
+
+		// Prevent invalid setup from producing misleading results.
+		if (constructionSetupSuccessful)
+		{
+			// Verify recruitment skill ranges for all specializations.
+			auto verifyRecruitmentStage =
+				[&](const std::string& stageName,
+					int expectedPowerLevel,
+					bool expectedQuartersBuilt,
+					const int(&expectedBonuses)[7])
+				{
+					// Verify the completed development state.
+					bool correctDevelopmentState =
+						constructionFacility.getUpgradeLevel(0) ==
+						expectedPowerLevel &&
+						constructionFacility.isDepartmentBuilt(3) ==
+						expectedQuartersBuilt;
+
+					TestingUtilities::recordTestResult(
+						correctDevelopmentState,
+						stageName + " Development State",
+						results
+					);
+
+					// Verify recruitment for every specialization.
+					for (int i = 0; i < SPECIALIZATION_COUNT; i++)
+					{
+						bool testPassed = correctDevelopmentState;
+
+						// Calculate independently expected boundaries.
+						int expectedMinimum = std::clamp(
+							3 + expectedBonuses[i],
+							1,
+							20
+						);
+
+						int expectedMaximum = std::clamp(
+							8 + expectedBonuses[i],
+							1,
+							20
+						);
+
+						// Verify randomized recruitment skill generation.
+						for (int roll = 0;
+							roll < SIMULATION_COUNT;
+							roll++)
+						{
+							int skill =
+								StaffSkillGenerator::generateSkill(
+									constructionFacility,
+									specializations[i]
+								);
+
+							results.scenario_simulations++;
+
+							if (skill < expectedMinimum ||
+								skill > expectedMaximum)
+							{
+								testPassed = false;
+							}
+						}
+
+						TestingUtilities::recordTestResult(
+							testPassed,
+							stageName + " - " +
+							specializationNames[i],
+							results
+						);
+					}
+				};
+
+			// Advance construction without displaying gameplay output.
+			auto advanceConstructionDays = [&](int days)
+				{
+					TestingUtilities::ScopedOutputCapture capture;
+
+					for (int day = 0; day < days; day++)
+					{
+						constructionFacility.advanceDay();
+					}
+				};
+
+			// Define independent expected recruitment bonuses.
+			//
+			// Order:
+			// Researcher, Technician, Containment Specialist,
+			// Security Officer, Medical Officer, Mission Specialist,
+			// Engineer.
+
+			constexpr int BASELINE_BONUSES[7] =
+			{
+				0, 0, 0, 0, 0, 0, 0
+			};
+
+			constexpr int POWER_LEVEL_ONE_BONUSES[7] =
+			{
+				0, 2, 0, 0, 0, 0, 1
+			};
+
+			constexpr int POWER_ONE_QUARTERS_BONUSES[7] =
+			{
+				1, 3, 1, 1, 1, 1, 2
+			};
+
+			constexpr int POWER_TWO_QUARTERS_BONUSES[7] =
+			{
+				1, 5, 1, 1, 1, 1, 3
+			};
+
+			// ================= Baseline Recruitment =================
+
+			verifyRecruitmentStage(
+				"Construction Baseline",
+				0,
+				false,
+				BASELINE_BONUSES
+			);
+
+			// ================= Simultaneous Construction ===========
+
+			// Initiate both construction projects.
+			bool powerStarted = false;
+			bool quartersStarted = false;
+
+			{
+				TestingUtilities::ScopedOutputCapture capture;
+
+				powerStarted =
+					constructionFacility.startFacilityUpgrade(0) ==
+					UpgradeStartResult::Success;
+
+				quartersStarted =
+					constructionFacility.startDepartmentConstruction(3);
+			}
+
+			TestingUtilities::recordTestResult(
+				powerStarted && quartersStarted,
+				"Simultaneous Recruitment Construction Started",
+				results
+			);
+
+			if (powerStarted && quartersStarted)
+			{
+				// Neither project should provide recruitment bonuses.
+				verifyRecruitmentStage(
+					"Simultaneous Construction Active",
+					0,
+					false,
+					BASELINE_BONUSES
+				);
+
+				// Advance two days. Both projects remain incomplete.
+				advanceConstructionDays(2);
+
+				verifyRecruitmentStage(
+					"Simultaneous Construction In Progress",
+					0,
+					false,
+					BASELINE_BONUSES
+				);
+
+				// Complete Power Infrastructure Level 1.
+				advanceConstructionDays(1);
+
+				// Personnel Quarters should remain incomplete.
+				verifyRecruitmentStage(
+					"Power Level One Completed",
+					1,
+					false,
+					POWER_LEVEL_ONE_BONUSES
+				);
+
+				// Complete Personnel Quarters.
+				advanceConstructionDays(2);
+
+				verifyRecruitmentStage(
+					"Personnel Quarters Completed",
+					1,
+					true,
+					POWER_ONE_QUARTERS_BONUSES
+				);
+
+				// ================= Subsequent Upgrade ===============
+
+				// Initiate Power Infrastructure Level 2.
+				bool secondUpgradeStarted = false;
+
+				{
+					TestingUtilities::ScopedOutputCapture capture;
+
+					secondUpgradeStarted =
+						constructionFacility.startFacilityUpgrade(0) ==
+						UpgradeStartResult::Success;
+				}
+
+				TestingUtilities::recordTestResult(
+					secondUpgradeStarted,
+					"Power Level Two Construction Started",
+					results
+				);
+
+				if (secondUpgradeStarted)
+				{
+					// Preserve completed recruitment bonuses while
+					// the subsequent upgrade remains incomplete.
+					verifyRecruitmentStage(
+						"Power Level Two Construction Active",
+						1,
+						true,
+						POWER_ONE_QUARTERS_BONUSES
+					);
+
+					// Advance two days without completing the upgrade.
+					advanceConstructionDays(2);
+
+					verifyRecruitmentStage(
+						"Power Level Two Construction In Progress",
+						1,
+						true,
+						POWER_ONE_QUARTERS_BONUSES
+					);
+
+					// Complete Power Infrastructure Level 2.
+					advanceConstructionDays(1);
+
+					verifyRecruitmentStage(
+						"Power Level Two Completed",
+						2,
+						true,
+						POWER_TWO_QUARTERS_BONUSES
+					);
+				}
+			}
 		}
 	}
 

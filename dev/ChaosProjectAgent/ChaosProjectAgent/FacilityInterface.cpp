@@ -34,132 +34,271 @@ void FacilityInterface::displayFacilityStatus()
     facility.displayStatus();
 }
 
-// ================= Facility Upgrades ========================
-
 // Allow the player to view and initiate facility upgrades.
 void FacilityInterface::manageFacilityUpgrades()
 {
+    constexpr int standardUpgradeCount = 4;
+    constexpr int upgradeCount = 8;
+
     const std::string upgradeNames[] =
     {
         "Power Infrastructure",
         "Containment Systems",
-        "Facility Expansion",
-        "Research Laboratories"
+        "Structural Infrastructure",
+        "Research Laboratories",
+        "Advanced Energy Network",
+        "Reinforced Containment Network",
+        "Autonomous Research Network",
+        "Institutional Support Network"
     };
 
-    // Check whether all currently available upgrades are complete.
-    bool allUpgradesComplete = true;
-
-    for (int i = 0; i < 4; i++)
+    // Recruitment bonuses provided by standard upgrades.
+    const std::string standardBenefits[] =
     {
-        if (facility.getUpgradeLevel(i) < 3)
-        {
-            allUpgradesComplete = false;
-            break;
-        }
-    }
+        "Technician +2 Skill | Engineer +1 Skill per level",
+        "Containment Specialist +2 Skill per level",
+        "All Recruits +1 Skill per level",
+        "Researcher +2 Skill | Engineer +1 Skill per level"
+    };
 
-    // Position the facility upgrades heading in the right-hand panel.
-    Helper::MoveCursor(60, 12);
-
-    std::cout << "============================================="
-        << Helper::STEEL_BLUE
-        << " FACILITY UPGRADES "
-        << Helper::RESET << "====\n";
-
-    // Display the Foundation's infrastructure doctrine.
-    Helper::MoveCursor(60, 13);
-
-    std::cout << Helper::STEEL_BLUE
-        << Helper::ITALIC
-        << "Infrastructure is the architecture of survival."
-        << Helper::RESET;
-
-    // Display upgrade options and their requirements in the right panel.
-    short displayRow = 14;
-
-    for (int i = 0; i < 4; i++)
+    const std::string advancedBenefits[] =
     {
-        Helper::MoveCursor(60, displayRow++);
+        "+10 Power/day per level",
+        "+5 Facility Stability/day per level",
+        "+5 Research Points/day per level",
+        "+100 Credits/day per level"
+    };
 
-        std::cout << "[" << i + 1 << "] " << upgradeNames[i]
-            << " | Cost: " << facility.getUpgradeCost(i)
-            << " Credits";
+    const bool advancedUnlocked = facility.isDepartmentBuilt(9);
 
-        Helper::MoveCursor(60, displayRow++);
+    int upgradePage = 0;
+    int choice = -1;
+    short displayRow = 12;
+    std::string validationMessage;
 
-        std::cout << "   | Staff: "
-            << facility.getUpgradeRequiredStaff(i)
-            << " | Duration: "
-            << facility.getUpgradeDuration(i)
-            << " Days";
-    }
-
-    // Notify the player when all currently available upgrades are complete.
-    if (allUpgradesComplete)
+    // Keep the upgrade menu open while navigating between pages.
+    while (true)
     {
-        Helper::MoveCursor(60, displayRow++);
+        const Helper::PaginationInfo pagination =
+            Helper::CalculatePagination(upgradeCount, standardUpgradeCount, upgradePage);
+        upgradePage = pagination.currentPage;
 
-        std::cout << Helper::EMERALD
-            << "All currently available facility upgrades are complete."
-            << Helper::RESET;
-
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "Additional upgrades may become available "
-            << "following Facility Expansion.";
-    }
-
-    // Display the return option beneath the upgrade choices.
-    Helper::MoveCursor(60, displayRow++);
-
-    std::cout << "[SPACE] Return";
-
-    // Display the menu divider.
-    Helper::MoveCursor(60, displayRow++);
-    Helper::MoveCursor(60, displayRow++);
-
-    std::cout << Helper::STEEL_BLUE
-        << "===================================================================="
-        << Helper::RESET;
-
-    // Display current facility upgrade progress beneath the menu.
-    facility.displayFacilityUpgrades();
-
-    // Position the upgrade selection prompt beneath the upgrade information.
-    Helper::MoveCursor(60, displayRow + 1);
-
-    std::cout << "Select an upgrade: ";
-    // Read the upgrade selection with Spacebar navigation enabled.
-    const int choice = Helper::ReadMenuChoice(true);
-
-    if (choice == 0)
-    {
-        // Play dedicated return navigation audio.
-        Sound::Play("Sounds/keypress.wav");
-
-        // Clear the right panel.
         Helper::ClearRightPanel();
-
-        // Restore the facility status display.
         facility.displayStatus();
 
-        return;
-    }
+        displayRow = 12;
 
-    if (choice < 1 || choice > 4)
-    {
-        // Play failure audio for an invalid upgrade selection.
-        Sound::PlayReject();
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << "============================================="
+            << Helper::STEEL_BLUE
+            << " FACILITY UPGRADES "
+            << Helper::RESET << "====";
 
-        // Display the invalid selection message in the right panel.
-        Helper::MoveCursor(60, 27);
-
-        std::cout << Helper::SCARLET
-            << "Invalid upgrade selection."
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Infrastructure is the architecture of survival."
             << Helper::RESET;
 
-        return;
+        bool allUpgradesComplete = true;
+
+        for (int i = pagination.startIndex; i < pagination.endIndex; ++i)
+        {
+            // Separate standard and advanced infrastructure.
+            if (i == 0 || i == standardUpgradeCount)
+            {
+                ++displayRow;
+                Helper::MoveCursor(60, displayRow++);
+                std::cout << Helper::CYAN
+                    << (i == 0 ? "STANDARD UPGRADES" : "ADVANCED UPGRADES")
+                    << Helper::RESET;
+
+                if (i == standardUpgradeCount && !advancedUnlocked)
+                {
+                    Helper::MoveCursor(60, displayRow++);
+                    std::cout << Helper::AMBER
+                        << "Requires completed Facility Expansion department."
+                        << Helper::RESET;
+                }
+            }
+
+            const int currentLevel = facility.getUpgradeLevel(i);
+            const bool advanced = i >= standardUpgradeCount;
+            const bool locked = advanced && !advancedUnlocked;
+
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << (locked ? Helper::DARK_GRAY : Helper::ICE_BLUE)
+                << "[" << i + 1 << "] " << upgradeNames[i]
+                << Helper::RESET
+                << " | Level: " << currentLevel << "/3";
+
+            if (locked)
+            {
+                std::cout << " | " << Helper::AMBER << "LOCKED"
+                    << Helper::RESET;
+            }
+            else if (currentLevel >= 3)
+            {
+                std::cout << " | " << Helper::EMERALD << "MAX LEVEL"
+                    << Helper::RESET;
+            }
+            else
+            {
+                allUpgradesComplete = false;
+
+                std::cout << " | Cost: "
+                    << facility.getUpgradeCost(i) << " Credits";
+
+                Helper::MoveCursor(60, displayRow++);
+                std::cout << "   | Target Level: " << currentLevel + 1
+                    << " | Staff: " << facility.getUpgradeRequiredStaff(i)
+                    << " | Duration: " << facility.getUpgradeDuration(i)
+                    << " Days";
+            }
+
+            // Display the benefit provided by each upgrade level.
+            Helper::MoveCursor(60, displayRow++);
+
+            if (advanced)
+            {
+                std::cout << (locked ? Helper::DARK_GRAY : Helper::STEEL_BLUE)
+                    << "   Benefit: "
+                    << advancedBenefits[i - standardUpgradeCount]
+                    << Helper::RESET;
+            }
+            else
+            {
+                std::cout << Helper::STEEL_BLUE
+                    << "   Recruitment: "
+                    << standardBenefits[i]
+                    << Helper::RESET;
+            }
+        }
+
+        if (allUpgradesComplete && (upgradePage == 0 || advancedUnlocked))
+        {
+            Helper::MoveCursor(60, ++displayRow);
+            std::cout << Helper::EMERALD
+                << "All available upgrades on this page are complete."
+                << Helper::RESET;
+            ++displayRow;
+        }
+
+        // Display active projects without duplicating completed upgrade levels.
+        Helper::MoveCursor(60, ++displayRow);
+        std::cout << Helper::CYAN << "ACTIVE CONSTRUCTION" << Helper::RESET;
+        ++displayRow;
+
+        bool hasActiveUpgrades = false;
+
+        for (const FacilityProject* project : facility.getActiveProjects())
+        {
+            const FacilityUpgrade* upgrade =
+                dynamic_cast<const FacilityUpgrade*>(project);
+
+            if (upgrade == nullptr)
+            {
+                continue;
+            }
+
+            const int upgradeType = upgrade->getUpgradeType();
+
+            if (upgradeType < pagination.startIndex ||
+                upgradeType >= pagination.endIndex)
+            {
+                continue;
+            }
+
+            hasActiveUpgrades = true;
+
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << upgradeNames[upgradeType]
+                << " | Target Level: " << upgrade->getUpgradeLevel()
+                << " | Days Remaining: " << Helper::AMBER
+                << upgrade->getDaysRemaining() << Helper::RESET;
+
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Assigned Staff: ";
+
+            for (int staffID : upgrade->getAssignedStaffIds())
+            {
+                std::cout << staffID << " ";
+            }
+        }
+
+        if (!hasActiveUpgrades)
+        {
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "No active upgrade projects.";
+        }
+
+        ++displayRow;
+        Helper::DisplayPaginationNavigation(pagination, 60, displayRow);
+
+        Helper::MoveCursor(60, displayRow++);
+        std::cout << Helper::STEEL_BLUE
+            << "===================================================================="
+            << Helper::RESET;
+
+        // Position the upgrade selection prompt beneath the upgrade information.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        if (!validationMessage.empty())
+        {
+            std::cout << Helper::SCARLET << validationMessage << Helper::RESET;
+            Helper::MoveCursor(60, displayRow + 2);
+        }
+        std::cout << "Select an upgrade: ";
+        // Read the upgrade selection with Spacebar navigation enabled.
+        std::string input;
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            return;
+        }
+
+        const auto navigation = Helper::ProcessPaginationInput(
+            input, upgradePage, pagination.totalPages);
+        if (navigation == Helper::PaginationResult::PageChanged)
+        {
+            Sound::Play("Sounds/pageturn.wav");
+            validationMessage.clear();
+            continue;
+        }
+        if (navigation == Helper::PaginationResult::BoundaryReached)
+        {
+            Sound::PlayReject();
+            validationMessage = "No additional pages available in that direction.";
+            continue;
+        }
+
+        if (!Helper::TryParseInteger(input, choice))
+        {
+            choice = -1;
+        }
+
+        if (choice == 0)
+        {
+            // Play dedicated return navigation audio.
+            Sound::Play("Sounds/keypress.wav");
+
+            // Clear the right panel.
+            Helper::ClearRightPanel();
+
+            // Restore the facility status display.
+            facility.displayStatus();
+
+            return;
+        }
+
+        if (choice <= pagination.startIndex || choice > pagination.endIndex)
+        {
+            Sound::PlayReject();
+            validationMessage = "Invalid upgrade selection for this page.";
+            continue;
+        }
+
+        break;
     }
 
     const int upgradeType = choice - 1;
@@ -195,7 +334,7 @@ void FacilityInterface::manageFacilityUpgrades()
 
             const int staffID = staff->getStaffId();
 
-            if (facility.isStaffAvailable(staffID))
+            if (facility.canAssignStaff(staffID))
             {
                 availableStaffIDs.push_back(staffID);
             }
@@ -212,7 +351,7 @@ void FacilityInterface::manageFacilityUpgrades()
 
         // Display the current personnel assignment page.
         auto displayAssignmentPage = [&]()
-            {
+        {
                 Helper::ClearRightPanel();
 
                 facility.displayStatus();
@@ -287,7 +426,7 @@ void FacilityInterface::manageFacilityUpgrades()
                 Helper::MoveCursor(60, displayRow++);
 
                 std::cout << Helper::CYAN
-                    << "AVAILABLE PERSONNEL"
+                    << "ELIGIBLE PERSONNEL"
                     << Helper::RESET
                     << " | Total: "
                     << availableStaffIDs.size();
@@ -356,7 +495,7 @@ void FacilityInterface::manageFacilityUpgrades()
                     << Helper::RESET;
 
                 return pagination;
-            };
+        };
 
         // Collect the required personnel selections.
         while (static_cast<int>(selectedStaffIDs.size()) <
@@ -571,6 +710,12 @@ void FacilityInterface::manageFacilityUpgrades()
         case UpgradeStartResult::ProjectAlreadyActive:
             std::cout << Helper::SCARLET
                 << "This upgrade is already under construction."
+                << Helper::RESET;
+            break;
+
+        case UpgradeStartResult::PrerequisitesNotMet:
+            std::cout << Helper::SCARLET
+                << "Complete the Facility Expansion department to unlock this upgrade."
                 << Helper::RESET;
             break;
 

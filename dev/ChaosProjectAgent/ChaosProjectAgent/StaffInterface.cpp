@@ -246,17 +246,21 @@ void StaffInterface::displayStaffRoster(
         const auto rosterEndPosition =
             Helper::GetCursorPosition();
 
-        // Display contextual feedback when provided.
+        // Initialize the display row beneath the roster.
+        short displayRow = rosterEndPosition.Y;
+
+        // Display persistent contextual feedback when provided.
         if (!status_message.empty())
         {
-            Helper::MoveCursor(60, 12);
+            Helper::MoveCursor(60, displayRow++);
 
             std::cout << Helper::EMERALD
                 << status_message
                 << Helper::RESET;
-        }
 
-        short displayRow = rosterEndPosition.Y;
+            // Separate the confirmation from the personnel doctrine.
+            displayRow++;
+        }
 
         // Display the Foundation's personnel doctrine.
         Helper::MoveCursor(60, displayRow++);
@@ -469,7 +473,58 @@ void StaffInterface::hireStaff()
         return;
     }
 
-    // Play confirmation audio for a valid specialization.
+    // ================= Recruitment Affordability ===============
+
+// Retrieve the Facility's available recruitment credits.
+    const int availableCredits = facility.getCredits();
+
+    // Reject unaffordable recruitment before generating skills
+    // or constructing a staff object.
+    if (availableCredits < hiringCost)
+    {
+        // Play failure audio for insufficient recruitment credits.
+        Sound::PlayReject();
+
+        // Display the recruitment rejection message.
+        Helper::MoveCursor(60, displayRow + 1);
+
+        std::cout << Helper::SCARLET
+            << "Recruitment denied. Insufficient credits."
+            << Helper::RESET;
+
+        // Display the required recruitment cost.
+        Helper::MoveCursor(60, displayRow + 3);
+
+        std::cout << "Required Credits: "
+            << hiringCost;
+
+        // Display the currently available credits.
+        Helper::MoveCursor(60, displayRow + 4);
+
+        std::cout << "Available Credits: "
+            << availableCredits;
+
+        // Display the additional credits required.
+        Helper::MoveCursor(60, displayRow + 5);
+
+        std::cout << "Credit Shortfall: "
+            << hiringCost - availableCredits;
+
+        // Allow the player to read the recruitment diagnostics.
+        Helper::MoveCursor(60, displayRow + 7);
+
+        std::cout << "Press ENTER to continue...";
+
+        Helper::PauseConsoleWindow(true);
+
+        // Play dedicated return navigation audio.
+        Sound::Play("Sounds/keypress.wav");
+
+        return;
+    }
+
+    // Play confirmation audio for a valid and affordable
+    // specialization selection.
     Sound::PlayAccept();
 
     // Store the staff member's name.

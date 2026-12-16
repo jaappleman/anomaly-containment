@@ -29,11 +29,45 @@ struct UpgradeSpecification
 
 const UpgradeSpecification upgradeSpecifications[] =
 {
-    { "Power Infrastructure", 300, 2, 3 },
-    { "Containment Systems", 350, 2, 4 },
-    { "Facility Expansion", 500, 3, 5 },
-    { "Research Laboratories", 400, 2, 4 }
+    // Standard facility upgrades.
+    { "Power Infrastructure", 600, 2, 3 },
+    { "Containment Systems", 700, 2, 4 },
+    { "Structural Infrastructure", 1000, 3, 5 },
+    { "Research Laboratories", 800, 2, 4 },
+
+    // Advanced facility upgrades.
+    { "Advanced Energy Network", 3000, 3, 5 },
+    { "Reinforced Containment Network", 3500, 3, 6 },
+    { "Autonomous Research Network", 4000, 3, 6 },
+    { "Institutional Support Network", 5000, 4, 7 }
 };
+
+// Calculate construction cost for a specific target upgrade level.
+static int calculateUpgradeCost(
+    int upgrade_type,
+    int target_level
+)
+{
+    const int upgradeCount = static_cast<int>(
+        sizeof(upgradeSpecifications) /
+        sizeof(upgradeSpecifications[0])
+        );
+
+    // Validate the upgrade type and target level.
+    if (upgrade_type < 0 ||
+        upgrade_type >= upgradeCount ||
+        target_level < 1 ||
+        target_level > 3)
+    {
+        return -1;
+    }
+
+    // Double the base construction cost for each successive level.
+    const int costMultipliers[] = { 1, 2, 4 };
+
+    return upgradeSpecifications[upgrade_type].creditCost
+        * costMultipliers[target_level - 1];
+}
 
 // ================= Upgrade Project Management ===============
 
@@ -48,6 +82,12 @@ UpgradeStartResult Facility::validateFacilityUpgrade(
             facilityUpgradeLevels.size()))
     {
         return UpgradeStartResult::InvalidUpgrade;
+    }
+
+    // Advanced upgrades require the completed Facility Expansion department.
+    if (upgrade_type >= 4 && !isDepartmentBuilt(9))
+    {
+        return UpgradeStartResult::PrerequisitesNotMet;
     }
 
     // Prevent upgrades beyond the maximum level.
@@ -78,8 +118,8 @@ UpgradeStartResult Facility::validateFacilityUpgrade(
     const UpgradeSpecification& specification =
         upgradeSpecifications[upgrade_type];
 
-    // Verify sufficient funding.
-    if (credits < specification.creditCost)
+    // Verify sufficient funding for the next upgrade level.
+    if (credits < getUpgradeCost(upgrade_type))
     {
         return UpgradeStartResult::InsufficientCredits;
     }
@@ -115,6 +155,12 @@ UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
         return UpgradeStartResult::InvalidUpgrade;
     }
 
+    // Advanced upgrades require the completed Facility Expansion department.
+    if (upgrade_type >= 4 && !isDepartmentBuilt(9))
+    {
+        return UpgradeStartResult::PrerequisitesNotMet;
+    }
+
     // Prevent starting an upgrade that is already at its maximum level.
     const int maximum_upgrade_level = 3;
 
@@ -141,8 +187,11 @@ UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
     const UpgradeSpecification& specification =
         upgradeSpecifications[upgrade_type];
 
+    // Calculate the construction cost for the next upgrade level.
+    const int upgradeCost = getUpgradeCost(upgrade_type);
+
     // Check whether the facility can afford the upgrade.
-    if (credits < specification.creditCost)
+    if (credits < upgradeCost)
     {
         return UpgradeStartResult::InsufficientCredits;
     }
@@ -203,7 +252,7 @@ UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
         std::make_unique<FacilityUpgrade>(
             specification.upgradeName,
             facilityUpgradeLevels[upgrade_type],
-            specification.creditCost,
+            upgradeCost,
             specification.requiredStaff,
             specification.duration,
             upgrade_type,
@@ -211,7 +260,7 @@ UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
         );
 
     // Deduct the upgrade cost.
-    adjustCredits(-specification.creditCost);
+    adjustCredits(-upgradeCost);
 
     // Store the active project.
     activeProjects.push_back(std::move(newUpgrade));
@@ -238,6 +287,9 @@ UpgradeStartResult Facility::startFacilityUpgrade(
     // Retrieve the upgrade specifications.
     const UpgradeSpecification& specification =
         upgradeSpecifications[upgrade_type];
+
+    // Calculate the construction cost for the next upgrade level.
+    const int upgradeCost = getUpgradeCost(upgrade_type);
 
     // ================= Validate Selected Personnel ============
 
@@ -282,7 +334,7 @@ UpgradeStartResult Facility::startFacilityUpgrade(
         std::make_unique<FacilityUpgrade>(
             specification.upgradeName,
             facilityUpgradeLevels[upgrade_type],
-            specification.creditCost,
+            upgradeCost,
             specification.requiredStaff,
             specification.duration,
             upgrade_type,
@@ -315,7 +367,7 @@ UpgradeStartResult Facility::startFacilityUpgrade(
     activeProjects.push_back(std::move(newUpgrade));
 
     // Deduct the upgrade cost.
-    adjustCredits(-specification.creditCost);
+    adjustCredits(-upgradeCost);
 
     return UpgradeStartResult::Success;
 }
@@ -523,7 +575,7 @@ bool Facility::restoreFacilityUpgrades(
             std::make_unique<FacilityUpgrade>(
                 specification.upgradeName,
                 saved_levels[type],
-                specification.creditCost,
+                calculateUpgradeCost(type, saved.targetLevel),
                 specification.requiredStaff,
                 specification.duration,
                 type,
@@ -567,17 +619,21 @@ int Facility::getUpgradeLevel(int upgrade_type) const
     return facilityUpgradeLevels[upgrade_type];
 }
 
-// Return the credit cost of an upgrade.
+// Return the construction cost of the next upgrade level.
 int Facility::getUpgradeCost(int upgrade_type) const
 {
-    if (upgrade_type < 0 ||
-        upgrade_type >= static_cast<int>(
-            sizeof(upgradeSpecifications) / sizeof(upgradeSpecifications[0])))
+    const int currentLevel = getUpgradeLevel(upgrade_type);
+
+    // Reject invalid or fully upgraded facility systems.
+    if (currentLevel < 0 || currentLevel >= 3)
     {
         return -1;
     }
 
-    return upgradeSpecifications[upgrade_type].creditCost;
+    return calculateUpgradeCost(
+        upgrade_type,
+        currentLevel + 1
+    );
 }
 
 // Return the number of staff required for an upgrade.
@@ -615,8 +671,12 @@ void Facility::displayFacilityUpgrades() const
     {
         "Power Infrastructure",
         "Containment Systems",
-        "Facility Expansion",
-        "Research Laboratories"
+        "Structural Infrastructure",
+        "Research Laboratories",
+        "Advanced Energy Network",
+        "Reinforced Containment Network",
+        "Autonomous Research Network",
+        "Institutional Support Network"
     };
 
     // Position the upgrade information beneath the selection menu.

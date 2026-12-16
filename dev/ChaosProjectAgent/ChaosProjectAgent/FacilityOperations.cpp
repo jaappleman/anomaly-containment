@@ -50,12 +50,103 @@ void Facility::advanceDay()
     // Apply benefits from previously unlocked technologies.
     processTechBenefits();
 
+    // Apply benefits from completed facility departments.
+    processDepartmentBenefits();
+
+    // Apply benefits from completed advanced upgrades.
+    processAdvancedUpgradeBenefits();
+
     // Advance active construction projects.
     processFacilityUpgrades();
     processDepartmentConstruction();
 
     // Advance technology development after applying daily benefits.
     processTechDevelopment();
+}
+
+// Apply passive benefits from completed facility departments.
+void Facility::processDepartmentBenefits()
+{
+    // Research Laboratory: generate additional daily research.
+    if (isDepartmentBuilt(1))
+    {
+        constexpr int researchBonus = 5;
+
+        const int previousResearch = getResearchPoints();
+
+        addResearchPoints(researchBonus);
+
+        dailyResourceChanges.researchGenerated +=
+            getResearchPoints() - previousResearch;
+    }
+
+    // Facility Expansion: enhance power and research generation.
+    if (isDepartmentBuilt(9))
+    {
+        constexpr int powerBonus = 20;
+        constexpr int researchBonus = 10;
+
+        // Apply and record additional power generation.
+        const int previousPower = getPower();
+
+        adjustPower(powerBonus);
+
+        dailyResourceChanges.powerRestored +=
+            getPower() - previousPower;
+
+        // Apply and record additional research generation.
+        const int previousResearch = getResearchPoints();
+
+        addResearchPoints(researchBonus);
+
+        dailyResourceChanges.researchGenerated +=
+            getResearchPoints() - previousResearch;
+    }
+}
+
+// Apply passive benefits from completed advanced upgrades.
+void Facility::processAdvancedUpgradeBenefits()
+{
+    // Advanced Energy Network: +10 power per level.
+    const int powerBonus = getUpgradeLevel(4) * 10;
+
+    if (powerBonus > 0)
+    {
+        const int previousPower = getPower();
+
+        adjustPower(powerBonus);
+
+        dailyResourceChanges.powerRestored +=
+            getPower() - previousPower;
+    }
+
+    // Reinforced Containment Network:
+    // +5 facility stability per level.
+    const int stabilityBonus = getUpgradeLevel(5) * 5;
+
+    if (stabilityBonus > 0)
+    {
+        const int previousStability = getFacilityStability();
+
+        adjustFacilityStability(stabilityBonus);
+
+        dailyResourceChanges.stabilityRestored +=
+            getFacilityStability() - previousStability;
+    }
+
+    // Autonomous Research Network:
+    // +5 research points per level.
+    const int researchBonus = getUpgradeLevel(6) * 5;
+
+    if (researchBonus > 0)
+    {
+        const int previousResearch = getResearchPoints();
+
+        addResearchPoints(researchBonus);
+
+        dailyResourceChanges.researchGenerated +=
+            getResearchPoints() - previousResearch;
+    }
 }
 
 // Consume power required for daily facility operations.
@@ -75,8 +166,16 @@ void Facility::processAnomalyStabilityDecay()
     dailyAnomalyStability.clear();
 
     // Calculate the combined containment technology benefit.
-    const int decayReduction =
+    int decayReduction =
         getTechEffectBonus(TechEffect::CONTAINMENT_ENHANCEMENT);
+
+    // Containment Monitoring reduces daily anomaly stability decay.
+    if (isDepartmentBuilt(6))
+    {
+        constexpr int containmentBonus = 1;
+
+        decayReduction += containmentBonus;
+    }
 
     // Process every registered anomaly.
     for (Anomaly& anomaly : anomalies)
@@ -328,7 +427,7 @@ void Facility::monitorAnomalyStability()
 // ================= Government Funding =======================
 
 // Calculate government funding based on anomaly count,
-// stability, and unlocked technology benefits.
+// stability, completed departments, and unlocked technologies.
 int Facility::calculateGovernmentFunding() const
 {
     const int base_funding_per_anomaly = 100;
@@ -344,6 +443,26 @@ int Facility::calculateGovernmentFunding() const
     // Include additional funding from unlocked technologies.
     total_funding +=
         getTechEffectBonus(TechEffect::FUNDING_ENHANCEMENT);
+
+    // Secure Storage provides additional daily funding.
+    if (isDepartmentBuilt(5))
+    {
+        constexpr int fundingBonus = 50;
+
+        total_funding += fundingBonus;
+    }
+
+    // Facility Expansion provides additional daily funding.
+    if (isDepartmentBuilt(9))
+    {
+        constexpr int fundingBonus = 250;
+
+        total_funding += fundingBonus;
+    }
+
+    // Institutional Support Network:
+    // +100 daily credits per completed upgrade level.
+    total_funding += getUpgradeLevel(7) * 100;
 
     return total_funding;
 }

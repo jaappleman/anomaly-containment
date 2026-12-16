@@ -22,7 +22,7 @@ namespace TestingUtilities
     // ================= Diagnostic Formatting =================
 
     // Defines the standard width of automated test names.
-    constexpr int TEST_NAME_WIDTH = 62;
+    constexpr int TEST_NAME_WIDTH = 66;
 
     // Defines the total width of the diagnostic output.
     constexpr int DIAGNOSTIC_WIDTH = TEST_NAME_WIDTH + 6;
@@ -222,8 +222,10 @@ namespace TestingUtilities
         // Restore the original stream formatting.
         std::cout.flags(originalFlags);
 
-        // Display the color-coded test result.
+        // Display the color-coded test result with guaranteed
+        // separation from the test name.
         std::cout
+            << ' '
             << (testPassed ? Helper::EMERALD : Helper::RED)
             << (testPassed ? "[PASS]" : "[FAIL]")
             << Helper::RESET << '\n';

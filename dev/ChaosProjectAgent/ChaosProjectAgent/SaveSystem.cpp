@@ -301,7 +301,7 @@ namespace SaveSystem
         saveFile << "[UPGRADE_LEVELS]\n";
 
         // Record the current level of each upgrade.
-        constexpr int upgradeCount = 4;
+        constexpr int upgradeCount = 8;
 
         saveFile << "COUNT|" << upgradeCount << '\n';
 
@@ -505,7 +505,7 @@ namespace SaveSystem
 
         // ================= Technology Registry =====================
 
-// Retrieve all registered facility technologies.
+        // Retrieve all registered facility technologies.
         const std::vector<Tech>& technologies =
             facility.getTechnologies();
 
@@ -951,17 +951,28 @@ namespace SaveSystem
         }
 
         // Validate the number of saved upgrade levels.
-        constexpr int upgradeCount = 4;
+        constexpr int upgradeCount = 8;
         int savedUpgradeCount = 0;
 
+        // Accept the original or expanded upgrade registry.
         if (!readResource("COUNT", savedUpgradeCount) ||
-            savedUpgradeCount != upgradeCount)
+            (savedUpgradeCount != 4 &&
+                savedUpgradeCount != upgradeCount))
         {
             return false;
         }
 
         // Temporarily store completed upgrade levels.
         std::vector<int> savedUpgradeLevels(upgradeCount, -1);
+
+        // Initialize advanced upgrades when loading a four-upgrade save.
+        if (savedUpgradeCount == 4)
+        {
+            for (int i = 4; i < upgradeCount; ++i)
+            {
+                savedUpgradeLevels[i] = 0;
+            }
+        }
 
         // Read each completed upgrade level.
         for (int i = 0; i < savedUpgradeCount; ++i)
@@ -992,7 +1003,7 @@ namespace SaveSystem
 
             // Validate the saved upgrade information.
             if (upgradeType < 0 ||
-                upgradeType >= upgradeCount ||
+                upgradeType >= savedUpgradeCount ||
                 upgradeLevel < 0 ||
                 upgradeLevel > 3)
             {
@@ -1029,7 +1040,7 @@ namespace SaveSystem
 
         if (!readResource("COUNT", activeUpgradeCount) ||
             activeUpgradeCount < 0 ||
-            activeUpgradeCount > upgradeCount)
+            activeUpgradeCount > savedUpgradeCount)
         {
             return false;
         }
@@ -1085,7 +1096,7 @@ namespace SaveSystem
 
             // Validate the upgrade type.
             if (saved.upgradeType < 0 ||
-                saved.upgradeType >= upgradeCount)
+                saved.upgradeType >= savedUpgradeCount)
             {
                 return false;
             }
@@ -1653,7 +1664,7 @@ namespace SaveSystem
 
         // ================= Technology Registry =====================
 
-// Initialize the master technology catalog.
+        // Initialize the master technology catalog.
         TechDatabase techDatabase;
         techDatabase.initializeCatalog();
 
@@ -1825,6 +1836,28 @@ namespace SaveSystem
             }
         }
 
+        // Advanced upgrades require a completed Facility Expansion.
+        if (!savedDepartments[9])
+        {
+            // Reject completed advanced upgrades without authorization.
+            for (int i = 4; i < upgradeCount; ++i)
+            {
+                if (savedUpgradeLevels[i] > 0)
+                {
+                    return false;
+                }
+            }
+
+            // Reject active advanced upgrade construction.
+            for (const SavedUpgradeProject& project : savedUpgradeProjects)
+            {
+                if (project.upgradeType >= 4)
+                {
+                    return false;
+                }
+            }
+        }
+
         // ================= State Restoration ========================
 
         // Reconstruct the saved state inside a temporary facility.
@@ -1866,6 +1899,13 @@ namespace SaveSystem
         if (!restoredFacility.restoreFacilityDepartments(
             savedDepartments,
             savedDepartmentProjects))
+        {
+            return false;
+        }
+
+        // Restore mission personnel assignments.
+        if (!restoredFacility.restoreMissionAssignments(
+            savedMissionAssignments))
         {
             return false;
         }

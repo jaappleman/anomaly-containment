@@ -17,7 +17,7 @@
 #include "AnomalyDiscovery.h"
 #include "AnomalyInterface.h"
 #include "FacilityInterface.h"
-#include "FieldOperations.h"
+#include "FieldOps.h"
 #include "TechDatabase.h"
 #include "TechInterface.h"
 

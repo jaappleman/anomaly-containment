@@ -27,7 +27,7 @@ Facility::Facility()
     facilityStability(100),
     researchPoints(0),
     currentDay(1),
-    facilityUpgradeLevels(4, 0),
+    facilityUpgradeLevels(8, 0),
     facilityDepartmentsBuilt(10, false)
 {
     // Initialize starter anomalies.

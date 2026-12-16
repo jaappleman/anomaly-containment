@@ -2,7 +2,7 @@
 #pragma once
 
 // ============================================================
-// FieldOperations.h
+// FieldOps.h
 // Purpose: Manages mission selection, personnel assignment,
 //          mission progression, and completed mission rewards.
 // ============================================================

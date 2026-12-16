@@ -260,6 +260,14 @@ void Facility::processTechDevelopment()
             // Apply the Engineer's development contribution.
             engineer->developTech(*tech);
 
+            // Advanced Development Division enhances engineering productivity.
+            if (isDepartmentBuilt(8) && !tech->getIsUnlocked())
+            {
+                constexpr int developmentBonus = 3;
+
+                tech->advanceDevelopment(developmentBonus);
+            }
+
             // Stop development once the technology is unlocked.
             if (tech->getIsUnlocked())
             {

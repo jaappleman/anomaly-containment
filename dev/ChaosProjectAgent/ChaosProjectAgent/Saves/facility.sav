@@ -1,61 +1,52 @@
 ANOMALY_CONTAINMENT_SAVE
 VERSION|2
 [FACILITY]
-DAY|51
-POWER|242
-CREDITS|16372
-STABILITY|90
-RESEARCH|147
+DAY|8
+POWER|76
+CREDITS|258
+STABILITY|81
+RESEARCH|42
 [END_FACILITY]
 [ANOMALIES]
-COUNT|8
-1|99
-2|98
-8|98
-67|98
-11|98
-46|98
-41|98
-3|87
+COUNT|3
+1|74
+2|58
+8|99
 [END_ANOMALIES]
 [STAFF]
-COUNT|15
-1|Technician|Joshua|150|6|85
-2|Technician|Tony|150|7|89
-3|Technician|Dan|150|3|85
-4|Containment Specialist|Kevin|200|8|85
-5|Technician|Kailyn|150|5|100
-6|Containment Specialist|Tammy|200|6|88
-7|Researcher|Joshua 2|200|5|88
-8|Mission Specialist|Blake|300|9|81
-9|Mission Specialist|Brock|300|9|70
-10|Medical Officer|Bridget|250|5|100
-11|Engineer|Liam|350|11|89
-12|Engineer|Owen|350|17|97
-13|Mission Specialist|Colt|300|13|94
-14|Mission Specialist|Pace|300|12|94
-15|Mission Specialist|Wes|300|16|94
+COUNT|7
+1|Researcher|Joshua|200|6|100
+2|Technician|Tony|150|8|100
+3|Containment Specialist|Kevin|200|8|100
+4|Security Officer|Dan|200|3|100
+5|Medical Officer|Bridget|250|7|100
+6|Mission Specialist|Blake|300|3|100
+8|Engineer|Brock|350|8|100
 [END_STAFF]
 [UPGRADE_LEVELS]
-COUNT|4
-0|2
-1|1
-2|2
+COUNT|8
+0|0
+1|0
+2|0
 3|0
+4|0
+5|0
+6|0
+7|0
 [END_UPGRADE_LEVELS]
 [ACTIVE_UPGRADES]
 COUNT|0
 [END_ACTIVE_UPGRADES]
 [DEPARTMENTS]
 COUNT|10
-0|1
-1|1
-2|1
-3|1
-4|1
+0|0
+1|0
+2|0
+3|0
+4|0
 5|0
 6|0
-7|1
+7|0
 8|0
 9|0
 [END_DEPARTMENTS]
@@ -64,14 +55,14 @@ COUNT|0
 [END_ACTIVE_DEPARTMENTS]
 [MISSIONS]
 COUNT|20
-1|0|0|1|1|1|0
+1|3|0|0|0|0|0
 2|4|0|0|0|0|0
-3|2|1|0|0|0|0
-4|0|0|1|1|1|0
-5|0|0|1|1|1|0
-6|0|0|1|1|1|0
-7|0|0|1|2|1|0
-8|0|0|1|1|1|0
+3|5|0|0|0|0|0
+4|2|0|0|0|0|0
+5|3|0|0|0|0|0
+6|3|0|0|0|0|0
+7|4|0|0|0|0|0
+8|4|0|0|0|0|0
 9|5|0|0|0|0|0
 10|5|0|0|0|0|0
 11|4|0|0|0|0|0
@@ -86,19 +77,19 @@ COUNT|20
 20|2|0|0|0|0|0
 [END_MISSIONS]
 [COMMUNICATIONS]
-CONSOLE_ACCESSED|0
+CONSOLE_ACCESSED|1
 ASPHODEL_UNLOCKED|1
 COUNT|4
-1|0|0
+1|1|0
 2|0|0
 3|0|0
 4|0|0
 [END_COMMUNICATIONS]
 [TECHNOLOGIES]
 COUNT|5
-7|80|0|1|0
+7|0|0|0|0
 12|0|0|0|0
-17|84|1|0|2|11|12
+17|0|0|0|0
 30|0|0|0|0
-31|40|0|1|0
+31|0|0|0|0
 [END_TECHNOLOGIES]

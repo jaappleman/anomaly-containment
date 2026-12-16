@@ -3,7 +3,7 @@
 #include "AnomalyDiscovery.h"
 #include "DiscoveryTypes.h"
 #include "Facility.h"
-#include "FieldOperations.h"
+#include "FieldOps.h"
 #include "Helper.h"
 #include "Mission.h"
 #include "MissionSpecialist.h"
@@ -17,7 +17,7 @@
 #include <vector>
 
 // ============================================================
-// FieldOperations.cpp
+// FieldOps.cpp
 // Purpose: Implements mission selection, personnel assignment,
 //          mission progression, and completed mission rewards.
 // ============================================================

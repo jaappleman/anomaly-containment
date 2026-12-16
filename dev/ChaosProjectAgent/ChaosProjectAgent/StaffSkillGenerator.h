@@ -10,11 +10,26 @@
 
 class Facility;
 
+// ================= Testing Namespace ========================
+
+namespace Testing
+{
+    struct TestResults;
+
+    void testStaffSkillGeneration(TestResults& results);
+}
+
 // ===================== Class Declaration ====================
 
 class StaffSkillGenerator
 {
 private:
+
+    // ================= Testing Access ============================
+
+    friend void Testing::testStaffSkillGeneration(
+        Testing::TestResults& results
+    );
 
     // ================= Staff Specializations =================
 
@@ -49,7 +64,7 @@ private:
         int specialization,
         int powerLevel,
         int containmentLevel,
-        int expansionLevel,
+        int structuralLevel,
         int researchLevel
     );
 

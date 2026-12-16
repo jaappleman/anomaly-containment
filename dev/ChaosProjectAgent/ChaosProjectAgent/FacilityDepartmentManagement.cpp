@@ -35,16 +35,16 @@ struct DepartmentSpecification
 
 const DepartmentSpecification departmentSpecifications[] =
 {
-    { "Operations Center", 400, 2, 3 },
-    { "Research Laboratory", 450, 2, 4 },
-    { "Engineering Workshop", 500, 2, 4 },
-    { "Personnel Quarters", 600, 3, 5 },
-    { "Medical Wing", 700, 2, 5 },
-    { "Secure Storage", 500, 2, 4 },
-    { "Containment Monitoring", 800, 3, 6 },
-    { "Intelligence Division", 900, 2, 6 },
-    { "Advanced Development Division", 1200, 3, 7 },
-    { "Facility Expansion", 1500, 4, 8 }
+    { "Operations Center", 800, 2, 3 },
+    { "Research Laboratory", 1000, 2, 4 },
+    { "Engineering Workshop", 1500, 2, 4 },
+    { "Personnel Quarters", 1200, 3, 5 },
+    { "Medical Wing", 2000, 2, 5 },
+    { "Secure Storage", 1750, 2, 4 },
+    { "Containment Monitoring", 2500, 3, 6 },
+    { "Intelligence Division", 4000, 2, 6 },
+    { "Advanced Development Division", 5000, 3, 7 },
+    { "Facility Expansion", 10000, 5, 10 }
 };
 
 
@@ -68,9 +68,9 @@ constexpr DepartmentPrerequisite departmentPrerequisites[] =
     { 3, -1 },  // 4: Medical Wing
     { 0, -1 },  // 5: Secure Storage
     { 1, -1 },  // 6: Containment Monitoring
-    { 0, -1 },  // 7: Intelligence Division
-    { 2,  6 },   // 8: Advanced Development Division
-    { 7,  8 }    // 9: Facility Expansion
+    { 4,  5 },  // 7: Intelligence Division
+    { 2,  6 },  // 8: Advanced Development Division
+    { 7,  8 }   // 9: Facility Expansion
 };
 
 

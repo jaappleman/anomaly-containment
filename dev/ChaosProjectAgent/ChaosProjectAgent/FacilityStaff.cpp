@@ -777,6 +777,10 @@ void Facility::renderStaffRoster(
 // Apply daily condition loss to personnel assigned to active projects.
 void Facility::processStaffFatigue()
 {
+    // Personnel Quarters reduce construction-related fatigue.
+    const int constructionFatigue =
+        isDepartmentBuilt(3) ? 1 : 2;
+
     for (const auto& staff : staffRoster)
     {
         const int staffId = staff->getStaffId();
@@ -790,20 +794,20 @@ void Facility::processStaffFatigue()
             fatigue = 3;
         }
 
-        // Department construction imposes moderate fatigue.
+        // Department construction imposes construction fatigue.
         else if (isStaffAssignedToDepartment(staffId))
         {
-            fatigue = 2;
+            fatigue = constructionFatigue;
         }
 
-        // Facility upgrades impose moderate fatigue.
+        // Facility upgrades impose construction fatigue.
         else if (std::find(
             staffAssignedToUpgrade.begin(),
             staffAssignedToUpgrade.end(),
             staffId
         ) != staffAssignedToUpgrade.end())
         {
-            fatigue = 2;
+            fatigue = constructionFatigue;
         }
 
         // Technology development imposes minor fatigue.
@@ -1010,6 +1014,14 @@ void Facility::processStaffContributions()
 
             // Perform medical treatment.
             medic->treatStaff(*targetStaff);
+
+            // Apply the additional Medical Wing treatment benefit.
+            if (isDepartmentBuilt(4))
+            {
+                constexpr int medicalBonus = 3;
+
+                targetStaff->adjustStaffCondition(medicalBonus);
+            }
 
             // Record the actual condition restored.
             contribution.specialization = "Medical Officer";

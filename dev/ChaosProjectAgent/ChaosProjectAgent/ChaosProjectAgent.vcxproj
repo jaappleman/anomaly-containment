@@ -159,7 +159,7 @@
     <ClCompile Include="FacilityTechManagement.cpp" />
     <ClCompile Include="FacilityUpgrade.cpp" />
     <ClCompile Include="FacilityUpgradeManagement.cpp" />
-    <ClCompile Include="FieldOperations.cpp" />
+    <ClCompile Include="FieldOps.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameplayGuide.cpp" />
     <ClCompile Include="Helper.cpp" />
@@ -208,7 +208,7 @@
     <ClInclude Include="FacilityInterface.h" />
     <ClInclude Include="FacilityProject.h" />
     <ClInclude Include="FacilityUpgrade.h" />
-    <ClInclude Include="FieldOperations.h" />
+    <ClInclude Include="FieldOps.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameplayGuide.h" />
     <ClInclude Include="Helper.h" />
