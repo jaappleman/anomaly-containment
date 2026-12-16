@@ -1,20 +1,20 @@
 
-#include "FieldOperations.h"
-#include "Facility.h"
-#include "Mission.h"
-#include "Staff.h"
-#include "MissionSpecialist.h"
-#include "Helper.h"
-#include "Sound.h"
 #include "Anomaly.h"
 #include "AnomalyDiscovery.h"
 #include "DiscoveryTypes.h"
-
+#include "Facility.h"
+#include "FieldOperations.h"
+#include "Helper.h"
+#include "Mission.h"
+#include "MissionSpecialist.h"
+#include "Sound.h"
+#include "Staff.h"
+#include <algorithm>
+#include <cstddef>
 #include <iostream>
+#include <sstream>
 #include <string>
 #include <vector>
-#include <sstream>
-#include <cstddef>
 
 // ============================================================
 // FieldOperations.cpp
@@ -184,11 +184,11 @@ void FieldOperations::manageFieldOperations()
 // Display the paginated Mission Board.
 void FieldOperations::displayMissionBoard()
 {
-    // Track the current Mission Board page.
-    int currentPage = 0;
+    constexpr int missionsPerPage = 5;
 
-    // Display five missions per page.
-    const int missionsPerPage = 5;
+    // Track pagination and contextual feedback.
+    int currentPage = 0;
+    std::string navigationMessage;
 
     // Continue displaying pages until the player returns.
     while (true)
@@ -202,76 +202,92 @@ void FieldOperations::displayMissionBoard()
         for (const Mission& mission : missionDatabase.getMissions())
         {
             if (mission.getIsActive() || mission.getIsCompleted())
+            {
                 continue;
+            }
 
             availableMissions.push_back(&mission);
         }
 
-        // Calculate the total number of pages.
-        int totalPages =
-            (static_cast<int>(availableMissions.size()) + missionsPerPage - 1)
-            / missionsPerPage;
+        // Calculate standardized pagination.
+        const Helper::PaginationInfo pagination =
+            Helper::CalculatePagination(
+                static_cast<int>(availableMissions.size()),
+                missionsPerPage,
+                currentPage
+            );
 
-        if (totalPages == 0)
-            totalPages = 1;
+        // Keep the current page within valid boundaries.
+        currentPage = pagination.currentPage;
 
-        // Keep the current page within the valid range.
-        if (currentPage >= totalPages)
-            currentPage = totalPages - 1;
+        short displayRow = 0;
 
         // Display the Mission Board heading.
-        Helper::MoveCursor(60, 0);
+        Helper::MoveCursor(60, displayRow++);
 
         std::cout << "=================================================="
             << Helper::STEEL_BLUE
             << " MISSION BOARD "
-            << Helper::RESET << "====";
+            << Helper::RESET
+            << "====";
 
-        // Display the current page number.
-        Helper::MoveCursor(60, 1);
-
-        std::cout << "Page: " << currentPage + 1
-            << " of " << totalPages;
+        // Display the Foundation's field operations doctrine.
+        Helper::MoveCursor(60, displayRow++);
 
         std::cout << Helper::STEEL_BLUE
             << Helper::ITALIC
-            << "\tBeyond the perimeter, certainty ends."
+            << "Beyond the perimeter, certainty ends."
             << Helper::RESET;
 
-        // Determine which missions belong on this page.
-        int firstMission = currentPage * missionsPerPage;
-        int lastMission = firstMission + missionsPerPage;
+        displayRow++;
 
-        if (lastMission > static_cast<int>(availableMissions.size()))
-            lastMission = static_cast<int>(availableMissions.size());
+        // Handle an empty Mission Board.
+        if (availableMissions.empty())
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "No missions currently available.";
+        }
 
         // Display the missions for the current page.
-        short displayRow = 3;
-
-        for (int i = firstMission; i < lastMission; i++)
+        for (int i = pagination.startIndex;
+            i < pagination.endIndex;
+            i++)
         {
             const Mission& mission = *availableMissions[i];
 
             // Display mission ID and name.
             Helper::MoveCursor(60, displayRow++);
-            std::cout << "Mission " << mission.getMissionID()
-                << ": " << mission.getMissionName();
+
+            std::cout << "Mission "
+                << mission.getMissionID()
+                << ": "
+                << mission.getMissionName();
 
             // Display mission location.
             Helper::MoveCursor(60, displayRow++);
-            std::cout << "Location: " << mission.getMissionLocation();
+
+            std::cout << "Location: "
+                << mission.getMissionLocation();
 
             // Display staffing and mission requirements.
             Helper::MoveCursor(60, displayRow++);
-            std::cout << "Staff: " << mission.getRequiredStaff()
-                << " | Difficulty: " << mission.getDifficulty()
-                << "/5 | Duration: " << mission.getDuration()
+
+            std::cout << "Staff: "
+                << mission.getRequiredStaff()
+                << " | Difficulty: "
+                << mission.getDifficulty()
+                << "/5 | Duration: "
+                << mission.getDuration()
                 << " days";
 
             // Display mission rewards.
             Helper::MoveCursor(60, displayRow++);
-            std::cout << "Rewards: " << mission.getCreditReward()
-                << " credits | " << mission.getResearchReward()
+
+            std::cout << "Rewards: "
+                << mission.getCreditReward()
+                << " credits | "
+                << mission.getResearchReward()
                 << " research";
 
             // Display the mission description with automatic word wrapping.
@@ -281,21 +297,21 @@ void FieldOperations::displayMissionBoard()
             std::string word;
             std::string descriptionLine = "Description: ";
 
-            // Limit description lines to prevent console overflow.
-            const std::size_t maxDescriptionWidth = 110;
+            constexpr std::size_t maxDescriptionWidth = 110;
 
             // Read the description one word at a time.
             while (descriptionStream >> word)
             {
-                // Determine whether a space is needed before the next word.
-                std::size_t separator = descriptionLine.back() == ' ' ? 0 : 1;
+                // Determine whether a space is needed.
+                const std::size_t separator =
+                    descriptionLine.back() == ' ' ? 0 : 1;
 
                 // Check whether the next word exceeds the available width.
                 if (descriptionLine.size() + separator + word.size()
-                    > maxDescriptionWidth)
+            > maxDescriptionWidth)
                 {
-                    // Display the current description line.
                     Helper::MoveCursor(60, displayRow++);
+
                     std::cout << descriptionLine;
 
                     // Indent the continuation line.
@@ -303,9 +319,10 @@ void FieldOperations::displayMissionBoard()
                 }
                 else
                 {
-                    // Add the next word to the current line.
                     if (separator > 0)
+                    {
                         descriptionLine += ' ';
+                    }
 
                     descriptionLine += word;
                 }
@@ -313,55 +330,52 @@ void FieldOperations::displayMissionBoard()
 
             // Display the final description line.
             Helper::MoveCursor(60, displayRow++);
+
             std::cout << descriptionLine;
 
             // Leave a blank row between missions.
             displayRow++;
         }
 
-        // Display the available navigation options.
-        displayRow++;
+        // Display standardized pagination navigation.
+        Helper::DisplayPaginationNavigation(
+            pagination,
+            60,
+            displayRow
+        );
 
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << " [P] Previous Page";
-
-        if (currentPage == 0)
+        // Display mission selection when missions are available.
+        if (!availableMissions.empty())
         {
-            std::cout << " (None)";
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "[1] Select a Mission";
         }
 
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << " [N] Next Page";
-
-        if (currentPage >= totalPages - 1)
+        // Display contextual navigation feedback.
+        if (!navigationMessage.empty())
         {
-            std::cout << " (None)";
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::SCARLET
+                << navigationMessage
+                << Helper::RESET;
         }
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << " [1] Select a Mission";
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << " [SPACE] Return";
-
-        // Display the navigation divider.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << Helper::STEEL_BLUE
-            << "===================================================================="
-            << Helper::RESET;
 
         // Display the selection prompt.
-        Helper::MoveCursor(60, displayRow++);
+        Helper::MoveCursor(60, ++displayRow);
+
         std::cout << "Select an option: ";
 
-        // Read numeric or alphabetic navigation input.
         std::string input;
 
         if (!Helper::ReadMenuInput(input, true))
         {
             return;
         }
+
+        // Reset previous navigation feedback.
+        navigationMessage.clear();
 
         // Return to Field Operations.
         if (input == "0")
@@ -371,42 +385,35 @@ void FieldOperations::displayMissionBoard()
             return;
         }
 
-        // Navigate to the previous page.
-        if (input == "P" || input == "p")
-        {
-            if (currentPage > 0)
-            {
-                currentPage--;
+        // Process standardized pagination commands.
+        const Helper::PaginationResult navigationResult =
+            Helper::ProcessPaginationInput(
+                input,
+                currentPage,
+                pagination.totalPages
+            );
 
-                Sound::Play("Sounds/pageturn.wav");
-            }
-            else
-            {
-                Sound::PlayReject();
-            }
+        if (navigationResult ==
+            Helper::PaginationResult::PageChanged)
+        {
+            Sound::Play("Sounds/pageturn.wav");
 
             continue;
         }
 
-        // Navigate to the next page.
-        if (input == "N" || input == "n")
+        if (navigationResult ==
+            Helper::PaginationResult::BoundaryReached)
         {
-            if (currentPage < totalPages - 1)
-            {
-                currentPage++;
+            Sound::PlayReject();
 
-                Sound::Play("Sounds/pageturn.wav");
-            }
-            else
-            {
-                Sound::PlayReject();
-            }
+            navigationMessage =
+                "No additional pages available in that direction.";
 
             continue;
         }
 
         // Open the mission selection interface.
-        if (input == "1")
+        if (input == "1" && !availableMissions.empty())
         {
             Sound::PlayAccept();
 
@@ -415,27 +422,10 @@ void FieldOperations::displayMissionBoard()
             continue;
         }
 
-        // Play failure audio for invalid menu input.
+        // Reject invalid menu selections.
         Sound::PlayReject();
 
-        // Display invalid selection feedback.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << Helper::SCARLET
-            << "Invalid selection."
-            << Helper::RESET;
-
-        // Display the continuation prompt.
-        Helper::MoveCursor(60, displayRow + 1);
-
-        std::cout << "Press "
-            << Helper::BLINK
-            << Helper::SCARLET
-            << "ENTER"
-            << Helper::RESET
-            << " to continue...";
-
-        Helper::PauseConsoleWindow(true);
+        navigationMessage = "Invalid selection.";
     }
 }
 
@@ -739,6 +729,9 @@ void FieldOperations::selectMission()
         }
         else
         {
+            // Release assigned personnel when mission initiation fails.
+            facility.unregisterMissionAssignment(mission->getMissionID());
+
             // Play failure audio for unsuccessful deployment.
             Sound::PlayReject();
 
@@ -844,167 +837,386 @@ void FieldOperations::displayAvailableMissionStaff() const
 // Coordinate personnel assignment for the selected mission.
 void FieldOperations::assignMissionStaff(Mission* mission)
 {
-    // Track the current output row in the right-hand panel.
-    short displayRow = 0;
-
     if (mission == nullptr)
     {
-        // Play failure audio for an invalid mission.
         Sound::PlayReject();
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << Helper::SCARLET
-            << "Invalid mission." << Helper::RESET;
         return;
     }
 
-    // Register the mission assignment if one does not already exist.
-    if (!facility.registerMissionAssignment(mission->getMissionID()))
-    {
-        // Play failure audio for unsuccessful assignment registration.
-        Sound::PlayReject();
+    const int missionID = mission->getMissionID();
+    const int requiredStaff = mission->getRequiredStaff();
 
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << Helper::SCARLET
-            << "Unable to register mission assignment."
-            << Helper::RESET;
-        return;
-        
+    constexpr int staffPerPage = 10;
+
+    int currentPage = 0;
+    short displayRow = 12;
+
+    std::vector<int> availableStaffIDs;
+    std::vector<int> selectedStaffIDs;
+
+    std::string validationMessage;
+
+    // Collect personnel currently available for deployment.
+    for (const Staff* staff : facility.getStaffRoster())
+    {
+        if (staff != nullptr &&
+            facility.isStaffAvailable(staff->getStaffId()))
+        {
+            availableStaffIDs.push_back(staff->getStaffId());
+        }
     }
 
-    // Store feedback between assignment attempts.
-    std::string assignmentMessage;
-    bool assignmentError = false;
-
-    // Assign staff until the mission has its required personnel.
-    while (facility.getMissionAssignedStaffCount(mission->getMissionID())
-        < mission->getRequiredStaff())
+    // Verify that sufficient personnel are available.
+    if (static_cast<int>(availableStaffIDs.size()) < requiredStaff)
     {
-        // Refresh the right-hand panel for each assignment attempt.
+        Sound::PlayReject();
+
         Helper::ClearRightPanel();
-
-        // Reset the output position.
-        displayRow = 0;
-
-        // Display the mission staff assignment heading.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << "======================================="
-            << Helper::STEEL_BLUE
-            << " MISSION STAFF ASSIGNMENT "
-            << Helper::RESET << "====";
+        facility.displayStatus();
 
         Helper::MoveCursor(60, displayRow++);
-        std::cout << "Mission: " << mission->getMissionName();
 
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Staff Required: "
-            << mission->getRequiredStaff();
+        std::cout << Helper::SCARLET
+            << "Insufficient available personnel."
+            << Helper::RESET;
 
-        // Display feedback from the previous assignment attempt.
-        if (!assignmentMessage.empty())
+        return;
+    }
+
+    // Display the assignment interface and current personnel page.
+    auto displayAssignmentPage = [&](bool showNavigation)
+        {
+            Helper::ClearRightPanel();
+
+            facility.displayStatus();
+
+            displayRow = 12;
+
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "======================================="
+                << Helper::STEEL_BLUE
+                << " MISSION STAFF ASSIGNMENT "
+                << Helper::RESET << "====";
+
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::STEEL_BLUE
+                << Helper::ITALIC
+                << "Beyond the perimeter, certainty ends."
+                << Helper::RESET;
+
+            displayRow++;
+
+            // Display the selected mission information.
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::ICE_BLUE
+                << mission->getMissionName()
+                << Helper::RESET;
+
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Location: "
+                << mission->getMissionLocation();
+
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Mission Duration: "
+                << mission->getDuration() << " Days";
+
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Mission Difficulty: "
+                << mission->getDifficulty() << "/5";
+
+            Helper::MoveCursor(60, displayRow++);
+            std::cout << "Required Personnel: "
+                << requiredStaff;
+
+            displayRow++;
+
+            // Calculate the current personnel page.
+            const Helper::PaginationInfo pagination =
+                Helper::CalculatePagination(
+                    static_cast<int>(availableStaffIDs.size()),
+                    staffPerPage,
+                    currentPage
+                );
+
+            currentPage = pagination.currentPage;
+
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::CYAN
+                << "AVAILABLE MISSION PERSONNEL"
+                << Helper::RESET
+                << " | Total: "
+                << availableStaffIDs.size();
+
+            // Display personnel on the current page.
+            for (int i = pagination.startIndex;
+                i < pagination.endIndex;
+                i++)
+            {
+                const int staffID = availableStaffIDs[i];
+
+                const Staff* staff =
+                    facility.findStaffById(staffID);
+
+                if (staff == nullptr)
+                {
+                    continue;
+                }
+
+                // Determine whether this staff member is selected.
+                const bool alreadySelected =
+                    std::find(
+                        selectedStaffIDs.begin(),
+                        selectedStaffIDs.end(),
+                        staffID
+                    ) != selectedStaffIDs.end();
+
+                // Identify personnel trained for field operations.
+                const MissionSpecialist* specialist =
+                    dynamic_cast<const MissionSpecialist*>(staff);
+
+                Helper::MoveCursor(60, displayRow++);
+
+                // Highlight Mission Specialists.
+                if (specialist != nullptr)
+                {
+                    std::cout << Helper::AMBER;
+                }
+
+                std::cout << "ID: " << staffID
+                    << " | Name: " << staff->getStaffName()
+                    << " | Skill: " << staff->getSkillLevel()
+                    << " | Condition: "
+                    << staff->getStaffCondition() << "%";
+
+                // Preserve Mission Specialist proficiency information.
+                if (specialist != nullptr)
+                {
+                    std::cout << " | Mission Proficiency: "
+                        << specialist->getMissionProficiency()
+                        << "%";
+                }
+
+                std::cout << Helper::RESET
+                    << " | "
+                    << (alreadySelected
+                        ? Helper::CYAN
+                        : Helper::EMERALD)
+                    << (alreadySelected
+                        ? "Selected"
+                        : "Available")
+                    << Helper::RESET;
+            }
+
+            displayRow++;
+
+            // Hide pagination controls during final confirmation.
+            if (showNavigation)
+            {
+                Helper::DisplayPaginationNavigation(
+                    pagination,
+                    60,
+                    displayRow
+                );
+            }
+
+            // Display the live personnel selection counter.
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::CYAN
+                << "Personnel Selected: "
+                << selectedStaffIDs.size()
+                << " / "
+                << requiredStaff
+                << Helper::RESET;
+
+            return pagination;
+        };
+
+    // Select personnel until the mission requirements are met.
+    while (static_cast<int>(selectedStaffIDs.size()) < requiredStaff)
+    {
+        const Helper::PaginationInfo pagination =
+            displayAssignmentPage(true);
+
+        // Display validation feedback.
+        if (!validationMessage.empty())
         {
             Helper::MoveCursor(60, displayRow++);
 
-            std::cout << (assignmentError
-                ? Helper::SCARLET
-                : Helper::EMERALD)
-                << assignmentMessage
+            std::cout << Helper::SCARLET
+                << validationMessage
                 << Helper::RESET;
         }
 
-        // Display the current number of assigned staff.
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Currently Assigned: "
-            << facility.getMissionAssignedStaffCount(mission->getMissionID());
+        Helper::MoveCursor(60, ++displayRow);
 
-        // Display the available staff roster beneath the assignment count.
-        Helper::MoveCursor(60, displayRow);
-        displayAvailableMissionStaff();
+        std::cout << "Enter Personnel ID "
+            << selectedStaffIDs.size() + 1
+            << " of "
+            << requiredStaff
+            << ": ";
 
-        // Continue beneath the available staff roster.
-        displayRow = Helper::GetCursorPosition().Y + 1;
-
-        // Display the return navigation option.
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "[SPACE] Return";
-
-        // Display the navigation divider.
-        Helper::MoveCursor(60, displayRow++);
-
-        std::cout << Helper::STEEL_BLUE
-            << "===================================================================="
-            << Helper::RESET;
-
-        // Request the ID of a staff member to assign.
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Enter Staff ID to assign: ";
-
-        // Read input with Spacebar navigation enabled.
         std::string input;
 
         if (!Helper::ReadMenuInput(input, true))
         {
-            abandonMissionAssignment(mission->getMissionID());
             return;
         }
 
-        // Validate the entered staff ID.
-        int staffID = 0;
+        validationMessage.clear();
 
+        // Process pagination before validating personnel IDs.
+        const Helper::PaginationResult navigationResult =
+            Helper::ProcessPaginationInput(
+                input,
+                currentPage,
+                pagination.totalPages
+            );
+
+        if (navigationResult ==
+            Helper::PaginationResult::PageChanged)
+        {
+            Sound::Play("Sounds/pageturn.wav");
+            continue;
+        }
+
+        if (navigationResult ==
+            Helper::PaginationResult::BoundaryReached)
+        {
+            Sound::PlayReject();
+
+            validationMessage =
+                "No additional pages available in that direction.";
+
+            continue;
+        }
+
+        int staffID = -1;
+
+        // Validate numeric personnel input.
         if (!Helper::TryParseInteger(input, staffID))
         {
-            // Play failure audio for invalid staff ID input.
             Sound::PlayReject();
 
-            assignmentMessage =
-                "Invalid input. Please enter a valid Staff ID.";
-
-            assignmentError = true;
+            validationMessage =
+                "Invalid input. Please enter a valid Personnel ID.";
 
             continue;
         }
 
-        // Cancel the assignment and release all assigned personnel.
-        if (staffID == 0 || staffID == -1)
+        // Cancel without modifying facility assignments.
+        if (staffID == 0)
         {
-            abandonMissionAssignment(mission->getMissionID());
-
             Sound::Play("Sounds/keypress.wav");
-
             return;
         }
 
-        if (!facility.assignStaffToMission(mission->getMissionID(), staffID))
+        // Verify that the selected staff member is available.
+        const bool available =
+            std::find(
+                availableStaffIDs.begin(),
+                availableStaffIDs.end(),
+                staffID
+            ) != availableStaffIDs.end();
+
+        // Prevent duplicate personnel selections.
+        const bool alreadySelected =
+            std::find(
+                selectedStaffIDs.begin(),
+                selectedStaffIDs.end(),
+                staffID
+            ) != selectedStaffIDs.end();
+
+        if (!available || alreadySelected)
         {
-            // Play failure audio for unsuccessful staff assignment.
             Sound::PlayReject();
 
-            assignmentMessage =
-                "Unable to assign staff member. Check the ID and availability.";
-
-            assignmentError = true;
+            validationMessage =
+                "Invalid or already selected personnel.";
 
             continue;
         }
 
-        assignmentMessage =
-            "Staff member successfully assigned.";
+        // Store the selection without assigning personnel yet.
+        selectedStaffIDs.push_back(staffID);
 
-        assignmentError = false;
-    }
-
-    // Play confirmation audio for a successful staff assignment
-    // unless the final assignment will trigger deployment audio.
-    if (!hasRequiredMissionStaff(mission))
-    {
         Sound::PlayAccept();
     }
 
-    Helper::MoveCursor(60, displayRow++);
+    // Display the completed selection without pagination controls.
+    displayAssignmentPage(false);
+
+    Helper::MoveCursor(60, ++displayRow);
+
     std::cout << Helper::EMERALD
-        << "Staff member successfully assigned."
+        << "All required personnel selected."
         << Helper::RESET;
+
+    Helper::MoveCursor(60, displayRow++);
+
+    std::cout << "[1] Confirm Deployment | [SPACE] Cancel";
+
+    Helper::MoveCursor(60, ++displayRow);
+
+    std::cout << "Enter your choice: ";
+
+    const int confirmation = Helper::ReadMenuChoice(true);
+
+    // Cancel deployment without modifying personnel assignments.
+    if (confirmation != 1)
+    {
+        if (confirmation == 0)
+        {
+            Sound::Play("Sounds/keypress.wav");
+        }
+        else
+        {
+            Sound::PlayReject();
+        }
+
+        return;
+    }
+
+    // Register the confirmed mission assignment.
+    if (!facility.registerMissionAssignment(missionID))
+    {
+        Sound::PlayReject();
+
+        Helper::MoveCursor(60, ++displayRow);
+
+        std::cout << Helper::SCARLET
+            << "Unable to register mission assignment."
+            << Helper::RESET;
+
+        return;
+    }
+
+    // Commit the selected personnel to the mission.
+    for (int staffID : selectedStaffIDs)
+    {
+        if (!facility.assignStaffToMission(missionID, staffID))
+        {
+            // Roll back any assignments made during this attempt.
+            abandonMissionAssignment(missionID);
+
+            Sound::PlayReject();
+
+            Helper::MoveCursor(
+                60,
+                Helper::GetCursorPosition().Y + 2
+            );
+
+            std::cout << Helper::SCARLET
+                << "Unable to assign the selected personnel."
+                << Helper::RESET;
+
+            return;
+        }
+    }
 }
 
 // ================= Abandon Mission Assignment ===============

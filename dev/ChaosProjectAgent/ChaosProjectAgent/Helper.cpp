@@ -985,6 +985,161 @@ because they no longer can.
         
     }
 
+    // ================= Pagination Utilities =====================
+
+    // Calculate the valid page and its display boundaries.
+    PaginationInfo CalculatePagination(
+        int total_items,
+        int items_per_page,
+        int current_page
+    )
+    {
+        // Prevent invalid item counts and page sizes.
+        if (total_items < 0)
+        {
+            total_items = 0;
+        }
+
+        if (items_per_page < 1)
+        {
+            items_per_page = 1;
+        }
+
+        // Calculate the total number of available pages.
+        int totalPages = total_items / items_per_page;
+
+        // Include a final page for remaining items.
+        if (total_items % items_per_page != 0)
+        {
+            totalPages++;
+        }
+
+        // Preserve at least one page for empty lists.
+        if (totalPages == 0)
+        {
+            totalPages = 1;
+        }
+
+        // Keep the current page within valid boundaries.
+        if (current_page < 0)
+        {
+            current_page = 0;
+        }
+
+        if (current_page >= totalPages)
+        {
+            current_page = totalPages - 1;
+        }
+
+        // Calculate the first item displayed on this page.
+        const int startIndex =
+            current_page * items_per_page;
+
+        // Determine how many items remain available.
+        const int remainingItems =
+            total_items - startIndex;
+
+        // Limit the final page to its available items.
+        const int displayedItems =
+            remainingItems < items_per_page
+            ? remainingItems
+            : items_per_page;
+
+        // Calculate the exclusive ending index.
+        const int endIndex =
+            startIndex + displayedItems;
+
+        // Return the calculated pagination information.
+        return PaginationInfo{
+            current_page,
+            totalPages,
+            startIndex,
+            endIndex
+        };
+    }
+
+    // Process previous-page and next-page commands.
+    PaginationResult ProcessPaginationInput(
+        const std::string& input,
+        int& current_page,
+        int total_pages
+    )
+    {
+        // Process previous-page navigation.
+        if (input == "P" || input == "p")
+        {
+            // Prevent navigation before the first page.
+            if (current_page <= 0)
+            {
+                return PaginationResult::BoundaryReached;
+            }
+
+            current_page--;
+
+            return PaginationResult::PageChanged;
+        }
+
+        // Process next-page navigation.
+        if (input == "N" || input == "n")
+        {
+            // Prevent navigation beyond the final page.
+            if (current_page >= total_pages - 1)
+            {
+                return PaginationResult::BoundaryReached;
+            }
+
+            current_page++;
+
+            return PaginationResult::PageChanged;
+        }
+
+        // Allow the calling interface to process other input.
+        return PaginationResult::NotNavigation;
+    }
+
+    // Display consistent pagination navigation controls.
+    void DisplayPaginationNavigation(
+        const PaginationInfo& pagination,
+        short column,
+        short& display_row
+    )
+    {
+        // Display the current page number.
+        MoveCursor(column, display_row++);
+
+        std::cout << STEEL_BLUE
+            << "Page "
+            << pagination.currentPage + 1
+            << " of "
+            << pagination.totalPages
+            << RESET;
+
+        // Display the available navigation controls.
+        MoveCursor(column, display_row++);
+
+        // Highlight previous-page navigation when available.
+        std::cout
+            << (pagination.currentPage > 0
+                ? ICE_BLUE
+                : DARK_GRAY)
+            << "[P] Previous Page"
+            << RESET
+            << " | ";
+
+        // Highlight next-page navigation when available.
+        std::cout
+            << (pagination.currentPage <
+                pagination.totalPages - 1
+                ? ICE_BLUE
+                : DARK_GRAY)
+            << "[N] Next Page"
+            << RESET
+            << " | ";
+
+        // Display the return command.
+        std::cout << "[SPACE] Return";
+    }
+
     // ================= Input Management =========================
 
     // Read and validate a numeric menu selection.

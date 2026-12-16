@@ -89,4 +89,13 @@ public:
 
     bool startDevelopment();
     void advanceDevelopment(int development_amount);
+
+    // ================= State Restoration ====================
+
+    // Restore validated technology development state.
+    bool restoreDevelopmentState(
+        int development_progress,
+        bool is_under_development,
+        bool is_unlocked
+    );
 };

@@ -63,7 +63,7 @@ bool Facility::dismissStaff(int staff_id)
     {
         if ((*it)->getStaffId() == staff_id)
         {
-            // Prevent dismissal while assigned to an upgrade.
+            // Prevent dismissal while assigned to an active project or mission.
             if (!isStaffAvailable(staff_id))
             {
                 return false;
@@ -115,6 +115,12 @@ bool Facility::isStaffAvailable(int staff_id) const
 
     // Check whether the employee is assigned to a mission.
     if (isStaffAssignedToMission(staff_id))
+    {
+        return false;
+    }
+
+    // Check whether the employee is assigned to technology development.
+    if (isStaffAssignedToTech(staff_id))
     {
         return false;
     }
@@ -656,6 +662,13 @@ std::string Facility::generateStaffRosterRange(
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
                     << "Assigned to Mission\n\n"
+                    << Helper::RESET;
+            }
+            else if (isStaffAssignedToTech(staff->getStaffId()))
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::CYAN
+                    << "Assigned to Technology Development\n\n"
                     << Helper::RESET;
             }
             else

@@ -18,6 +18,8 @@
 #include "AnomalyInterface.h"
 #include "FacilityInterface.h"
 #include "FieldOperations.h"
+#include "TechDatabase.h"
+#include "TechInterface.h"
 
 #include <Windows.h>
 
@@ -64,6 +66,14 @@ private:
 
     // Owns the persistent master anomaly catalog.
     AnomalyDatabase anomalyDatabase;
+
+    // ================= Technology Management ================
+
+    // Owns the persistent master technology catalog.
+    TechDatabase techDatabase;
+
+    // Manages technology development and technology interfaces.
+    TechInterface techInterface;
 
     // ================= Anomaly Discovery ====================
 

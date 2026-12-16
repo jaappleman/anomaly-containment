@@ -29,8 +29,11 @@ public:
 
     // ================= Staff Management =====================
 
+    // Manage personnel registration, recruitment, and dismissal.
+    void managePersonnel();
+
     // Display the registered facility personnel with optional
-// contextual feedback above the paginated roster.
+    // contextual feedback above the paginated roster.
     void displayStaffRoster(
         const std::string& status_message = ""
     );

@@ -37,6 +37,74 @@ const UpgradeSpecification upgradeSpecifications[] =
 
 // ================= Upgrade Project Management ===============
 
+// Validate facility upgrade eligibility without modifying facility state.
+UpgradeStartResult Facility::validateFacilityUpgrade(
+    int upgrade_type
+) const
+{
+    // Validate the upgrade type.
+    if (upgrade_type < 0 ||
+        upgrade_type >= static_cast<int>(
+            facilityUpgradeLevels.size()))
+    {
+        return UpgradeStartResult::InvalidUpgrade;
+    }
+
+    // Prevent upgrades beyond the maximum level.
+    constexpr int maximum_upgrade_level = 3;
+
+    if (facilityUpgradeLevels[upgrade_type] >=
+        maximum_upgrade_level)
+    {
+        return UpgradeStartResult::MaximumLevelReached;
+    }
+
+    // Prevent duplicate active upgrades.
+    for (const auto& project : activeProjects)
+    {
+        const FacilityUpgrade* upgrade =
+            dynamic_cast<const FacilityUpgrade*>(
+                project.get()
+                );
+
+        if (upgrade != nullptr &&
+            upgrade->getUpgradeType() == upgrade_type)
+        {
+            return UpgradeStartResult::ProjectAlreadyActive;
+        }
+    }
+
+    // Retrieve the upgrade specifications.
+    const UpgradeSpecification& specification =
+        upgradeSpecifications[upgrade_type];
+
+    // Verify sufficient funding.
+    if (credits < specification.creditCost)
+    {
+        return UpgradeStartResult::InsufficientCredits;
+    }
+
+    // Count available personnel without assigning them.
+    int availableStaff = 0;
+
+    for (const auto& staff : staffRoster)
+    {
+        if (staff != nullptr &&
+            isStaffAvailable(staff->getStaffId()))
+        {
+            availableStaff++;
+        }
+    }
+
+    // Verify sufficient available personnel.
+    if (availableStaff < specification.requiredStaff)
+    {
+        return UpgradeStartResult::InsufficientStaff;
+    }
+
+    return UpgradeStartResult::Success;
+}
+
 // Start a new facility upgrade project.
 UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
 {
@@ -147,6 +215,107 @@ UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
 
     // Store the active project.
     activeProjects.push_back(std::move(newUpgrade));
+
+    return UpgradeStartResult::Success;
+}
+
+// Start a facility upgrade using manually selected personnel.
+UpgradeStartResult Facility::startFacilityUpgrade(
+    int upgrade_type,
+    const std::vector<int>& selected_staff_ids
+)
+{
+    // ================= Validate Upgrade Eligibility ===========
+
+    const UpgradeStartResult validationResult =
+        validateFacilityUpgrade(upgrade_type);
+
+    if (validationResult != UpgradeStartResult::Success)
+    {
+        return validationResult;
+    }
+
+    // Retrieve the upgrade specifications.
+    const UpgradeSpecification& specification =
+        upgradeSpecifications[upgrade_type];
+
+    // ================= Validate Selected Personnel ============
+
+    // Require the exact number of personnel.
+    if (static_cast<int>(selected_staff_ids.size()) !=
+        specification.requiredStaff)
+    {
+        return UpgradeStartResult::InsufficientStaff;
+    }
+
+    std::vector<int> validatedStaffIDs;
+
+    for (int staffID : selected_staff_ids)
+    {
+        // Verify that the selected staff member exists.
+        if (findStaffById(staffID) == nullptr)
+        {
+            return UpgradeStartResult::AssignmentFailed;
+        }
+
+        // Verify that the selected staff member is available.
+        if (!isStaffAvailable(staffID))
+        {
+            return UpgradeStartResult::AssignmentFailed;
+        }
+
+        // Prevent duplicate personnel selections.
+        for (int validatedID : validatedStaffIDs)
+        {
+            if (validatedID == staffID)
+            {
+                return UpgradeStartResult::AssignmentFailed;
+            }
+        }
+
+        validatedStaffIDs.push_back(staffID);
+    }
+
+    // ================= Prepare Upgrade Project =================
+
+    std::unique_ptr<FacilityUpgrade> newUpgrade =
+        std::make_unique<FacilityUpgrade>(
+            specification.upgradeName,
+            facilityUpgradeLevels[upgrade_type],
+            specification.creditCost,
+            specification.requiredStaff,
+            specification.duration,
+            upgrade_type,
+            validatedStaffIDs
+        );
+
+    // ================= Assign Selected Personnel ==============
+
+    std::vector<int> newlyAssignedStaff;
+
+    for (int staffID : validatedStaffIDs)
+    {
+        if (!assignStaffToUpgrade(staffID))
+        {
+            // Roll back assignments made during this attempt.
+            for (int assignedID : newlyAssignedStaff)
+            {
+                unassignStaffFromUpgrade(assignedID);
+            }
+
+            return UpgradeStartResult::AssignmentFailed;
+        }
+
+        newlyAssignedStaff.push_back(staffID);
+    }
+
+    // ================= Start Upgrade Project ====================
+
+    // Store the active upgrade project.
+    activeProjects.push_back(std::move(newUpgrade));
+
+    // Deduct the upgrade cost.
+    adjustCredits(-specification.creditCost);
 
     return UpgradeStartResult::Success;
 }

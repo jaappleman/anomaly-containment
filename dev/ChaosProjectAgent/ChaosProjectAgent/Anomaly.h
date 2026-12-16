@@ -39,7 +39,7 @@ public:
 
     void adjustStability(int change_amount);
     void performMaintenance(int repair_amount);
-    void applyDailyStabilityDecay();
+    void applyDailyStabilityDecay(int decay_reduction = 0);
 
     // ======================= Getters =========================
 

@@ -22,6 +22,8 @@
 #include "SecretConsole.h"
 #include "SecurityOfficer.h"
 #include "Sound.h"
+#include "TechDatabase.h"
+#include "TechInterface.h"
 #include "Technician.h"
 #include <filesystem>
 #include <iomanip>
@@ -59,7 +61,7 @@ namespace
         // Exit the game if the input stream becomes unavailable.
         if (!std::getline(std::cin, input))
         {
-            return 13;
+            return 11;
         }
 
         // Check for the secret console activation phrase.
@@ -116,6 +118,7 @@ Game::Game()
     : staffInterface(facility),
     anomalyInterface(facility),
     facilityInterface(facility),
+    techInterface(facility),
     anomalyDiscovery(anomalyDatabase, facility),
     fieldOperations(facility, anomalyDiscovery)
 {
@@ -123,6 +126,12 @@ Game::Game()
 
     // Initialize the persistent master anomaly catalog.
     anomalyDatabase.initializeCatalog();
+
+    // Initialize the persistent master technology catalog.
+    techDatabase.initializeCatalog();
+
+    // Populate the facility's technology registry.
+    facility.initializeTechnologies(techDatabase);
 }
 
 // ================== Anomaly Discovery ========================
@@ -831,9 +840,10 @@ void Game::processMenuAction(
     COORD& menuInputPosition)
 {
     // Play confirmation audio for standard menu selections.
-    // Field Operations and shutdown handle their own audio.
-    if (choice >= 1 && choice <= 13 &&
-        choice != 11 && choice != 13)
+// Technology Management, Field Operations, and shutdown
+// handle their own audio.
+    if (choice >= 1 && choice <= 11 &&
+        choice != 8 && choice != 9 && choice != 11)
     {
         Sound::PlayAccept();
     }
@@ -954,63 +964,69 @@ void Game::processMenuAction(
         break;
 
     case 2:
-        anomalyInterface.displayAnomalyRegistry();
+        // Open the consolidated anomaly management interface.
+        anomalyInterface.performAnomalyMaintenance();
         break;
 
     case 3:
+        // Display collected anomaly artwork.
         anomalyInterface.displayAnomalyViewer();
+
+        // Restore the main facility interface.
         restoreMainMenu(menuInputPosition);
         break;
 
     case 4:
-        staffInterface.displayStaffRoster();
+        // Open the consolidated personnel management interface.
+        staffInterface.managePersonnel();
         break;
 
     case 5:
-        staffInterface.hireStaff();
-        break;
-
-    case 6:
-        staffInterface.dismissStaff();
-        break;
-
-    case 7:
-        anomalyInterface.performAnomalyMaintenance();
-        break;
-
-    case 8:
         // Advance the facility by one in-game day.
         advanceDay();
         break;
 
-    case 9:
+    case 6:
         // Manage facility upgrade projects.
         facilityInterface.manageFacilityUpgrades();
         break;
 
-    case 10:
+    case 7:
         // Manage facility department construction.
         facilityInterface.manageFacilityDepartments();
         break;
 
-    case 11:
+    case 8:
+        // Open Technology Management and provide a callback
+        // for restoring the main facility interface.
+        techInterface.manageTechnologies(
+            [this, &menuInputPosition]()
+            {
+                restoreMainMenu(menuInputPosition);
+            }
+        );
+
+        // Restore the main facility interface after exiting.
+        restoreMainMenu(menuInputPosition);
+        break;
+
+    case 9:
         // Open the Field Operations interface.
         fieldOperations.manageFieldOperations();
         break;
 
-    case 12:
+    case 10:
+    {
         // Open the C.H.A.O.S. Operations Guide.
         const GameplayGuide gameplayGuide;
         gameplayGuide.display();
 
         // Restore the facility interface after closing the guide.
         restoreMainMenu(menuInputPosition);
-
         break;
-    
+    }
 
-    case 13:
-
+    case 11:
         // Save the complete gameplay state before shutdown.
         if (!saveGame())
         {
@@ -1180,7 +1196,10 @@ void Game::run()
 void Game::displayMainMenu()
 {
     Helper::AnomalyMenuIcon();
-    std::cout << Helper::SCARLET << "\n========================== anomaly//containment ==\n" << Helper::RESET;
+
+    std::cout << Helper::SCARLET
+        << "\n========================== anomaly//containment ==\n"
+        << Helper::RESET;
 
     // Display the Foundation's official motto.
     std::cout << Helper::STEEL_BLUE
@@ -1189,19 +1208,21 @@ void Game::displayMainMenu()
         << Helper::RESET;
 
     std::cout << " 1. View Facility Status\n";
-    std::cout << " 2. View Anomaly Status\n";
+    std::cout << " 2. Anomaly Management\n";
     std::cout << " 3. View Anomaly Art\n";
-    std::cout << " 4. View Staff Roster\n";
-    std::cout << " 5. Hire Staff\n";
-    std::cout << " 6. Dismiss Staff\n";
-    std::cout << " 7. Perform Anomaly Maintenance\n";
-    std::cout << " 8. Advance Day\n";
-    std::cout << " 9. Facility Upgrades\n";
-    std::cout << "10. Facility Departments\n";
-    std::cout << "11. Field Operations\n";
-    std::cout << "12. C.H.A.O.S. Operations Guide\n";
-    std::cout << "13. Exit\n";
-    std::cout << Helper::SCARLET << "==================================================\n" << Helper::RESET;
+    std::cout << " 4. Personnel Management\n";
+    std::cout << " 5. Advance Day\n";
+    std::cout << " 6. Facility Upgrades\n";
+    std::cout << " 7. Facility Departments\n";
+    std::cout << " 8. Technology Management\n";
+    std::cout << " 9. Field Operations\n";
+    std::cout << "10. C.H.A.O.S. Operations Guide\n";
+    std::cout << "11. Exit\n";
+
+    std::cout << Helper::SCARLET
+        << "==================================================\n"
+        << Helper::RESET;
+
     std::cout << "Select an option: ";
 }
 

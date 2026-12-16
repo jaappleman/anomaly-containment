@@ -28,6 +28,8 @@
 #include "SecurityOfficer.h"
 #include "Staff.h"
 #include "Technician.h"
+#include "Tech.h"
+#include "TechDatabase.h"
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
@@ -214,7 +216,7 @@ namespace SaveSystem
 
         // Write the save-file identification and version.
         saveFile << "ANOMALY_CONTAINMENT_SAVE\n";
-        saveFile << "VERSION|1\n";
+        saveFile << "VERSION|2\n";
 
         // Write the facility resource section.
         saveFile << "[FACILITY]\n";
@@ -501,6 +503,50 @@ namespace SaveSystem
 
         saveFile << "[END_COMMUNICATIONS]\n";
 
+        // ================= Technology Registry =====================
+
+// Retrieve all registered facility technologies.
+        const std::vector<Tech>& technologies =
+            facility.getTechnologies();
+
+        // Write the technology registry section.
+        saveFile << "[TECHNOLOGIES]\n";
+
+        // Record the number of registered technologies.
+        saveFile << "COUNT|" << technologies.size() << '\n';
+
+        // Serialize each technology's persistent development state.
+        for (const Tech& tech : technologies)
+        {
+            // Retrieve personnel assigned to this technology.
+            const std::vector<int> assignedStaff =
+                facility.getTechAssignedStaffIDs(
+                    tech.getTechID()
+                );
+
+            // Write development progress, status, and assignment count.
+            saveFile << tech.getTechID()
+                << '|'
+                << tech.getDevelopmentProgress()
+                << '|'
+                << (tech.getIsUnderDevelopment() ? 1 : 0)
+                << '|'
+                << (tech.getIsUnlocked() ? 1 : 0)
+                << '|'
+                << assignedStaff.size();
+
+            // Preserve the IDs of assigned Engineers.
+            for (int staffID : assignedStaff)
+            {
+                saveFile << '|' << staffID;
+            }
+
+            saveFile << '\n';
+        }
+
+        // Mark the end of the technology registry section.
+        saveFile << "[END_TECHNOLOGIES]\n";
+
         // ================= Atomic Save Commit ======================
 
         // Flush and close the temporary save file.
@@ -604,10 +650,26 @@ namespace SaveSystem
             return false;
         }
 
-        // Validate the supported save-file version.
-        if (!std::getline(saveFile, line) ||
-            line != "VERSION|1")
+        // Read the saved file format version.
+        if (!std::getline(saveFile, line))
         {
+            return false;
+        }
+
+        // Support both original and technology-enabled saves.
+        int saveVersion = 0;
+
+        if (line == "VERSION|1")
+        {
+            saveVersion = 1;
+        }
+        else if (line == "VERSION|2")
+        {
+            saveVersion = 2;
+        }
+        else
+        {
+            // Reject unsupported save-file versions.
             return false;
         }
 
@@ -1589,6 +1651,132 @@ namespace SaveSystem
             return false;
         }
 
+        // ================= Technology Registry =====================
+
+// Initialize the master technology catalog.
+        TechDatabase techDatabase;
+        techDatabase.initializeCatalog();
+
+        // Temporarily store saved technology development states.
+        std::vector<SavedTechnologyState> savedTechnologies;
+
+        // Technology records are available in Version 2 saves.
+        if (saveVersion >= 2)
+        {
+            // Validate the technology registry section header.
+            if (!std::getline(saveFile, line) ||
+                line != "[TECHNOLOGIES]")
+            {
+                return false;
+            }
+
+            // Read and validate the number of saved technologies.
+            int savedTechCount = 0;
+
+            if (!readResource("COUNT", savedTechCount) ||
+                savedTechCount < 0 ||
+                savedTechCount > techDatabase.getCatalogSize())
+            {
+                return false;
+            }
+
+            // Read each saved technology record.
+            for (int i = 0; i < savedTechCount; ++i)
+            {
+                // Reject empty records and trailing separators.
+                if (!std::getline(saveFile, line) ||
+                    line.empty() ||
+                    line.back() == '|')
+                {
+                    return false;
+                }
+
+                std::stringstream record(line);
+
+                SavedTechnologyState saved{};
+
+                int developmentState = 0;
+                int unlockedState = 0;
+                int assignedStaffCount = 0;
+
+                // Read and validate an integer record field.
+                auto readField = [&](int& value)
+                    {
+                        std::string field;
+
+                        return std::getline(record, field, '|') &&
+                            Helper::TryParseInteger(field, value);
+                    };
+
+                // Read the technology's persistent fields.
+                if (!readField(saved.techID) ||
+                    !readField(saved.developmentProgress) ||
+                    !readField(developmentState) ||
+                    !readField(unlockedState) ||
+                    !readField(assignedStaffCount))
+                {
+                    return false;
+                }
+
+                // Reject invalid Boolean values.
+                if ((developmentState != 0 &&
+                    developmentState != 1) ||
+                    (unlockedState != 0 &&
+                        unlockedState != 1))
+                {
+                    return false;
+                }
+
+                // Reject unrecognized technology IDs.
+                if (!techDatabase.containsTech(saved.techID))
+                {
+                    return false;
+                }
+
+                // Validate the assigned personnel count.
+                if (assignedStaffCount < 0 ||
+                    assignedStaffCount > staffCount)
+                {
+                    return false;
+                }
+
+                // Convert validated status fields to Boolean values.
+                saved.isUnderDevelopment = (developmentState == 1);
+                saved.isUnlocked = (unlockedState == 1);
+
+                // Read assigned Engineer IDs.
+                for (int j = 0; j < assignedStaffCount; ++j)
+                {
+                    int staffID = 0;
+
+                    if (!readField(staffID) || staffID <= 0)
+                    {
+                        return false;
+                    }
+
+                    saved.assignedStaffIds.push_back(staffID);
+                }
+
+                // Reject unexpected additional fields.
+                std::string extraField;
+
+                if (std::getline(record, extraField, '|'))
+                {
+                    return false;
+                }
+
+                // Store the parsed technology record.
+                savedTechnologies.push_back(std::move(saved));
+            }
+
+            // Validate the technology registry section ending.
+            if (!std::getline(saveFile, line) ||
+                line != "[END_TECHNOLOGIES]")
+            {
+                return false;
+            }
+        }
+
         // ================= Narrative Continuity Validation ==========
 
         // Retrieve the first two scheduled AX000 transmissions.
@@ -1682,9 +1870,12 @@ namespace SaveSystem
             return false;
         }
 
-        // Restore mission personnel assignments.
-        if (!restoredFacility.restoreMissionAssignments(
-            savedMissionAssignments))
+        // Initialize the restored facility's technology registry.
+        restoredFacility.initializeTechnologies(techDatabase);
+
+        // Restore technology development states and Engineer assignments.
+        if (!restoredFacility.restoreTechnologies(
+            savedTechnologies))
         {
             return false;
         }

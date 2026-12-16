@@ -10,6 +10,7 @@
 #include <memory>
 #include <utility>
 #include <cstddef>
+#include "Helper.h"
 
 // ============================================================
 // FacilityDepartmentManagement.cpp
@@ -109,6 +110,22 @@ bool Facility::areDepartmentPrerequisitesMet(int department_type) const
 }
 
 // ================= Department Specifications =================
+
+// Retrieve the name of a department.
+std::string Facility::getDepartmentName(
+    int department_type
+) const
+{
+    if (department_type < 0 ||
+        department_type >= static_cast<int>(
+            sizeof(departmentSpecifications) /
+            sizeof(departmentSpecifications[0])))
+    {
+        return "Unknown Department";
+    }
+
+    return departmentSpecifications[department_type].departmentName;
+}
 
 int Facility::getDepartmentCost(int department_type) const
 {
@@ -245,6 +262,80 @@ bool Facility::isDepartmentBuilt(int department_type) const
     return facilityDepartmentsBuilt[department_type];
 }
 
+// Validate department construction without modifying facility state.
+DepartmentStartResult Facility::validateDepartmentConstruction(
+    int department_type
+) const
+{
+    // Validate the department index.
+    if (department_type < 0 ||
+        department_type >= static_cast<int>(
+            sizeof(departmentSpecifications) /
+            sizeof(departmentSpecifications[0])))
+    {
+        return DepartmentStartResult::InvalidDepartment;
+    }
+
+    // Prevent construction of completed departments.
+    if (isDepartmentBuilt(department_type))
+    {
+        return DepartmentStartResult::AlreadyBuilt;
+    }
+
+    // Prevent duplicate construction projects.
+    for (const auto& project : activeDepartmentProjects)
+    {
+        if (project->getDepartmentType() == department_type)
+        {
+            return DepartmentStartResult::ProjectAlreadyActive;
+        }
+    }
+
+    // Validate department prerequisites.
+    if (!areDepartmentPrerequisitesMet(department_type))
+    {
+        return DepartmentStartResult::PrerequisitesNotMet;
+    }
+
+    // Retrieve the department specifications.
+    const DepartmentSpecification& specification =
+        departmentSpecifications[department_type];
+
+    // Verify sufficient construction funding.
+    if (credits < specification.creditCost)
+    {
+        return DepartmentStartResult::InsufficientCredits;
+    }
+
+    // Count available personnel without assigning them.
+    int availableStaffCount = 0;
+
+    for (const Staff* staff : getStaffRoster())
+    {
+        if (staff == nullptr)
+        {
+            continue;
+        }
+
+        const int staffID = staff->getStaffId();
+
+        if (isStaffAvailable(staffID) &&
+            !isStaffAssignedToDepartment(staffID))
+        {
+            availableStaffCount++;
+        }
+    }
+
+    // Verify sufficient available personnel.
+    if (availableStaffCount < specification.requiredStaff)
+    {
+        return DepartmentStartResult::InsufficientStaff;
+    }
+
+    // All construction requirements have been satisfied.
+    return DepartmentStartResult::Success;
+}
+
 
 // Attempt department construction and return a detailed result.
 DepartmentStartResult Facility::startDepartmentConstructionDetailed(
@@ -338,6 +429,135 @@ DepartmentStartResult Facility::startDepartmentConstructionDetailed(
     }
 
     // ================= Start Construction ================
+
+    credits -= cost;
+
+    activeDepartmentProjects.push_back(
+        std::make_unique<FacilityDepartmentProject>(
+            specification.departmentName,
+            cost,
+            staff_required,
+            duration,
+            department_type,
+            std::move(assigned_staff_ids)
+        )
+    );
+
+    return DepartmentStartResult::Success;
+}
+
+// Attempt department construction using manually selected personnel.
+DepartmentStartResult Facility::startDepartmentConstructionDetailed(
+    int department_type,
+    const std::vector<int>& selected_staff_ids
+)
+{
+    // ================= Validate Department Type ==============
+
+    if (department_type < 0 ||
+        department_type >= static_cast<int>(
+            sizeof(departmentSpecifications) /
+            sizeof(departmentSpecifications[0])))
+    {
+        return DepartmentStartResult::InvalidDepartment;
+    }
+
+    // ================= Check Department Status ===============
+
+    if (isDepartmentBuilt(department_type))
+    {
+        return DepartmentStartResult::AlreadyBuilt;
+    }
+
+    // Prevent duplicate construction projects.
+    for (const auto& project : activeDepartmentProjects)
+    {
+        if (project->getDepartmentType() == department_type)
+        {
+            return DepartmentStartResult::ProjectAlreadyActive;
+        }
+    }
+
+    // Validate department prerequisites.
+    if (!areDepartmentPrerequisitesMet(department_type))
+    {
+        return DepartmentStartResult::PrerequisitesNotMet;
+    }
+
+    // ================= Construction Requirements =============
+
+    const DepartmentSpecification& specification =
+        departmentSpecifications[department_type];
+
+    const int cost = specification.creditCost;
+    const int staff_required = specification.requiredStaff;
+    const int duration = specification.duration;
+
+    // Verify available construction funding.
+    if (credits < cost)
+    {
+        return DepartmentStartResult::InsufficientCredits;
+    }
+
+    // ================= Validate Selected Personnel ============
+
+    // Require the exact number of personnel.
+    if (static_cast<int>(selected_staff_ids.size()) !=
+        staff_required)
+    {
+        return DepartmentStartResult::InsufficientStaff;
+    }
+
+    std::vector<int> validated_staff_ids;
+
+    for (int staff_id : selected_staff_ids)
+    {
+        // Verify that the selected staff member exists.
+        if (findStaffById(staff_id) == nullptr)
+        {
+            return DepartmentStartResult::InsufficientStaff;
+        }
+
+        // Verify that the selected staff member is available.
+        if (!isStaffAvailable(staff_id) ||
+            isStaffAssignedToDepartment(staff_id))
+        {
+            return DepartmentStartResult::InsufficientStaff;
+        }
+
+        // Prevent duplicate personnel selections.
+        for (int validated_id : validated_staff_ids)
+        {
+            if (validated_id == staff_id)
+            {
+                return DepartmentStartResult::InsufficientStaff;
+            }
+        }
+
+        validated_staff_ids.push_back(staff_id);
+    }
+
+    // ================= Assign Selected Personnel ==============
+
+    std::vector<int> assigned_staff_ids;
+
+    for (int staff_id : validated_staff_ids)
+    {
+        if (!assignStaffToDepartment(staff_id))
+        {
+            // Roll back any successful partial assignments.
+            for (int assigned_id : assigned_staff_ids)
+            {
+                unassignStaffFromDepartment(assigned_id);
+            }
+
+            return DepartmentStartResult::InsufficientStaff;
+        }
+
+        assigned_staff_ids.push_back(staff_id);
+    }
+
+    // ================= Start Construction =====================
 
     credits -= cost;
 
@@ -609,22 +829,38 @@ void Facility::displayFacilityDepartments() const
 {
     for (int i = 0; i < 10; i++)
     {
-        // Display the department name.
-        std::cout << "[" << i + 1 << "] "
-            << departmentSpecifications[i].departmentName;
+        // Retrieve the department name.
+        const std::string& departmentName =
+            departmentSpecifications[i].departmentName;
 
-        // Display completed departments using a single line.
+        // Display completed departments using a single green line.
         if (isDepartmentBuilt(i))
         {
-            std::cout << " | COMPLETED\n";
+            std::cout << Helper::EMERALD
+                << "[" << i + 1 << "] "
+                << departmentName
+                << " | COMPLETED"
+                << Helper::RESET
+                << "\n";
+
             continue;
         }
 
-        // Display outstanding prerequisites for locked departments.
+        // Display locked departments and outstanding prerequisites.
         if (!areDepartmentPrerequisitesMet(i))
         {
-            std::cout << " | Unlock: LOCKED\n";
-            std::cout << "    Requires: ";
+            std::cout << Helper::DARK_GRAY
+                << "[" << i + 1 << "] "
+                << departmentName
+                << Helper::RESET
+                << " | "
+                << Helper::SCARLET
+                << "LOCKED"
+                << Helper::RESET
+                << "\n";
+
+            std::cout << Helper::AMBER
+                << "    Requires: ";
 
             const DepartmentPrerequisite& prerequisites =
                 departmentPrerequisites[i];
@@ -654,27 +890,34 @@ void Facility::displayFacilityDepartments() const
                     prerequisites.prerequisite2].departmentName;
             }
 
-            std::cout << "\n";
+            std::cout << Helper::RESET << "\n";
 
-            // Skip construction details until prerequisites are met.
             continue;
         }
 
-        // Confirm that department prerequisites have been met.
-        std::cout << " | Unlock: AVAILABLE\n";
-
+        // Determine whether construction is already active.
         bool constructionActive = false;
 
-        // Display only construction status for active projects.
         for (const auto& project : activeDepartmentProjects)
         {
             if (project->getDepartmentType() == i)
             {
                 constructionActive = true;
 
-                std::cout << "    Status: UNDER CONSTRUCTION"
-                    << " (" << project->getDaysRemaining()
-                    << " days remaining)\n";
+                // Highlight departments currently under construction.
+                std::cout << Helper::AMBER
+                    << "[" << i + 1 << "] "
+                    << departmentName
+                    << " | UNDER CONSTRUCTION"
+                    << Helper::RESET
+                    << "\n";
+
+                // Display remaining construction time.
+                std::cout << "    Days Remaining: "
+                    << Helper::AMBER
+                    << project->getDaysRemaining()
+                    << Helper::RESET
+                    << "\n";
 
                 break;
             }
@@ -686,13 +929,21 @@ void Facility::displayFacilityDepartments() const
             continue;
         }
 
-        // Display requirements for departments awaiting construction.
+        // Highlight departments available for construction.
+        std::cout << Helper::ICE_BLUE
+            << "[" << i + 1 << "] "
+            << departmentName
+            << " | AVAILABLE"
+            << Helper::RESET
+            << "\n";
+
+        // Display construction requirements.
         std::cout << "    Cost: "
             << getDepartmentCost(i)
             << " credits | Staff: "
             << getDepartmentRequiredStaff(i)
             << " | Duration: "
             << getDepartmentDuration(i)
-            << " days | Status: NOT BUILT\n";
+            << " days\n";
     }
 }

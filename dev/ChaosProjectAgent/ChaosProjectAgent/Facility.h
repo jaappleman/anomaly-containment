@@ -15,6 +15,7 @@
 #include "Staff.h"
 #include "FacilityUpgrade.h"
 #include "FacilityDepartmentProject.h"
+#include "Tech.h"
 
 #include <memory>
 #include <string>
@@ -23,11 +24,23 @@
 // Forward declaration of the MissionSpecialist class.
 class MissionSpecialist;
 
+// Forward declaration of the TechDatabase class.
+class TechDatabase;
+
 // ================= Mission Assignment ======================
 
 struct MissionAssignment
 {
     int missionID;
+    std::vector<int> assignedStaffIDs;
+};
+
+// ================= Technology Assignment ===================
+
+    // Stores personnel assigned to a technology development project.
+struct TechAssignment
+{
+    int techID;
     std::vector<int> assignedStaffIDs;
 };
 
@@ -94,6 +107,22 @@ enum class DepartmentStartResult
     InsufficientStaff
 };
 
+// ================= Technology Start Result ==================
+
+// Identify the result of attempting to start technology development.
+enum class TechStartResult
+{
+    Success,
+    InvalidTechnology,
+    AlreadyUnlocked,
+    DevelopmentAlreadyActive,
+    PrerequisitesNotMet,
+    InsufficientResearch,
+    InsufficientEngineers,
+    InvalidEngineer,
+    AssignmentFailed
+};
+
 // ================= Daily Resource Changes ==================
 
 struct DailyResourceChanges
@@ -127,6 +156,18 @@ struct SavedDepartmentProject
     std::vector<int> assignedStaffIds;
 };
 
+// ================= Saved Technology State ==================
+
+// Stores persistent technology development information.
+struct SavedTechnologyState
+{
+    int techID;
+    int developmentProgress;
+    bool isUnderDevelopment;
+    bool isUnlocked;
+    std::vector<int> assignedStaffIds;
+};
+
 // ===================== Class Declaration ====================
 
 class Facility
@@ -148,6 +189,14 @@ private:
     // ================= Anomaly Registry ======================
 
     std::vector<Anomaly> anomalies;
+
+    // ================= Technology Registry ===================
+
+    // Stores campaign-specific technology development states.
+    std::vector<Tech> technologies;
+
+    // Stores active technology development assignments.
+    std::vector<TechAssignment> techAssignments;
 
     // ================= Project Management ====================
 
@@ -228,6 +277,16 @@ public:
     // ================== Facility Upgrade ====================
 
     UpgradeStartResult startFacilityUpgrade(int upgrade_type);
+    // Validate upgrade eligibility without modifying facility state.
+    UpgradeStartResult validateFacilityUpgrade(
+        int upgrade_type
+    ) const;
+
+    // Start a facility upgrade using manually selected personnel.
+    UpgradeStartResult startFacilityUpgrade(
+        int upgrade_type,
+        const std::vector<int>& selected_staff_ids
+    );
     void processFacilityUpgrades();
     void completeFacilityUpgrade(int upgrade_type);
 
@@ -239,6 +298,8 @@ public:
     bool assignStaffToDepartment(int staff_id);
     bool unassignStaffFromDepartment(int staff_id);
 
+    // Retrieve the name of a department.
+    std::string getDepartmentName(int department_type) const;
     int getDepartmentCost(int department_type) const;
     int getDepartmentRequiredStaff(int department_type) const;
     int getDepartmentDuration(int department_type) const;
@@ -246,10 +307,21 @@ public:
     // Attempt department construction and return a Boolean result.
     bool startDepartmentConstruction(int department_type);
 
+    // Start department construction using manually selected personnel.
+    DepartmentStartResult startDepartmentConstructionDetailed(
+        int department_type,
+        const std::vector<int>& selected_staff_ids
+    );
+
     // Attempt department construction and return a detailed result.
     DepartmentStartResult startDepartmentConstructionDetailed(
         int department_type
     );
+
+    // Validate construction eligibility without modifying facility state.
+    DepartmentStartResult validateDepartmentConstruction(
+        int department_type
+    ) const;
 
     void processDepartmentConstruction();
     void completeDepartmentConstruction(int department_type);
@@ -294,6 +366,45 @@ public:
     void applyDailyStabilityDecay();
 
     void monitorAnomalyStability();
+
+    // ================= Technology Management =================
+
+    // Initialize the facility's technology registry.
+    void initializeTechnologies(const TechDatabase& database);
+
+    // Retrieve the facility's technology registry.
+    const std::vector<Tech>& getTechnologies() const;
+
+    // Retrieve a registered technology by ID.
+    Tech* findTechById(int tech_id);
+
+    // Retrieve a registered technology without modifying it.
+    const Tech* findTechById(int tech_id) const;
+
+    // Determine whether a technology has been unlocked.
+    bool isTechUnlocked(int tech_id) const;
+
+    // Attempt to initiate technology development.
+    TechStartResult startTechDevelopment(
+        int tech_id,
+        const std::vector<int>& assigned_staff_ids
+    );
+
+    // Determine whether a staff member is assigned to technology development.
+    bool isStaffAssignedToTech(int staff_id) const;
+
+    // Retrieve the personnel assigned to a specific technology.
+    std::vector<int> getTechAssignedStaffIDs(int tech_id) const;
+
+    // Process active technology development projects.
+    void processTechDevelopment();
+
+    // Calculate the combined benefit of unlocked technologies
+    // belonging to the specified effect type.
+    int getTechEffectBonus(TechEffect effect_type) const;
+
+    // Apply daily resource benefits from unlocked technologies.
+    void processTechBenefits();
 
     // ================= Resource Management ===================
 
@@ -381,6 +492,11 @@ public:
     // Restore mission personnel assignments.
     bool restoreMissionAssignments(
         const std::vector<MissionAssignment>& saved_assignments
+    );
+
+    // Restore technology development states and Engineer assignments.
+    bool restoreTechnologies(
+        const std::vector<SavedTechnologyState>& saved_technologies
     );
 
     // ================= Daily Operations Reporting ===============

@@ -203,4 +203,44 @@ namespace Helper
 	// Read and validate a numeric menu selection.
 	int ReadMenuChoice(bool allow_space_exit = false);
 	bool ReadMenuInput(std::string& input, bool allow_space_exit = false);
+
+	// ================= Pagination Utilities =====================
+
+	// Store the calculated boundaries of a paginated list.
+	struct PaginationInfo
+	{
+		int currentPage;
+		int totalPages;
+		int startIndex;
+		int endIndex;
+	};
+
+	// Identify the result of a pagination navigation command.
+	enum class PaginationResult
+	{
+		NotNavigation,
+		PageChanged,
+		BoundaryReached
+	};
+
+	// Calculate the valid page and its display boundaries.
+	PaginationInfo CalculatePagination(
+		int total_items,
+		int items_per_page,
+		int current_page
+	);
+
+	// Process previous-page and next-page commands.
+	PaginationResult ProcessPaginationInput(
+		const std::string& input,
+		int& current_page,
+		int total_pages
+	);
+
+	// Display consistent pagination navigation controls.
+	void DisplayPaginationNavigation(
+		const PaginationInfo& pagination,
+		short column,
+		short& display_row
+	);
 }

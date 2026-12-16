@@ -156,6 +156,7 @@
     <ClCompile Include="FacilityOperations.cpp" />
     <ClCompile Include="FacilityProject.cpp" />
     <ClCompile Include="FacilityStaff.cpp" />
+    <ClCompile Include="FacilityTechManagement.cpp" />
     <ClCompile Include="FacilityUpgrade.cpp" />
     <ClCompile Include="FacilityUpgradeManagement.cpp" />
     <ClCompile Include="FieldOperations.cpp" />
@@ -186,6 +187,7 @@
     <ClCompile Include="Tech.cpp" />
     <ClCompile Include="TechArt.cpp" />
     <ClCompile Include="TechDatabase.cpp" />
+    <ClCompile Include="TechInterface.cpp" />
     <ClCompile Include="Technician.cpp" />
     <ClCompile Include="Testing.cpp" />
     <ClCompile Include="TestingUtilities.cpp" />
@@ -235,6 +237,7 @@
     <ClInclude Include="Tech.h" />
     <ClInclude Include="TechArt.h" />
     <ClInclude Include="TechDatabase.h" />
+    <ClInclude Include="TechInterface.h" />
     <ClInclude Include="Technician.h" />
     <ClInclude Include="Testing.h" />
     <ClInclude Include="TestingUtilities.h" />

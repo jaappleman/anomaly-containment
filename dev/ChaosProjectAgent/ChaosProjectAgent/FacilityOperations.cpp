@@ -26,10 +26,11 @@ void Facility::advanceDay()
     dailyResourceChanges = DailyResourceChanges{};
     currentDay++;
 
-    // Receive government funding based on anomaly stability.
+    // Receive government funding, including technology bonuses.
     int governmentFunding = calculateGovernmentFunding();
+
     adjustCredits(governmentFunding);
-    // Record government funding received during the current day.
+
     dailyResourceChanges.creditsReceived = governmentFunding;
 
     std::cout << "\nGovernment funding received: "
@@ -40,8 +41,16 @@ void Facility::advanceDay()
     processAnomalyStabilityDecay();
     monitorAnomalyStability();
     processStaffContributions();
+
+    // Apply benefits from previously unlocked technologies.
+    processTechBenefits();
+
+    // Advance active construction projects.
     processFacilityUpgrades();
     processDepartmentConstruction();
+
+    // Advance technology development after applying daily benefits.
+    processTechDevelopment();
 }
 
 // Consume power required for daily facility operations.
@@ -54,12 +63,15 @@ void Facility::consumeDailyPower()
     dailyResourceChanges.powerConsumed = 10;
 }
 
-// Apply daily stability decay to all registered anomalies.
 // Apply daily stability decay and record anomaly changes.
 void Facility::processAnomalyStabilityDecay()
 {
     // Clear the previous day's anomaly report.
     dailyAnomalyStability.clear();
+
+    // Calculate the combined containment technology benefit.
+    const int decayReduction =
+        getTechEffectBonus(TechEffect::CONTAINMENT_ENHANCEMENT);
 
     // Process every registered anomaly.
     for (Anomaly& anomaly : anomalies)
@@ -67,8 +79,8 @@ void Facility::processAnomalyStabilityDecay()
         // Capture the anomaly's previous stability.
         int previous_stability = anomaly.getStability();
 
-        // Apply daily stability decay.
-        anomaly.applyDailyStabilityDecay();
+        // Apply daily stability decay with containment enhancement.
+        anomaly.applyDailyStabilityDecay(decayReduction);
 
         // Capture the updated stability.
         int current_stability = anomaly.getStability();
@@ -310,7 +322,8 @@ void Facility::monitorAnomalyStability()
 
 // ================= Government Funding =======================
 
-// Calculate government funding based on anomaly count and stability.
+// Calculate government funding based on anomaly count,
+// stability, and unlocked technology benefits.
 int Facility::calculateGovernmentFunding() const
 {
     const int base_funding_per_anomaly = 100;
@@ -322,6 +335,10 @@ int Facility::calculateGovernmentFunding() const
         total_funding += base_funding_per_anomaly
             * anomaly.getStability() / 100;
     }
+
+    // Include additional funding from unlocked technologies.
+    total_funding +=
+        getTechEffectBonus(TechEffect::FUNDING_ENHANCEMENT);
 
     return total_funding;
 }

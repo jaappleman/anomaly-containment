@@ -126,3 +126,55 @@ void Tech::advanceDevelopment(int development_amount)
         isUnlocked = true;
     }
 }
+
+// ================= State Restoration ========================
+
+// Restore validated technology development state.
+bool Tech::restoreDevelopmentState(
+    int development_progress,
+    bool is_under_development,
+    bool is_unlocked
+)
+{
+    // Reject progress outside the valid development range.
+    if (development_progress < 0 ||
+        development_progress > developmentRequired)
+    {
+        return false;
+    }
+
+    // A technology cannot be active and unlocked simultaneously.
+    if (is_under_development && is_unlocked)
+    {
+        return false;
+    }
+
+    // An unlocked technology must have completed development.
+    if (is_unlocked &&
+        development_progress != developmentRequired)
+    {
+        return false;
+    }
+
+    // An active project must have remaining development.
+    if (is_under_development &&
+        development_progress >= developmentRequired)
+    {
+        return false;
+    }
+
+    // An undeveloped technology cannot contain progress.
+    if (!is_under_development &&
+        !is_unlocked &&
+        development_progress != 0)
+    {
+        return false;
+    }
+
+    // Restore the validated development state.
+    developmentProgress = development_progress;
+    isUnderDevelopment = is_under_development;
+    isUnlocked = is_unlocked;
+
+    return true;
+}
