@@ -134,6 +134,7 @@ struct DailyResourceChanges
     int stabilityPenalties = 0;
     int anomalyStabilityRestored = 0;
     int staffConditionRestored = 0;
+    int staffConditionLost = 0;
     int researchGenerated = 0;
 };
 
@@ -221,6 +222,8 @@ private:
     // Stores resource changes recorded during the current day.
     DailyResourceChanges dailyResourceChanges;
 
+    void processStaffFatigue();
+
     // ================= Facility Departments ====================
 
     std::vector<bool> facilityDepartmentsBuilt;
@@ -254,11 +257,14 @@ public:
     bool dismissStaff(int staff_id);
     int getStaffCount() const;
     bool isStaffAvailable(int staff_id) const;
+    bool canAssignStaff(int staff_id) const;
     Staff* findStaffById(int staff_id) const;
     MissionSpecialist* findMissionSpecialistById(int staff_id) const;
 
     // Return a read-only view of the staff roster.
     std::vector<const Staff*> getStaffRoster() const;
+
+    int applyStaffConditionPenalty(int staff_id, int penalty);
 
     // ================= Project Management ===================
 

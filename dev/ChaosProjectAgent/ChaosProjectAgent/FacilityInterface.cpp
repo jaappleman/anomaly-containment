@@ -747,7 +747,7 @@ void FacilityInterface::manageFacilityDepartments()
 
                     const int staffID = staff->getStaffId();
 
-                    if (facility.isStaffAvailable(staffID))
+                    if (facility.canAssignStaff(staffID))
                     {
                         availableStaffIDs.push_back(staffID);
                     }
@@ -831,7 +831,7 @@ void FacilityInterface::manageFacilityDepartments()
                         Helper::MoveCursor(60, displayRow++);
 
                         std::cout << Helper::CYAN
-                            << "AVAILABLE PERSONNEL"
+                            << "ELIGIBLE PERSONNEL"
                             << Helper::RESET
                             << " | Total: "
                             << availableStaffIDs.size();

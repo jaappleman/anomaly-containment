@@ -110,6 +110,30 @@ void Staff::adjustStaffCondition(int change_amount)
         staffCondition + change_amount, 0, 100);
 }
 
+// Return the employee's current condition classification.
+std::string Staff::getConditionStatus() const
+{
+    if (staffCondition >= 80)
+    {
+        return "HEALTHY";
+    }
+    else if (staffCondition >= 50)
+    {
+        return "FATIGUED";
+    }
+    else if (staffCondition >= 25)
+    {
+        return "EXHAUSTED";
+    }
+
+    return "CRITICAL";
+}
+
+// Determine whether the employee can accept new assignments.
+bool Staff::isFitForAssignment() const
+{
+    return staffCondition >= 25;
+}
 
 // =================== Display Functions ======================
 
@@ -140,34 +164,39 @@ void Staff::displayInfo() const
     displayCondition();
 }
 
-// Display the employee's current condition bar.
+// Display the employee's condition bar and classification.
 void Staff::displayCondition() const
 {
     // Calculate the number of filled condition-bar blocks.
-    const int bar_width = 20;
-    int filled_blocks = staffCondition * bar_width / 100;
+    constexpr int bar_width = 20;
 
-    std::cout << "Condition: [";
+    const int filled_blocks =
+        staffCondition * bar_width / 100;
 
-    // Select a display color based on staff condition.
+    // Select a color based on the condition classification.
+    std::string conditionColor;
+
     if (staffCondition >= 80)
     {
-        std::cout << Helper::GREEN;
+        conditionColor = Helper::EMERALD;
     }
     else if (staffCondition >= 50)
     {
-        std::cout << Helper::YELLOW;
+        conditionColor = Helper::ICE_BLUE;
     }
     else if (staffCondition >= 25)
     {
-        std::cout << Helper::ORANGE;
+        conditionColor = Helper::AMBER;
     }
     else
     {
-        std::cout << Helper::BLINK << Helper::SCARLET;
+        conditionColor = Helper::SCARLET;
     }
 
     // Display the condition bar.
+    std::cout << "Condition: ["
+        << conditionColor;
+
     for (int i = 0; i < bar_width; ++i)
     {
         if (i < filled_blocks)
@@ -180,6 +209,13 @@ void Staff::displayCondition() const
         }
     }
 
-    std::cout << Helper::RESET << "] "
-        << staffCondition << "%\n";
+    // Display the condition percentage and classification.
+    std::cout << Helper::RESET
+        << "] "
+        << staffCondition
+        << "% | "
+        << conditionColor
+        << getConditionStatus()
+        << Helper::RESET
+        << '\n';
 }

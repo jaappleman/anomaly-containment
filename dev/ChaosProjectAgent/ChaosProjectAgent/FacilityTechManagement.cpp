@@ -170,8 +170,8 @@ TechStartResult Facility::startTechDevelopment(
             return TechStartResult::InvalidEngineer;
         }
 
-        // Require available personnel.
-        if (!isStaffAvailable(staffID))
+        // Require personnel eligible for a new assignment.
+        if (!canAssignStaff(staffID))
         {
             return TechStartResult::AssignmentFailed;
         }

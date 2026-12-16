@@ -645,7 +645,7 @@ void TechInterface::initiateTechnologyDevelopment()
 
         Sound::PlayAccept();
 
-        // Store available Engineer IDs.
+        // Store eligible Engineer IDs.
         std::vector<int> availableEngineerIDs;
 
         for (const Staff* staff : facility.getStaffRoster())
@@ -654,7 +654,7 @@ void TechInterface::initiateTechnologyDevelopment()
                 dynamic_cast<const Engineer*>(staff);
 
             if (engineer != nullptr &&
-                facility.isStaffAvailable(engineer->getStaffId()))
+                facility.canAssignStaff(engineer->getStaffId()))
             {
                 availableEngineerIDs.push_back(
                     engineer->getStaffId()

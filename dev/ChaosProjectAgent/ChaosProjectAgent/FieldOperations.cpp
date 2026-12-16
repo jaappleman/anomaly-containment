@@ -789,7 +789,8 @@ void FieldOperations::displayAvailableMissionStaff() const
     // Display each available staff member on a single line.
     for (const Staff* staff : facility.getStaffRoster())
     {
-        if (!facility.isStaffAvailable(staff->getStaffId()))
+        if (staff == nullptr ||
+            !facility.canAssignStaff(staff->getStaffId()))
         {
             continue;
         }
@@ -856,11 +857,11 @@ void FieldOperations::assignMissionStaff(Mission* mission)
 
     std::string validationMessage;
 
-    // Collect personnel currently available for deployment.
+    // Collect personnel currently eligible for deployment.
     for (const Staff* staff : facility.getStaffRoster())
     {
         if (staff != nullptr &&
-            facility.isStaffAvailable(staff->getStaffId()))
+            facility.canAssignStaff(staff->getStaffId()))
         {
             availableStaffIDs.push_back(staff->getStaffId());
         }
@@ -1455,6 +1456,11 @@ void FieldOperations::processCompletedMissions()
             continue;
         }
 
+        // Preserve assigned personnel before removing the assignment.
+        const std::vector<int> returningStaffIDs =
+            facility.getMissionAssignedStaffIDs(
+                mission.getMissionID());
+
         // Release assigned staff and remove the assignment record.
         if (!facility.unregisterMissionAssignment(
             mission.getMissionID()))
@@ -1462,7 +1468,41 @@ void FieldOperations::processCompletedMissions()
             continue;
         }
 
-        
+        // Determine the condition penalty based on the mission outcome.
+        int conditionPenalty = 0;
+
+        switch (mission.getOutcome())
+        {
+        case MissionOutcome::PartialSuccess:
+            conditionPenalty = 5;
+            break;
+
+        case MissionOutcome::Failure:
+            conditionPenalty = 10;
+            break;
+
+        case MissionOutcome::CriticalIncident:
+            conditionPenalty = 20;
+            break;
+
+        case MissionOutcome::Success:
+        case MissionOutcome::Pending:
+            break;
+        }
+
+        // Track the total condition lost by returning personnel.
+        int totalConditionLost = 0;
+
+        // Apply the outcome penalty to each returning staff member.
+        for (int staffID : returningStaffIDs)
+        {
+            totalConditionLost +=
+                facility.applyStaffConditionPenalty(
+                    staffID,
+                    conditionPenalty
+                );
+        }
+                
 
         // Calculate mission rewards based on the outcome.
         int creditsEarned = 0;
@@ -1560,6 +1600,16 @@ void FieldOperations::processCompletedMissions()
         // Confirm the release of assigned personnel.
         std::cout
             << "Assigned staff have returned to the facility.\n";
+
+        // Report additional condition loss from the mission outcome.
+        if (totalConditionLost > 0)
+        {
+            std::cout << "Personnel Condition Lost: ";
+
+            displayChange(-totalConditionLost);
+
+            std::cout << " points\n";
+        }
 
         // Report a successfully acquired anomaly.
         if (discoveredAnomaly != nullptr)

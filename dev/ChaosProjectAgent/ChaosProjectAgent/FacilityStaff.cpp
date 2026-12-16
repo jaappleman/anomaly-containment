@@ -128,6 +128,22 @@ bool Facility::isStaffAvailable(int staff_id) const
     return true;
 }
 
+// Determine whether personnel are eligible for a new assignment.
+bool Facility::canAssignStaff(int staff_id) const
+{
+    // Verify that the staff member exists and is unassigned.
+    if (!isStaffAvailable(staff_id))
+    {
+        return false;
+    }
+
+    // Retrieve the staff member.
+    const Staff* staff = findStaffById(staff_id);
+
+    // Verify that their condition permits a new assignment.
+    return staff != nullptr &&
+        staff->isFitForAssignment();
+}
 
 // Find a staff member by ID.
 Staff* Facility::findStaffById(int staff_id) const
@@ -399,7 +415,13 @@ bool Facility::assignStaffToMission(int mission_id, int staff_id)
         return false;
     }
 
-    // Verify that the employee is available.
+    // Verify that the employee is eligible for a new assignment.
+    if (!canAssignStaff(staff_id))
+    {
+        return false;
+    }
+
+    // Register the employee in the mission personnel registry.
     if (!assignStaffToMission(staff_id))
     {
         return false;
@@ -647,28 +669,35 @@ std::string Facility::generateStaffRosterRange(
             {
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
-                    << "Assigned to Upgrade\n\n"
+                    << "Assigned to Upgrade\n"
                     << Helper::RESET;
             }
             else if (isStaffAssignedToDepartment(staff->getStaffId()))
             {
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
-                    << "Assigned to Department Construction\n\n"
+                    << "Assigned to Department Construction\n"
                     << Helper::RESET;
             }
             else if (isStaffAssignedToMission(staff->getStaffId()))
             {
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
-                    << "Assigned to Mission\n\n"
+                    << "Assigned to Mission\n"
                     << Helper::RESET;
             }
             else if (isStaffAssignedToTech(staff->getStaffId()))
             {
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
-                    << "Assigned to Technology Development\n\n"
+                    << "Assigned to Technology Development\n"
+                    << Helper::RESET;
+            }
+            else if (!staff->isFitForAssignment())
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::SCARLET
+                    << "Unavailable - Medical Treatment Required\n"
                     << Helper::RESET;
             }
             else
@@ -682,7 +711,7 @@ std::string Facility::generateStaffRosterRange(
     }
 
     std::cout << Helper::STEEL_BLUE
-        << "\n====================================================================\n"
+        << "====================================================================\n"
         << Helper::RESET;
 
     // Restore standard output.
@@ -716,7 +745,7 @@ void Facility::renderStaffRoster(
     std::string rosterLine;
 
     // Begin the staff roster below the facility status panel.
-    short displayRow = 14;
+    short displayRow = 12;
 
     // Clear the previous roster contents.
     HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -744,6 +773,95 @@ void Facility::renderStaffRoster(
 }
 
 // ================= Daily Staff Contributions ================
+
+// Apply daily condition loss to personnel assigned to active projects.
+void Facility::processStaffFatigue()
+{
+    for (const auto& staff : staffRoster)
+    {
+        const int staffId = staff->getStaffId();
+
+        // Track the daily fatigue penalty.
+        int fatigue = 0;
+
+        // Field missions impose the greatest fatigue.
+        if (isStaffAssignedToMission(staffId))
+        {
+            fatigue = 3;
+        }
+
+        // Department construction imposes moderate fatigue.
+        else if (isStaffAssignedToDepartment(staffId))
+        {
+            fatigue = 2;
+        }
+
+        // Facility upgrades impose moderate fatigue.
+        else if (std::find(
+            staffAssignedToUpgrade.begin(),
+            staffAssignedToUpgrade.end(),
+            staffId
+        ) != staffAssignedToUpgrade.end())
+        {
+            fatigue = 2;
+        }
+
+        // Technology development imposes minor fatigue.
+        else if (isStaffAssignedToTech(staffId))
+        {
+            fatigue = 1;
+        }
+
+        // Regular facility duties do not impose fatigue.
+        if (fatigue == 0)
+        {
+            continue;
+        }
+
+        // Record personnel condition before applying fatigue.
+        const int previousCondition =
+            staff->getStaffCondition();
+
+        // Apply the daily condition penalty.
+        staff->adjustStaffCondition(-fatigue);
+
+        // Record the actual condition lost.
+        dailyResourceChanges.staffConditionLost +=
+            previousCondition - staff->getStaffCondition();
+    }
+}
+
+// Apply a condition penalty and record the actual condition lost.
+int Facility::applyStaffConditionPenalty(
+    int staff_id,
+    int penalty
+)
+{
+    // Locate the requested staff member.
+    Staff* staff = findStaffById(staff_id);
+
+    // Reject invalid personnel or penalty values.
+    if (staff == nullptr || penalty <= 0)
+    {
+        return 0;
+    }
+
+    // Record the condition before applying the penalty.
+    const int previousCondition =
+        staff->getStaffCondition();
+
+    // Apply the condition penalty.
+    staff->adjustStaffCondition(-penalty);
+
+    // Calculate the actual condition lost.
+    const int conditionLost =
+        previousCondition - staff->getStaffCondition();
+
+    // Record the loss in the daily operations report.
+    dailyResourceChanges.staffConditionLost += conditionLost;
+
+    return conditionLost;
+}
 
 // Process daily contributions from available staff members
 // and record their contributions in the daily operations report.

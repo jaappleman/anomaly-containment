@@ -84,19 +84,19 @@ UpgradeStartResult Facility::validateFacilityUpgrade(
         return UpgradeStartResult::InsufficientCredits;
     }
 
-    // Count available personnel without assigning them.
+    // Count eligible personnel without assigning them.
     int availableStaff = 0;
 
     for (const auto& staff : staffRoster)
     {
         if (staff != nullptr &&
-            isStaffAvailable(staff->getStaffId()))
+            canAssignStaff(staff->getStaffId()))
         {
             availableStaff++;
         }
     }
 
-    // Verify sufficient available personnel.
+    // Verify sufficient eligible personnel.
     if (availableStaff < specification.requiredStaff)
     {
         return UpgradeStartResult::InsufficientStaff;
@@ -152,7 +152,7 @@ UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
 
     for (const auto& staff : staffRoster)
     {
-        if (isStaffAvailable(staff->getStaffId()))
+        if (canAssignStaff(staff->getStaffId()))
         {
             availableStaff++;
         }
@@ -177,7 +177,7 @@ UpgradeStartResult Facility::startFacilityUpgrade(int upgrade_type)
 
         int staff_id = staff->getStaffId();
 
-        if (isStaffAvailable(staff_id))
+        if (canAssignStaff(staff_id))
         {
             if (assignStaffToUpgrade(staff_id))
             {
@@ -258,8 +258,8 @@ UpgradeStartResult Facility::startFacilityUpgrade(
             return UpgradeStartResult::AssignmentFailed;
         }
 
-        // Verify that the selected staff member is available.
-        if (!isStaffAvailable(staffID))
+        // Verify that the selected staff member is eligible for assignment.
+        if (!canAssignStaff(staffID))
         {
             return UpgradeStartResult::AssignmentFailed;
         }

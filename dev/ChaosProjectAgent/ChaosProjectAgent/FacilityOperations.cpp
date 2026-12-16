@@ -40,6 +40,11 @@ void Facility::advanceDay()
     consumeDailyPower();
     processAnomalyStabilityDecay();
     monitorAnomalyStability();
+
+    // Apply daily fatigue before medical treatment.
+    processStaffFatigue();
+
+    // Process available personnel contributions.
     processStaffContributions();
 
     // Apply benefits from previously unlocked technologies.
@@ -569,18 +574,27 @@ void Facility::displayDailyOperationsSummary() const
     displayChange(netAnomalyStability, true);
     std::cout << '\n';
 
-    // Display daily medical contributions.
+    // Calculate the net daily personnel condition change.
+    const int netStaffCondition =
+        dailyResourceChanges.staffConditionRestored
+        - dailyResourceChanges.staffConditionLost;
+
+    // Display daily personnel condition changes.
     std::cout << "\n"
         << Helper::CYAN
         << "PERSONNEL CONDITION\n"
         << Helper::RESET;
 
-    std::cout << "Total Staff Condition Restored: ";
-    displayChange(
-        dailyResourceChanges.staffConditionRestored,
-        true
-    );
-    std::cout << '\n';
+    std::cout << "Lost: ";
+    displayChange(-dailyResourceChanges.staffConditionLost);
+
+    std::cout << " | Restored: ";
+    displayChange(dailyResourceChanges.staffConditionRestored);
+
+    std::cout << " | Net: ";
+    displayChange(netStaffCondition);
+
+    std::cout << " points\n";
 
     // Calculate completed facility projects.
     int completedUpgrades = 0;

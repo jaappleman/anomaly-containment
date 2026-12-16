@@ -319,8 +319,7 @@ DepartmentStartResult Facility::validateDepartmentConstruction(
 
         const int staffID = staff->getStaffId();
 
-        if (isStaffAvailable(staffID) &&
-            !isStaffAssignedToDepartment(staffID))
+        if (canAssignStaff(staffID))
         {
             availableStaffCount++;
         }
@@ -398,8 +397,7 @@ DepartmentStartResult Facility::startDepartmentConstructionDetailed(
     {
         int staff_id = staff->getStaffId();
 
-        if (isStaffAvailable(staff_id) &&
-            !isStaffAssignedToDepartment(staff_id))
+        if (canAssignStaff(staff_id))
         {
             if (assignStaffToDepartment(staff_id))
             {
@@ -518,9 +516,8 @@ DepartmentStartResult Facility::startDepartmentConstructionDetailed(
             return DepartmentStartResult::InsufficientStaff;
         }
 
-        // Verify that the selected staff member is available.
-        if (!isStaffAvailable(staff_id) ||
-            isStaffAssignedToDepartment(staff_id))
+        // Verify that the selected staff member is eligible for assignment.
+        if (!canAssignStaff(staff_id))
         {
             return DepartmentStartResult::InsufficientStaff;
         }

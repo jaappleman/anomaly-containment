@@ -75,6 +75,12 @@ public:
 
     void adjustStaffCondition(int change_amount);
 
+    // Return the employee's current condition classification.
+    std::string getConditionStatus() const;
+
+    // Determine whether the employee can accept new assignments.
+    bool isFitForAssignment() const;
+
     // =================== Display Functions ==================
 
     // Display employee information and condition.
