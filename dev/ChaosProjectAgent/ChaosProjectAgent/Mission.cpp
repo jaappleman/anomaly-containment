@@ -21,7 +21,8 @@ Mission::Mission(
     int credit_reward,
     int research_reward,
     int mission_difficulty,
-    DiscoveryRewardConfig discovery_reward
+    DiscoveryRewardConfig discovery_reward,
+    MissionType mission_type
 )
     : missionID(id),
     missionName(std::move(name)),
@@ -29,11 +30,11 @@ Mission::Mission(
     missionLocation(std::move(location)),
     difficulty(mission_difficulty),
     outcome(MissionOutcome::Pending),
+    missionType(mission_type),
     requiredStaff(staff_required),
     duration(mission_duration),
     creditReward(credit_reward),
     researchReward(research_reward),
-
     discoveryReward(discovery_reward),
     daysRemaining(mission_duration),
     isActive(false),
@@ -84,6 +85,12 @@ const std::string& Mission::getMissionLocation() const
 int Mission::getDifficulty() const
 {
     return difficulty;
+}
+
+// Retrieve the operational classification of the mission.
+MissionType Mission::getMissionType() const
+{
+    return missionType;
 }
 
 MissionOutcome Mission::getOutcome() const
