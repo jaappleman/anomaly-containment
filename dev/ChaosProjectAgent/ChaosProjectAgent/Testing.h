@@ -53,6 +53,18 @@ namespace Testing
 
     void testDailyGovernmentFunding(TestResults& results);
 
+    // ================= Narrative System Tests =================
+
+    void testNarrativeCommunications(TestResults& results);
+
+    // ================= Intelligence Mission Tests ==============
+
+    void testIntelligenceMissions(TestResults& results);
+
+    // ================= Technology System Tests =================
+
+    void testTechnologySystem(TestResults& results);
+
     // ============== Staff Specialization Tests ==============
 
     void testResearcher(TestResults& results);

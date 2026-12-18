@@ -1,8 +1,14 @@
-# 🚀 Welcome to Project & Portfolio!
+
+
+# 🚀 Welcome to Project & Portfolio! [reposted from Githib after accidental deletion from my local drive]
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#-welcome-to-project--portfolio)
 
 Joshua Appleman: anomaly//containment (previously briefly know as Chaos Project Agent) (working title)
 
 ## **ANOMALY // CONTAINMENT**
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#anomaly--containment)
 
 _Facility Management Simulation_
 
@@ -10,15 +16,23 @@ You are the director of a classified research facility responsible for monitorin
 
 Every decision affects the facility. Random events can disrupt operations, create new challenges, or provide unexpected opportunities.
 
-# 🚀  Project & Portfolio 1
+# 🚀 Project & Portfolio 1
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#--project--portfolio-1)
 
 ### Joshua Appleman
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#joshua-appleman)
 
 Hello my name is [Joshua Appleman]. I am a student from [Akron, Ohio]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
 # anomaly//containment
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#anomalycontainment)
+
 ## Milestone 3: Expanding Your Program
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#milestone-3-expanding-your-program)
 
 **Development Period:** Week 3  
 **Development Focus:** Feature Expansion, Refactoring, System Integration, and Usability
@@ -27,7 +41,11 @@ Hello my name is [Joshua Appleman]. I am a student from [Akron, Ohio]. The purpo
 
 ## 1. Development Planning
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#1-development-planning)
+
 ### Reflection
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#reflection)
 
 During the previous milestones, I established the foundational systems for anomaly//containment, including facility management, personnel administration, anomaly containment, facility upgrades, department construction, research, and Field Operations.
 
@@ -47,6 +65,8 @@ Some of the primary challenges affecting development efficiency included:
     
 
 ### Development Strategy
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#development-strategy)
 
 For Milestone 3, I prioritized completing meaningful gameplay functionality before transitioning toward persistent data management during Milestone 4.
 
@@ -69,6 +89,8 @@ My development priorities included:
 
 ### Adjustments to the Development Plan
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#adjustments-to-the-development-plan)
+
 As development progressed, I recognized that the growing complexity of the application required a more sustainable development workflow.
 
 I reduced the scope of extensive regression testing and adopted a more focused approach involving individual modifications, compilation, essential regression checks, and live gameplay verification.
@@ -81,9 +103,13 @@ This adjustment allowed me to prioritize functional gameplay and prepare for the
 
 ## 2. Refactoring and Code Improvements
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#2-refactoring-and-code-improvements)
+
 Refactoring was performed incrementally throughout Milestone 3 to improve code organization, maintainability, and consistency without unnecessarily changing existing gameplay behavior.
 
 ### Centralized Audio Management
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#centralized-audio-management)
 
 Expanded the `Sound` namespace to centralize audio playback and reduce duplicated implementation logic.
 
@@ -93,18 +119,22 @@ Independent music and sound effect playback also allows contextual audio effects
 
 ### Input Validation and Menu Navigation
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#input-validation-and-menu-navigation)
+
 Centralized reusable input handling through helper functions, including:
 
 - `Helper::ReadMenuInput()`
     
 - `Helper::ReadMenuChoice()`
-
+    
 
 These functions improve consistency across gameplay interfaces and reduce repeated input validation logic.
 
 Additional improvements include standardized pagination, immediate SPACE-key menu exits, and consistent invalid-selection feedback.
 
 ### Separation of Responsibilities
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#separation-of-responsibilities)
 
 Continued refining the separation between gameplay logic and interface presentation.
 
@@ -113,6 +143,8 @@ Core gameplay classes manage application state and operational behavior, while i
 This approach reduces unnecessary dependencies and improves maintainability.
 
 ### Code Organization
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#code-organization)
 
 Additional refactoring efforts included:
 
@@ -131,6 +163,8 @@ Additional refactoring efforts included:
 
 ### Development Workflow
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#development-workflow)
+
 Refactoring was performed incrementally alongside feature development.
 
 Changes were followed by compilation, focused testing, and live gameplay verification before progressing to additional modifications.
@@ -139,7 +173,11 @@ Changes were followed by compilation, focused testing, and live gameplay verific
 
 ## 3. Feature Development
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#3-feature-development)
+
 ### 3.1 Audio Integration
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#31-audio-integration)
 
 Completed the integration of independent background music and sound effects throughout the application.
 
@@ -168,6 +206,8 @@ Implemented audio functionality includes:
 
 ### 3.2 Expanded Anomaly Registry
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#32-expanded-anomaly-registry)
+
 Expanded the master anomaly registry to contain 101 unique anomaly definitions.
 
 |Discovery Category|Entries|
@@ -181,6 +221,8 @@ Expanded the master anomaly registry to contain 101 unique anomaly definitions.
 The categorized registry establishes a foundation for multiple discovery methods and future gameplay expansion.
 
 ### 3.3 Anomaly Discovery and Acquisition
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#33-anomaly-discovery-and-acquisition)
 
 Implemented mission-based anomaly discovery and acquisition through Field Operations.
 
@@ -207,6 +249,8 @@ This feature creates meaningful interaction between Field Operations, anomaly di
 
 ### 3.4 Randomized Operational Events
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#34-randomized-operational-events)
+
 Implemented ten randomized operational events that introduce additional uncertainty into facility management.
 
 The event system includes:
@@ -230,6 +274,8 @@ These events introduce additional strategic considerations and increase gameplay
 
 ### 3.5 Emergency Broadcast Interface
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#35-emergency-broadcast-interface)
+
 Developed a dedicated emergency broadcast interface for randomized operational events.
 
 The interface presents event identification, narrative descriptions, operational consequences, color-coded information, and director acknowledgement requirements.
@@ -237,6 +283,8 @@ The interface presents event identification, narrative descriptions, operational
 Following acknowledgement, the application restores the normal facility interface.
 
 ### 3.6 Restricted Communications
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#36-restricted-communications)
 
 Expanded and refined the Secret Console and restricted communications interfaces.
 
@@ -261,6 +309,8 @@ Improvements include:
 
 ### 3.7 C.H.A.O.S. Operations Guide
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#37-chaos-operations-guide)
+
 Implemented a nine-page interactive operations guide accessible through the main menu.
 
 The guide introduces players to facility management, operational systems, progression mechanics, randomized events, and recommended director procedures.
@@ -268,6 +318,8 @@ The guide introduces players to facility management, operational systems, progre
 The guide uses consistent pagination, audio feedback, and in-universe terminal presentation.
 
 ### 3.8 Quality-of-Life Improvements
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#38-quality-of-life-improvements)
 
 Improved the overall usability and consistency of the application through:
 
@@ -294,7 +346,11 @@ Improved the overall usability and consistency of the application through:
 
 ## 4. Development Requirements
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#4-development-requirements)
+
 ### Multiple Completed Features
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#multiple-completed-features)
 
 The application demonstrates multiple completed and interconnected gameplay systems.
 
@@ -316,6 +372,8 @@ The application demonstrates multiple completed and interconnected gameplay syst
 |Operations Guide|Nine interactive pages|
 
 ### Interaction Between Classes and Objects
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#interaction-between-classes-and-objects)
 
 The application demonstrates meaningful interaction between multiple classes and gameplay systems.
 
@@ -344,6 +402,8 @@ These systems exchange information and influence shared application state throug
 
 ### Meaningful Use of Vectors and Data Structures
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#meaningful-use-of-vectors-and-data-structures)
+
 The application uses `std::vector` and supporting data structures to manage collections of gameplay objects and operational information.
 
 Examples include:
@@ -371,6 +431,8 @@ The application also uses smart pointers to manage dynamically allocated polymor
 
 ### Improved Code Organization
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#improved-code-organization)
+
 The application maintains a modular, multi-file architecture with separated header and implementation files.
 
 Object-oriented programming concepts demonstrated include:
@@ -392,6 +454,8 @@ Incremental refactoring continues to improve code readability, organization, and
 
 ### Usable and Consistent Program Flow
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#usable-and-consistent-program-flow)
+
 The application provides a persistent main menu, consistent submenu navigation, input validation, paginated interfaces, operational feedback, and an interactive operations guide.
 
 Players can perform facility management activities, review operational information, and advance the simulation through an interconnected gameplay loop.
@@ -400,7 +464,11 @@ Players can perform facility management activities, review operational informati
 
 ## 5. Testing and Validation
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#5-testing-and-validation)
+
 ### Compilation and Regression Testing
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#compilation-and-regression-testing)
 
 Development followed an incremental testing workflow:
 
@@ -429,6 +497,8 @@ The active regression suite was subsequently streamlined to reduce development o
 
 ### Streamlined Regression Results
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#streamlined-regression-results)
+
 |Metric|Result|
 |---|---|
 |Automated Tests Passed|88|
@@ -439,6 +509,8 @@ The active regression suite was subsequently streamlined to reduce development o
 **Overall Result:** ALL TESTS PASSED
 
 ### Live Gameplay Verification
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#live-gameplay-verification)
 
 Live gameplay testing included:
 
@@ -467,11 +539,15 @@ Live gameplay testing included:
 
 ### Compilation and Execution Evidence
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#compilation-and-execution-evidence)
+
 Screenshots documenting successful compilation, application execution, and implemented gameplay features are maintained in the repository's `images` directory.
 
 ---
 
 ## 6. Development Challenges and Learning Outcomes
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#6-development-challenges-and-learning-outcomes)
 
 The primary challenges encountered during Milestone 3 involved integrating increasingly interconnected systems while maintaining application stability and manageable development complexity.
 
@@ -506,13 +582,19 @@ One of the most important lessons from this milestone was recognizing that effec
 
 ## 7. Milestone 4 Development Plan
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#7-milestone-4-development-plan)
+
 Milestone 4 will prioritize persistent data management, final application integration, and submission preparation.
 
 ### Primary Objective
 
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#primary-objective)
+
 Implement persistent save and load functionality that preserves the player's facility state between application sessions.
 
 ### Planned Development
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#planned-development)
 
 - Identify mutable application state requiring persistence.
     
@@ -533,13 +615,15 @@ Implement persistent save and load functionality that preserves the player's fac
 - Update project documentation.
     
 - Prepare the final application submission.
-
+    
 
 Additional anomaly research, technology development, intelligence operations, and narrative expansion remain opportunities for future development beyond the immediate course requirements.
 
 ---
 
 ## 8. Milestone Conclusion
+
+[](https://github.com/jaappleman/anomaly-containment/blob/main/docs/JAppleman_Milestone_3_Development_Summary.md#8-milestone-conclusion)
 
 Milestone 3 successfully expanded anomaly//containment beyond its initial prototype into an interconnected facility management simulation.
 

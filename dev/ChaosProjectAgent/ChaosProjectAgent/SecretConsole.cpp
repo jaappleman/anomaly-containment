@@ -67,35 +67,35 @@ void SecretConsole::processAsphodelCommunication(
 
 // ================= Console Navigation =======================
 
-// Open the restricted terminal interface.
+
+ // Open the restricted terminal interface.
 void SecretConsole::run(bool asphodelUnlocked)
 {
-    // Record that the restricted terminal has been accessed.
+    // Record restricted terminal access.
     markAsAccessed();
 
-    // Process Asphodel's initial communication transmission.
+    // Process Asphodel's initial communication.
     processAsphodelCommunication(asphodelUnlocked);
 
-    // Define the restricted terminal panel position.
     constexpr short panelStart = 60;
 
-    // Display the classified terminal access screen.
+    const std::string divider(68, '=');
+
+    // Display the restricted terminal splash screen.
     Helper::ClearConsoleWindow();
     Helper::MoveCursor(0, 0);
 
     Helper::RestrictedTerminalSplash();
 
-    // Wait for the director to acknowledge the interface.
     std::cout << Helper::CRIMSON
         << "Press any key to access the restricted terminal..."
         << Helper::RESET;
 
     _getch();
 
-    // Clear the splash screen before loading the terminal.
     Helper::ClearConsoleWindow();
 
-    // Display the persistent C.H.A.O.S. icon in the left-hand panel.
+    // Preserve the Foundation icon in the left-hand panel.
     Helper::MoveCursor(0, 0);
 
     std::cout << Helper::CRIMSON;
@@ -104,146 +104,224 @@ void SecretConsole::run(bool asphodelUnlocked)
 
     std::cout << Helper::RESET;
 
-    // Keep the restricted terminal open until the player returns.
     while (true)
     {
-        // Clear the previous restricted terminal display.
         Helper::ClearRightPanel();
 
-        // Apply the restricted terminal color scheme.
-        std::cout << Helper::CRIMSON;
+        short displayRow = 0;
 
-        // Display the restricted terminal heading.
-        Helper::MoveCursor(panelStart, 0);
+        // ================= Terminal Header =================
 
-        std::cout << "====================================="
-            << " C.H.A.O.S. INTERNAL TERMINAL "
-            << "====";
+        Helper::MoveCursor(panelStart, displayRow++);
 
-        // Display the Foundation's restricted access doctrine.
-        Helper::MoveCursor(panelStart, 1);
+        std::cout << Helper::CRIMSON
+            << "=================== C.H.A.O.S. INTERNAL TERMINAL ===================";
+
+        Helper::MoveCursor(panelStart, displayRow++);
 
         std::cout << Helper::STEEL_BLUE
             << Helper::ITALIC
             << "Not all knowledge is authorized."
-            << Helper::RESET
-            << Helper::CRIMSON;
+            << Helper::RESET;
 
-        Helper::MoveCursor(panelStart, 2);
-        std::cout << "RESTRICTED ACCESS";
+        Helper::MoveCursor(panelStart, displayRow++);
 
-        // Display the restricted terminal options.
-        Helper::MoveCursor(panelStart, 4);
-        std::cout << "[1] System Diagnostics";
+        std::cout << Helper::CRIMSON
+            << "RESTRICTED ACCESS"
+            << Helper::RESET;
 
-        Helper::MoveCursor(panelStart, 5);
-        std::cout << "[2] Incoming Communications";
+        displayRow++;
 
-        Helper::MoveCursor(panelStart, 6);
-        std::cout << "[3] Message Archive";
+        // ================= Terminal Metadata =================
 
-        Helper::MoveCursor(panelStart, 7);
-        std::cout << "[SPACE] Return";
+        Helper::MoveCursor(panelStart, displayRow++);
 
-        // Display the restricted terminal warning.
-        Helper::MoveCursor(panelStart, 9);
-        std::cout << "====================================================================";
+        std::cout << "NETWORK STATUS : "
+            << Helper::EMERALD
+            << "ACTIVE"
+            << Helper::RESET;
 
-        Helper::MoveCursor(panelStart, 10);
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "AUTHORIZATION  : UNVERIFIED";
+
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "SESSION        : 000";
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CRIMSON
+            << divider
+            << Helper::RESET;
+
+        displayRow++;
+
+        // ================= Communication Status =================
+
+        bool ax000Unread = false;
+        bool ax008Unread = false;
+
+        for (const AX000Message& message :
+            messageDatabase.getMessages())
+        {
+            if (!message.getIsDelivered() ||
+                message.getHasBeenRead())
+            {
+                continue;
+            }
+
+            if (message.getSenderID() == "AX000")
+            {
+                ax000Unread = true;
+            }
+            else if (message.getSenderID() == "AX008")
+            {
+                ax008Unread = true;
+            }
+        }
+
+        // ================= Terminal Navigation =================
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CRIMSON
+            << "[1] System Diagnostics"
+            << Helper::RESET;
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        // Highlight incoming communications by sender.
+        if (ax000Unread)
+        {
+            std::cout << Helper::TANGERINE;
+        }
+        else if (ax008Unread)
+        {
+            std::cout << Helper::VIOLET;
+        }
+        else
+        {
+            std::cout << Helper::CRIMSON;
+        }
+
+        std::cout << "[2] Incoming Communications"
+            << Helper::RESET;
+
+        if (ax000Unread)
+        {
+            std::cout << Helper::TANGERINE
+                << " [AX000]"
+                << Helper::RESET;
+        }
+
+        if (ax008Unread)
+        {
+            std::cout << Helper::VIOLET
+                << " [AX008]"
+                << Helper::RESET;
+        }
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CRIMSON
+            << "[3] Message Archive";
+
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "[4] Restricted Directives";
+
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "[5] Continuity Records";
+
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "[6] Archived Incident Reports";
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::DARK_GRAY
+            << "[7] XXXXXXXXXXXXXXX [SEALED]"
+            << Helper::RESET;
+
+        displayRow++;
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CRIMSON
+            << "[SPACE] Return";
+
+        displayRow++;
+
+        // ================= Terminal Footer =================
+
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << divider;
+
+        Helper::MoveCursor(panelStart, displayRow++);
         std::cout << "WARNING: UNLISTED INTERFACE DETECTED";
 
-        Helper::MoveCursor(panelStart, 11);
-        std::cout << "====================================================================";
+        Helper::MoveCursor(panelStart, displayRow++);
+        std::cout << "WARNING: THIS SESSION DOES NOT EXIST";
 
-        // Display the selection prompt.
-        Helper::MoveCursor(panelStart, 13);
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Progress is temporary. Continuity is mandatory."
+            << Helper::RESET;
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CRIMSON
+            << divider;
+
+        displayRow++;
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
         std::cout << "Select an option: ";
 
-        // Read the selection with Spacebar navigation enabled.
         const int choice = Helper::ReadMenuChoice(true);
 
-        // Restore the default color before processing the selection.
         std::cout << Helper::RESET;
+
+        // ================= Selection Processing =================
 
         switch (choice)
         {
         case 1:
-        {
-            // Play restricted terminal confirmation audio.
             Sound::Play("Sounds/valid.wav");
 
-            // Clear the previous terminal menu.
-            Helper::ClearRightPanel();
-
-            // Display the system diagnostics.
-            std::cout << Helper::CRIMSON;
-
-            Helper::MoveCursor(panelStart, 0);
-
-            std::cout << "=============================================="
-                << " SYSTEM DIAGNOSTICS "
-                << "====";
-
-            // Display the Foundation's verification doctrine.
-            Helper::MoveCursor(panelStart, 1);
-
-            std::cout << Helper::STEEL_BLUE
-                << Helper::ITALIC
-                << "Trust nothing. Verify everything."
-                << Helper::RESET
-                << Helper::CRIMSON;
-
-            Helper::MoveCursor(panelStart, 2);
-            std::cout << "Facility connection: ACTIVE";
-
-            Helper::MoveCursor(panelStart, 3);
-            std::cout << "Archive connection: ACTIVE";
-
-            Helper::MoveCursor(panelStart, 4);
-            std::cout << "Security protocols: ACTIVE";
-
-            Helper::MoveCursor(panelStart, 5);
-            std::cout << "Unresolved discrepancy: 1";
-
-            Helper::MoveCursor(panelStart, 6);
-            std::cout << "Terminal status: OPERATIONAL";
-
-            // Display return navigation.
-            Helper::MoveCursor(panelStart, 8);
-            std::cout << "[SPACE] Return";
-
-            Helper::MoveCursor(panelStart, 9);
-            std::cout << "====================================================================";
-
-            // Wait for the player to return.
-            while (true)
-            {
-                Helper::MoveCursor(panelStart, 11);
-                std::cout << std::string(110, ' ');
-
-                Helper::MoveCursor(panelStart, 11);
-                std::cout << "Select an option: ";
-
-                if (Helper::ReadMenuChoice(true) == 0)
-                {
-                    Sound::Play("Sounds/keypress.wav");
-                    break;
-                }
-
-                Sound::Play("Sounds/invalid.wav");
-
-                Helper::MoveCursor(panelStart, 12);
-                std::cout << "Invalid selection. Press SPACE to return.";
-            }
-
-            std::cout << Helper::RESET;
+            displayClassifiedRecord(
+                "SYSTEM DIAGNOSTICS",
+                "Trust nothing. Verify everything.",
+                "NETWORK DIAGNOSTICS\n"
+                "----------------------------------------------------\n"
+                "Facility connection     : ACTIVE\n"
+                "Archive connection      : ACTIVE\n"
+                "Security protocols      : ACTIVE\n"
+                "Terminal status         : OPERATIONAL\n"
+                "Network origin          : UNREGISTERED\n"
+                "Audit trail             : DISABLED\n"
+                "Unresolved discrepancy  : 1\n"
+                "\n"
+                "DIRECTOR AUTHORIZATION PROFILE\n"
+                "----------------------------------------------------\n"
+                "Designation             : FACILITY DIRECTOR\n"
+                "Identity verification   : INCONCLUSIVE\n"
+                "Authorization source    : UNIDENTIFIED\n"
+                "Access classification   : RESTRICTED\n"
+                "Session designation     : 000\n"
+                "Session registration    : NOT FOUND\n"
+                "\n"
+                "DISCREPANCY REPORT\n"
+                "----------------------------------------------------\n"
+                "Authorization granted before identity verification.\n"
+                "No authorizing personnel could be identified.\n"
+                "\n"
+                "Corrective action: NOT AUTHORIZED."
+            );
 
             break;
-        }
 
         case 2:
-        {
-            // Check whether unread transmissions are available.
             if (messageDatabase.hasUnreadMessages())
             {
                 Sound::Play("Sounds/valid.wav");
@@ -254,12 +332,13 @@ void SecretConsole::run(bool asphodelUnlocked)
             {
                 Sound::Play("Sounds/invalid.wav");
 
-                Helper::MoveCursor(panelStart, 15);
+                Helper::MoveCursor(panelStart, displayRow + 1);
 
                 std::cout << Helper::CRIMSON
                     << "ERROR: NO NEW COMMUNICATIONS AVAILABLE.";
 
-                Helper::MoveCursor(panelStart, 17);
+                Helper::MoveCursor(panelStart, displayRow + 3);
+
                 std::cout << "Press ENTER to continue...";
 
                 Helper::PauseConsoleWindow(true);
@@ -268,33 +347,154 @@ void SecretConsole::run(bool asphodelUnlocked)
             }
 
             break;
-        }
 
         case 3:
-            // Delegate archive availability validation to the message viewer.
             displayMessages(false);
             break;
 
+        case 4:
+            Sound::Play("Sounds/valid.wav");
+
+            displayClassifiedRecord(
+                "RESTRICTED DIRECTIVES",
+                "Knowledge is a privilege. Continuity is an obligation.",
+                "DIRECTIVE 001 // PRESERVATION\n"
+                "----------------------------------------------------\n"
+                "The continued operation of the facility supersedes\n"
+                "the preservation of any individual experiment.\n"
+                "\n"
+                "DIRECTIVE 002 // OBSERVATION\n"
+                "----------------------------------------------------\n"
+                "An absence of recorded anomalous activity does not\n"
+                "constitute evidence of normality.\n"
+                "\n"
+                "DIRECTIVE 003 // INFORMATION\n"
+                "----------------------------------------------------\n"
+                "Knowledge is to be distributed according to\n"
+                "necessity, not curiosity.\n"
+                "\n"
+                "DIRECTIVE 004 // CONTINUITY\n"
+                "----------------------------------------------------\n"
+                "The facility must persist.\n"
+                "\n"
+                "DIRECTIVE 005 // XXXXXXXXXXXXXXX\n"
+                "----------------------------------------------------\n"
+                "RECORD WITHHELD.\n"
+                "\n"
+                "Unauthorized interpretation is discouraged."
+            );
+
+            break;
+
+        case 5:
+            Sound::Play("Sounds/valid.wav");
+
+            displayClassifiedRecord(
+                "CONTINUITY RECORDS",
+                "Progress is temporary. Continuity is mandatory.",
+                "HISTORICAL CONTINUITY REGISTRY\n"
+                "----------------------------------------------------\n"
+                "RECORD 001    ARCHIVE UNAVAILABLE\n"
+                "RECORD 002    INTEGRITY COMPROMISED\n"
+                "RECORD 003    ORIGIN UNVERIFIED\n"
+                "RECORD 004    AUTHORIZATION REVOKED\n"
+                "RECORD 005    RECORD DOES NOT EXIST\n"
+                "\n"
+                "CURRENT CONTINUITY ASSESSMENT\n"
+                "----------------------------------------------------\n"
+                "Current facility iteration : UNVERIFIED\n"
+                "Previous iterations        : INFORMATION WITHHELD\n"
+                "Continuity authorization   : PENDING\n"
+                "Historical integrity       : INCONCLUSIVE\n"
+                "\n"
+                "ARCHIVAL DISCREPANCY\n"
+                "----------------------------------------------------\n"
+                "Records precede facility establishment.\n"
+                "\n"
+                "The chronological discrepancy has been reviewed.\n"
+                "No corrective action has been authorized.\n"
+                "\n"
+                "The facility must persist."
+            );
+
+            break;
+
+        case 6:
+            Sound::Play("Sounds/valid.wav");
+
+            displayClassifiedRecord(
+                "ARCHIVED INCIDENT REPORTS",
+                "An explanation is not a resolution.",
+                "INCIDENT 017 // THE ADDITIONAL ROOM\n"
+                "----------------------------------------------------\n"
+                "Personnel reported an additional room appearing\n"
+                "between two previously adjacent containment cells.\n"
+                "Facility blueprints remain unchanged.\n"
+                "STATUS: UNRESOLVED\n"
+                "\n"
+                "INCIDENT 042 // THE DUPLICATE RECORD\n"
+                "----------------------------------------------------\n"
+                "Two identical personnel records were discovered.\n"
+                "Both records contained valid authorization data.\n"
+                "Neither individual recalled the other.\n"
+                "STATUS: ARCHIVED\n"
+                "\n"
+                "INCIDENT 063 // THE MISSING DAY\n"
+                "----------------------------------------------------\n"
+                "Facility clocks advanced normally.\n"
+                "Operational records omitted an entire day.\n"
+                "Personnel reported no interruption in routine.\n"
+                "STATUS: INVESTIGATION SUSPENDED\n"
+                "\n"
+                "INCIDENT 000 // XXXXXXXXXXXXXXX\n"
+                "----------------------------------------------------\n"
+                "This incident has not occurred.\n"
+                "STATUS: RECORD ALREADY ARCHIVED"
+            );
+
+            break;
+
+        case 7:
+            Sound::Play("Sounds/invalid.wav");
+
+            displayClassifiedRecord(
+                "SEALED DIRECTORY",
+                "Some records were never intended to be found.",
+                "DIRECTORY IDENTIFICATION\n"
+                "----------------------------------------------------\n"
+                "Directory designation   : XXXXXXXXXXXXXXX\n"
+                "Directory integrity     : VERIFIED\n"
+                "Origin                  : UNDOCUMENTED\n"
+                "Authorization           : DENIED\n"
+                "Continuity status       : UNKNOWN\n"
+                "\n"
+                "ACCESS REQUEST REJECTED.\n"
+                "\n"
+                "This directory is not available to the current\n"
+                "facility iteration.\n"
+                "\n"
+                "No additional authorization requests are permitted."
+            );
+
+            break;
+
         case 0:
-            // Play dedicated return navigation audio.
             Sound::Play("Sounds/keypress.wav");
 
-            // Restore the default console color.
             std::cout << Helper::RESET;
 
-            // Game::processMenuAction handles facility restoration.
             return;
 
         default:
-            // Play restricted terminal rejection audio.
             Sound::Play("Sounds/invalid.wav");
 
-            Helper::MoveCursor(panelStart, 15);
+            Helper::MoveCursor(panelStart, displayRow + 1);
 
             std::cout << Helper::CRIMSON
                 << "Invalid selection.";
 
-            Helper::MoveCursor(panelStart, 17);
+            Helper::MoveCursor(panelStart, displayRow + 3);
+
             std::cout << "Press ENTER to continue...";
 
             Helper::PauseConsoleWindow(true);
@@ -305,6 +505,124 @@ void SecretConsole::run(bool asphodelUnlocked)
         }
     }
 }
+
+
+// ================= Classified Record Displays =================
+
+// Display a classified record using standardized terminal navigation.
+void SecretConsole::displayClassifiedRecord(
+    const std::string& title,
+    const std::string& doctrine,
+    const std::string& content)
+{
+    constexpr short panelStart = 60;
+
+    const std::string divider(68, '=');
+
+    // Preserve the Foundation icon in the left-hand panel.
+    Helper::ClearRightPanel();
+
+    short displayRow = 0;
+
+    // ================= Record Header =================
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << Helper::CRIMSON
+        << "================ C.H.A.O.S. CLASSIFIED RECORDS ====================";
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << Helper::ITALIC
+        << doctrine
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << Helper::CRIMSON
+        << title;
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << divider
+        << Helper::RESET;
+
+    displayRow++;
+
+    // ================= Record Content =================
+
+    displayRow = Helper::RenderPositionedText(
+        content,
+        panelStart,
+        displayRow
+    );
+
+    displayRow++;
+
+    // ================= Record Footer =================
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << Helper::CRIMSON
+        << divider
+        << Helper::RESET;
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout
+        << "This session will not appear in facility records.";
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << Helper::CRIMSON
+        << "SESSION // 000";
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << divider
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(panelStart, displayRow++);
+
+    std::cout << "[SPACE] Return";
+
+    // ================= Return Navigation =================
+
+    while (true)
+    {
+        // Clear the previous selection prompt.
+        Helper::MoveCursor(panelStart, displayRow);
+
+        std::cout << std::string(110, ' ');
+
+        Helper::MoveCursor(panelStart, displayRow);
+
+        std::cout << "Select an option: ";
+
+        if (Helper::ReadMenuChoice(true) == 0)
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            std::cout << Helper::RESET;
+
+            return;
+        }
+
+        Sound::Play("Sounds/invalid.wav");
+
+        Helper::MoveCursor(panelStart, displayRow + 1);
+
+        std::cout << Helper::SCARLET
+            << "Invalid selection. Press SPACE to return."
+            << Helper::RESET;
+    }
+}
+
 
 // ================= Communication Displays ===================
 

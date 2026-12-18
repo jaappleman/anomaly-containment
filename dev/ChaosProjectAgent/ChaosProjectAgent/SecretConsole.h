@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 
 // ============================================================
 // SecretConsole.h
@@ -28,6 +29,15 @@ private:
 
     // Display unread transmissions or previously read messages.
     void displayMessages(bool showUnreadMessages);
+
+    // ================= Classified Record Displays =================
+
+    // Display static classified records using shared navigation.
+    void displayClassifiedRecord(
+        const std::string& title,
+        const std::string& doctrine,
+        const std::string& content
+    );
 
     // ================= Transmission Delivery ====================
 

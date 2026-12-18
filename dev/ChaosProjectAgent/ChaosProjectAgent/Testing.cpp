@@ -5,8 +5,12 @@
 #include "Anomaly.h"
 #include "AnomalyDatabase.h"
 #include "AnomalyDiscovery.h"
+#include "AX000Message.h"
+#include "AX000MessageDatabase.h"
+#include "CommunicationSchedule.h"
 #include "ContainmentSpecialist.h"
 #include "DiscoveryTypes.h"
+#include "Engineer.h"
 #include "Facility.h"
 #include "FieldOps.h"
 #include "Game.h"
@@ -16,9 +20,11 @@
 #include "MissionDatabase.h"
 #include "MissionSpecialist.h"
 #include "Researcher.h"
+#include "SecretConsole.h"
 #include "SecurityOfficer.h"
 #include "Staff.h"
 #include "StaffSkillGenerator.h"
+#include "Tech.h"
 #include "Technician.h"
 #include "TechDatabase.h"
 #include "Testing.h"
@@ -8019,6 +8025,3015 @@ namespace Testing
 	}
 
 
+	// ================= Narrative Communication Tests ============
+
+	// Verify narrative registry integrity, transmission scheduling,
+	// independent progression, and communication state restoration.
+	void testNarrativeCommunications(TestResults& results)
+	{
+		TestingUtilities::displayTestSuiteHeader(
+			"NARRATIVE COMMUNICATION SYSTEM"
+		);
+
+		// ================= Expected Narrative Configuration =====
+
+		struct ExpectedTransmission
+		{
+			int messageID;
+			const char* sender;
+			const char* title;
+			int earliestDay;
+			int prerequisiteID;
+			bool requiresAsphodel;
+		};
+
+		// Define independent expectations for the approved narrative.
+		const ExpectedTransmission expected[] =
+		{
+			{ 1, "AX000", "An Unexpected Introduction", 2, 0, false },
+			{ 2, "AX000", "Occupational Hazards", 5, 1, false },
+			{ 3, "AX000", "A Familiar Face", 10, 2, false },
+			{ 5, "AX000", "Unintended Behavior", 15, 3, false },
+			{ 6, "AX000", "A Matter of Perspective", 20, 5, false },
+			{ 7, "AX000", "Creative Differences", 25, 6, false },
+			{ 8, "AX000", "An Interesting Contradiction", 30, 7, false },
+			{ 9, "AX000", "Endings", 35, 8, false },
+
+			{ 4, "AX008", "It Was in the Cards", 1, 0, true },
+			{ 10, "AX008", "Seventy-Eight", 7, 4, true },
+			{ 11, "AX008", "The Kindness of Silence", 12, 10, true },
+			{ 12, "AX008", "The Reflection", 17, 11, true },
+			{ 13, "AX008", "The Unchosen Path", 22, 12, true },
+			{ 14, "AX008", "The Weight of Knowing", 27, 13, true },
+			{ 15, "AX008", "The Unnamed", 32, 14, true },
+			{ 16, "AX008", "What Remains", 40, 15, true }
+		};
+
+		// ================= Reusable Test Helpers =================
+
+		// Determine whether a specific transmission was delivered.
+		const auto isDelivered =
+			[](SecretConsole& console, int messageID)
+			{
+				const AX000Message* message =
+					console.messageDatabase.getMessageByID(messageID);
+
+				return message != nullptr &&
+					message->getIsDelivered();
+			};
+
+		// Determine whether a transmission is delivered and read.
+		const auto isRead =
+			[](SecretConsole& console, int messageID)
+			{
+				const AX000Message* message =
+					console.messageDatabase.getMessageByID(messageID);
+
+				return message != nullptr &&
+					message->getIsDelivered() &&
+					message->getHasBeenRead();
+			};
+
+		// Mark an available transmission as read.
+		const auto readMessage =
+			[](SecretConsole& console, int messageID)
+			{
+				AX000Message* message =
+					console.messageDatabase.getMessageByID(messageID);
+
+				if (message == nullptr ||
+					!message->getIsDelivered())
+				{
+					return false;
+				}
+
+				message->markAsRead();
+
+				return message->getHasBeenRead();
+			};
+
+		// Count delivered transmissions for a specific sender.
+		const auto countDelivered =
+			[](const SecretConsole& console,
+				const std::string& sender)
+			{
+				int count = 0;
+
+				for (const AX000Message& message :
+					console.messageDatabase.getMessages())
+				{
+					if (message.getSenderID() == sender &&
+						message.getIsDelivered())
+					{
+						count++;
+					}
+				}
+
+				return count;
+			};
+
+		// ================= Registry Integrity ====================
+
+		{
+			SecretConsole console;
+
+			const auto& messages =
+				console.messageDatabase.getMessages();
+
+			TestingUtilities::recordTestResult(
+				messages.size() == 16,
+				"Narrative Registry Contains Sixteen Transmissions",
+				results
+			);
+
+			bool uniqueIDs = true;
+			bool initialStatesValid = true;
+
+			int applemanCount = 0;
+			int asphodelCount = 0;
+
+			for (const AX000Message& message : messages)
+			{
+				int matchingIDs = 0;
+
+				for (const AX000Message& candidate : messages)
+				{
+					if (candidate.getMessageID() ==
+						message.getMessageID())
+					{
+						matchingIDs++;
+					}
+				}
+
+				if (matchingIDs != 1)
+				{
+					uniqueIDs = false;
+				}
+
+				if (message.getIsDelivered() ||
+					message.getHasBeenRead())
+				{
+					initialStatesValid = false;
+				}
+
+				if (message.getSenderID() == "AX000")
+				{
+					applemanCount++;
+				}
+				else if (message.getSenderID() == "AX008")
+				{
+					asphodelCount++;
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				uniqueIDs,
+				"Narrative Transmission IDs Are Unique",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				applemanCount == 8 && asphodelCount == 8,
+				"Narrative Sender Distribution",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				initialStatesValid &&
+				!console.hasBeenAccessed() &&
+				!console.messageDatabase.hasUnreadMessages() &&
+				console.messageDatabase.getUnreadMessageCount() == 0,
+				"Initial Communication State",
+				results
+			);
+
+			// Verify each approved transmission independently.
+			for (const ExpectedTransmission& entry : expected)
+			{
+				const AX000Message* message =
+					console.messageDatabase.getMessageByID(
+						entry.messageID
+					);
+
+				TestingUtilities::recordTestResult(
+					message != nullptr &&
+					message->getSenderID() == entry.sender &&
+					message->getMessageTitle() == entry.title &&
+					!message->getMessageText().empty(),
+					"Transmission Metadata: MSG-" +
+					std::to_string(entry.messageID),
+					results
+				);
+			}
+		}
+
+		// ================= Schedule Integrity ====================
+
+		{
+			bool scheduleValid = true;
+
+			// Verify the production schedule against the
+			// independently defined narrative expectations.
+			const auto validateSchedule =
+				[&](const auto& rules, bool requiresAsphodel)
+				{
+					int ruleCount = 0;
+
+					for (const auto& rule : rules)
+					{
+						ruleCount++;
+
+						int matchingEntries = 0;
+
+						for (const ExpectedTransmission& entry :
+							expected)
+						{
+							if (entry.messageID == rule.messageID &&
+								entry.earliestDay == rule.earliestDay &&
+								entry.prerequisiteID ==
+								rule.prerequisiteMessageID &&
+								entry.requiresAsphodel ==
+								rule.requiresAsphodel &&
+								rule.requiresAsphodel ==
+								requiresAsphodel)
+							{
+								matchingEntries++;
+							}
+						}
+
+						if (matchingEntries != 1)
+						{
+							scheduleValid = false;
+						}
+
+						int matchingRules = 0;
+
+						for (const auto& candidate : rules)
+						{
+							if (candidate.messageID == rule.messageID)
+							{
+								matchingRules++;
+							}
+						}
+
+						if (matchingRules != 1)
+						{
+							scheduleValid = false;
+						}
+					}
+
+					if (ruleCount != 8)
+					{
+						scheduleValid = false;
+					}
+				};
+
+			validateSchedule(
+				CommunicationSchedule::applemanRules,
+				false
+			);
+
+			validateSchedule(
+				CommunicationSchedule::asphodelRules,
+				true
+			);
+
+			TestingUtilities::recordTestResult(
+				scheduleValid,
+				"Narrative Schedule Configuration Integrity",
+				results
+			);
+		}
+
+		// ================= Terminal Access Prerequisite ==========
+
+		{
+			SecretConsole console;
+
+			// Even late-game scheduling must not deliver messages
+			// before the restricted terminal has been accessed.
+			console.processDailyCommunications(40, true);
+
+			TestingUtilities::recordTestResult(
+				countDelivered(console, "AX000") == 0 &&
+				countDelivered(console, "AX008") == 0 &&
+				!console.messageDatabase.hasUnreadMessages(),
+				"Undiscovered Terminal Prevents Delivery",
+				results
+			);
+
+			console.restoreAccessState(true);
+
+			console.processDailyCommunications(40, true);
+
+			TestingUtilities::recordTestResult(
+				console.hasBeenAccessed() &&
+				isDelivered(console, 1) &&
+				isDelivered(console, 4) &&
+				console.messageDatabase.getUnreadMessageCount() == 2,
+				"Terminal Access Enables Eligible Transmissions",
+				results
+			);
+		}
+
+		// ================= Delivery Boundaries ===================
+
+		// Verify each transmission before and at its earliest day.
+		for (const ExpectedTransmission& entry : expected)
+		{
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			bool prerequisitesRestored = true;
+
+			// Restore all earlier messages from this sender as
+			// delivered and read to isolate the date requirement.
+			for (const ExpectedTransmission& previous : expected)
+			{
+				if (std::string(previous.sender) != entry.sender ||
+					previous.earliestDay >= entry.earliestDay)
+				{
+					continue;
+				}
+
+				AX000Message* message =
+					console.messageDatabase.getMessageByID(
+						previous.messageID
+					);
+
+				if (message == nullptr ||
+					!message->restoreMessageState(true, true))
+				{
+					prerequisitesRestored = false;
+				}
+			}
+
+			console.processDailyCommunications(
+				entry.earliestDay - 1,
+				entry.requiresAsphodel
+			);
+
+			const bool prematureDeliveryPrevented =
+				!isDelivered(console, entry.messageID);
+
+			console.processDailyCommunications(
+				entry.earliestDay,
+				entry.requiresAsphodel
+			);
+
+			TestingUtilities::recordTestResult(
+				prerequisitesRestored &&
+				prematureDeliveryPrevented &&
+				isDelivered(console, entry.messageID) &&
+				!isRead(console, entry.messageID),
+				"Delivery Date Boundary: MSG-" +
+				std::to_string(entry.messageID),
+				results
+			);
+		}
+
+		// ================= Read Prerequisites ====================
+
+		// Verify every transmission that depends on an earlier
+		// message being delivered and read.
+		for (const ExpectedTransmission& entry : expected)
+		{
+			if (entry.prerequisiteID == 0)
+			{
+				continue;
+			}
+
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			bool fixtureValid = true;
+
+			// Restore earlier messages, leaving the immediate
+			// prerequisite undelivered.
+			for (const ExpectedTransmission& previous : expected)
+			{
+				if (std::string(previous.sender) != entry.sender ||
+					previous.earliestDay >= entry.earliestDay ||
+					previous.messageID == entry.prerequisiteID)
+				{
+					continue;
+				}
+
+				AX000Message* message =
+					console.messageDatabase.getMessageByID(
+						previous.messageID
+					);
+
+				if (message == nullptr ||
+					!message->restoreMessageState(true, true))
+				{
+					fixtureValid = false;
+				}
+			}
+
+			// Scheduling may deliver the prerequisite, but must
+			// not deliver its dependent transmission.
+			console.processDailyCommunications(
+				entry.earliestDay,
+				entry.requiresAsphodel
+			);
+
+			const bool missingPrerequisiteBlocked =
+				!isDelivered(console, entry.messageID);
+
+			// Explicitly establish a delivered but unread state.
+			AX000Message* prerequisite =
+				console.messageDatabase.getMessageByID(
+					entry.prerequisiteID
+				);
+
+			if (prerequisite == nullptr ||
+				!prerequisite->restoreMessageState(true, false))
+			{
+				fixtureValid = false;
+			}
+
+			console.processDailyCommunications(
+				entry.earliestDay,
+				entry.requiresAsphodel
+			);
+
+			const bool unreadPrerequisiteBlocked =
+				!isDelivered(console, entry.messageID);
+
+			const bool prerequisiteRead =
+				readMessage(console, entry.prerequisiteID);
+
+			console.processDailyCommunications(
+				entry.earliestDay,
+				entry.requiresAsphodel
+			);
+
+			TestingUtilities::recordTestResult(
+				fixtureValid &&
+				missingPrerequisiteBlocked &&
+				unreadPrerequisiteBlocked &&
+				prerequisiteRead &&
+				isDelivered(console, entry.messageID),
+				"Read Prerequisite: MSG-" +
+				std::to_string(entry.messageID),
+				results
+			);
+		}
+
+		// ================= Asphodel Unlock Requirement ===========
+
+		{
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			console.processDailyCommunications(40, false);
+
+			TestingUtilities::recordTestResult(
+				isDelivered(console, 1) &&
+				countDelivered(console, "AX008") == 0,
+				"Asphodel Unlock Required for Initial Delivery",
+				results
+			);
+
+			console.processDailyCommunications(40, true);
+
+			TestingUtilities::recordTestResult(
+				isDelivered(console, 4) &&
+				countDelivered(console, "AX008") == 1,
+				"Asphodel Unlock Enables Initial Transmission",
+				results
+			);
+		}
+
+		// Verify that every subsequent Asphodel transmission
+		// also respects the unlock requirement.
+		for (const ExpectedTransmission& entry : expected)
+		{
+			if (!entry.requiresAsphodel ||
+				entry.prerequisiteID == 0)
+			{
+				continue;
+			}
+
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			bool fixtureValid = true;
+
+			for (const ExpectedTransmission& previous : expected)
+			{
+				if (!previous.requiresAsphodel ||
+					previous.earliestDay >= entry.earliestDay)
+				{
+					continue;
+				}
+
+				AX000Message* message =
+					console.messageDatabase.getMessageByID(
+						previous.messageID
+					);
+
+				if (message == nullptr ||
+					!message->restoreMessageState(true, true))
+				{
+					fixtureValid = false;
+				}
+			}
+
+			console.processDailyCommunications(
+				entry.earliestDay,
+				false
+			);
+
+			const bool lockedDeliveryPrevented =
+				!isDelivered(console, entry.messageID);
+
+			console.processDailyCommunications(
+				entry.earliestDay,
+				true
+			);
+
+			TestingUtilities::recordTestResult(
+				fixtureValid &&
+				lockedDeliveryPrevented &&
+				isDelivered(console, entry.messageID),
+				"Asphodel Authorization: MSG-" +
+				std::to_string(entry.messageID),
+				results
+			);
+		}
+
+		// ================= Independent Narrative Progression =====
+
+		{
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			console.processDailyCommunications(7, true);
+
+			const bool applemanRead =
+				readMessage(console, 1);
+
+			// Leave Asphodel's initial transmission unread.
+			console.processDailyCommunications(8, true);
+
+			TestingUtilities::recordTestResult(
+				applemanRead &&
+				isDelivered(console, 2) &&
+				isDelivered(console, 4) &&
+				!isRead(console, 4) &&
+				!isDelivered(console, 10),
+				"Appleman Progresses Independently of Asphodel",
+				results
+			);
+		}
+
+		{
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			console.processDailyCommunications(7, true);
+
+			const bool asphodelRead =
+				readMessage(console, 4);
+
+			// Leave Appleman's initial transmission unread.
+			console.processDailyCommunications(8, true);
+
+			TestingUtilities::recordTestResult(
+				asphodelRead &&
+				isDelivered(console, 10) &&
+				isDelivered(console, 1) &&
+				!isRead(console, 1) &&
+				!isDelivered(console, 2),
+				"Asphodel Progresses Independently of Appleman",
+				results
+			);
+		}
+
+		// ================= Duplicate Delivery Prevention =========
+
+		{
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			console.processDailyCommunications(40, true);
+
+			const int initialUnreadCount =
+				console.messageDatabase.getUnreadMessageCount();
+
+			// Repeated processing must not duplicate deliveries.
+			for (int attempt = 0; attempt < 5; attempt++)
+			{
+				console.processDailyCommunications(40, true);
+			}
+
+			TestingUtilities::recordTestResult(
+				initialUnreadCount == 2 &&
+				console.messageDatabase.getUnreadMessageCount() == 2 &&
+				console.messageDatabase.getMessages().size() == 16 &&
+				countDelivered(console, "AX000") == 1 &&
+				countDelivered(console, "AX008") == 1,
+				"Repeated Scheduling Prevents Duplicate Delivery",
+				results
+			);
+
+			const bool firstRead = readMessage(console, 1);
+
+			console.processDailyCommunications(40, true);
+
+			TestingUtilities::recordTestResult(
+				firstRead &&
+				isRead(console, 1) &&
+				isDelivered(console, 2) &&
+				!isRead(console, 2) &&
+				console.messageDatabase.getUnreadMessageCount() == 2,
+				"Repeated Scheduling Preserves Archived State",
+				results
+			);
+
+			// Attempt to insert a duplicate registry entry.
+			console.messageDatabase.addMessage(
+				AX000Message(
+					1,
+					"AX000",
+					"Duplicate Test",
+					"Duplicate transmission content."
+				)
+			);
+
+			const AX000Message* original =
+				console.messageDatabase.getMessageByID(1);
+
+			TestingUtilities::recordTestResult(
+				console.messageDatabase.getMessages().size() == 16 &&
+				original != nullptr &&
+				original->getMessageTitle() ==
+				"An Unexpected Introduction" &&
+				original->getHasBeenRead(),
+				"Duplicate Registry Entry Rejected",
+				results
+			);
+		}
+
+		// ================= Complete Narrative Progression ========
+
+		{
+			SecretConsole console;
+
+			console.restoreAccessState(true);
+
+			bool progressionValid = true;
+
+			// Simulate normal daily progression while reading
+			// all available communications after delivery.
+			for (int day = 1; day <= 40; day++)
+			{
+				console.processDailyCommunications(day, true);
+
+				for (const ExpectedTransmission& entry : expected)
+				{
+					const bool expectedDelivery =
+						day >= entry.earliestDay;
+
+					if (isDelivered(console, entry.messageID) !=
+						expectedDelivery)
+					{
+						progressionValid = false;
+					}
+
+					if (expectedDelivery &&
+						!readMessage(console, entry.messageID))
+					{
+						progressionValid = false;
+					}
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				progressionValid,
+				"Complete Forty-Day Narrative Progression",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				countDelivered(console, "AX000") == 8 &&
+				isRead(console, 9),
+				"Complete Appleman Narrative Sequence",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				countDelivered(console, "AX008") == 8 &&
+				isRead(console, 16),
+				"Complete Asphodel Narrative Sequence",
+				results
+			);
+
+			bool allArchived = true;
+
+			for (const ExpectedTransmission& entry : expected)
+			{
+				if (!isRead(console, entry.messageID))
+				{
+					allArchived = false;
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				allArchived &&
+				console.messageDatabase.getUnreadMessageCount() == 0 &&
+				!console.messageDatabase.hasUnreadMessages(),
+				"Complete Narrative Archive Integrity",
+				results
+			);
+
+			// Further scheduling must preserve the completed archive.
+			console.processDailyCommunications(100, true);
+
+			bool archivePreserved = true;
+
+			for (const ExpectedTransmission& entry : expected)
+			{
+				if (!isRead(console, entry.messageID))
+				{
+					archivePreserved = false;
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				archivePreserved &&
+				console.messageDatabase.getMessages().size() == 16 &&
+				console.messageDatabase.getUnreadMessageCount() == 0,
+				"Completed Narrative Remains Stable",
+				results
+			);
+		}
+
+		// ================= Message State Restoration =============
+
+		{
+			AX000Message message(
+				999,
+				"TEST",
+				"Restoration Test",
+				"Communication state validation."
+			);
+
+			TestingUtilities::recordTestResult(
+				message.restoreMessageState(false, false) &&
+				!message.getIsDelivered() &&
+				!message.getHasBeenRead(),
+				"Restore Undelivered Transmission",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				message.restoreMessageState(true, false) &&
+				message.getIsDelivered() &&
+				!message.getHasBeenRead(),
+				"Restore Unread Transmission",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				message.restoreMessageState(true, true) &&
+				message.getIsDelivered() &&
+				message.getHasBeenRead(),
+				"Restore Archived Transmission",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!message.restoreMessageState(false, true) &&
+				message.getIsDelivered() &&
+				message.getHasBeenRead(),
+				"Reject Invalid Communication Restoration State",
+				results
+			);
+		}
+
+		// ================= Instance Isolation ====================
+
+		{
+			SecretConsole firstConsole;
+			SecretConsole secondConsole;
+
+			firstConsole.restoreAccessState(true);
+
+			firstConsole.processDailyCommunications(40, true);
+
+			TestingUtilities::recordTestResult(
+				firstConsole.hasBeenAccessed() &&
+				firstConsole.messageDatabase.getUnreadMessageCount() == 2 &&
+				!secondConsole.hasBeenAccessed() &&
+				secondConsole.messageDatabase.getUnreadMessageCount() == 0 &&
+				countDelivered(secondConsole, "AX000") == 0 &&
+				countDelivered(secondConsole, "AX008") == 0,
+				"Independent Communication Instance Isolation",
+				results
+			);
+		}
+	}
+
+
+	// ================= Intelligence Mission Tests ==============
+
+	// Verify mission catalog integrity, operational classification,
+	// mission lifecycle, and persistent mission state restoration.
+	void testIntelligenceMissions(TestResults& results)
+	{
+		TestingUtilities::displayTestSuiteHeader(
+			"INTELLIGENCE MISSION SYSTEM"
+		);
+
+		MissionDatabase database;
+
+		const auto& missions = database.getMissions();
+
+		// ================= Catalog Integrity =====================
+
+		TestingUtilities::recordTestResult(
+			missions.size() == 200,
+			"Complete Mission Catalog Contains 200 Missions",
+			results
+		);
+
+		int standardCount = 0;
+		int intelligenceCount = 0;
+
+		bool uniqueIDs = true;
+		bool classificationValid = true;
+		bool configurationValid = true;
+		bool initialStatesValid = true;
+		bool discoveryConfigurationValid = true;
+
+		// Track the occurrence of every expected mission ID.
+		std::vector<int> idOccurrences(201, 0);
+
+		for (const Mission& mission : missions)
+		{
+			const int missionID = mission.getMissionID();
+
+			// Validate the mission ID before accessing the vector.
+			if (missionID < 1 || missionID > 200)
+			{
+				uniqueIDs = false;
+				classificationValid = false;
+			}
+			else
+			{
+				idOccurrences[missionID]++;
+
+				const MissionType expectedType =
+					missionID <= 100
+					? MissionType::Standard
+					: MissionType::Intelligence;
+
+				if (mission.getMissionType() != expectedType)
+				{
+					classificationValid = false;
+				}
+			}
+
+			// Count missions belonging to each classification.
+			if (mission.getMissionType() == MissionType::Standard)
+			{
+				standardCount++;
+			}
+			else if (mission.getMissionType() ==
+				MissionType::Intelligence)
+			{
+				intelligenceCount++;
+			}
+			else
+			{
+				classificationValid = false;
+			}
+
+			// Verify mission configuration boundaries.
+			if (mission.getMissionName().empty() ||
+				mission.getMissionDescription().empty() ||
+				mission.getMissionLocation().empty() ||
+				mission.getRequiredStaff() < 1 ||
+				mission.getRequiredStaff() > 8 ||
+				mission.getDuration() < 1 ||
+				mission.getDifficulty() < 1 ||
+				mission.getDifficulty() > 5 ||
+				mission.getCreditReward() < 0 ||
+				mission.getResearchReward() < 0)
+			{
+				configurationValid = false;
+			}
+
+			// Verify initial mission lifecycle states.
+			if (mission.getIsActive() ||
+				mission.getIsCompleted() ||
+				mission.getRewardsProcessed() ||
+				mission.getOutcome() != MissionOutcome::Pending ||
+				mission.canProcessRewards())
+			{
+				initialStatesValid = false;
+			}
+
+			// Verify outcome-dependent discovery probabilities.
+			const DiscoveryRewardConfig& discovery =
+				mission.getDiscoveryReward();
+
+			if (discovery.successChance < 0 ||
+				discovery.successChance > 100 ||
+				discovery.partialSuccessChance < 0 ||
+				discovery.partialSuccessChance > 100 ||
+				discovery.partialSuccessChance >
+				discovery.successChance)
+			{
+				discoveryConfigurationValid = false;
+			}
+		}
+
+		// Every mission ID must occur exactly once.
+		for (int missionID = 1; missionID <= 200; missionID++)
+		{
+			if (idOccurrences[missionID] != 1)
+			{
+				uniqueIDs = false;
+			}
+		}
+
+		TestingUtilities::recordTestResult(
+			uniqueIDs,
+			"All 200 Mission IDs Are Unique and Present",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			standardCount == 100,
+			"Standard Mission Catalog Contains 100 Missions",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			intelligenceCount == 100,
+			"Intelligence Mission Catalog Contains 100 Missions",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			classificationValid,
+			"Mission ID and Classification Consistency",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			configurationValid,
+			"Complete Mission Configuration Integrity",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			initialStatesValid,
+			"Complete Mission Initial State Integrity",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			discoveryConfigurationValid,
+			"Complete Mission Discovery Configuration Integrity",
+			results
+		);
+
+		// ================= Mission Lookup ========================
+
+		bool lookupValid = true;
+
+		for (int missionID = 1; missionID <= 200; missionID++)
+		{
+			const Mission* mission =
+				database.getMissionByID(missionID);
+
+			if (mission == nullptr ||
+				mission->getMissionID() != missionID)
+			{
+				lookupValid = false;
+			}
+		}
+
+		TestingUtilities::recordTestResult(
+			lookupValid,
+			"Complete Mission Catalog Lookup Integrity",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			database.getMissionByID(-1) == nullptr &&
+			database.getMissionByID(0) == nullptr &&
+			database.getMissionByID(201) == nullptr,
+			"Invalid Mission IDs Rejected",
+			results
+		);
+
+		// ================= Classification Boundaries =============
+
+		const Mission* lastStandard =
+			database.getMissionByID(100);
+
+		const Mission* firstIntelligence =
+			database.getMissionByID(101);
+
+		TestingUtilities::recordTestResult(
+			lastStandard != nullptr &&
+			firstIntelligence != nullptr &&
+			lastStandard->getMissionType() ==
+			MissionType::Standard &&
+			firstIntelligence->getMissionType() ==
+			MissionType::Intelligence,
+			"Standard and Intelligence Classification Boundary",
+			results
+		);
+
+		// ================= Expanded Personnel Requirements =======
+
+		const Mission* mission199 =
+			database.getMissionByID(199);
+
+		const Mission* mission200 =
+			database.getMissionByID(200);
+
+		TestingUtilities::recordTestResult(
+			mission199 != nullptr &&
+			mission199->getMissionType() ==
+			MissionType::Intelligence &&
+			mission199->getRequiredStaff() == 7,
+			"Seven-Person Intelligence Mission Configuration",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			mission200 != nullptr &&
+			mission200->getMissionType() ==
+			MissionType::Intelligence &&
+			mission200->getRequiredStaff() == 8,
+			"Eight-Person Intelligence Mission Configuration",
+			results
+		);
+
+		// ================= Intelligence Mission Lifecycle ========
+
+		// Test both classification boundaries and expanded
+		// personnel requirements using independent mission copies.
+		const int lifecycleMissionIDs[] =
+		{
+			100, 101, 199, 200
+		};
+
+		for (int missionID : lifecycleMissionIDs)
+		{
+			const Mission* original =
+				database.getMissionByID(missionID);
+
+			const std::string label =
+				"Mission " + std::to_string(missionID) + ": ";
+
+			TestingUtilities::recordTestResult(
+				original != nullptr,
+				label + "Lifecycle Fixture Available",
+				results
+			);
+
+			if (original == nullptr)
+			{
+				continue;
+			}
+
+			// Copy the mission to preserve the original catalog.
+			Mission mission = *original;
+
+			const int duration = mission.getDuration();
+
+			TestingUtilities::recordTestResult(
+				mission.startMission() &&
+				mission.getIsActive() &&
+				!mission.getIsCompleted() &&
+				mission.getDaysRemaining() == duration,
+				label + "Successful Mission Deployment",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!mission.startMission() &&
+				mission.getDaysRemaining() == duration,
+				label + "Duplicate Deployment Rejected",
+				results
+			);
+
+			bool progressionValid = true;
+
+			// Advance the mission until its final operational day.
+			for (int day = 1; day < duration; day++)
+			{
+				mission.advanceMission();
+
+				if (!mission.getIsActive() ||
+					mission.getIsCompleted() ||
+					mission.getDaysRemaining() != duration - day)
+				{
+					progressionValid = false;
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				progressionValid,
+				label + "Daily Progression Integrity",
+				results
+			);
+
+			mission.advanceMission();
+
+			TestingUtilities::recordTestResult(
+				!mission.getIsActive() &&
+				mission.getIsCompleted() &&
+				mission.getDaysRemaining() == 0,
+				label + "Mission Completion Integrity",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!mission.canProcessRewards(),
+				label + "Pending Outcome Prevents Rewards",
+				results
+			);
+
+			// Establish a deterministic successful outcome.
+			mission.setOutcome(MissionOutcome::Success);
+
+			TestingUtilities::recordTestResult(
+				mission.canProcessRewards(),
+				label + "Completed Mission Eligible for Rewards",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				mission.markRewardsProcessed() &&
+				mission.getRewardsProcessed() &&
+				!mission.canProcessRewards(),
+				label + "Reward Processing State Recorded",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!mission.markRewardsProcessed(),
+				label + "Duplicate Reward Processing Rejected",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!mission.startMission(),
+				label + "Completed Mission Cannot Be Redeployed",
+				results
+			);
+
+			// Verify that completed missions cannot progress further.
+			mission.advanceMission();
+
+			TestingUtilities::recordTestResult(
+				mission.getDaysRemaining() == 0 &&
+				mission.getIsCompleted() &&
+				mission.getRewardsProcessed() &&
+				mission.getOutcome() == MissionOutcome::Success,
+				label + "Completed Mission State Preserved",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!original->getIsActive() &&
+				!original->getIsCompleted() &&
+				!original->getRewardsProcessed(),
+				label + "Original Catalog State Preserved",
+				results
+			);
+		}
+
+		// ================= Mission State Restoration =============
+
+		const int restorationMissionIDs[] = { 199, 200 };
+
+		for (int missionID : restorationMissionIDs)
+		{
+			const Mission* original =
+				database.getMissionByID(missionID);
+
+			if (original == nullptr)
+			{
+				TestingUtilities::recordTestResult(
+					false,
+					"Mission Restoration Fixture Missing",
+					results
+				);
+
+				continue;
+			}
+
+			Mission restored = *original;
+
+			const int remainingDays =
+				restored.getDuration() - 1;
+
+			const std::string label =
+				"Mission " + std::to_string(missionID) + ": ";
+
+			// Restore an active mission with partial progression.
+			TestingUtilities::recordTestResult(
+				restored.restoreMissionState(
+					remainingDays,
+					true,
+					false,
+					MissionOutcome::Pending,
+					false
+				) &&
+				restored.getIsActive() &&
+				!restored.getIsCompleted() &&
+				restored.getDaysRemaining() == remainingDays &&
+				restored.getOutcome() == MissionOutcome::Pending &&
+				!restored.getRewardsProcessed(),
+				label + "Active Mission Restoration",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				restored.getMissionType() ==
+				MissionType::Intelligence &&
+				restored.getRequiredStaff() ==
+				original->getRequiredStaff(),
+				label + "Restoration Preserves Catalog Metadata",
+				results
+			);
+
+			// Reject an impossible active and completed state.
+			TestingUtilities::recordTestResult(
+				!restored.restoreMissionState(
+					remainingDays,
+					true,
+					true,
+					MissionOutcome::Success,
+					false
+				),
+				label + "Conflicting Lifecycle State Rejected",
+				results
+			);
+
+			// Reject a remaining duration beyond the mission's limit.
+			TestingUtilities::recordTestResult(
+				!restored.restoreMissionState(
+					restored.getDuration() + 1,
+					true,
+					false,
+					MissionOutcome::Pending,
+					false
+				),
+				label + "Invalid Remaining Duration Rejected",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				restored.getIsActive() &&
+				!restored.getIsCompleted() &&
+				restored.getDaysRemaining() == remainingDays &&
+				restored.getOutcome() == MissionOutcome::Pending &&
+				!restored.getRewardsProcessed(),
+				label + "Rejected Restoration Preserves State",
+				results
+			);
+
+			// Restore a completed mission awaiting reward processing.
+			TestingUtilities::recordTestResult(
+				restored.restoreMissionState(
+					0,
+					false,
+					true,
+					MissionOutcome::Success,
+					false
+				) &&
+				restored.getIsCompleted() &&
+				restored.canProcessRewards(),
+				label + "Unprocessed Completed Mission Restoration",
+				results
+			);
+
+			// Restore a completed and fully processed mission.
+			TestingUtilities::recordTestResult(
+				restored.restoreMissionState(
+					0,
+					false,
+					true,
+					MissionOutcome::Success,
+					true
+				) &&
+				restored.getIsCompleted() &&
+				restored.getRewardsProcessed() &&
+				!restored.canProcessRewards(),
+				label + "Processed Mission Restoration",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!restored.markRewardsProcessed() &&
+				!restored.startMission(),
+				label + "Restored Mission Cannot Duplicate Rewards",
+				results
+			);
+		}
+
+
+		// ================= Discovery Pool Integration ===========
+
+		{
+			Facility facility;
+
+			AnomalyDatabase anomalyDatabase;
+			anomalyDatabase.initializeCatalog();
+
+			AnomalyDiscovery discovery(
+				anomalyDatabase,
+				facility
+			);
+
+			const auto standard =
+				discovery.getEligibleAnomalies(
+					DiscoveryPool::Standard
+				);
+
+			const auto intelligence =
+				discovery.getEligibleAnomalies(
+					DiscoveryPool::Intelligence
+				);
+
+			const auto narrative =
+				discovery.getEligibleAnomalies(
+					DiscoveryPool::Narrative
+				);
+
+			TestingUtilities::recordTestResult(
+				anomalyDatabase.validateDiscoveryPools(),
+				"Master Discovery Pool Integrity",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!standard.empty(),
+				"Standard Discovery Candidates Available",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!intelligence.empty(),
+				"Intelligence Discovery Candidates Available",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				!narrative.empty(),
+				"Narrative Discovery Candidates Available",
+				results
+			);
+
+			// Determine whether a candidate collection contains
+			// a specific anomaly ID.
+			const auto containsID =
+				[](const std::vector<const Anomaly*>& candidates,
+					int anomalyID)
+				{
+					for (const Anomaly* anomaly : candidates)
+					{
+						if (anomaly != nullptr &&
+							anomaly->getAnomalyId() == anomalyID)
+						{
+							return true;
+						}
+					}
+
+					return false;
+				};
+
+			bool standardIsolated = true;
+			bool intelligenceIsolated = true;
+			bool narrativeIsolated = true;
+
+			for (const Anomaly* anomaly : standard)
+			{
+				if (anomaly == nullptr ||
+					containsID(
+						intelligence,
+						anomaly->getAnomalyId()
+					) ||
+					containsID(
+						narrative,
+						anomaly->getAnomalyId()
+					))
+				{
+					standardIsolated = false;
+				}
+			}
+
+			for (const Anomaly* anomaly : intelligence)
+			{
+				if (anomaly == nullptr ||
+					containsID(
+						standard,
+						anomaly->getAnomalyId()
+					) ||
+					containsID(
+						narrative,
+						anomaly->getAnomalyId()
+					))
+				{
+					intelligenceIsolated = false;
+				}
+			}
+
+			for (const Anomaly* anomaly : narrative)
+			{
+				if (anomaly == nullptr ||
+					containsID(
+						standard,
+						anomaly->getAnomalyId()
+					) ||
+					containsID(
+						intelligence,
+						anomaly->getAnomalyId()
+					))
+				{
+					narrativeIsolated = false;
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				standardIsolated,
+				"Standard Discovery Pool Isolation",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				intelligenceIsolated,
+				"Intelligence Discovery Pool Isolation",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				narrativeIsolated,
+				"Narrative Discovery Pool Isolation",
+				results
+			);
+
+			// Verify that eligible intelligence candidates belong
+			// to the permanent intelligence discovery pool.
+			bool membershipValid = true;
+
+			for (const Anomaly* anomaly : intelligence)
+			{
+				if (anomaly == nullptr ||
+					!containsID(
+						anomalyDatabase.getIntelligenceDiscoveryPool(),
+						anomaly->getAnomalyId()
+					))
+				{
+					membershipValid = false;
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				membershipValid && !intelligence.empty(),
+				"Intelligence Candidate Classification Integrity",
+				results
+			);
+
+			// Verify that restricted anomalies are excluded.
+			bool restrictedExcluded = true;
+
+			const int restrictedIDs[] = { 0, 1, 2, 8 };
+
+			for (int anomalyID : restrictedIDs)
+			{
+				if (containsID(standard, anomalyID) ||
+					containsID(intelligence, anomalyID) ||
+					containsID(narrative, anomalyID))
+				{
+					restrictedExcluded = false;
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				restrictedExcluded,
+				"Restricted Anomalies Excluded from Discovery",
+				results
+			);
+
+			// Verify acquisition and subsequent eligibility.
+			const Anomaly* candidate =
+				intelligence.empty()
+				? nullptr
+				: intelligence.front();
+
+			const int initialAnomalyCount =
+				static_cast<int>(facility.getAnomalies().size());
+
+			const bool acquired =
+				candidate != nullptr &&
+				discovery.acquireAnomaly(*candidate, 65);
+
+			TestingUtilities::recordTestResult(
+				acquired&&
+				static_cast<int>(
+					facility.getAnomalies().size()
+					) == initialAnomalyCount + 1,
+				"Intelligence Anomaly Acquisition",
+				results
+			);
+
+			const auto remaining =
+				discovery.getEligibleAnomalies(
+					DiscoveryPool::Intelligence
+				);
+
+			TestingUtilities::recordTestResult(
+				acquired&&
+				candidate != nullptr &&
+				!containsID(
+					remaining,
+					candidate->getAnomalyId()
+				) &&
+				remaining.size() + 1 == intelligence.size(),
+				"Collected Intelligence Anomaly Excluded",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				acquired&&
+				candidate != nullptr &&
+				!discovery.acquireAnomaly(*candidate, 65) &&
+				static_cast<int>(
+					facility.getAnomalies().size()
+					) == initialAnomalyCount + 1,
+				"Duplicate Intelligence Acquisition Rejected",
+				results
+			);
+
+			TestingUtilities::recordTestResult(
+				discovery.getEligibleAnomalies(
+					DiscoveryPool::Standard
+				).size() == standard.size() &&
+				discovery.getEligibleAnomalies(
+					DiscoveryPool::Narrative
+				).size() == narrative.size(),
+				"Intelligence Acquisition Preserves Other Pools",
+				results
+			);
+	    }
+
+	    // ================= Personnel and Reward Integration =====
+
+		{
+			Facility facility;
+
+			AnomalyDatabase anomalyDatabase;
+			anomalyDatabase.initializeCatalog();
+
+			AnomalyDiscovery discovery(
+				anomalyDatabase,
+				facility
+			);
+
+			FieldOperations operations(
+				facility,
+				discovery
+			);
+
+			// Establish sufficient resources for test recruitment.
+			const bool resourcesRestored =
+				facility.restoreResources(
+					1,
+					100,
+					10000,
+					100,
+					0
+				);
+
+			// Restore completed departments and their prerequisites.
+			std::vector<bool> departments(10, false);
+
+			departments[0] = true; // Operations Center
+			departments[3] = true; // Personnel Quarters
+			departments[4] = true; // Medical Wing
+			departments[5] = true; // Secure Storage
+			departments[7] = true; // Intelligence Division
+
+			const bool departmentsRestored =
+				facility.restoreFacilityDepartments(
+					departments,
+					{}
+				);
+
+			TestingUtilities::recordTestResult(
+				resourcesRestored&&
+				departmentsRestored&&
+				facility.isDepartmentBuilt(0) &&
+				facility.isDepartmentBuilt(7),
+				"Intelligence Integration Facility Initialized",
+				results
+			);
+
+			// Recruit fifteen independent test personnel.
+			bool recruitmentValid = true;
+
+			for (int index = 1; index <= 15; index++)
+			{
+				if (!facility.hireStaff(
+					std::make_unique<MissionSpecialist>(
+						"INT Test Staff " +
+						std::to_string(index),
+						300,
+						20,
+						true
+					)
+				))
+				{
+					recruitmentValid = false;
+				}
+			}
+
+			const auto roster = facility.getStaffRoster();
+
+			TestingUtilities::recordTestResult(
+				recruitmentValid&&
+				roster.size() == 15,
+				"Fifteen Intelligence Test Personnel Recruited",
+				results
+			);
+
+			std::vector<int> sevenPersonTeam;
+			std::vector<int> eightPersonTeam;
+
+			bool rosterValid = roster.size() == 15;
+
+			// Separate personnel into two independent teams.
+			for (const Staff* staff : roster)
+			{
+				if (staff == nullptr)
+				{
+					rosterValid = false;
+					continue;
+				}
+
+				if (sevenPersonTeam.size() < 7)
+				{
+					sevenPersonTeam.push_back(
+						staff->getStaffId()
+					);
+				}
+				else
+				{
+					eightPersonTeam.push_back(
+						staff->getStaffId()
+					);
+				}
+			}
+
+			TestingUtilities::recordTestResult(
+				rosterValid&&
+				sevenPersonTeam.size() == 7 &&
+				eightPersonTeam.size() == 8,
+				"Independent Intelligence Teams Prepared",
+				results
+			);
+
+			Mission* firstMission =
+				operations.getMissionDatabase().getMissionByID(199);
+
+			Mission* secondMission =
+				operations.getMissionDatabase().getMissionByID(200);
+
+			const bool fixturesAvailable =
+				firstMission != nullptr &&
+				secondMission != nullptr &&
+				rosterValid &&
+				sevenPersonTeam.size() == 7 &&
+				eightPersonTeam.size() == 8;
+
+			TestingUtilities::recordTestResult(
+				fixturesAvailable,
+				"Intelligence Integration Mission Fixtures",
+				results
+			);
+
+			// Prevent invalid fixture access if setup failed.
+			if (fixturesAvailable)
+			{
+				const bool firstRegistered =
+					facility.registerMissionAssignment(199);
+
+				const bool secondRegistered =
+					facility.registerMissionAssignment(200);
+
+				TestingUtilities::recordTestResult(
+					firstRegistered && secondRegistered,
+					"Concurrent Mission Assignment Registration",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					!facility.registerMissionAssignment(199) &&
+					!facility.registerMissionAssignment(200),
+					"Duplicate Mission Assignment Rejected",
+					results
+				);
+
+				bool firstAssignmentValid = true;
+				bool secondAssignmentValid = true;
+
+				for (int staffID : sevenPersonTeam)
+				{
+					if (!facility.assignStaffToMission(
+						199,
+						staffID
+					))
+					{
+						firstAssignmentValid = false;
+					}
+				}
+
+				for (int staffID : eightPersonTeam)
+				{
+					if (!facility.assignStaffToMission(
+						200,
+						staffID
+					))
+					{
+						secondAssignmentValid = false;
+					}
+				}
+
+				TestingUtilities::recordTestResult(
+					firstAssignmentValid &&
+					facility.getMissionAssignedStaffCount(199) == 7,
+					"Seven-Person Mission Assignment",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					secondAssignmentValid &&
+					facility.getMissionAssignedStaffCount(200) == 8,
+					"Eight-Person Mission Assignment",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					!facility.assignStaffToMission(
+						199,
+						sevenPersonTeam.front()
+					) &&
+					facility.getMissionAssignedStaffCount(199) == 7,
+					"Duplicate Personnel Assignment Rejected",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					!facility.assignStaffToMission(
+						200,
+						sevenPersonTeam.front()
+					) &&
+					!facility.assignStaffToMission(
+						199,
+						eightPersonTeam.front()
+					) &&
+					facility.getMissionAssignedStaffCount(199) == 7 &&
+					facility.getMissionAssignedStaffCount(200) == 8,
+					"Cross-Mission Personnel Assignment Rejected",
+					results
+				);
+
+				bool personnelUnavailable = true;
+
+				for (const Staff* staff : roster)
+				{
+					if (staff == nullptr ||
+						facility.isStaffAvailable(
+							staff->getStaffId()
+						) ||
+						!facility.isStaffAssignedToMission(
+							staff->getStaffId()
+						))
+					{
+						personnelUnavailable = false;
+					}
+				}
+
+				TestingUtilities::recordTestResult(
+					personnelUnavailable,
+					"All Fifteen Assigned Personnel Unavailable",
+					results
+				);
+
+				// ================= Assignment Restoration =======
+
+				const std::vector<MissionAssignment> assignments =
+				{
+					{ 199, sevenPersonTeam },
+					{ 200, eightPersonTeam }
+				};
+
+				TestingUtilities::recordTestResult(
+					facility.restoreMissionAssignments(assignments) &&
+					facility.getMissionAssignedStaffCount(199) == 7 &&
+					facility.getMissionAssignedStaffCount(200) == 8,
+					"Concurrent Intelligence Assignment Restoration",
+					results
+				);
+
+				auto invalidAssignments = assignments;
+
+				invalidAssignments[1].assignedStaffIDs[0] =
+					sevenPersonTeam.front();
+
+				TestingUtilities::recordTestResult(
+					!facility.restoreMissionAssignments(
+						invalidAssignments
+					) &&
+					facility.getMissionAssignedStaffIDs(199) ==
+					sevenPersonTeam &&
+					facility.getMissionAssignedStaffIDs(200) ==
+					eightPersonTeam,
+					"Duplicate Restored Personnel Rejected",
+					results
+				);
+
+				// ================= Mission Progression ==========
+
+				const bool firstStarted =
+					firstMission->startMission();
+
+				const bool secondStarted =
+					secondMission->startMission();
+
+				TestingUtilities::recordTestResult(
+					firstStarted &&
+					secondStarted &&
+					firstMission->getIsActive() &&
+					secondMission->getIsActive(),
+					"Concurrent Intelligence Mission Deployment",
+					results
+				);
+
+				const int firstDuration =
+					firstMission->getDuration();
+
+				const int secondDuration =
+					secondMission->getDuration();
+
+				// Suppress normal mission progress output.
+				{
+					TestingUtilities::ScopedOutputCapture capture;
+
+					operations.processMissionProgress();
+				}
+
+				TestingUtilities::recordTestResult(
+					firstMission->getDaysRemaining() ==
+					firstDuration - 1 &&
+					secondMission->getDaysRemaining() ==
+					secondDuration - 1,
+					"Concurrent Intelligence Mission Progression",
+					results
+				);
+
+				// Complete both missions with deterministic outcomes.
+				while (firstMission->getIsActive() &&
+					firstMission->getDaysRemaining() > 0)
+				{
+					firstMission->advanceMission();
+				}
+
+				while (secondMission->getIsActive() &&
+					secondMission->getDaysRemaining() > 0)
+				{
+					secondMission->advanceMission();
+				}
+
+				firstMission->setOutcome(MissionOutcome::Success);
+				secondMission->setOutcome(MissionOutcome::Success);
+
+				TestingUtilities::recordTestResult(
+					firstMission->getIsCompleted() &&
+					secondMission->getIsCompleted() &&
+					firstMission->canProcessRewards() &&
+					secondMission->canProcessRewards(),
+					"Both Intelligence Missions Eligible for Rewards",
+					results
+				);
+
+				// ================= Reward Distribution ==========
+
+				const int openingCredits =
+					facility.getCredits();
+
+				const int openingResearch =
+					facility.getResearchPoints();
+
+				const int expectedCredits =
+					firstMission->getCreditReward() +
+					secondMission->getCreditReward();
+
+				const int expectedResearch =
+					firstMission->getResearchReward() +
+					secondMission->getResearchReward();
+
+				const int openingAnomalies =
+					static_cast<int>(
+						facility.getAnomalies().size()
+						);
+
+				// Process actual rewards and personnel release.
+				{
+					TestingUtilities::ScopedOutputCapture capture;
+
+					operations.processCompletedMissions();
+				}
+
+				TestingUtilities::recordTestResult(
+					facility.getCredits() ==
+					openingCredits + expectedCredits,
+					"Concurrent Intelligence Credit Distribution",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					facility.getResearchPoints() ==
+					openingResearch + expectedResearch,
+					"Concurrent Intelligence Research Distribution",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					firstMission->getRewardsProcessed() &&
+					secondMission->getRewardsProcessed() &&
+					!firstMission->canProcessRewards() &&
+					!secondMission->canProcessRewards(),
+					"Intelligence Reward Processing Finalized",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					!facility.hasMissionAssignment(199) &&
+					!facility.hasMissionAssignment(200),
+					"Completed Intelligence Assignments Removed",
+					results
+				);
+
+				bool personnelReleased = true;
+
+				for (const Staff* staff : roster)
+				{
+					if (staff == nullptr ||
+						!facility.isStaffAvailable(
+							staff->getStaffId()
+						) ||
+						facility.isStaffAssignedToMission(
+							staff->getStaffId()
+						))
+					{
+						personnelReleased = false;
+					}
+				}
+
+				TestingUtilities::recordTestResult(
+					personnelReleased,
+					"All Fifteen Mission Personnel Released",
+					results
+				);
+
+				// Both missions have a 100% success discovery chance.
+				const auto& collected =
+					facility.getAnomalies();
+
+				TestingUtilities::recordTestResult(
+					static_cast<int>(collected.size()) ==
+					openingAnomalies + 2,
+					"Two Guaranteed Intelligence Discoveries",
+					results
+				);
+
+				bool discoveredClassificationValid =
+					static_cast<int>(collected.size()) ==
+					openingAnomalies + 2;
+
+				for (int index = openingAnomalies;
+					index < static_cast<int>(collected.size());
+					index++)
+				{
+					bool intelligenceMember = false;
+
+					for (const Anomaly* candidate :
+						anomalyDatabase.getIntelligenceDiscoveryPool())
+					{
+						if (candidate != nullptr &&
+							candidate->getAnomalyId() ==
+							collected[index].getAnomalyId())
+						{
+							intelligenceMember = true;
+							break;
+						}
+					}
+
+					if (!intelligenceMember)
+					{
+						discoveredClassificationValid = false;
+					}
+				}
+
+				TestingUtilities::recordTestResult(
+					discoveredClassificationValid,
+					"Actual Mission Discovery Pool Isolation",
+					results
+				);
+
+				// ================= Duplicate Reward Prevention ===
+
+				const int processedCredits =
+					facility.getCredits();
+
+				const int processedResearch =
+					facility.getResearchPoints();
+
+				const auto processedAnomalyCount =
+					facility.getAnomalies().size();
+
+				// Reprocess completed missions repeatedly.
+				{
+					TestingUtilities::ScopedOutputCapture capture;
+
+					for (int attempt = 0; attempt < 5; attempt++)
+					{
+						operations.processCompletedMissions();
+					}
+				}
+
+				TestingUtilities::recordTestResult(
+					facility.getCredits() == processedCredits,
+					"Duplicate Intelligence Credit Rewards Prevented",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					facility.getResearchPoints() == processedResearch,
+					"Duplicate Intelligence Research Rewards Prevented",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					facility.getAnomalies().size() ==
+					processedAnomalyCount,
+					"Duplicate Intelligence Discoveries Prevented",
+					results
+				);
+
+				TestingUtilities::recordTestResult(
+					!facility.hasMissionAssignment(199) &&
+					!facility.hasMissionAssignment(200) &&
+					firstMission->getRewardsProcessed() &&
+					secondMission->getRewardsProcessed(),
+					"Repeated Reward Processing Preserves Final State",
+					results
+				);
+			}
+		}
+
+	}
+
+	// ============================================================
+// TECHNOLOGY SYSTEM TESTS
+// ============================================================
+
+	void testTechnologySystem(TestResults& results)
+	{
+		// --------------------------------------------------
+		// MASTER TECHNOLOGY CATALOG
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"MASTER TECHNOLOGY CATALOG"
+		);
+
+		TechDatabase database;
+
+		database.initializeCatalog();
+
+		const int originalCatalogSize =
+			database.getCatalogSize();
+
+		database.initializeCatalog();
+
+		TestingUtilities::recordTestResult(
+			originalCatalogSize == 5 &&
+			database.getCatalogSize() == originalCatalogSize,
+			"Technology Catalog Initialization Is Idempotent",
+			results
+		);
+
+		// Define the expected master technology specifications.
+		struct ExpectedTechnology
+		{
+			int id;
+			std::string name;
+			int researchCost;
+			int developmentRequired;
+			TechEffect effect;
+			int effectAmount;
+		};
+
+		const std::vector<ExpectedTechnology> expectedTechnologies =
+		{
+			{
+				7, "Cardiac Reactor", 100, 80,
+				TechEffect::POWER_GENERATION, 10
+			},
+			{
+				12, "Living Map", 75, 60,
+				TechEffect::FACILITY_STABILITY, 3
+			},
+			{
+				17, "Wardstone", 125, 100,
+				TechEffect::CONTAINMENT_ENHANCEMENT, 1
+			},
+			{
+				30, "Viewing Casket", 80, 70,
+				TechEffect::RESEARCH_GENERATION, 5
+			},
+			{
+				31, "Slow, steady Connection", 50, 40,
+				TechEffect::FUNDING_ENHANCEMENT, 20
+			}
+		};
+
+		// Verify each master technology definition.
+		for (const ExpectedTechnology& expected :
+			expectedTechnologies)
+		{
+			const Tech* technology =
+				database.getTechById(expected.id);
+
+			TestingUtilities::recordTestResult(
+				technology != nullptr &&
+				technology->getTechID() == expected.id &&
+				technology->getTechName() == expected.name &&
+				!technology->getTechDescription().empty() &&
+				technology->getResearchCost() ==
+				expected.researchCost &&
+				technology->getDevelopmentRequired() ==
+				expected.developmentRequired &&
+				technology->getEffectType() == expected.effect &&
+				technology->getEffectAmount() ==
+				expected.effectAmount &&
+				technology->getDevelopmentProgress() == 0 &&
+				!technology->getIsUnderDevelopment() &&
+				!technology->getIsUnlocked(),
+				"Master Technology Verified: " + expected.name,
+				results
+			);
+		}
+
+		TestingUtilities::recordTestResult(
+			database.getTechById(-1) == nullptr &&
+			database.getTechById(9999) == nullptr &&
+			!database.containsTech(9999),
+			"Invalid Technology Catalog Lookups Rejected",
+			results
+		);
+
+		// --------------------------------------------------
+		// TECHNOLOGY DEVELOPMENT LIFECYCLE
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"TECHNOLOGY DEVELOPMENT LIFECYCLE"
+		);
+
+		Tech invalidSpecification(
+			998,
+			"Invalid Specification",
+			"Technology validation fixture.",
+			-100,
+			0,
+			TechEffect::POWER_GENERATION,
+			-10
+		);
+
+		TestingUtilities::recordTestResult(
+			invalidSpecification.getResearchCost() == 0 &&
+			invalidSpecification.getDevelopmentRequired() == 1 &&
+			invalidSpecification.getEffectAmount() == 0,
+			"Invalid Technology Specifications Clamped",
+			results
+		);
+
+		Tech technology(
+			999,
+			"Development Fixture",
+			"Technology lifecycle test fixture.",
+			100,
+			80,
+			TechEffect::POWER_GENERATION,
+			10
+		);
+
+		Engineer engineer(
+			"Technology Test Engineer",
+			300,
+			16,
+			true
+		);
+
+		// Reject development contributions before authorization.
+		technology.advanceDevelopment(16);
+
+		const int unauthorizedContribution =
+			engineer.developTech(technology);
+
+		TestingUtilities::recordTestResult(
+			unauthorizedContribution == 0 &&
+			technology.getDevelopmentProgress() == 0 &&
+			!technology.getIsUnderDevelopment(),
+			"Unauthorized Development Contributions Rejected",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			technology.startDevelopment() &&
+			technology.getIsUnderDevelopment() &&
+			!technology.getIsUnlocked(),
+			"Technology Development Successfully Initiated",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			!technology.startDevelopment(),
+			"Duplicate Technology Development Rejected",
+			results
+		);
+
+		technology.advanceDevelopment(0);
+		technology.advanceDevelopment(-20);
+
+		TestingUtilities::recordTestResult(
+			technology.getDevelopmentProgress() == 0,
+			"Nonpositive Development Contributions Rejected",
+			results
+		);
+
+		const int engineerContribution =
+			engineer.developTech(technology);
+
+		TestingUtilities::recordTestResult(
+			engineerContribution == 16 &&
+			technology.getDevelopmentProgress() == 16 &&
+			technology.getIsUnderDevelopment(),
+			"Engineer Contribution Matches Skill Level",
+			results
+		);
+
+		// Leave only four development points remaining.
+		technology.advanceDevelopment(60);
+
+		const int finalContribution =
+			engineer.developTech(technology);
+
+		TestingUtilities::recordTestResult(
+			finalContribution == 4 &&
+			technology.getDevelopmentProgress() == 80 &&
+			technology.getIsUnlocked() &&
+			!technology.getIsUnderDevelopment(),
+			"Final Engineer Contribution Clamped to Requirement",
+			results
+		);
+
+		technology.advanceDevelopment(100);
+
+		const int completedContribution =
+			engineer.developTech(technology);
+
+		TestingUtilities::recordTestResult(
+			!technology.startDevelopment() &&
+			completedContribution == 0 &&
+			technology.getDevelopmentProgress() == 80 &&
+			technology.getIsUnlocked(),
+			"Completed Technology Protected Against Redevelopment",
+			results
+		);
+
+		// --------------------------------------------------
+		// TECHNOLOGY STATE VALIDATION
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"TECHNOLOGY STATE VALIDATION"
+		);
+
+		TestingUtilities::recordTestResult(
+			technology.restoreDevelopmentState(40, true, false) &&
+			technology.getDevelopmentProgress() == 40 &&
+			technology.getIsUnderDevelopment() &&
+			!technology.getIsUnlocked(),
+			"Active Technology State Successfully Restored",
+			results
+		);
+
+		struct InvalidTechnologyState
+		{
+			std::string description;
+			int progress;
+			bool active;
+			bool unlocked;
+		};
+
+		const std::vector<InvalidTechnologyState> invalidStates =
+		{
+			{ "Negative Development Progress", -1, true, false },
+			{ "Excessive Development Progress", 81, true, false },
+			{ "Conflicting Development Flags", 80, true, true },
+			{ "Incomplete Unlocked Technology", 40, false, true },
+			{ "Completed Active Technology", 80, true, false },
+			{ "Unauthorized Stored Progress", 40, false, false }
+		};
+
+		// Verify that rejected restoration attempts preserve
+		// the previously valid development state.
+		for (const InvalidTechnologyState& state : invalidStates)
+		{
+			const bool restorationAccepted =
+				technology.restoreDevelopmentState(
+					state.progress,
+					state.active,
+					state.unlocked
+				);
+
+			TestingUtilities::recordTestResult(
+				!restorationAccepted &&
+				technology.getDevelopmentProgress() == 40 &&
+				technology.getIsUnderDevelopment() &&
+				!technology.getIsUnlocked(),
+				state.description + " Rejected",
+				results
+			);
+		}
+
+		TestingUtilities::recordTestResult(
+			technology.restoreDevelopmentState(80, false, true) &&
+			technology.getDevelopmentProgress() == 80 &&
+			!technology.getIsUnderDevelopment() &&
+			technology.getIsUnlocked(),
+			"Unlocked Technology State Successfully Restored",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			technology.restoreDevelopmentState(0, false, false) &&
+			technology.getDevelopmentProgress() == 0 &&
+			!technology.getIsUnderDevelopment() &&
+			!technology.getIsUnlocked(),
+			"Undeveloped Technology State Successfully Restored",
+			results
+		);
+
+		// --------------------------------------------------
+		// FACILITY TECHNOLOGY INTEGRATION
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"FACILITY TECHNOLOGY INTEGRATION"
+		);
+
+		Facility facility;
+		Facility independentFacility;
+
+		facility.initializeTechnologies(database);
+		independentFacility.initializeTechnologies(database);
+
+		// Define a reusable technology state verification.
+		const auto hasTechnologyState =
+			[](const Facility& target,
+				int id,
+				int progress,
+				bool active,
+				bool unlocked)
+			{
+				const Tech* tech = target.findTechById(id);
+
+				return tech != nullptr &&
+					tech->getDevelopmentProgress() == progress &&
+					tech->getIsUnderDevelopment() == active &&
+					tech->getIsUnlocked() == unlocked;
+			};
+
+		const bool resourcesRestored =
+			facility.restoreResources(
+				1,
+				100,
+				1500,
+				100,
+				0
+			);
+
+		auto firstEngineer = std::make_unique<Engineer>(
+			"First Engineer", 300, 16, true
+		);
+
+		auto secondEngineer = std::make_unique<Engineer>(
+			"Second Engineer", 300, 16, true
+		);
+
+		auto thirdEngineer = std::make_unique<Engineer>(
+			"Third Engineer", 300, 16, true
+		);
+
+		auto researcher = std::make_unique<Researcher>(
+			"Technology Test Researcher", 200, 7, true
+		);
+
+		const int firstID = firstEngineer->getStaffId();
+		const int secondID = secondEngineer->getStaffId();
+		const int thirdID = thirdEngineer->getStaffId();
+		const int researcherID = researcher->getStaffId();
+
+		const bool firstHired =
+			facility.hireStaff(std::move(firstEngineer));
+
+		const bool secondHired =
+			facility.hireStaff(std::move(secondEngineer));
+
+		const bool thirdHired =
+			facility.hireStaff(std::move(thirdEngineer));
+
+		const bool researcherHired =
+			facility.hireStaff(std::move(researcher));
+
+		TestingUtilities::recordTestResult(
+			resourcesRestored &&
+			firstHired &&
+			secondHired &&
+			thirdHired &&
+			researcherHired &&
+			facility.getTechnologies().size() == 5 &&
+			facility.getStaffCount() == 4,
+			"Technology Integration Fixture Initialized",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				9999, { firstID }
+			) == TechStartResult::InvalidTechnology,
+			"Invalid Technology Development Request Rejected",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				12, { firstID }
+			) == TechStartResult::PrerequisitesNotMet,
+			"Engineering Workshop Prerequisite Enforced",
+			results
+		);
+
+		// Restore the Research Laboratory and Engineering Workshop.
+		std::vector<bool> departments(10, false);
+
+		departments[1] = true;
+		departments[2] = true;
+
+		TestingUtilities::recordTestResult(
+			facility.restoreFacilityDepartments(
+				departments, {}
+			) &&
+			facility.isDepartmentBuilt(1) &&
+			facility.isDepartmentBuilt(2),
+			"Technology Development Prerequisites Established",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				12, { firstID }
+			) == TechStartResult::InsufficientResearch,
+			"Insufficient Research Points Rejected",
+			results
+		);
+
+		facility.addResearchPoints(500);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				12, {}
+			) == TechStartResult::InsufficientEngineers,
+			"Empty Engineer Assignment Rejected",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				12, { researcherID }
+			) == TechStartResult::InvalidEngineer &&
+			facility.startTechDevelopment(
+				12, { 999999 }
+			) == TechStartResult::InvalidEngineer,
+			"Invalid Personnel Specialization Rejected",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				12, { firstID, firstID }
+			) == TechStartResult::AssignmentFailed,
+			"Duplicate Engineer Selection Rejected",
+			results
+		);
+
+		// Verify conflicting facility assignments are rejected.
+		const bool upgradeAssignment =
+			facility.assignStaffToUpgrade(firstID);
+
+		const TechStartResult conflictingAssignment =
+			facility.startTechDevelopment(
+				12, { firstID }
+			);
+
+		const bool upgradeReleased =
+			facility.unassignStaffFromUpgrade(firstID);
+
+		TestingUtilities::recordTestResult(
+			upgradeAssignment &&
+			conflictingAssignment ==
+			TechStartResult::AssignmentFailed &&
+			upgradeReleased,
+			"Engineer Assigned to Construction Cannot Develop",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.getResearchPoints() == 500 &&
+			facility.getTechAssignedStaffIDs(12).empty() &&
+			facility.isStaffAvailable(firstID) &&
+			hasTechnologyState(facility, 12, 0, false, false),
+			"Rejected Development Requests Preserve Facility State",
+			results
+		);
+
+		// --------------------------------------------------
+		// SIMULTANEOUS TECHNOLOGY DEVELOPMENT
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"SIMULTANEOUS TECHNOLOGY DEVELOPMENT"
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				12, { firstID, secondID }
+			) == TechStartResult::Success &&
+			facility.getResearchPoints() == 425 &&
+			hasTechnologyState(facility, 12, 0, true, false),
+			"Living Map Development Initiated",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				31, { thirdID }
+			) == TechStartResult::Success &&
+			facility.getResearchPoints() == 375 &&
+			hasTechnologyState(facility, 31, 0, true, false),
+			"Simultaneous Technology Development Initiated",
+			results
+		);
+
+		const TechStartResult duplicateProject =
+			facility.startTechDevelopment(
+				12, { thirdID }
+			);
+
+		const TechStartResult duplicateAssignment =
+			facility.startTechDevelopment(
+				7, { firstID }
+			);
+
+		TestingUtilities::recordTestResult(
+			duplicateProject ==
+			TechStartResult::DevelopmentAlreadyActive &&
+			duplicateAssignment ==
+			TechStartResult::AssignmentFailed &&
+			facility.getResearchPoints() == 375,
+			"Duplicate Projects and Engineer Assignments Rejected",
+			results
+		);
+
+		facility.initializeTechnologies(database);
+
+		TestingUtilities::recordTestResult(
+			hasTechnologyState(facility, 12, 0, true, false) &&
+			hasTechnologyState(facility, 31, 0, true, false) &&
+			facility.getTechAssignedStaffIDs(12).size() == 2 &&
+			facility.getTechAssignedStaffIDs(31).size() == 1,
+			"Registry Reinitialization Preserves Active Development",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			!facility.isStaffAvailable(firstID) &&
+			!facility.isStaffAvailable(secondID) &&
+			!facility.isStaffAvailable(thirdID) &&
+			facility.getTechEffectBonus(
+				TechEffect::FACILITY_STABILITY) == 0 &&
+			facility.getTechEffectBonus(
+				TechEffect::FUNDING_ENHANCEMENT) == 0,
+			"Active Projects Reserve Personnel Without Passive Benefits",
+			results
+		);
+
+		facility.processTechDevelopment();
+
+		TestingUtilities::recordTestResult(
+			hasTechnologyState(facility, 12, 32, true, false) &&
+			hasTechnologyState(facility, 31, 16, true, false),
+			"Independent Projects Receive Correct Engineer Contributions",
+			results
+		);
+
+		// --------------------------------------------------
+		// ADVANCED DEVELOPMENT AND PERSONNEL RELEASE
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"ADVANCED DEVELOPMENT AND PERSONNEL RELEASE"
+		);
+
+		// Establish the Advanced Development Division and
+		// its remaining department prerequisite.
+		departments[6] = true;
+		departments[8] = true;
+
+		TestingUtilities::recordTestResult(
+			facility.restoreFacilityDepartments(
+				departments, {}
+			) &&
+			facility.isDepartmentBuilt(8),
+			"Advanced Development Division Established",
+			results
+		);
+
+		facility.processTechDevelopment();
+
+		TestingUtilities::recordTestResult(
+			hasTechnologyState(facility, 12, 60, false, true) &&
+			hasTechnologyState(facility, 31, 35, true, false),
+			"Advanced Development Bonus Applied Correctly",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.getTechAssignedStaffIDs(12).empty() &&
+			facility.isStaffAvailable(firstID) &&
+			facility.isStaffAvailable(secondID) &&
+			!facility.isStaffAvailable(thirdID) &&
+			facility.getTechEffectBonus(
+				TechEffect::FACILITY_STABILITY) == 3,
+			"Completed Project Releases Only Its Assigned Engineers",
+			results
+		);
+
+		facility.processTechDevelopment();
+
+		TestingUtilities::recordTestResult(
+			hasTechnologyState(facility, 31, 40, false, true) &&
+			facility.getTechAssignedStaffIDs(31).empty() &&
+			facility.isStaffAvailable(thirdID) &&
+			facility.getTechEffectBonus(
+				TechEffect::FUNDING_ENHANCEMENT) == 20,
+			"Remaining Project Completes and Releases Personnel",
+			results
+		);
+
+		TestingUtilities::recordTestResult(
+			facility.startTechDevelopment(
+				12, { firstID }
+			) == TechStartResult::AlreadyUnlocked &&
+			facility.getResearchPoints() == 375,
+			"Unlocked Technology Cannot Charge Research Again",
+			results
+		);
+
+		const Tech* masterTechnology =
+			database.getTechById(12);
+
+		TestingUtilities::recordTestResult(
+			masterTechnology != nullptr &&
+			masterTechnology->getDevelopmentProgress() == 0 &&
+			!masterTechnology->getIsUnlocked() &&
+			hasTechnologyState(
+				independentFacility, 12, 0, false, false
+			) &&
+			hasTechnologyState(
+				independentFacility, 31, 0, false, false
+			),
+			"Facility Development Preserves Master Catalog Independence",
+			results
+		);
+
+		// --------------------------------------------------
+		// TECHNOLOGY PERSISTENCE AND RESTORATION
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"TECHNOLOGY PERSISTENCE AND RESTORATION"
+		);
+
+		Facility restoredFacility;
+
+		restoredFacility.initializeTechnologies(database);
+
+		std::vector<bool> restoredDepartments(10, false);
+
+		restoredDepartments[1] = true;
+		restoredDepartments[2] = true;
+
+		const bool restoredResources =
+			restoredFacility.restoreResources(
+				1, 100, 1500, 100, 500
+			);
+
+		const bool restoredPrerequisites =
+			restoredFacility.restoreFacilityDepartments(
+				restoredDepartments, {}
+			);
+
+		auto restoredEngineer = std::make_unique<Engineer>(
+			"Restored Engineer", 300, 16, true
+		);
+
+		auto restoredResearcher = std::make_unique<Researcher>(
+			"Restored Researcher", 200, 7, true
+		);
+
+		const int restoredEngineerID =
+			restoredEngineer->getStaffId();
+
+		const int restoredResearcherID =
+			restoredResearcher->getStaffId();
+
+		const bool restoredEngineerHired =
+			restoredFacility.hireStaff(
+				std::move(restoredEngineer)
+			);
+
+		const bool restoredResearcherHired =
+			restoredFacility.hireStaff(
+				std::move(restoredResearcher)
+			);
+
+		TestingUtilities::recordTestResult(
+			restoredResources &&
+			restoredPrerequisites &&
+			restoredEngineerHired &&
+			restoredResearcherHired,
+			"Technology Restoration Fixture Initialized",
+			results
+		);
+
+		// Restore one active and one unlocked technology.
+		const std::vector<SavedTechnologyState> validStates =
+		{
+			{ 7, 70, true, false,{ restoredEngineerID } },
+			{ 31, 40, false, true,{} }
+		};
+
+		TestingUtilities::recordTestResult(
+			restoredFacility.restoreTechnologies(validStates) &&
+			hasTechnologyState(
+				restoredFacility, 7, 70, true, false
+			) &&
+			hasTechnologyState(
+				restoredFacility, 31, 40, false, true
+			) &&
+			restoredFacility.getTechAssignedStaffIDs(7) ==
+			std::vector<int>{ restoredEngineerID } &&
+			!restoredFacility.isStaffAvailable(
+				restoredEngineerID
+			) &&
+			restoredFacility.getResearchPoints() == 500,
+			"Mixed Technology States and Assignments Restored",
+			results
+		);
+
+		// --------------------------------------------------
+		// INVALID TECHNOLOGY RESTORATION PROTECTION
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"INVALID TECHNOLOGY RESTORATION PROTECTION"
+		);
+
+		struct InvalidRestoration
+		{
+			std::string description;
+			std::vector<SavedTechnologyState> states;
+		};
+
+		const std::vector<InvalidRestoration> invalidRestorations =
+		{
+			{
+				"Unknown Technology Identifier",
+				{
+					{ 12, 60, false, true,{} },
+					{ 9999, 0, false, false,{} }
+				}
+			},
+			{
+				"Duplicate Technology Records",
+				{
+					{ 12, 0, false, false,{} },
+					{ 12, 0, false, false,{} }
+				}
+			},
+			{
+				"Invalid Saved Development Progress",
+				{
+					{ 7, 81, true, false,
+						{ restoredEngineerID } }
+				}
+			},
+			{
+				"Active Technology Without Engineers",
+				{
+					{ 7, 40, true, false,{} }
+				}
+			},
+			{
+				"Unlocked Technology With Assigned Personnel",
+				{
+					{ 7, 80, false, true,
+						{ restoredEngineerID } }
+				}
+			},
+			{
+				"Unregistered Assigned Engineer",
+				{
+					{ 7, 40, true, false,{ 999999 } }
+				}
+			},
+			{
+				"Incorrect Assigned Personnel Specialization",
+				{
+					{ 7, 40, true, false,
+						{ restoredResearcherID } }
+				}
+			},
+			{
+				"Duplicate Personnel Within a Technology Project",
+				{
+					{ 7, 40, true, false,
+						{
+							restoredEngineerID,
+							restoredEngineerID
+						}
+					}
+				}
+			},
+			{
+				"Duplicate Personnel Across Technology Projects",
+				{
+					{ 7, 40, true, false,
+						{ restoredEngineerID } },
+					{ 12, 20, true, false,
+						{ restoredEngineerID } }
+				}
+			}
+		};
+
+		// Verify that every invalid restoration is rejected
+		// without partially changing the existing registry.
+		for (const InvalidRestoration& invalid :
+			invalidRestorations)
+		{
+			const bool restorationAccepted =
+				restoredFacility.restoreTechnologies(
+					invalid.states
+				);
+
+			TestingUtilities::recordTestResult(
+				!restorationAccepted &&
+				hasTechnologyState(
+					restoredFacility, 7, 70, true, false
+				) &&
+				hasTechnologyState(
+					restoredFacility, 31, 40, false, true
+				) &&
+				hasTechnologyState(
+					restoredFacility, 12, 0, false, false
+				) &&
+				restoredFacility.getTechAssignedStaffIDs(7) ==
+				std::vector<int>{ restoredEngineerID } &&
+				!restoredFacility.isStaffAvailable(
+					restoredEngineerID
+				) &&
+				restoredFacility.getResearchPoints() == 500,
+				invalid.description + " Rejected Atomically",
+				results
+			);
+		}
+
+		// --------------------------------------------------
+		// DAILY TECHNOLOGY BENEFIT ACTIVATION
+		// --------------------------------------------------
+
+		TestingUtilities::displayTestScenarioHeader(
+			"DAILY TECHNOLOGY BENEFIT ACTIVATION"
+		);
+
+		// Identify Cardiac Reactor resource transactions.
+		const auto getReactorContribution = [&]()
+			{
+				int contribution = 0;
+
+				for (const DailyResourceTransaction& transaction :
+					restoredFacility.getDailyOperationsRecord()
+					.resourceTransactions)
+				{
+					if (transaction.source ==
+						"Technology | ID: 7 | Cardiac Reactor")
+					{
+						contribution += transaction.actualChange;
+					}
+				}
+
+				return contribution;
+			};
+
+		// Complete the restored technology during daily processing.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+
+			restoredFacility.advanceDay();
+		}
+
+		restoredFacility.captureDailyOperationsClosingState();
+		restoredFacility.finalizeDailyOperationsRecord(true);
+
+		TestingUtilities::recordTestResult(
+			hasTechnologyState(
+				restoredFacility, 7, 80, false, true
+			) &&
+			restoredFacility.isStaffAvailable(
+				restoredEngineerID
+			) &&
+			restoredFacility.getTechAssignedStaffIDs(7).empty() &&
+			getReactorContribution() == 0,
+			"Restored Technology Completes Without Premature Benefits",
+			results
+		);
+
+		// Verify that the completed technology contributes
+		// during the following operational day.
+		{
+			TestingUtilities::ScopedOutputCapture capture;
+
+			restoredFacility.advanceDay();
+		}
+
+		restoredFacility.captureDailyOperationsClosingState();
+		restoredFacility.finalizeDailyOperationsRecord(true);
+
+		TestingUtilities::recordTestResult(
+			restoredFacility.isTechUnlocked(7) &&
+			restoredFacility.getTechEffectBonus(
+				TechEffect::POWER_GENERATION) == 10 &&
+			getReactorContribution() == 10 &&
+			restoredFacility.isStaffAvailable(
+				restoredEngineerID
+			),
+			"Unlocked Technology Benefits Begin the Following Day",
+			results
+		);
+
+		TestingUtilities::displayNumericDiagnostic(
+			"Cardiac Reactor Daily Power Contribution",
+			getReactorContribution()
+		);
+	}
+
+
 	// ============================================================
 	//                     RUN ALL TESTS IN MAIN
 	// ============================================================
@@ -8042,6 +11057,15 @@ namespace Testing
 		TestingUtilities::executeTestSuite(testDailyGovernmentFunding, results);
 		TestingUtilities::executeTestSuite(testDailyResourceSourceAttribution, results);
 		TestingUtilities::executeTestSuite(testDailyAnomalyAccounting, results);
+
+		// ================= Narrative System Tests =================
+
+		TestingUtilities::executeTestSuite(testNarrativeCommunications, results);
+
+		// ================= Intelligence Mission Tests ==============
+
+		TestingUtilities::executeTestSuite(testIntelligenceMissions, results);
+		TestingUtilities::executeTestSuite(testTechnologySystem, results);
 
 		// ================= Staff Specialization Tests ============
 

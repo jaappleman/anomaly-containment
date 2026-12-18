@@ -946,10 +946,14 @@ void GameplayGuide::displayFacilityDevelopment(
 }
 
 // Explain research resources and technology development.
-void GameplayGuide::displayAnomalyResearch(short& displayRow) const
+void GameplayGuide::displayAnomalyResearch(
+    short& displayRow
+) const
 {
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << Helper::STEEL_BLUE << "SECTION 08 // RESEARCH AND TECHNOLOGY DEVELOPMENT" << Helper::RESET;
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 08 // RESEARCH AND TECHNOLOGY DEVELOPMENT"
+        << Helper::RESET;
 
     displayRow++;
 
@@ -957,54 +961,83 @@ void GameplayGuide::displayAnomalyResearch(short& displayRow) const
     std::cout << "Containment alone does not constitute understanding.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Research transforms anomalous knowledge into operational capability.";
+    std::cout << "Research transforms knowledge into operational capability.";
 
     displayRow++;
 
+    // Explain research resources.
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << Helper::STEEL_BLUE << "RESEARCH RESOURCES" << Helper::RESET;
+    std::cout << Helper::STEEL_BLUE
+        << "RESEARCH RESOURCES"
+        << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Researchers and successful or partially successful missions generate RP.";
+    std::cout << "Researchers and eligible mission rewards generate research points.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Research points (RP) are spent when technology development begins.";
+    std::cout << "Research points (RP) are spent when development begins.";
 
     displayRow++;
 
+    // Explain technology development prerequisites.
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << Helper::YELLOW << "OPERATIONAL ACCESS REQUIREMENT" << Helper::RESET;
+    std::cout << Helper::YELLOW
+        << "OPERATIONAL ACCESS REQUIREMENT"
+        << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Complete the Engineering Workshop to authorize technology development.";
+    std::cout << "Complete the Engineering Workshop to authorize development.";
 
     displayRow++;
 
+    // Explain technology authorization.
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << Helper::STEEL_BLUE << "TECHNOLOGY MANAGEMENT" << Helper::RESET;
+    std::cout << Helper::STEEL_BLUE
+        << "TECHNOLOGY AUTHORIZATION"
+        << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Select [8] Technology Management to review the technology registry.";
+    std::cout << "Select [8] Technology Management.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Choose an available technology and review its RP cost and DP requirement.";
+    std::cout << "Review the technology's RP cost and development requirement.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Assign one or more available Engineers and confirm development.";
+    std::cout << "Assign available Engineers and confirm development.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Each assigned Engineer contributes their skill level in DP per day.";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Development points (DP) accumulate until the requirement is met.";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Engineers are released when development is complete.";
+    std::cout << "Multiple technologies may be developed concurrently.";
 
     displayRow++;
 
+    // Explain development progression and Engineer bonuses.
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << Helper::STEEL_BLUE << "OPERATIONAL BENEFITS" << Helper::RESET;
+    std::cout << Helper::STEEL_BLUE
+        << "DEVELOPMENT PROGRESSION"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Engineers contribute their skill level in DP each day.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Advanced Development grants +3 DP per assigned Engineer.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Development points (DP) accumulate until completion.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Active projects display progress and estimated days remaining.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Assigned Engineers are released upon completion.";
+
+    displayRow++;
+
+    // Explain cumulative passive technology benefits.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::STEEL_BLUE
+        << "OPERATIONAL BENEFITS"
+        << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Unlocked technologies provide cumulative passive benefits.";
@@ -1013,16 +1046,17 @@ void GameplayGuide::displayAnomalyResearch(short& displayRow) const
     std::cout << "Benefits begin on the following operational day.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Effects may improve power, stability, containment, research, or funding.";
+    std::cout << "Effects support power, stability, containment, research, or funding.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Review active projects, unlocked technologies, and technology artwork.";
+    std::cout << "Review unlocked technologies to inspect cumulative benefits.";
 
     displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << Helper::STEEL_BLUE << "Understanding becomes capability." << Helper::RESET;
-
+    std::cout << Helper::STEEL_BLUE
+        << "Understanding becomes capability."
+        << Helper::RESET;
 }
 
 // Explain Field Operations and mission management.
@@ -1058,7 +1092,10 @@ void GameplayGuide::displayFieldOperations(
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Complete the Operations Center to unlock Field Operations.";
+    std::cout << "Complete the Operations Center to unlock Standard Operations.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Complete the Intelligence Division to unlock Intelligence Operations.";
 
     displayRow++;
 
@@ -1073,7 +1110,7 @@ void GameplayGuide::displayFieldOperations(
     std::cout << "Select [9] Field Operations and open the Mission Board.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Review available assignments and their operational requirements.";
+    std::cout << "Select Standard or Intelligence Operations to review assignments.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Mission objectives and location.";
@@ -1154,6 +1191,9 @@ void GameplayGuide::displayFieldOperations(
     std::cout << "Eligible successful or partially successful missions may discover anomalies.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Mission categories draw discoveries from separate anomaly pools.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Discovery is not guaranteed. Acquired anomalies are registered automatically.";
 
     displayRow++;
@@ -1230,7 +1270,13 @@ void GameplayGuide::displayDailyOperations(
     std::cout << "Review the Daily Operations Summary following each cycle.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Review mission activity for completed assignments and rewards.";
+    std::cout << "Enter R at the main menu to review today's completed missions.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Mission results include outcomes, rewards, and personnel returns.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Use P and N to navigate multiple mission result pages.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Inspect newly acquired anomalies and plan maintenance as needed.";
@@ -1462,6 +1508,41 @@ void GameplayGuide::displayDirectorProcedures(
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " 6. Advance to the next operational day.";
+
+    displayRow++;
+
+    // Explain terminal operating conventions.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "TERMINAL OPERATING PROTOCOL"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Command inputs are processed by the terminal.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Human authorization is assumed, not verified.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Approved selections are displayed when available.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Other inputs may be recognized by internal systems.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Some commands are intentionally undocumented.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::GRAY
+        << Helper::ITALIC
+        << "Not all available functions are listed."
+        << Helper::RESET;
 
     displayRow++;
 
