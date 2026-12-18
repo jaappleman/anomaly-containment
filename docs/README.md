@@ -37,7 +37,7 @@ The course build is a functional management simulation and a foundation for cont
 - [GitHub Projects board](https://github.com/users/jaappleman/projects/1)
 - [Development issues](https://github.com/jaappleman/anomaly-containment/issues)
 - [Development pull requests](https://github.com/jaappleman/anomaly-containment/pulls)
-- [Gameplay and validation screenshots](images/)
+- [Gameplay and validation screenshots](images/) 
 - [Changelog](CHANGELOG.md)
 
 ## Core Gameplay

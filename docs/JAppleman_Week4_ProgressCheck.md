@@ -10,7 +10,7 @@ Discord links are student-provided participation references, not archived messag
 - Repository: https://github.com/jaappleman/anomaly-containment
 - Project board: https://github.com/users/jaappleman/projects/1
 
-Project board status is not automatically retrieved.
+Project board status is not automatically retrieved. 
 
 ## Discord progress post link
 https://discordapp.com/channels/446669518593327105/1581289916715892806/1581289916715892806

@@ -15,7 +15,7 @@ _Facility Management Simulation_
 > Progress is temporary. Continuity is mandatory.
 
 ---
-
+ 
 ## 1. Development Planning
 
 ### Reflection

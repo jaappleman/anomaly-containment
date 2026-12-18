@@ -14,3 +14,4 @@ Discord links are student-provided participation references, not archived messag
 
 ## End-of-week stand-up
 https://discord.com/channels/446669518593327105/1582058328220246216/1582082088230719700
+ 

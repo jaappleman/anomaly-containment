@@ -14,7 +14,7 @@ Peer and instructor feedback informed the final development decisions for anomal
 
 ## Week 4 Peer Feedback
 
-### Jacob DeLong — Achievements and Persistent Player Profiles
+### Jacob DeLong — Achievements and Persistent Player Profiles 
 
 **Feedback received — December 14, 2026:**
 

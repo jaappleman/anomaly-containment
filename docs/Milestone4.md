@@ -10,7 +10,7 @@
 
 > Progress is temporary. Continuity is mandatory.  
 > **The facility must persist.**
-
+ 
 ---
 
 ## 1. Project Overview
