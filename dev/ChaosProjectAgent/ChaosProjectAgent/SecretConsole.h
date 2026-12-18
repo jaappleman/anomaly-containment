@@ -37,8 +37,6 @@ private:
 public:
     // ===================== Constructor ======================
 
-    // ===================== Constructor ======================
-
     SecretConsole();
 
     // ================= Console Access Management ============
@@ -61,8 +59,11 @@ public:
 
     // ================= Transmission Scheduling ==================
 
-    // Process scheduled anomaly communications.
-    void processDailyCommunications(int currentDay);
+    // Process scheduled communications from both anomalies.
+    void processDailyCommunications(
+        int currentDay,
+        bool asphodelUnlocked = false
+    );
 
     // ================= Communication Management =============
 

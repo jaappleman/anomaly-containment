@@ -11,6 +11,7 @@
 #include "AnomalyDatabase.h"
 #include "AX000Message.h"
 #include "AX000MessageDatabase.h"
+#include "CommunicationSchedule.h"
 #include "ContainmentSpecialist.h"
 #include "Engineer.h"
 #include "Facility.h"
@@ -364,8 +365,6 @@ namespace SaveSystem
         }
 
         saveFile << "[END_ACTIVE_UPGRADES]\n";
-
-        
 
         // ================= Completed Departments ====================
 
@@ -1546,18 +1545,27 @@ namespace SaveSystem
             savedConsoleAccessed == 1
         );
 
-        // Retrieve the expected transmission count.
-        const auto expectedMessageCount =
-            restoredSecretConsole.messageDatabase.getMessages().size();
+        // Retrieve the current transmission registry size.
+        const int expectedMessageCount = static_cast<int>(
+            restoredSecretConsole.messageDatabase.getMessages().size()
+            );
+
+        // Preserve compatibility with the original message registry.
+        constexpr int legacyMessageCount = 4;
 
         // Read and validate the saved transmission count.
         int savedMessageCount = 0;
 
         if (!readResource("COUNT", savedMessageCount) ||
-            savedMessageCount != static_cast<int>(expectedMessageCount))
+            (savedMessageCount != legacyMessageCount &&
+                savedMessageCount != expectedMessageCount))
         {
             return false;
         }
+
+        // Identify saves created before the narrative expansion.
+        const bool legacyCommunicationRegistry =
+            savedMessageCount == legacyMessageCount;
 
         // Track restored message IDs to prevent duplicate records.
         std::vector<int> restoredMessageIDs;
@@ -1615,6 +1623,14 @@ namespace SaveSystem
                 restoredMessageIDs.begin(),
                 restoredMessageIDs.end(),
                 messageID) != restoredMessageIDs.end())
+            {
+                return false;
+            }
+
+            // Legacy communication saves may only contain
+            // the original four transmission IDs.
+            if (legacyCommunicationRegistry &&
+                (messageID < 1 || messageID > legacyMessageCount))
             {
                 return false;
             }
@@ -1790,30 +1806,76 @@ namespace SaveSystem
 
         // ================= Narrative Continuity Validation ==========
 
-        // Retrieve the first two scheduled AX000 transmissions.
-        const AX000Message* firstMessage =
-            restoredSecretConsole.messageDatabase.getMessageByID(1);
+        // Validate a scheduled transmission against its delivery rules.
+        auto validateTransmission =
+            [&](const CommunicationSchedule::TransmissionRule& rule)
+            {
+                // Retrieve the registered transmission.
+                const AX000Message* message =
+                    restoredSecretConsole.messageDatabase.getMessageByID(
+                        rule.messageID
+                    );
 
-        const AX000Message* secondMessage =
-            restoredSecretConsole.messageDatabase.getMessageByID(2);
+                // Reject missing transmission definitions.
+                if (message == nullptr)
+                {
+                    return false;
+                }
 
-        // Verify that the scheduled transmissions exist.
-        if (firstMessage == nullptr || secondMessage == nullptr)
+                // Undelivered transmissions require no further validation.
+                if (!message->getIsDelivered())
+                {
+                    return true;
+                }
+
+                // Reject transmissions delivered before their scheduled day.
+                if (savedDay < rule.earliestDay)
+                {
+                    return false;
+                }
+
+                // Verify the Asphodel unlock requirement.
+                if (rule.requiresAsphodel &&
+                    savedAsphodelUnlocked == 0)
+                {
+                    return false;
+                }
+
+                // Verify the preceding transmission when required.
+                if (rule.prerequisiteMessageID != 0)
+                {
+                    const AX000Message* prerequisite =
+                        restoredSecretConsole.messageDatabase.getMessageByID(
+                            rule.prerequisiteMessageID
+                        );
+
+                    if (prerequisite == nullptr ||
+                        !prerequisite->getIsDelivered() ||
+                        !prerequisite->getHasBeenRead())
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            };
+
+        // Validate Appleman's communication sequence.
+        for (const auto& rule : CommunicationSchedule::applemanRules)
         {
-            return false;
+            if (!validateTransmission(rule))
+            {
+                return false;
+            }
         }
 
-        // The first transmission cannot arrive before Day 2.
-        if (firstMessage->getIsDelivered() && savedDay < 2)
+        // Validate Asphodel's communication sequence.
+        for (const auto& rule : CommunicationSchedule::asphodelRules)
         {
-            return false;
-        }
-
-        // The second transmission requires Day 5 and a read first message.
-        if (secondMessage->getIsDelivered() &&
-            (savedDay < 5 || !firstMessage->getHasBeenRead()))
-        {
-            return false;
+            if (!validateTransmission(rule))
+            {
+                return false;
+            }
         }
 
         // Asphodel's unlock requires AX008 in the anomaly registry.

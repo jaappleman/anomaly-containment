@@ -6,8 +6,9 @@
 
 // ======================== Includes ==========================
 
-#include "SecretConsole.h"
+#include "CommunicationSchedule.h"
 #include "Helper.h"
+#include "SecretConsole.h"
 #include "Sound.h"
 #include <iomanip>
 #include <iostream>
@@ -396,8 +397,16 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
 
         Helper::MoveCursor(panelStart, displayRow++);
 
-        std::cout
-            << "ID       ORIGIN                              STATUS";
+        std::cout << "ID";
+
+        Helper::MoveCursor(panelStart + 9, displayRow - 1);
+        std::cout << "ORIGIN";
+
+        Helper::MoveCursor(panelStart + 18, displayRow - 1);
+        std::cout << "SUBJECT";
+
+        Helper::MoveCursor(panelStart + 56, displayRow - 1);
+        std::cout << "STATUS";
 
         Helper::MoveCursor(panelStart, displayRow++);
 
@@ -440,21 +449,26 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
             }
 
             // Display the selectable message ID.
-            std::cout << "[" << message.getMessageID() << "]";
-
-            // Display the transmission origin.
-            Helper::MoveCursor(panelStart + 9, displayRow);
-
-            std::cout << message.getSenderID()
-                << " // TRANSMISSION "
+            std::cout << "["
                 << std::right
                 << std::setfill('0')
                 << std::setw(3)
                 << message.getMessageID()
-                << std::setfill(' ');
+                << std::setfill(' ')
+                << "]";
+
+            // Display the transmission origin.
+            Helper::MoveCursor(panelStart + 9, displayRow);
+
+            std::cout << message.getSenderID();
+
+            // Display the transmission subject.
+            Helper::MoveCursor(panelStart + 18, displayRow);
+
+            std::cout << message.getMessageTitle();
 
             // Display the transmission status.
-            Helper::MoveCursor(panelStart + 45, displayRow++);
+            Helper::MoveCursor(panelStart + 56, displayRow++);
 
             std::cout
                 << (showUnreadMessages ? "UNREAD" : "ARCHIVED")
@@ -623,6 +637,14 @@ void SecretConsole::displayMessages(bool showUnreadMessages)
         std::cout << "ORIGIN          : "
             << senderColor
             << message->getSenderID()
+            << Helper::RESET;
+
+        // Display the transmission subject.
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << "SUBJECT         : "
+            << senderColor
+            << message->getMessageTitle()
             << Helper::RESET;
 
         Helper::MoveCursor(panelStart, displayRow++);
@@ -804,42 +826,74 @@ void SecretConsole::displayCommunicationMonitor() const
 // ================= Transmission Scheduling ==================
 
 // Process scheduled anomaly communications.
-void SecretConsole::processDailyCommunications(int currentDay)
+void SecretConsole::processDailyCommunications(
+    int currentDay,
+    bool asphodelUnlocked)
 {
-    // Deliver the first AX000 transmission on Day 2 or later,
-    // provided the Secret Console has been accessed.
-    if (currentDay >= 2 && hasBeenAccessed())
+    // Communications require previous restricted terminal access.
+    if (!hasBeenAccessed())
     {
-        // Avoid attempting to deliver an already delivered message.
-        AX000Message* firstMessage =
-            messageDatabase.getMessageByID(1);
-
-        if (firstMessage != nullptr &&
-            !firstMessage->getIsDelivered())
-        {
-            messageDatabase.deliverMessage(1);
-        }
+        return;
     }
 
-    // Retrieve the first transmission.
-    AX000Message* firstMessage =
-        messageDatabase.getMessageByID(1);
-
-    // Deliver the second transmission on Day 5 or later,
-    // but only after the first transmission has been read.
-    if (currentDay >= 5 &&
-        hasBeenAccessed() &&
-        firstMessage != nullptr &&
-        firstMessage->getIsDelivered() &&
-        firstMessage->getHasBeenRead())
-    {
-        AX000Message* secondMessage =
-            messageDatabase.getMessageByID(2);
-
-        if (secondMessage != nullptr &&
-            !secondMessage->getIsDelivered())
+    // Evaluate an individual transmission's delivery requirements.
+    auto processTransmission =
+        [&](const CommunicationSchedule::TransmissionRule& rule)
         {
-            messageDatabase.deliverMessage(2);
-        }
+            // Verify the earliest permitted delivery day.
+            if (currentDay < rule.earliestDay)
+            {
+                return;
+            }
+
+            // Verify Asphodel's unlock requirement.
+            if (rule.requiresAsphodel && !asphodelUnlocked)
+            {
+                return;
+            }
+
+            // Retrieve the scheduled transmission.
+            AX000Message* message =
+                messageDatabase.getMessageByID(rule.messageID);
+
+            // Reject missing or previously delivered transmissions.
+            if (message == nullptr ||
+                message->getIsDelivered())
+            {
+                return;
+            }
+
+            // Verify the preceding transmission when required.
+            if (rule.prerequisiteMessageID != 0)
+            {
+                const AX000Message* prerequisite =
+                    messageDatabase.getMessageByID(
+                        rule.prerequisiteMessageID
+                    );
+
+                // Require the preceding transmission to be
+                // both delivered and read.
+                if (prerequisite == nullptr ||
+                    !prerequisite->getIsDelivered() ||
+                    !prerequisite->getHasBeenRead())
+                {
+                    return;
+                }
+            }
+
+            // Deliver the eligible transmission.
+            messageDatabase.deliverMessage(rule.messageID);
+        };
+
+    // Process Appleman's independent communication sequence.
+    for (const auto& rule : CommunicationSchedule::applemanRules)
+    {
+        processTransmission(rule);
+    }
+
+    // Process Asphodel's independent communication sequence.
+    for (const auto& rule : CommunicationSchedule::asphodelRules)
+    {
+        processTransmission(rule);
     }
 }

@@ -1495,9 +1495,11 @@ void Game::advanceDay()
             facility.advanceDay();
         });
 
-    // Process scheduled anomaly communications.
+    // Process scheduled communications from both anomalies.
     secretConsole.processDailyCommunications(
-        facility.getCurrentDay());
+        facility.getCurrentDay(),
+        asphodelUnlocked
+    );
 
 
     // Process active mission progression without unrestricted output.

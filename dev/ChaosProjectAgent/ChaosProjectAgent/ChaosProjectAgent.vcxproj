@@ -200,6 +200,7 @@
     <ClInclude Include="ArtworkDebugConsole.h" />
     <ClInclude Include="AX000Message.h" />
     <ClInclude Include="AX000MessageDatabase.h" />
+    <ClInclude Include="CommunicationSchedule.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
     <ClInclude Include="DailyOperationsRecord.h" />
     <ClInclude Include="DiscoveryTypes.h" />

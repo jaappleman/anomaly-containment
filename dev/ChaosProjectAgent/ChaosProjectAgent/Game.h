@@ -51,7 +51,6 @@ private:
 
     void processMenuAction(int choice, COORD& promptPosition);
     void displayCampaignBanner();
-    void displayShutDownBanner();
     void displayContinuityTop();
     void displayContinuityMid();
 
