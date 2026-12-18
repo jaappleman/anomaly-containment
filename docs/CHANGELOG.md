@@ -5,7 +5,7 @@ All notable development changes to **anomaly//containment** are documented here.
 ## Week 4 / Milestone 4 — Final Course Build (2026-12-18)
 
 ### Added
-
+ 
 #### Campaign Persistence and Continuity
 
 - Implemented persistent campaign save and load functionality through a dedicated SaveSystem module.
