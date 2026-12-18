@@ -390,7 +390,14 @@ namespace StartupSequence
     {
        
         // Display the C.H.A.O.S. artwork.
-        Helper::ChaosIcon();
+        Helper::ChaosFoundation();
+
+        // Display the Foundation's continuity doctrine.
+        std::cout << "\n"
+            << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Every beginning is a continuation.\n"
+            << Helper::RESET;
 
         // Initialize the user environment.
         if (!skipLoading)
@@ -442,7 +449,7 @@ namespace StartupSequence
         bool skipLoading = displayStartupAnimation();
 
         // Transition from title music to startup background music.
-        Sound::PlayMusic("Sounds/startup.wav", false);
+        Sound::PlayMusic("Sounds/modem.wav", false);
         Sound::SetMusicVolume(20);
 
         // Display the network initialization sequence.

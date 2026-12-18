@@ -39,7 +39,9 @@ public:
 
     void adjustStability(int change_amount);
     void performMaintenance(int repair_amount);
-    void applyDailyStabilityDecay();
+    // Retrieve the base daily stability decay.
+    int getBaseDailyStabilityDecay() const;
+    void applyDailyStabilityDecay(int decay_reduction = 0);
 
     // ======================= Getters =========================
 

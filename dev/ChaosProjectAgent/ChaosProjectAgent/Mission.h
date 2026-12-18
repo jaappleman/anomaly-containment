@@ -22,6 +22,15 @@ enum class MissionOutcome
     CriticalIncident
 };
 
+// ====================== Mission Types =======================
+
+// Identifies the operational classification of a mission.
+enum class MissionType
+{
+    Standard,
+    Intelligence
+};
+
 // ===================== Class Declaration ====================
 
 class Mission
@@ -35,6 +44,7 @@ private:
     std::string missionLocation;
     int difficulty;
     MissionOutcome outcome;
+    MissionType missionType;
 
     // ================= Mission Requirements =================
 
@@ -73,7 +83,8 @@ public:
         int credit_reward,
         int research_reward,
         int mission_difficulty = 1,
-        DiscoveryRewardConfig discovery_reward = {}
+        DiscoveryRewardConfig discovery_reward = {},
+        MissionType mission_type = MissionType::Standard
     );
 
 
@@ -84,6 +95,8 @@ public:
     const std::string& getMissionDescription() const;
     const std::string& getMissionLocation() const;
     int getDifficulty() const;
+    // Retrieve the operational classification of the mission.
+    MissionType getMissionType() const;
 
     int getRequiredStaff() const;
     int getDuration() const;
@@ -120,4 +133,15 @@ public:
 
     // Mark mission reward processing as completed.
     bool markRewardsProcessed();
+
+    // ================= State Restoration =======================
+
+    // Restore persistent mission status and progression.
+    bool restoreMissionState(
+        int saved_days_remaining,
+        bool saved_is_active,
+        bool saved_is_completed,
+        MissionOutcome saved_outcome,
+        bool saved_rewards_processed
+    );
 };

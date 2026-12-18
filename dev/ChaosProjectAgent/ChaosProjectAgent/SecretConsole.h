@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 
 // ============================================================
 // SecretConsole.h
@@ -24,13 +25,19 @@ private:
     // Record that the Secret Console has been accessed.
     void markAsAccessed();
 
-    // Determine whether the Secret Console has been accessed.
-    bool hasBeenAccessed() const;
-
     // ================= Communication Displays ===================
 
     // Display unread transmissions or previously read messages.
     void displayMessages(bool showUnreadMessages);
+
+    // ================= Classified Record Displays =================
+
+    // Display static classified records using shared navigation.
+    void displayClassifiedRecord(
+        const std::string& title,
+        const std::string& doctrine,
+        const std::string& content
+    );
 
     // ================= Transmission Delivery ====================
 
@@ -41,6 +48,14 @@ public:
     // ===================== Constructor ======================
 
     SecretConsole();
+
+    // ================= Console Access Management ============
+
+    // Determine whether the Secret Console has been accessed.
+    bool hasBeenAccessed() const;
+
+    // Restore the saved restricted console access state.
+    void restoreAccessState(bool saved_accessed);
 
     // ================= Console Navigation =======================
 
@@ -54,10 +69,11 @@ public:
 
     // ================= Transmission Scheduling ==================
 
-    // Process scheduled anomaly communications.
-    void processDailyCommunications(int currentDay);
-
-    
+    // Process scheduled communications from both anomalies.
+    void processDailyCommunications(
+        int currentDay,
+        bool asphodelUnlocked = false
+    );
 
     // ================= Communication Management =============
 

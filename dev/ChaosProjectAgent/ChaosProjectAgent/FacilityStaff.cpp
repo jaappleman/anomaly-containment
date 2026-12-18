@@ -1,21 +1,20 @@
+#include "ContainmentSpecialist.h"
 #include "Facility.h"
-
-#include "Staff.h"
-#include "Researcher.h"
-#include "Technician.h"
-#include "SecurityOfficer.h"
-#include "MissionSpecialist.h"
 #include "Helper.h"
-
+#include "MedicalOfficer.h"
+#include "MissionSpecialist.h"
+#include "Researcher.h"
+#include "SecurityOfficer.h"
+#include "Staff.h"
+#include "Technician.h"
 #include <algorithm>
-#include <sstream>
 #include <iostream>
-#include <utility>
 #include <memory>
-#include <vector>
+#include <sstream>
 #include <string>
 #include <streambuf>
-
+#include <utility>
+#include <vector>
 #include <Windows.h>
 
 // ============================================================
@@ -64,7 +63,7 @@ bool Facility::dismissStaff(int staff_id)
     {
         if ((*it)->getStaffId() == staff_id)
         {
-            // Prevent dismissal while assigned to an upgrade.
+            // Prevent dismissal while assigned to an active project or mission.
             if (!isStaffAvailable(staff_id))
             {
                 return false;
@@ -120,9 +119,31 @@ bool Facility::isStaffAvailable(int staff_id) const
         return false;
     }
 
+    // Check whether the employee is assigned to technology development.
+    if (isStaffAssignedToTech(staff_id))
+    {
+        return false;
+    }
+
     return true;
 }
 
+// Determine whether personnel are eligible for a new assignment.
+bool Facility::canAssignStaff(int staff_id) const
+{
+    // Verify that the staff member exists and is unassigned.
+    if (!isStaffAvailable(staff_id))
+    {
+        return false;
+    }
+
+    // Retrieve the staff member.
+    const Staff* staff = findStaffById(staff_id);
+
+    // Verify that their condition permits a new assignment.
+    return staff != nullptr &&
+        staff->isFitForAssignment();
+}
 
 // Find a staff member by ID.
 Staff* Facility::findStaffById(int staff_id) const
@@ -394,7 +415,13 @@ bool Facility::assignStaffToMission(int mission_id, int staff_id)
         return false;
     }
 
-    // Verify that the employee is available.
+    // Verify that the employee is eligible for a new assignment.
+    if (!canAssignStaff(staff_id))
+    {
+        return false;
+    }
+
+    // Register the employee in the mission personnel registry.
     if (!assignStaffToMission(staff_id))
     {
         return false;
@@ -467,6 +494,88 @@ std::vector<int> Facility::getMissionAssignedStaffIDs(int mission_id) const
     return {};
 }
 
+// ================= Mission Assignment Restoration ============
+
+bool Facility::restoreMissionAssignments(
+    const std::vector<MissionAssignment>& saved_assignments
+)
+{
+    // Temporarily store validated mission assignments.
+    std::vector<MissionAssignment> restoredAssignments;
+    std::vector<int> restoredStaffIDs;
+    std::vector<int> restoredMissionIDs;
+
+    // Field Operations requires a completed Operations Center.
+    if (!saved_assignments.empty() && !isDepartmentBuilt(0))
+    {
+        return false;
+    }
+
+    // Validate each saved mission assignment.
+    for (const MissionAssignment& saved : saved_assignments)
+    {
+        // Reject invalid mission IDs.
+        if (saved.missionID <= 0)
+        {
+            return false;
+        }
+
+        // Reject duplicate mission assignment records.
+        if (std::find(
+            restoredMissionIDs.begin(),
+            restoredMissionIDs.end(),
+            saved.missionID) != restoredMissionIDs.end())
+        {
+            return false;
+        }
+
+        // Reject mission assignments without personnel.
+        if (saved.assignedStaffIDs.empty())
+        {
+            return false;
+        }
+
+        // Validate each assigned employee.
+        for (int staffID : saved.assignedStaffIDs)
+        {
+            // Reject unregistered personnel.
+            if (findStaffById(staffID) == nullptr)
+            {
+                return false;
+            }
+
+            // Reject duplicate personnel assignments.
+            if (std::find(
+                restoredStaffIDs.begin(),
+                restoredStaffIDs.end(),
+                staffID) != restoredStaffIDs.end())
+            {
+                return false;
+            }
+
+            // Reject conflicting construction assignments.
+            if (isStaffAssignedToUpgrade(staffID) ||
+                isStaffAssignedToDepartment(staffID))
+            {
+                return false;
+            }
+
+            // Register the validated personnel assignment.
+            restoredStaffIDs.push_back(staffID);
+        }
+
+        // Store the validated mission assignment.
+        restoredAssignments.push_back(saved);
+        restoredMissionIDs.push_back(saved.missionID);
+    }
+
+    // Apply both synchronized assignment registries.
+    missionAssignments = std::move(restoredAssignments);
+    staffAssignedToMission = std::move(restoredStaffIDs);
+
+    return true;
+}
+
 // =================== Staff Display ==========================
 
 // Calculate the total number of staff roster pages.
@@ -491,8 +600,6 @@ std::string Facility::generateStaffRoster() const
         static_cast<int>(staffRoster.size())
     );
 }
-
-
 
 // Generate formatted information for a specific staff roster page.
 std::string Facility::generateStaffRoster(int page) const
@@ -520,7 +627,6 @@ std::string Facility::generateStaffRoster(int page) const
     // Generate the formatted staff records for this page.
     return generateStaffRosterRange(startIndex, endIndex);
 }
-
 
 // Generate formatted information and assignment status
 // for a specified range of staff members.
@@ -563,21 +669,35 @@ std::string Facility::generateStaffRosterRange(
             {
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
-                    << "Assigned to Upgrade\n\n"
+                    << "Assigned to Upgrade\n"
                     << Helper::RESET;
             }
             else if (isStaffAssignedToDepartment(staff->getStaffId()))
             {
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
-                    << "Assigned to Department Construction\n\n"
+                    << "Assigned to Department Construction\n"
                     << Helper::RESET;
             }
             else if (isStaffAssignedToMission(staff->getStaffId()))
             {
                 std::cout << "Assignment Status: "
                     << Helper::CYAN
-                    << "Assigned to Mission\n\n"
+                    << "Assigned to Mission\n"
+                    << Helper::RESET;
+            }
+            else if (isStaffAssignedToTech(staff->getStaffId()))
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::CYAN
+                    << "Assigned to Technology Development\n"
+                    << Helper::RESET;
+            }
+            else if (!staff->isFitForAssignment())
+            {
+                std::cout << "Assignment Status: "
+                    << Helper::SCARLET
+                    << "Unavailable - Medical Treatment Required\n"
                     << Helper::RESET;
             }
             else
@@ -591,7 +711,7 @@ std::string Facility::generateStaffRosterRange(
     }
 
     std::cout << Helper::STEEL_BLUE
-        << "\n====================================================================\n"
+        << "====================================================================\n"
         << Helper::RESET;
 
     // Restore standard output.
@@ -625,7 +745,7 @@ void Facility::renderStaffRoster(
     std::string rosterLine;
 
     // Begin the staff roster below the facility status panel.
-    short displayRow = 14;
+    short displayRow = 12;
 
     // Clear the previous roster contents.
     HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -654,12 +774,105 @@ void Facility::renderStaffRoster(
 
 // ================= Daily Staff Contributions ================
 
+// Apply daily condition loss to personnel assigned to active projects.
+void Facility::processStaffFatigue()
+{
+    // Personnel Quarters reduce construction-related fatigue.
+    const int constructionFatigue =
+        isDepartmentBuilt(3) ? 1 : 2;
+
+    for (const auto& staff : staffRoster)
+    {
+        const int staffId = staff->getStaffId();
+
+        // Track the daily fatigue penalty.
+        int fatigue = 0;
+
+        // Field missions impose the greatest fatigue.
+        if (isStaffAssignedToMission(staffId))
+        {
+            fatigue = 3;
+        }
+
+        // Department construction imposes construction fatigue.
+        else if (isStaffAssignedToDepartment(staffId))
+        {
+            fatigue = constructionFatigue;
+        }
+
+        // Facility upgrades impose construction fatigue.
+        else if (std::find(
+            staffAssignedToUpgrade.begin(),
+            staffAssignedToUpgrade.end(),
+            staffId
+        ) != staffAssignedToUpgrade.end())
+        {
+            fatigue = constructionFatigue;
+        }
+
+        // Technology development imposes minor fatigue.
+        else if (isStaffAssignedToTech(staffId))
+        {
+            fatigue = 1;
+        }
+
+        // Regular facility duties do not impose fatigue.
+        if (fatigue == 0)
+        {
+            continue;
+        }
+
+        // Record personnel condition before applying fatigue.
+        const int previousCondition =
+            staff->getStaffCondition();
+
+        // Apply the daily condition penalty.
+        staff->adjustStaffCondition(-fatigue);
+
+        // Record the actual condition lost.
+        dailyOperationsRecord.resourceChanges.staffConditionLost +=
+            previousCondition - staff->getStaffCondition();
+    }
+}
+
+// Apply a condition penalty and record the actual condition lost.
+int Facility::applyStaffConditionPenalty(
+    int staff_id,
+    int penalty
+)
+{
+    // Locate the requested staff member.
+    Staff* staff = findStaffById(staff_id);
+
+    // Reject invalid personnel or penalty values.
+    if (staff == nullptr || penalty <= 0)
+    {
+        return 0;
+    }
+
+    // Record the condition before applying the penalty.
+    const int previousCondition =
+        staff->getStaffCondition();
+
+    // Apply the condition penalty.
+    staff->adjustStaffCondition(-penalty);
+
+    // Calculate the actual condition lost.
+    const int conditionLost =
+        previousCondition - staff->getStaffCondition();
+
+    // Record the loss in the daily operations report.
+    dailyOperationsRecord.resourceChanges.staffConditionLost += conditionLost;
+
+    return conditionLost;
+}
+
 // Process daily contributions from available staff members
 // and record their contributions in the daily operations report.
 void Facility::processStaffContributions()
 {
     // Clear the previous day's contribution report.
-    dailyStaffContributions.clear();
+    dailyOperationsRecord.staffContributions.clear();
 
     for (const auto& staff : staffRoster)
     {
@@ -669,11 +882,16 @@ void Facility::processStaffContributions()
             continue;
         }
 
-        // Store the employee's contribution.
-        DailyStaffContribution contribution;
 
+        // Initialize the employee's contribution record.
+        DailyStaffContribution contribution{};
+
+        // Capture the employee's identity and operational condition.
         contribution.staffId = staff->getStaffId();
         contribution.staffName = staff->getStaffName();
+        contribution.skillLevel = staff->getSkillLevel();
+        contribution.staffCondition = staff->getStaffCondition();
+
 
         // Researchers generate research points.
         if (Researcher* researcher =
@@ -704,6 +922,171 @@ void Facility::processStaffContributions()
             contribution.contributionAmount =
                 officer->respondToSecurityThreat(*this);
         }
+
+
+        // Containment Specialists stabilize registered anomalies.
+        else if (ContainmentSpecialist* specialist =
+            dynamic_cast<ContainmentSpecialist*>(staff.get()))
+        {
+            // Identify the employee's operational contribution.
+            contribution.specialization = "Containment Specialist";
+            contribution.contributionType = "Anomaly Stability";
+
+            // Record the specialist's potential restoration.
+            contribution.baseContribution =
+                specialist->getSkillLevel();
+
+            // Track the anomaly requiring the most urgent maintenance.
+            Anomaly* targetAnomaly = nullptr;
+
+            // Identify the anomaly with the lowest stability.
+            for (Anomaly& anomaly : anomalies)
+            {
+                // Skip fully stabilized anomalies.
+                if (anomaly.getStability() >= 100)
+                {
+                    continue;
+                }
+
+                // Prioritize anomalies with lower stability.
+                if (targetAnomaly == nullptr ||
+                    anomaly.getStability() <
+                    targetAnomaly->getStability())
+                {
+                    targetAnomaly = &anomaly;
+                }
+            }
+
+            // Record unused personnel when no maintenance is required.
+            if (targetAnomaly == nullptr)
+            {
+                contribution.activityStatus =
+                    "No Maintenance Required";
+
+                dailyOperationsRecord.staffContributions.push_back(
+                    contribution
+                );
+
+                continue;
+            }
+
+            // Preserve the identity of the selected anomaly.
+            contribution.targetId =
+                targetAnomaly->getAnomalyId();
+
+            contribution.targetName =
+                targetAnomaly->getAnomalyName();
+
+            // Capture stability before maintenance.
+            contribution.previousTargetValue =
+                targetAnomaly->getStability();
+
+            // Perform automatic anomaly stabilization.
+            specialist->stabilizeAnomaly(
+                *this,
+                contribution.targetId
+            );
+
+            // Capture stability after maintenance.
+            contribution.currentTargetValue =
+                targetAnomaly->getStability();
+
+            // Calculate the actual stability restored.
+            contribution.actualContribution =
+                contribution.currentTargetValue -
+                contribution.previousTargetValue;
+
+            // Preserve compatibility with existing contribution reports.
+            contribution.contributionAmount =
+                contribution.actualContribution;
+
+            contribution.activityStatus = "Duty Completed";
+
+            // Attribute restoration to the individual monitored anomaly.
+            if (dailyResourceRecordingActive &&
+                dailyOperationsRecord.operationalDay == currentDay &&
+                !dailyOperationsRecord.reportFinalized)
+            {
+                for (DailyAnomalyStability& report :
+                    dailyOperationsRecord.anomalyStability)
+                {
+                    if (report.anomalyId == contribution.targetId)
+                    {
+                        report.stabilityRestored +=
+                            contribution.actualContribution;
+
+                        break;
+                    }
+                }
+            }
+        }
+
+
+        // Medical Officers restore personnel condition.
+        else if (MedicalOfficer* medic =
+            dynamic_cast<MedicalOfficer*>(staff.get()))
+        {
+            // Track the staff member requiring treatment.
+            Staff* targetStaff = nullptr;
+
+            // Identify the staff member with the lowest condition.
+            for (const auto& personnel : staffRoster)
+            {
+                // Prevent Medical Officers from treating themselves.
+                if (personnel.get() == medic)
+                {
+                    continue;
+                }
+
+                // Skip personnel in perfect condition.
+                if (personnel->getStaffCondition() >= 100)
+                {
+                    continue;
+                }
+
+                // Skip personnel currently assigned to field missions.
+                if (isStaffAssignedToMission(personnel->getStaffId()))
+                {
+                    continue;
+                }
+
+                // Prioritize personnel with the lowest condition.
+                if (targetStaff == nullptr ||
+                    personnel->getStaffCondition() <
+                    targetStaff->getStaffCondition())
+                {
+                    targetStaff = personnel.get();
+                }
+            }
+
+            // Skip treatment if no eligible personnel require it.
+            if (targetStaff == nullptr)
+            {
+                continue;
+            }
+
+            // Record the condition before treatment.
+            const int previousCondition =
+                targetStaff->getStaffCondition();
+
+            // Perform medical treatment.
+            medic->treatStaff(*targetStaff);
+
+            // Apply the additional Medical Wing treatment benefit.
+            if (isDepartmentBuilt(4))
+            {
+                constexpr int medicalBonus = 3;
+
+                targetStaff->adjustStaffCondition(medicalBonus);
+            }
+
+            // Record the actual condition restored.
+            contribution.specialization = "Medical Officer";
+
+            contribution.contributionAmount =
+                targetStaff->getStaffCondition() - previousCondition;
+        }
+
         else
         {
             // Skip staff specializations without daily contributions.
@@ -711,22 +1094,32 @@ void Facility::processStaffContributions()
         }
 
         // Store the completed contribution record.
-        dailyStaffContributions.push_back(contribution);
+        dailyOperationsRecord.staffContributions.push_back(contribution);
 
         // Record the resource generated by this staff member.
         if (contribution.specialization == "Researcher")
         {
-            dailyResourceChanges.researchGenerated +=
+            dailyOperationsRecord.resourceChanges.researchGenerated +=
                 contribution.contributionAmount;
         }
         else if (contribution.specialization == "Technician")
         {
-            dailyResourceChanges.powerRestored +=
+            dailyOperationsRecord.resourceChanges.powerRestored +=
                 contribution.contributionAmount;
         }
         else if (contribution.specialization == "Security Officer")
         {
-            dailyResourceChanges.stabilityRestored +=
+            dailyOperationsRecord.resourceChanges.stabilityRestored +=
+                contribution.contributionAmount;
+        }
+        else if (contribution.specialization == "Containment Specialist")
+        {
+            dailyOperationsRecord.resourceChanges.anomalyStabilityRestored +=
+                contribution.contributionAmount;
+        }
+        else if (contribution.specialization == "Medical Officer")
+        {
+            dailyOperationsRecord.resourceChanges.staffConditionRestored +=
                 contribution.contributionAmount;
         }
     }

@@ -47,4 +47,3 @@ public:
     // Accumulate research points based on the Researcher's skill level.
     int conductResearch(Facility& facility);
 };
-

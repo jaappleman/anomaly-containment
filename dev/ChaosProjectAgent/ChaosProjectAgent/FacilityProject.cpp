@@ -40,6 +40,30 @@ void FacilityProject::advanceProjectProgress()
     }
 }
 
+// ================= State Restoration =====================
+
+// Restore the project's saved construction progress.
+bool FacilityProject::restoreProjectProgress(
+    int saved_days_remaining
+)
+{
+    // Validate the original project duration and saved progress.
+    if (totalDuration <= 0 ||
+        saved_days_remaining < 0 ||
+        saved_days_remaining > totalDuration)
+    {
+        return false;
+    }
+
+    // Restore the remaining construction duration.
+    daysRemaining = saved_days_remaining;
+
+    // Derive completion status from the remaining duration.
+    isCompleted = (daysRemaining == 0);
+
+    return true;
+}
+
 // ======================= Getters ============================
 
 // Return the project name.

@@ -114,7 +114,7 @@
     <ClCompile Include="FacilityInterface.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="FieldOperations.cpp">
+    <ClCompile Include="FieldOps.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SubjectA.cpp">
@@ -145,6 +145,27 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RandomEvent.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SaveSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TechArt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Engineer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Tech.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TechDatabase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FacilityTechManagement.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TechInterface.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -233,10 +254,7 @@
     <ClInclude Include="StaffSkillGenerator.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="TechA.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Tech.h">
+    <ClInclude Include="TechArt.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="AX000Message.h">
@@ -263,7 +281,7 @@
     <ClInclude Include="FacilityInterface.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FieldOperations.h">
+    <ClInclude Include="FieldOps.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GameplayGuide.h">
@@ -279,6 +297,27 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="RandomEvent.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SaveSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Engineer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tech.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TechDatabase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TechInterface.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DailyOperationsRecord.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CommunicationSchedule.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

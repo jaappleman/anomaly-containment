@@ -16,13 +16,13 @@ int StaffSkillGenerator::calculateUpgradeBonus(
     int specialization,
     int powerLevel,
     int containmentLevel,
-    int expansionLevel,
+    int structuralLevel,
     int researchLevel)
 {
     int bonus = 0;
 
-    // Facility Expansion provides a general recruitment bonus.
-    bonus += expansionLevel;
+    // Structural Infrastructure provides a general recruitment bonus.
+    bonus += structuralLevel;
 
     // Apply specialization-based upgrade bonuses.
     switch (specialization)
@@ -37,6 +37,11 @@ int StaffSkillGenerator::calculateUpgradeBonus(
 
     case RESEARCHER:
         bonus += researchLevel * 2;
+        break;
+
+    case ENGINEER:
+        bonus += powerLevel;
+        bonus += researchLevel;
         break;
     }
 
@@ -133,6 +138,18 @@ int StaffSkillGenerator::calculateDepartmentBonus(
             bonus += 3;
         }
         break;
+
+    case ENGINEER:
+        if (engineeringWorkshop)
+        {
+            bonus += 3;
+        }
+
+        if (researchLab)
+        {
+            bonus += 2;
+        }
+        break;
     }
 
     return bonus;
@@ -174,7 +191,7 @@ int StaffSkillGenerator::generateSkill(
     // Retrieve the facility's current upgrade levels.
     int powerLevel = facility.getUpgradeLevel(0);
     int containmentLevel = facility.getUpgradeLevel(1);
-    int expansionLevel = facility.getUpgradeLevel(2);
+    int structuralLevel = facility.getUpgradeLevel(2);
     int researchLevel = facility.getUpgradeLevel(3);
 
     // ================= Upgrade Bonus =================
@@ -184,7 +201,7 @@ int StaffSkillGenerator::generateSkill(
         specialization,
         powerLevel,
         containmentLevel,
-        expansionLevel,
+        structuralLevel,
         researchLevel
     );
 

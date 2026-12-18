@@ -11,7 +11,7 @@
 #include "Facility.h"
 #include "Anomaly.h"
 #include "Mission.h"
-
+#include <algorithm>
 #include <random>
 #include <vector>
 
@@ -83,14 +83,18 @@ int AnomalyDiscovery::getMissionDiscoveryChance(
     const DiscoveryRewardConfig& discoveryReward =
         mission.getDiscoveryReward();
 
+    int discoveryChance = 0;
+
     // Select the probability associated with the mission outcome.
     switch (mission.getOutcome())
     {
     case MissionOutcome::Success:
-        return discoveryReward.successChance;
+        discoveryChance = discoveryReward.successChance;
+        break;
 
     case MissionOutcome::PartialSuccess:
-        return discoveryReward.partialSuccessChance;
+        discoveryChance = discoveryReward.partialSuccessChance;
+        break;
 
     case MissionOutcome::Pending:
     case MissionOutcome::Failure:
@@ -98,6 +102,23 @@ int AnomalyDiscovery::getMissionDiscoveryChance(
     default:
         return 0;
     }
+
+    // Preserve missions without an eligible discovery reward.
+    if (discoveryChance <= 0)
+    {
+        return 0;
+    }
+
+    // Intelligence Division enhances anomaly discovery probability.
+    if (facility.isDepartmentBuilt(7))
+    {
+        constexpr int discoveryBonus = 10;
+
+        discoveryChance += discoveryBonus;
+    }
+
+    // Enforce the maximum discovery probability.
+    return (std::min)(discoveryChance, 100);
 }
 
 // Determine whether a completed mission qualifies

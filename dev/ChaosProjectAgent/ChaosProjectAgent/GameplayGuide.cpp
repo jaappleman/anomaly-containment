@@ -12,6 +12,7 @@
 #include "Sound.h"
 
 #include <iostream>
+#include <string>
 
 // ==================== Page Rendering ========================
 
@@ -66,34 +67,46 @@ void GameplayGuide::displayPage(
         break;
 
     case 1:
-        displayAnomalyContainment(displayRow);
+        displayFoundationDoctrines(displayRow);
         break;
 
     case 2:
-        displayFacilityResources(displayRow);
+        displayInstitutionalAuthority(displayRow);
         break;
 
     case 3:
-        displayPersonnelManagement(displayRow);
+        displayAnomalyContainment(displayRow);
         break;
 
     case 4:
-        displayFacilityDevelopment(displayRow);
+        displayFacilityResources(displayRow);
         break;
 
     case 5:
-        displayAnomalyResearch(displayRow);
+        displayPersonnelManagement(displayRow);
         break;
 
     case 6:
-        displayFieldOperations(displayRow);
+        displayFacilityDevelopment(displayRow);
         break;
 
     case 7:
-        displayDailyOperations(displayRow);
+        displayAnomalyResearch(displayRow);
         break;
 
     case 8:
+        displayFieldOperations(displayRow);
+        break;
+
+    case 9:
+        displayDailyOperations(displayRow);
+        break;
+
+    case 10:
+        displayArchivalContinuity(displayRow);
+        break;
+
+    case 11:
         displayDirectorProcedures(displayRow);
         break;
 
@@ -194,10 +207,10 @@ void GameplayGuide::displayIntroduction(
     std::cout << "Press SPACE at an empty submenu prompt to return.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Use 1 and 2 for page navigation in display-only lists.";
+    std::cout << "Use P and N followed by ENTER to navigate paginated lists.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Use P and N when a paginated menu also accepts numeric IDs.";
+    std::cout << "Unavailable page controls are dimmed.";
 
     displayRow++;
 
@@ -209,6 +222,247 @@ void GameplayGuide::displayIntroduction(
         << Helper::RESET;
 }
 
+// Establish the four foundational doctrines of C.H.A.O.S.
+void GameplayGuide::displayFoundationDoctrines(
+    short& displayRow
+) const
+{
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 02 // FOUNDATION OPERATIONAL DOCTRINES"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "The Foundation operates under four immutable doctrines.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "These principles govern every authorized operation.";
+
+    displayRow++;
+
+    // Doctrine I: Observation.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE I // OBSERVE"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Nothing escapes observation."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Document the unexpected. Recognize deviations.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Never mistake the absence of evidence";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "for the absence of an anomaly.";
+
+    displayRow++;
+
+    // Doctrine II: Understanding.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE II // UNDERSTAND"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Knowledge is acquired. Certainty is earned."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Question assumptions. Verify findings.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Understanding is a responsibility, not a privilege.";
+
+    displayRow++;
+
+    // Doctrine III: Containment.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE III // CONTAIN"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Containment precedes comprehension."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Maintain operational stability.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Scientific advancement must never compromise containment.";
+
+    displayRow++;
+
+    // Doctrine IV: Continuity.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DOCTRINE IV // ENDURE"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << "Progress is temporary. Continuity is mandatory."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Preserve operational knowledge. Prepare for uncertainty.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Ensure the continuation of the Foundation's mission.";
+
+    displayRow++;
+
+    // Reinforce the Foundation's central directive.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::SCARLET
+        << Helper::BOLD
+        << "THE FACILITY MUST PERSIST."
+        << Helper::RESET;
+}
+
+// Establish the authority and responsibilities of a Facility Director.
+void GameplayGuide::displayInstitutionalAuthority(
+    short& displayRow
+) const
+{
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 03 // INSTITUTIONAL AUTHORITY AND RESPONSIBILITY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    // Establish the limitations of directorial authority.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Your appointment confers authority.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "It does not confer certainty.";
+
+    displayRow++;
+
+    // Explain directorial accountability.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "DIRECTORIAL ACCOUNTABILITY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Every authorized operation becomes part of facility history.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Your decisions determine its stability, development,";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "and continued existence.";
+
+    displayRow++;
+
+    // Establish institutional responsibilities.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "INSTITUTIONAL RESPONSIBILITY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Personnel must be protected.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Resources must be preserved.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Anomalies must be contained.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Knowledge must be verified.";
+
+    displayRow++;
+
+    // Introduce Foundation information governance.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "INFORMATION GOVERNANCE"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::AMBER
+        << "Not all knowledge is authorized."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Information may be incomplete, contradictory, or unreliable.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "An official designation does not guarantee understanding.";
+
+    displayRow++;
+
+    // Reinforce responsible decision-making.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::YELLOW
+        << "DIRECTOR ADVISORY"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "The Foundation does not require certainty.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "It requires responsible decisions in its absence.";
+
+    displayRow++;
+
+    // Display the closing institutional doctrine.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << Helper::ITALIC
+        << "Individuals serve. The institution endures."
+        << Helper::RESET;
+}
+
 // Explain anomalies and their containment requirements.
 void GameplayGuide::displayAnomalyContainment(
     short& displayRow
@@ -217,7 +471,7 @@ void GameplayGuide::displayAnomalyContainment(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 02 // ANOMALIES AND CONTAINMENT"
+        << "SECTION 04 // ANOMALIES AND CONTAINMENT"
         << Helper::RESET;
 
     displayRow++;
@@ -272,7 +526,10 @@ void GameplayGuide::displayAnomalyContainment(
     std::cout << "Anomaly stability naturally deteriorates over time.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Daily stability loss: Stable 1, Unstable 3, Critical 5.";
+    std::cout << "Base daily stability loss: Stable 1, Unstable 3, Critical 5.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Unlocked containment technology can reduce this loss.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Neglected anomalies may compromise facility operations.";
@@ -289,7 +546,7 @@ void GameplayGuide::displayAnomalyContainment(
     displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Regularly review the status of registered anomalies.";
+    std::cout << " - Select [2] Anomaly Management to review registered anomalies.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Perform maintenance to restore anomaly stability.";
@@ -307,7 +564,7 @@ void GameplayGuide::displayAnomalyContainment(
     std::cout << "   Resources and stability refresh after each action.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - View collected anomaly artwork and dossiers in the viewer.";
+    std::cout << " - Select [3] View Anomaly Art to inspect collected anomalies.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Recruit Containment Specialists to support daily operations.";
@@ -332,7 +589,7 @@ void GameplayGuide::displayFacilityResources(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 03 // FACILITY RESOURCES AND FUNDING"
+        << "SECTION 05 // FACILITY RESOURCES AND FUNDING"
         << Helper::RESET;
 
     displayRow++;
@@ -419,7 +676,10 @@ void GameplayGuide::displayFacilityResources(
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Research points support scientific advancement.";
+    std::cout << "Research points fund technology development.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Unlocked technologies can provide recurring operational benefits.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Recruit Researchers and conduct Field Operations";
@@ -447,7 +707,7 @@ void GameplayGuide::displayPersonnelManagement(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 04 // PERSONNEL MANAGEMENT"
+        << "SECTION 06 // PERSONNEL MANAGEMENT"
         << Helper::RESET;
 
     displayRow++;
@@ -455,6 +715,9 @@ void GameplayGuide::displayPersonnelManagement(
     // Introduce personnel management.
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Personnel are the operational foundation of your facility.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Select [4] Personnel Management to view, recruit, or dismiss staff.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Each specialization fulfills a distinct operational role.";
@@ -476,15 +739,11 @@ void GameplayGuide::displayPersonnelManagement(
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Generates research points for scientific advancement.";
 
-    displayRow++;
-
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "TECHNICIAN";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Supports facility power generation.";
-
-    displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "CONTAINMENT SPECIALIST";
@@ -492,15 +751,11 @@ void GameplayGuide::displayPersonnelManagement(
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Maintains and restores anomaly stability.";
 
-    displayRow++;
-
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "SECURITY OFFICER";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Supports overall facility stability.";
-
-    displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "MEDICAL OFFICER";
@@ -508,13 +763,17 @@ void GameplayGuide::displayPersonnelManagement(
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Supports the recovery and condition of personnel.";
 
-    displayRow++;
-
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "MISSION SPECIALIST";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Improves the effectiveness of Field Operations.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "ENGINEER";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << " - Contributes development points to assigned technology projects.";
 
     displayRow++;
 
@@ -537,7 +796,10 @@ void GameplayGuide::displayPersonnelManagement(
     std::cout << "Staff condition represents their operational well-being.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Assigned personnel may be unavailable for other duties.";
+    std::cout << "Assigned personnel are unavailable for other duties.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Select available staff by ID when authorizing assignments.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Review personnel availability before authorizing projects.";
@@ -562,7 +824,7 @@ void GameplayGuide::displayFacilityDevelopment(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 05 // FACILITY DEVELOPMENT"
+        << "SECTION 07 // FACILITY DEVELOPMENT"
         << Helper::RESET;
 
     displayRow++;
@@ -585,8 +847,6 @@ void GameplayGuide::displayFacilityDevelopment(
     std::cout << Helper::STEEL_BLUE
         << "FACILITY UPGRADES"
         << Helper::RESET;
-
-    displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Facility upgrades improve existing infrastructure.";
@@ -611,8 +871,6 @@ void GameplayGuide::displayFacilityDevelopment(
         << "DEPARTMENT CONSTRUCTION"
         << Helper::RESET;
 
-    displayRow++;
-
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Departments establish specialized operational capabilities.";
 
@@ -622,6 +880,18 @@ void GameplayGuide::displayFacilityDevelopment(
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Review construction requirements before authorizing development.";
 
+    displayRow++;
+
+    // Explain department status colors.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::EMERALD << "COMPLETED" << Helper::RESET
+        << " - Construction finished.";
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::ICE_BLUE << "AVAILABLE" << Helper::RESET
+        << " - Prerequisites satisfied.";
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::SCARLET << "LOCKED" << Helper::RESET
+        << " - Outstanding prerequisites shown in amber.";
     displayRow++;
 
     // Explain the Operations Center prerequisite.
@@ -646,8 +916,6 @@ void GameplayGuide::displayFacilityDevelopment(
         << "PROJECT AUTHORIZATION"
         << Helper::RESET;
 
-    displayRow++;
-
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Development projects require:";
 
@@ -663,6 +931,9 @@ void GameplayGuide::displayFacilityDevelopment(
     std::cout << "Active projects progress as facility days advance.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Select available personnel and confirm the assignment.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Assigned personnel are released upon project completion.";
 
     displayRow++;
@@ -674,116 +945,117 @@ void GameplayGuide::displayFacilityDevelopment(
         << Helper::RESET;
 }
 
-// Explain anomaly research and scientific advancement.
+// Explain research resources and technology development.
 void GameplayGuide::displayAnomalyResearch(
     short& displayRow
 ) const
 {
     Helper::MoveCursor(PANEL_START, displayRow++);
-
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 06 // ANOMALY RESEARCH"
+        << "SECTION 08 // RESEARCH AND TECHNOLOGY DEVELOPMENT"
         << Helper::RESET;
 
     displayRow++;
 
-    // Introduce the scientific objectives of C.H.A.O.S.
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Containment alone does not constitute understanding.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Scientific investigation remains a primary objective of C.H.A.O.S.";
+    std::cout << "Research transforms knowledge into operational capability.";
 
     displayRow++;
 
+    // Explain research resources.
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Every registered anomaly represents an opportunity";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "to expand our understanding of the known world.";
-
-    displayRow++;
-
-    // Explain research point generation.
-    Helper::MoveCursor(PANEL_START, displayRow++);
-
     std::cout << Helper::STEEL_BLUE
         << "RESEARCH RESOURCES"
         << Helper::RESET;
 
-    displayRow++;
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Researchers and eligible mission rewards generate research points.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Research points represent accumulated scientific progress.";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "These resources support authorized research initiatives.";
-
-    displayRow++;
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Research points may be obtained through:";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Daily contributions from Researchers.";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Successful or partially successful Field Operations.";
+    std::cout << "Research points (RP) are spent when development begins.";
 
     displayRow++;
 
-    // Explain the established research categories.
+    // Explain technology development prerequisites.
     Helper::MoveCursor(PANEL_START, displayRow++);
-
-    std::cout << Helper::STEEL_BLUE
-        << "RESEARCH OBJECTIVES"
-        << Helper::RESET;
-
-    displayRow++;
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "ANOMALY DOCUMENTATION";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Expand scientific records and anomaly dossiers.";
-
-    displayRow++;
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "FACILITY APPLICATIONS";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Identify findings that may benefit facility operations.";
-
-    displayRow++;
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "ANOMALOUS PROPERTIES";
-
-    Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Investigate the unique capabilities of registered anomalies.";
-
-    displayRow++;
-
-    // Reinforce responsible scientific investigation.
-    Helper::MoveCursor(PANEL_START, displayRow++);
-
     std::cout << Helper::YELLOW
-        << "SCIENTIFIC ADVISORY"
+        << "OPERATIONAL ACCESS REQUIREMENT"
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Scientific advancement must not compromise containment.";
+    std::cout << "Complete the Engineering Workshop to authorize development.";
+
+    displayRow++;
+
+    // Explain technology authorization.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::STEEL_BLUE
+        << "TECHNOLOGY AUTHORIZATION"
+        << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Maintain operational stability throughout all investigations.";
+    std::cout << "Select [8] Technology Management.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Review the technology's RP cost and development requirement.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Assign available Engineers and confirm development.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Multiple technologies may be developed concurrently.";
+
+    displayRow++;
+
+    // Explain development progression and Engineer bonuses.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::STEEL_BLUE
+        << "DEVELOPMENT PROGRESSION"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Engineers contribute their skill level in DP each day.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Advanced Development grants +3 DP per assigned Engineer.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Development points (DP) accumulate until completion.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Active projects display progress and estimated days remaining.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Assigned Engineers are released upon completion.";
+
+    displayRow++;
+
+    // Explain cumulative passive technology benefits.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << Helper::STEEL_BLUE
+        << "OPERATIONAL BENEFITS"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Unlocked technologies provide cumulative passive benefits.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Benefits begin on the following operational day.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Effects support power, stability, containment, research, or funding.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Review unlocked technologies to inspect cumulative benefits.";
 
     displayRow++;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-
     std::cout << Helper::STEEL_BLUE
-        << "What we contain today may redefine what we understand tomorrow."
+        << "Understanding becomes capability."
         << Helper::RESET;
 }
 
@@ -795,7 +1067,7 @@ void GameplayGuide::displayFieldOperations(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 07 // FIELD OPERATIONS"
+        << "SECTION 09 // FIELD OPERATIONS"
         << Helper::RESET;
 
     displayRow++;
@@ -820,7 +1092,10 @@ void GameplayGuide::displayFieldOperations(
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Complete the Operations Center to unlock Field Operations.";
+    std::cout << "Complete the Operations Center to unlock Standard Operations.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Complete the Intelligence Division to unlock Intelligence Operations.";
 
     displayRow++;
 
@@ -832,7 +1107,10 @@ void GameplayGuide::displayFieldOperations(
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Review available assignments and their operational requirements.";
+    std::cout << "Select [9] Field Operations and open the Mission Board.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Select Standard or Intelligence Operations to review assignments.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Mission objectives and location.";
@@ -853,7 +1131,10 @@ void GameplayGuide::displayFieldOperations(
         << Helper::RESET;
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Available personnel may be assigned to authorized missions.";
+    std::cout << "Select a mission and assign the exact number of available personnel.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Review the selected team and confirm deployment.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Mission Specialist proficiency is determined by their skill level.";
@@ -910,6 +1191,9 @@ void GameplayGuide::displayFieldOperations(
     std::cout << "Eligible successful or partially successful missions may discover anomalies.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Mission categories draw discoveries from separate anomaly pools.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Discovery is not guaranteed. Acquired anomalies are registered automatically.";
 
     displayRow++;
@@ -933,7 +1217,7 @@ void GameplayGuide::displayDailyOperations(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 08 // DAILY OPERATIONS"
+        << "SECTION 10 // DAILY OPERATIONS"
         << Helper::RESET;
 
     displayRow++;
@@ -966,13 +1250,16 @@ void GameplayGuide::displayDailyOperations(
     std::cout << " - Anomaly stability deteriorates.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Available personnel perform assigned operational duties.";
+    std::cout << " - Available personnel perform their regular operational duties.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Active facility development projects progress.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " - Active research initiatives progress.";
+    std::cout << " - Active technology development projects accumulate DP.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << " - Previously unlocked technologies provide passive benefits.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " - Active Field Operations progress toward completion.";
@@ -983,7 +1270,13 @@ void GameplayGuide::displayDailyOperations(
     std::cout << "Review the Daily Operations Summary following each cycle.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << "Review mission activity for completed assignments and rewards.";
+    std::cout << "Enter R at the main menu to review today's completed missions.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Mission results include outcomes, rewards, and personnel returns.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Use P and N to navigate multiple mission result pages.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << "Inspect newly acquired anomalies and plan maintenance as needed.";
@@ -1038,6 +1331,143 @@ void GameplayGuide::displayDailyOperations(
     displayRow++;
 }
 
+// Explain campaign persistence and continuity procedures.
+void GameplayGuide::displayArchivalContinuity(
+    short& displayRow
+) const
+{
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "SECTION 11 // ARCHIVAL CONTINUITY PROTOCOL"
+        << Helper::RESET;
+
+    displayRow++;
+
+    // Establish the importance of operational continuity.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Operational continuity is a fundamental requirement";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "of the Foundation.";
+
+    displayRow++;
+
+    // Explain automatic campaign saving.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "AUTOMATIC ARCHIVAL OPERATIONS"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Facility progress is automatically archived following";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "each operational day and upon authorized shutdown.";
+
+    displayRow++;
+
+    // Explain successful archival notifications.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::EMERALD
+        << "[ CONTINUITY RECORD SECURED ]"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "The current facility state has been successfully archived.";
+
+    displayRow++;
+
+    // Explain unsuccessful archival notifications.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::SCARLET
+        << "[ CONTINUITY RECORD FAILURE ]"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Current progress has not been archived.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Resolve the archival failure before terminating operations.";
+
+    displayRow++;
+
+    // Explain campaign restoration.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "CONTINUITY RESTORATION"
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Select Continue Game during campaign initialization";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "to restore an existing continuity record.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Technology progress, unlocks, and Engineer assignments are preserved.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Returning Directors receive an operational briefing";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "before resuming facility command.";
+
+    displayRow++;
+
+    // Explain authorized campaign resets.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::AMBER
+        << "TIMELINE RESET AUTHORIZATION"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Initiating a new campaign requires authorization";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "when an existing continuity record is detected.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Subsequent archival operations supersede the previous record.";
+
+    displayRow++;
+
+    // Reinforce the Doctrine of Continuity.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::GRAY
+        << Helper::ITALIC
+        << "Progress is temporary."
+        << Helper::RESET;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::WHITE
+        << Helper::ITALIC
+        << "Continuity is mandatory."
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::SCARLET
+        << Helper::BOLD
+        << "THE FACILITY MUST PERSIST."
+        << Helper::RESET;
+}
+
 // Explain recommended Director procedures and conclude orientation.
 void GameplayGuide::displayDirectorProcedures(
     short& displayRow
@@ -1047,7 +1477,7 @@ void GameplayGuide::displayDirectorProcedures(
     Helper::MoveCursor(PANEL_START, displayRow++);
 
     std::cout << Helper::STEEL_BLUE
-        << "SECTION 09 // DIRECTOR PROCEDURES"
+        << "SECTION 12 // DIRECTOR PROCEDURES"
         << Helper::RESET;
 
     displayRow++;
@@ -1071,13 +1501,48 @@ void GameplayGuide::displayDirectorProcedures(
     std::cout << " 3. Evaluate personnel condition and availability.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
-    std::cout << " 4. Review active projects and Field Operations.";
+    std::cout << " 4. Review active construction, technology projects, and Field Operations.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " 5. Authorize necessary operational actions.";
 
     Helper::MoveCursor(PANEL_START, displayRow++);
     std::cout << " 6. Advance to the next operational day.";
+
+    displayRow++;
+
+    // Explain terminal operating conventions.
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::STEEL_BLUE
+        << "TERMINAL OPERATING PROTOCOL"
+        << Helper::RESET;
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Command inputs are processed by the terminal.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Human authorization is assumed, not verified.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Approved selections are displayed when available.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Other inputs may be recognized by internal systems.";
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+    std::cout << "Some commands are intentionally undocumented.";
+
+    displayRow++;
+
+    Helper::MoveCursor(PANEL_START, displayRow++);
+
+    std::cout << Helper::GRAY
+        << Helper::ITALIC
+        << "Not all available functions are listed."
+        << Helper::RESET;
 
     displayRow++;
 
@@ -1127,74 +1592,38 @@ void GameplayGuide::displayDirectorProcedures(
 // Display the interactive C.H.A.O.S. Operations Guide.
 void GameplayGuide::display() const
 {
-    // Begin with the Director orientation page.
     int currentPage = 0;
-
-    // Track invalid navigation selections.
     bool invalidSelection = false;
 
-    // Keep the guide open until the player chooses to return.
     while (true)
     {
-        // Render the current page and navigation controls.
         displayPage(currentPage, invalidSelection);
-
-        // Reset the previous validation state.
         invalidSelection = false;
 
-        // Retrieve and validate the player's selection.
-        const int choice = Helper::ReadMenuChoice(true);
-
-        // Process the selected navigation option.
-        switch (choice)
+        std::string input;
+        if (!Helper::ReadMenuInput(input, true))
         {
-        case 0:
-            // Confirm the return to the facility.
-            Sound::Play("Sounds/keypress.wav");
+            return;
+        }
 
-            // Clear the guide before returning to the facility.
+        if (input == "0")
+        {
+            Sound::Play("Sounds/keypress.wav");
             Helper::ClearRightPanel();
             return;
+        }
 
-        case 1:
-            // Navigate to the previous page when available.
-            if (currentPage > 0)
-            {
-                currentPage--;
+        const auto result = Helper::ProcessPaginationInput(
+            input, currentPage, TOTAL_PAGES);
 
-                // Play successful page navigation audio.
-                Sound::Play("Sounds/pageturn.wav");
-            }
-            else
-            {
-                Sound::PlayReject();
-                invalidSelection = true;
-            }
-
-            break;
-
-        case 2:
-            // Navigate to the next page when available.
-            if (currentPage < TOTAL_PAGES - 1)
-            {
-                currentPage++;
-
-                // Play successful page navigation audio.
-                Sound::Play("Sounds/pageturn.wav");
-            }
-            else
-            {
-                Sound::PlayReject();
-                invalidSelection = true;
-            }
-
-            break;
-
-        default:
-            // Reject unrecognized navigation selections.
+        if (result == Helper::PaginationResult::PageChanged)
+        {
+            Sound::Play("Sounds/pageturn.wav");
+        }
+        else
+        {
             Sound::PlayReject();
             invalidSelection = true;
-            break;
         }
     }
 }
@@ -1218,41 +1647,11 @@ void GameplayGuide::displayNavigation(
         << "===================================================================="
         << Helper::RESET;
 
-    // Display the current page number.
-    Helper::MoveCursor(PANEL_START, displayRow++);
+    const auto pagination = Helper::CalculatePagination(
+        TOTAL_PAGES, 1, currentPage);
 
-    std::cout << "Page: "
-        << currentPage + 1
-        << " of "
-        << TOTAL_PAGES;
-
-    // Leave a blank row before the navigation options.
-    displayRow++;
-
-    // Display the previous-page option.
-    Helper::MoveCursor(PANEL_START, displayRow++);
-
-    std::cout << "[1] Previous Page";
-
-    if (currentPage == 0)
-    {
-        std::cout << " (Unavailable)";
-    }
-
-    // Display the next-page option.
-    Helper::MoveCursor(PANEL_START, displayRow++);
-
-    std::cout << "[2] Next Page";
-
-    if (currentPage >= TOTAL_PAGES - 1)
-    {
-        std::cout << " (Unavailable)";
-    }
-
-    // Display the return option.
-    Helper::MoveCursor(PANEL_START, displayRow++);
-
-    std::cout << "[SPACE] Return";
+    Helper::DisplayPaginationNavigation(
+        pagination, PANEL_START, displayRow);
 
     // Display the closing navigation separator.
     Helper::MoveCursor(PANEL_START, displayRow++);

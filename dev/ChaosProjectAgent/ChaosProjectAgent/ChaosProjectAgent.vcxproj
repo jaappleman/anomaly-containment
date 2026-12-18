@@ -148,6 +148,7 @@
     <ClCompile Include="AX000Message.cpp" />
     <ClCompile Include="AX000MessageDatabase.cpp" />
     <ClCompile Include="ContainmentSpecialist.cpp" />
+    <ClCompile Include="Engineer.cpp" />
     <ClCompile Include="Facility.cpp" />
     <ClCompile Include="FacilityDepartmentManagement.cpp" />
     <ClCompile Include="FacilityDepartmentProject.cpp" />
@@ -155,9 +156,10 @@
     <ClCompile Include="FacilityOperations.cpp" />
     <ClCompile Include="FacilityProject.cpp" />
     <ClCompile Include="FacilityStaff.cpp" />
+    <ClCompile Include="FacilityTechManagement.cpp" />
     <ClCompile Include="FacilityUpgrade.cpp" />
     <ClCompile Include="FacilityUpgradeManagement.cpp" />
-    <ClCompile Include="FieldOperations.cpp" />
+    <ClCompile Include="FieldOps.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameplayGuide.cpp" />
     <ClCompile Include="Helper.cpp" />
@@ -168,6 +170,7 @@
     <ClCompile Include="MissionSpecialist.cpp" />
     <ClCompile Include="RandomEvent.cpp" />
     <ClCompile Include="Researcher.cpp" />
+    <ClCompile Include="SaveSystem.cpp" />
     <ClCompile Include="SecretConsole.cpp" />
     <ClCompile Include="SecurityOfficer.cpp" />
     <ClCompile Include="Sound.cpp" />
@@ -181,6 +184,10 @@
     <ClCompile Include="SubjectC.cpp" />
     <ClCompile Include="SubjectD.cpp" />
     <ClCompile Include="SubjectE.cpp" />
+    <ClCompile Include="Tech.cpp" />
+    <ClCompile Include="TechArt.cpp" />
+    <ClCompile Include="TechDatabase.cpp" />
+    <ClCompile Include="TechInterface.cpp" />
     <ClCompile Include="Technician.cpp" />
     <ClCompile Include="Testing.cpp" />
     <ClCompile Include="TestingUtilities.cpp" />
@@ -193,14 +200,17 @@
     <ClInclude Include="ArtworkDebugConsole.h" />
     <ClInclude Include="AX000Message.h" />
     <ClInclude Include="AX000MessageDatabase.h" />
+    <ClInclude Include="CommunicationSchedule.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
+    <ClInclude Include="DailyOperationsRecord.h" />
     <ClInclude Include="DiscoveryTypes.h" />
+    <ClInclude Include="Engineer.h" />
     <ClInclude Include="Facility.h" />
     <ClInclude Include="FacilityDepartmentProject.h" />
     <ClInclude Include="FacilityInterface.h" />
     <ClInclude Include="FacilityProject.h" />
     <ClInclude Include="FacilityUpgrade.h" />
-    <ClInclude Include="FieldOperations.h" />
+    <ClInclude Include="FieldOps.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameplayGuide.h" />
     <ClInclude Include="Helper.h" />
@@ -210,6 +220,7 @@
     <ClInclude Include="MissionSpecialist.h" />
     <ClInclude Include="RandomEvent.h" />
     <ClInclude Include="Researcher.h" />
+    <ClInclude Include="SaveSystem.h" />
     <ClInclude Include="SecretConsole.h" />
     <ClInclude Include="SecurityOfficer.h" />
     <ClInclude Include="Sound.h" />
@@ -226,7 +237,9 @@
     <ClInclude Include="SubjectIconD.h" />
     <ClInclude Include="SubjectIconE.h" />
     <ClInclude Include="Tech.h" />
-    <ClInclude Include="TechA.h" />
+    <ClInclude Include="TechArt.h" />
+    <ClInclude Include="TechDatabase.h" />
+    <ClInclude Include="TechInterface.h" />
     <ClInclude Include="Technician.h" />
     <ClInclude Include="Testing.h" />
     <ClInclude Include="TestingUtilities.h" />

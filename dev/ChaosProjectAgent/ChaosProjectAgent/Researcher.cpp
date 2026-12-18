@@ -1,7 +1,8 @@
 
+#include "Facility.h"
 #include "Researcher.h"
 #include <iostream>
-#include "Facility.h"
+#include <string>
 
 // ============================================================
 // Researcher.cpp
@@ -39,9 +40,21 @@ void Researcher::performDuty()
 // Return the actual number of research points generated.
 int Researcher::conductResearch(Facility& facility)
 {
+    // Calculate the researcher's research contribution.
     int research_generated = getSkillLevel();
 
-    facility.addResearchPoints(research_generated);
+    // Identify the individual personnel contribution.
+    const std::string source =
+        "Researcher | ID: " +
+        std::to_string(getStaffId()) +
+        " | " +
+        getStaffName();
+
+    // Apply the researcher's attributed contribution.
+    facility.addResearchPoints(
+        research_generated,
+        source
+    );
 
     return research_generated;
 }

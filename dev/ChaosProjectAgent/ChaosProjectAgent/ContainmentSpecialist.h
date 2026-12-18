@@ -42,7 +42,3 @@ public:
 
     void stabilizeAnomaly(Facility& facility, int anomaly_id);
 };
-
-
-
-

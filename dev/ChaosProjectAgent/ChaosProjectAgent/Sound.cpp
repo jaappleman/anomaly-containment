@@ -138,7 +138,8 @@ void Sound::PlayDailyMusic(int currentDay)
         "Sounds/momentum.wav",
         "Sounds/inspiration.wav",
         "Sounds/opportunity.wav",
-        "Sounds/routine.wav"
+        "Sounds/routine.wav",
+        "Sounds/embracethechaos.wav"
     };
 
     // Ensure the facility day is valid.

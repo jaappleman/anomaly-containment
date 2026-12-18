@@ -58,6 +58,11 @@ namespace TestingUtilities
     // Displays a standardized test suite heading.
     void displayTestSuiteHeader(const std::string& suiteName);
 
+    // Displays a standardized individual test scenario heading.
+    void displayTestScenarioHeader(
+        const std::string& scenarioName
+    );
+
     // Displays the results of an individual test suite.
     void displayTestSuiteSummary(
         const Testing::TestResults& previousResults,

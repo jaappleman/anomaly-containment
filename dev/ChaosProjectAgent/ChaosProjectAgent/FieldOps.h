@@ -2,7 +2,7 @@
 #pragma once
 
 // ============================================================
-// FieldOperations.h
+// FieldOps.h
 // Purpose: Manages mission selection, personnel assignment,
 //          mission progression, and completed mission rewards.
 // ============================================================
@@ -17,6 +17,8 @@ class Facility;
 class Mission;
 class AnomalyDiscovery;
 class Anomaly;
+
+enum class MissionType;
 
 // ===================== Class Declaration ====================
 
@@ -40,9 +42,9 @@ private:
 
     // ================= Mission Interface ====================
 
-    void displayMissionBoard();
+    void displayMissionBoard(MissionType mission_type);
     void displayActiveMissions() const;
-    void selectMission();
+    void selectMission(MissionType mission_type);
 
     // ================= Mission Staff Management =============
 
@@ -66,6 +68,12 @@ public:
         AnomalyDiscovery& anomaly_discovery
     );
 
+    // Provide access to the mission database.
+    MissionDatabase& getMissionDatabase();
+
+    // Provide read-only access to the mission database.
+    const MissionDatabase& getMissionDatabase() const;
+
     // ================= Field Operations =====================
 
     void manageFieldOperations();
@@ -74,5 +82,6 @@ public:
 
     void processMissionProgress();
     void processCompletedMissions();
+
 };
 

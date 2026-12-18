@@ -30,4 +30,13 @@ public:
         static int nextTestID = -1;
         return nextTestID--;
     }
+
+    // Advance the gameplay ID counter beyond a restored staff ID.
+    static void synchronizeStaffID(int restored_id)
+    {
+        if (restored_id >= nextStaffID)
+        {
+            nextStaffID = restored_id + 1;
+        }
+    }
 };

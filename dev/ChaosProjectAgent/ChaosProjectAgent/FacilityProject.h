@@ -1,5 +1,3 @@
-
-
 #pragma once
 
 // ============================================================
@@ -25,7 +23,7 @@ protected:
     int daysRemaining;
     bool isCompleted;
 
-    // ================= Project Lifecycle ==================
+    // ================= Project Lifecycle ====================
 
     void advanceProjectProgress();
 
@@ -41,6 +39,11 @@ public:
     // ================= Project Lifecycle ====================
 
     virtual void advanceProject() = 0;
+
+    // ================= State Restoration =====================
+
+    // Restore the project's saved construction progress.
+    bool restoreProjectProgress(int saved_days_remaining);
 
     // ======================= Getters ========================
 

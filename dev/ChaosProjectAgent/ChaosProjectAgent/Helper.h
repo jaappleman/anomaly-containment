@@ -109,11 +109,14 @@ namespace Helper
 	// Display the shut down banner
 	void shutdownBanner();
 
-	// Display the C.H.A.O.S. organization emblem.
-	void ChaosIcon();
+	// Display the blank C.H.A.O.S. organization emblem.
+	void ChaosBlank();
 
-	// Display the C.H.A.O.S. splash screen
+	// Display the C.H.A.O.S. organization emblem.
 	void ChaosFoundation();
+
+	// Display the C.H.A.O.S. continuity protocol icon
+	void ChaosPersistence();
 
 	// Display the secret console splash screen
 	void RestrictedTerminalSplash();
@@ -133,6 +136,9 @@ namespace Helper
 	// Display the Asphodel unlock artwork.
 	void AsphodelUnlock();
 
+	// Display the dev manual save option artwork.
+	void CakeIsALie();
+
 	// ================= Secret Console Access ====================
 
 	// Check for the secret console activation phrase.
@@ -144,6 +150,8 @@ namespace Helper
 	// Check for the secret artwork debug activation phrase.
 	bool IsArtworkDebugCommand(const std::string& input);
 
+	// Check for the secret developer save activation phrase.
+	bool IsDevSaveCommand(const std::string& input);
 
 	// ================= Console Utilities =======================
 
@@ -195,4 +203,44 @@ namespace Helper
 	// Read and validate a numeric menu selection.
 	int ReadMenuChoice(bool allow_space_exit = false);
 	bool ReadMenuInput(std::string& input, bool allow_space_exit = false);
+
+	// ================= Pagination Utilities =====================
+
+	// Store the calculated boundaries of a paginated list.
+	struct PaginationInfo
+	{
+		int currentPage;
+		int totalPages;
+		int startIndex;
+		int endIndex;
+	};
+
+	// Identify the result of a pagination navigation command.
+	enum class PaginationResult
+	{
+		NotNavigation,
+		PageChanged,
+		BoundaryReached
+	};
+
+	// Calculate the valid page and its display boundaries.
+	PaginationInfo CalculatePagination(
+		int total_items,
+		int items_per_page,
+		int current_page
+	);
+
+	// Process previous-page and next-page commands.
+	PaginationResult ProcessPaginationInput(
+		const std::string& input,
+		int& current_page,
+		int total_pages
+	);
+
+	// Display consistent pagination navigation controls.
+	void DisplayPaginationNavigation(
+		const PaginationInfo& pagination,
+		short column,
+		short& display_row
+	);
 }

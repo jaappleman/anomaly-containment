@@ -111,29 +111,42 @@ void Anomaly::performMaintenance(int repair_amount)
     adjustStability(repair_amount);
 }
 
-// Apply daily stability decay based on anomaly status.
-void Anomaly::applyDailyStabilityDecay()
+
+// Retrieve the base daily stability decay based on anomaly status.
+int Anomaly::getBaseDailyStabilityDecay() const
 {
-    // Determine stability decay based on current anomaly status.
     if (getStatus() == "Stable")
     {
-        anomalyStability -= 1;
+        return 1;
     }
     else if (getStatus() == "Unstable")
     {
-        anomalyStability -= 3;
-    }
-    else
-    {
-        anomalyStability -= 5;
+        return 3;
     }
 
-    // Prevent anomaly stability from dropping below zero.
-    if (anomalyStability < 0)
-    {
-        anomalyStability = 0;
-    }
+    return 5;
 }
+
+// Apply daily stability decay based on anomaly status
+// and unlocked containment technology benefits.
+void Anomaly::applyDailyStabilityDecay(int decay_reduction)
+{
+    // Retrieve the base stability decay.
+    int stabilityDecay = getBaseDailyStabilityDecay();
+
+    // Prevent negative containment enhancement values.
+    decay_reduction = (std::max)(0, decay_reduction);
+
+    // Apply containment enhancement without allowing negative decay.
+    stabilityDecay = (std::max)(
+        0,
+        stabilityDecay - decay_reduction
+        );
+
+    // Apply the adjusted decay while maintaining stability limits.
+    adjustStability(-stabilityDecay);
+}
+
 
 // ======================= Getters ============================
 

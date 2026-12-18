@@ -2,69 +2,100 @@
 
 // ============================================================
 // Tech.h
-// Purpose: Provides the dispatcher for anomaly technology
-//          artwork resources.
+// Purpose: Defines an individual anomaly technology, including
+//          its research cost, engineering requirements,
+//          development progress, and unlock status.
 // ============================================================
 
 // ======================== Includes ==========================
 
-#include "Helper.h"
-#include "TechA.h"
+#include <string>
 
-// ====================== Tech Namespace ======================
+// ================= Technology Effect Types ==================
 
-namespace Tech
+// Identifies the operational benefit of an unlocked technology.
+enum class TechEffect
 {
-    // ================= Anomaly Tech Selector ==================
+    POWER_GENERATION,
+    FACILITY_STABILITY,
+    CONTAINMENT_ENHANCEMENT,
+    RESEARCH_GENERATION,
+    FUNDING_ENHANCEMENT
+};
 
+// ===================== Class Declaration ====================
 
-    inline void displaySubject(const std::string& techID)
-    {
-        // Validate the Tech ID format.
-        if (techID.length() != 5 ||
-            techID.substr(0, 2) != "AT" ||
-            !std::all_of(techID.begin() + 2, techID.end(),
-                [](unsigned char character)
-                {
-                    return std::isdigit(character);
-                }))
-        {
-            std::cout << "Invalid anomaly artwork ID.\n";
-            return;
-        }
+class Tech
+{
+private:
+    // ================= Technology Information ===============
 
-        // Convert the numeric portion of the ID.
-        int techNumber = std::stoi(techID.substr(2));
+    int techID;
+    std::string techName;
+    std::string techDescription;
 
-        // Route to the corresponding artwork function.
-        switch(techNumber)
-        {
+    // ================= Development Requirements =============
 
-        case 1: AT001(); break;
-        case 2: AT002(); break;
-        case 3: AT003(); break;
-        case 4: AT004(); break;
-        case 5: AT005(); break;
-        case 6: AT006(); break;
-        case 7: AT007(); break;
-        case 8: AT008(); break;
-        case 9: AT009(); break;
-        case 10: AT010(); break;
-        case 11: AT011(); break;
-        case 12: AT012(); break;
-        case 13: AT013(); break;
-        case 14: AT014(); break;
-        case 15: AT015(); break;
-        case 16: AT016(); break;
-        case 17: AT017(); break;
-        case 18: AT018(); break;
-        case 19: AT019(); break;
-        case 20: AT020(); break;
+    int researchCost;
+    int developmentRequired;
 
-        default:
-            std::cout << "Anomaly tech not found.\n";
-            break;
-        }
-    }
-    
-}
+    // ================= Technology Effects =======================
+
+    // Identifies the operational benefit of the technology.
+    TechEffect effectType;
+
+    // Determines the magnitude of the operational benefit.
+    int effectAmount;
+
+    // ================= Development State ====================
+
+    int developmentProgress = 0;
+    bool isUnderDevelopment = false;
+    bool isUnlocked = false;
+
+public:
+    // ===================== Constructor ======================
+
+    Tech(
+        int tech_id,
+        std::string tech_name,
+        std::string tech_description,
+        int research_cost,
+        int development_required,
+        TechEffect effect_type,
+        int effect_amount
+    );
+
+    // ======================= Getters ========================
+
+    int getTechID() const;
+    std::string getTechName() const;
+    std::string getTechDescription() const;
+
+    int getResearchCost() const;
+    int getDevelopmentRequired() const;
+    int getDevelopmentProgress() const;
+
+    bool getIsUnderDevelopment() const;
+    bool getIsUnlocked() const;
+
+    // Return the technology's operational effect type.
+    TechEffect getEffectType() const;
+
+    // Return the magnitude of the technology's effect.
+    int getEffectAmount() const;
+
+    // ================= Development Management ===============
+
+    bool startDevelopment();
+    void advanceDevelopment(int development_amount);
+
+    // ================= State Restoration ====================
+
+    // Restore validated technology development state.
+    bool restoreDevelopmentState(
+        int development_progress,
+        bool is_under_development,
+        bool is_unlocked
+    );
+};

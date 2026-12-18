@@ -21,7 +21,8 @@ Mission::Mission(
     int credit_reward,
     int research_reward,
     int mission_difficulty,
-    DiscoveryRewardConfig discovery_reward
+    DiscoveryRewardConfig discovery_reward,
+    MissionType mission_type
 )
     : missionID(id),
     missionName(std::move(name)),
@@ -29,11 +30,11 @@ Mission::Mission(
     missionLocation(std::move(location)),
     difficulty(mission_difficulty),
     outcome(MissionOutcome::Pending),
+    missionType(mission_type),
     requiredStaff(staff_required),
     duration(mission_duration),
     creditReward(credit_reward),
     researchReward(research_reward),
-
     discoveryReward(discovery_reward),
     daysRemaining(mission_duration),
     isActive(false),
@@ -84,6 +85,12 @@ const std::string& Mission::getMissionLocation() const
 int Mission::getDifficulty() const
 {
     return difficulty;
+}
+
+// Retrieve the operational classification of the mission.
+MissionType Mission::getMissionType() const
+{
+    return missionType;
 }
 
 MissionOutcome Mission::getOutcome() const
@@ -327,6 +334,91 @@ bool Mission::markRewardsProcessed()
 
     // Permanently mark this mission's rewards as processed.
     rewardsProcessed = true;
+
+    return true;
+}
+
+// ================= State Restoration =======================
+
+bool Mission::restoreMissionState(
+    int saved_days_remaining,
+    bool saved_is_active,
+    bool saved_is_completed,
+    MissionOutcome saved_outcome,
+    bool saved_rewards_processed
+)
+{
+    // Validate the remaining mission duration.
+    if (saved_days_remaining < 0 ||
+        saved_days_remaining > duration)
+    {
+        return false;
+    }
+
+    // Validate the saved mission outcome.
+    switch (saved_outcome)
+    {
+    case MissionOutcome::Pending:
+    case MissionOutcome::Success:
+    case MissionOutcome::PartialSuccess:
+    case MissionOutcome::Failure:
+    case MissionOutcome::CriticalIncident:
+        break;
+
+    default:
+        return false;
+    }
+
+    // A mission cannot be active and completed simultaneously.
+    if (saved_is_active && saved_is_completed)
+    {
+        return false;
+    }
+
+    // Validate active mission state.
+    if (saved_is_active)
+    {
+        if (saved_days_remaining <= 0 ||
+            saved_outcome != MissionOutcome::Pending ||
+            saved_rewards_processed)
+        {
+            return false;
+        }
+    }
+
+    // Validate completed mission state.
+    else if (saved_is_completed)
+    {
+        if (saved_days_remaining != 0)
+        {
+            return false;
+        }
+
+        // Processed rewards require a resolved outcome.
+        if (saved_rewards_processed &&
+            saved_outcome == MissionOutcome::Pending)
+        {
+            return false;
+        }
+    }
+
+    // Validate missions that have not started.
+    else
+    {
+        if (saved_days_remaining != duration ||
+            saved_outcome != MissionOutcome::Pending ||
+            saved_rewards_processed)
+        {
+            return false;
+        }
+    }
+
+    // Apply the validated mission state.
+    daysRemaining = saved_days_remaining;
+    isActive = saved_is_active;
+    isCompleted = saved_is_completed;
+    outcome = saved_outcome;
+    rewardsProcessed = saved_rewards_processed;
 
     return true;
 }
