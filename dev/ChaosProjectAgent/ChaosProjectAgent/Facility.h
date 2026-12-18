@@ -14,6 +14,7 @@
 #include "Staff.h"
 #include "FacilityUpgrade.h"
 #include "FacilityDepartmentProject.h"
+#include "DailyOperationsRecord.h"
 #include "Tech.h"
 
 #include <memory>
@@ -79,50 +80,6 @@ enum class TechStartResult
     InsufficientEngineers,
     InvalidEngineer,
     AssignmentFailed
-};
-
-// ================= Daily Operations Records =================
-
-struct DailyProjectProgress
-{
-    std::string projectName;
-    int totalDuration;
-    int daysRemaining;
-    bool completed;
-};
-
-// Records daily anomaly stability changes.
-struct DailyAnomalyStability
-{
-    int anomalyId;
-    std::string anomalyName;
-
-    int previousStability;
-    int stabilityLost;
-    int currentStability;
-
-    std::string currentStatus;
-};
-
-struct DailyStaffContribution
-{
-    int staffId;
-    std::string staffName;
-    std::string specialization;
-    int contributionAmount;
-};
-
-struct DailyResourceChanges
-{
-    int creditsReceived = 0;
-    int powerConsumed = 0;
-    int powerRestored = 0;
-    int stabilityRestored = 0;
-    int stabilityPenalties = 0;
-    int anomalyStabilityRestored = 0;
-    int staffConditionRestored = 0;
-    int staffConditionLost = 0;
-    int researchGenerated = 0;
 };
 
 // ================= Persistent State Records =================
@@ -192,20 +149,23 @@ private:
 
     // ================= Daily Operations Records =================
 
-    // Stores department construction progress recorded during the current day.
-    std::vector<DailyProjectProgress> dailyDepartmentProgress;
+    // Stores the consolidated daily operational snapshot.
+    DailyOperationsRecord dailyOperationsRecord;
 
-    // Stores facility upgrade progress recorded during the current day.
-    std::vector<DailyProjectProgress> dailyUpgradeProgress;
+    // Tracks whether daily resource transaction recording is active.
+    bool dailyResourceRecordingActive = false;
 
-    // Stores individual staff contributions recorded during the current day.
-    std::vector<DailyStaffContribution> dailyStaffContributions;
+    // Initializes the operational record for a new facility day.
+    void initializeDailyOperationsRecord();
 
-    // Stores daily anomaly stability changes.
-    std::vector<DailyAnomalyStability> dailyAnomalyStability;
-
-    // Stores resource changes recorded during the current day.
-    DailyResourceChanges dailyResourceChanges;
+    // Record an individual resource transaction during daily operations.
+    void recordResourceTransaction(
+        const std::string& source,
+        const std::string& resource_name,
+        int previous_amount,
+        int requested_change,
+        int current_amount
+    );
 
     // ================= Facility Departments =================
 
@@ -244,12 +204,35 @@ public:
 
     // ================= Resource Management =================
 
-    void adjustPower(int change_amount);
-    void adjustCredits(int change_amount);
-    void adjustFacilityStability(int change_amount);
+    // Adjust facility power and optionally identify the transaction source.
+    void adjustPower(
+        int change_amount,
+        const std::string& source = "Unspecified"
+    );
 
-    void addResearchPoints(int research_amount);
-    bool spendResearchPoints(int research_cost);
+    // Adjust facility credits and optionally identify the transaction source.
+    void adjustCredits(
+        int change_amount,
+        const std::string& source = "Unspecified"
+    );
+
+    // Adjust facility stability and optionally identify the transaction source.
+    void adjustFacilityStability(
+        int change_amount,
+        const std::string& source = "Unspecified"
+    );
+
+    // Add research points and optionally identify the transaction source.
+    void addResearchPoints(
+        int research_amount,
+        const std::string& source = "Unspecified"
+    );
+
+    // Spend research points and optionally identify the transaction source.
+    bool spendResearchPoints(
+        int research_cost,
+        const std::string& source = "Unspecified"
+    );
 
     int getPower() const;
     int getCredits() const;
@@ -421,7 +404,20 @@ public:
     void advanceDay();
     void consumeDailyPower();
     void processStaffContributions();
+    // Calculate individual government funding components.
+    DailyFundingBreakdown calculateGovernmentFundingBreakdown() const;
     int calculateGovernmentFunding() const;
+    // Retrieve the consolidated daily operational snapshot.
+    const DailyOperationsRecord& getDailyOperationsRecord() const;
+
+    // Record a random event and its individual anomaly consequences.
+    void recordDailyRandomEvent(const DailyRandomEvent& event);
+
+    // Capture resource balances and totals after daily processing.
+    void captureDailyOperationsClosingState();
+
+    // Record the automatic save result and finalize the daily report.
+    void finalizeDailyOperationsRecord(bool save_successful);
 
     // ================= Facility Presentation =================
 

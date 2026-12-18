@@ -20,7 +20,8 @@
 #include "FieldOps.h"
 #include "TechDatabase.h"
 #include "TechInterface.h"
-
+#include <string>
+#include <vector>
 #include <Windows.h>
 
 // ================= Forward Declarations =====================
@@ -84,6 +85,20 @@ private:
 
     // Manages mission selection, staffing, and daily mission processing.
     FieldOperations fieldOperations;
+
+    // ================= Daily Mission Results =================
+
+    // Retains individual mission reports from the latest day.
+    std::vector<std::string> dailyMissionResults;
+
+    // Tracks the operational day associated with the results.
+    int missionResultsDay = 0;
+
+    // Separate captured output into individual mission reports.
+    void cacheDailyMissionResults(const std::string& report);
+
+    // Display the latest completed missions with pagination.
+    void displayDailyMissionResults();
 
     // ================= Secret Console =======================
 

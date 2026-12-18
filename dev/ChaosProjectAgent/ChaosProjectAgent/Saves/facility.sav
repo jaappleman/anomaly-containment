@@ -1,58 +1,96 @@
 ANOMALY_CONTAINMENT_SAVE
 VERSION|2
 [FACILITY]
-DAY|18
-POWER|78
-CREDITS|2278
+DAY|79
+POWER|966
+CREDITS|31967
 STABILITY|100
-RESEARCH|106
+RESEARCH|3913
 [END_FACILITY]
 [ANOMALIES]
-COUNT|5
-1|92
+COUNT|18
+1|96
 2|96
-8|93
-77|94
-3|93
+8|100
+77|100
+3|96
+48|100
+14|96
+29|99
+74|97
+16|97
+64|100
+31|100
+46|96
+6|96
+20|95
+44|98
+50|33
+58|47
 [END_ANOMALIES]
 [STAFF]
-COUNT|9
-1|Technician|Joshua|150|5|78
-2|Technician|Tony|150|5|78
-3|Technician|Kevin|150|7|90
-4|Technician|Dan|150|6|94
-5|Containment Specialist|Jimmy|200|5|94
-6|Mission Specialist|Blake|300|7|91
-7|Mission Specialist|Brock|300|10|85
-8|Containment Specialist|John|200|3|92
+COUNT|35
+1|Technician|Joshua|150|5|100
+2|Technician|Tony|150|5|100
+3|Technician|Kevin|150|7|100
+4|Technician|Dan|150|6|98
+5|Containment Specialist|Jimmy|200|5|98
+6|Mission Specialist|Blake|300|7|57
+7|Mission Specialist|Brock|300|10|50
+8|Containment Specialist|John|200|3|100
 9|Researcher|Kailyn|200|3|100
+10|Researcher|Josiah|200|8|100
+11|Mission Specialist|Brick|300|9|56
+12|Medical Officer|Bridget|250|3|100
+13|Mission Specialist|Colt|300|11|47
+14|Security Officer|Travis|200|11|100
+15|Technician|Henry|150|8|100
+16|Technician|Paul|150|9|100
+17|Medical Officer|Kailyn|250|9|100
+18|Containment Specialist|Thomas|200|13|100
+19|Mission Specialist|Pace|300|17|48
+20|Mission Specialist|Nash|300|16|44
+21|Mission Specialist|Miller|300|16|75
+22|Mission Specialist|Coot|300|14|80
+23|Mission Specialist|Turner|300|15|56
+24|Mission Specialist|Kyle|300|14|62
+25|Mission Specialist|Vinny|300|18|64
+26|Mission Specialist|Bull|300|16|50
+27|Mission Specialist|Rosco|300|17|50
+28|Mission Specialist|Q|300|18|50
+29|Mission Specialist|Tye|300|14|75
+30|Mission Specialist|Ero|300|16|45
+31|Engineer|Liam|350|16|100
+32|Engineer|Owen|350|16|98
+33|Engineer|Ethan|350|16|98
+34|Engineer|Tomas|350|16|100
+35|Medical Officer|Kim|250|11|75
 [END_STAFF]
 [UPGRADE_LEVELS]
 COUNT|8
-0|1
-1|1
-2|0
-3|0
+0|3
+1|3
+2|3
+3|1
 4|0
 5|0
 6|0
 7|0
 [END_UPGRADE_LEVELS]
 [ACTIVE_UPGRADES]
-COUNT|1
-2|1|4|3|1|2|3
+COUNT|0
 [END_ACTIVE_UPGRADES]
 [DEPARTMENTS]
 COUNT|10
 0|1
 1|1
-2|0
-3|0
-4|0
-5|0
-6|0
-7|0
-8|0
+2|1
+3|1
+4|1
+5|1
+6|1
+7|1
+8|1
 9|0
 [END_DEPARTMENTS]
 [ACTIVE_DEPARTMENTS]
@@ -60,15 +98,15 @@ COUNT|0
 [END_ACTIVE_DEPARTMENTS]
 [MISSIONS]
 COUNT|200
-1|3|0|0|0|0|0
-2|4|0|0|0|0|0
+1|0|0|1|1|1|0
+2|0|0|1|1|1|0
 3|5|0|0|0|0|0
-4|2|0|0|0|0|0
-5|3|0|0|0|0|0
-6|3|0|0|0|0|0
+4|0|0|1|1|1|0
+5|0|0|1|2|1|0
+6|0|0|1|1|1|0
 7|4|0|0|0|0|0
-8|4|0|0|0|0|0
-9|5|0|0|0|0|0
+8|0|0|1|1|1|0
+9|0|0|1|1|1|0
 10|5|0|0|0|0|0
 11|4|0|0|0|0|0
 12|5|0|0|0|0|0
@@ -80,17 +118,17 @@ COUNT|200
 18|8|0|0|0|0|0
 19|8|0|0|0|0|0
 20|2|0|0|0|0|0
-21|2|0|0|0|0|0
+21|0|0|1|1|1|0
 22|3|0|0|0|0|0
 23|3|0|0|0|0|0
 24|3|0|0|0|0|0
 25|4|0|0|0|0|0
 26|3|0|0|0|0|0
-27|2|0|0|0|0|0
+27|0|0|1|1|1|0
 28|4|0|0|0|0|0
 29|4|0|0|0|0|0
 30|4|0|0|0|0|0
-31|3|0|0|0|0|0
+31|0|0|1|1|1|0
 32|4|0|0|0|0|0
 33|3|0|0|0|0|0
 34|4|0|0|0|0|0
@@ -101,7 +139,7 @@ COUNT|200
 39|5|0|0|0|0|0
 40|6|0|0|0|0|0
 41|3|0|0|0|0|0
-42|5|0|0|0|0|0
+42|0|0|1|3|1|0
 43|3|0|0|0|0|0
 44|4|0|0|0|0|0
 45|5|0|0|0|0|0
@@ -162,15 +200,15 @@ COUNT|200
 100|8|0|0|0|0|0
 101|4|0|0|0|0|0
 102|4|0|0|0|0|0
-103|5|0|0|0|0|0
-104|5|0|0|0|0|0
+103|0|0|1|1|1|0
+104|0|0|1|2|1|0
 105|4|0|0|0|0|0
 106|6|0|0|0|0|0
-107|5|0|0|0|0|0
-108|5|0|0|0|0|0
+107|0|0|1|3|1|0
+108|0|0|1|2|1|0
 109|7|0|0|0|0|0
 110|7|0|0|0|0|0
-111|5|0|0|0|0|0
+111|0|0|1|2|1|0
 112|4|0|0|0|0|0
 113|6|0|0|0|0|0
 114|6|0|0|0|0|0
@@ -258,8 +296,8 @@ COUNT|200
 196|7|0|0|0|0|0
 197|8|0|0|0|0|0
 198|9|0|0|0|0|0
-199|10|0|0|0|0|0
-200|12|0|0|0|0|0
+199|0|0|1|1|1|0
+200|0|0|1|1|1|0
 [END_MISSIONS]
 [COMMUNICATIONS]
 CONSOLE_ACCESSED|0
@@ -272,7 +310,7 @@ COUNT|4
 [END_COMMUNICATIONS]
 [TECHNOLOGIES]
 COUNT|5
-7|0|0|0|0
+7|80|0|1|0
 12|0|0|0|0
 17|0|0|0|0
 30|0|0|0|0

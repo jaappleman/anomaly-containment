@@ -170,14 +170,14 @@ int Facility::getDepartmentDuration(int department_type) const
 const std::vector<DailyProjectProgress>&
 Facility::getDailyDepartmentProgress() const
 {
-    return dailyDepartmentProgress;
+    return dailyOperationsRecord.departmentProgress;
 }
 
 // Retrieve the facility upgrade progress recorded for the current day.
 const std::vector<DailyProjectProgress>&
 Facility::getDailyUpgradeProgress() const
 {
-    return dailyUpgradeProgress;
+    return dailyOperationsRecord.upgradeProgress;
 }
 
 // Return a read-only view of active department projects.
@@ -198,7 +198,7 @@ Facility::getActiveDepartmentProjects() const
 const std::vector<DailyStaffContribution>&
 Facility::getDailyStaffContributions() const
 {
-    return dailyStaffContributions;
+    return dailyOperationsRecord.staffContributions;
 }
 
 
@@ -428,7 +428,15 @@ DepartmentStartResult Facility::startDepartmentConstructionDetailed(
 
     // ================= Start Construction ================
 
-    credits -= cost;
+    // Identify the department construction expenditure.
+    const std::string source =
+        std::string("Department Construction | ID: ") +
+        std::to_string(department_type) +
+        " | " +
+        specification.departmentName;
+
+    // Deduct construction costs through centralized accounting.
+    adjustCredits(-cost, source);
 
     activeDepartmentProjects.push_back(
         std::make_unique<FacilityDepartmentProject>(
@@ -556,7 +564,15 @@ DepartmentStartResult Facility::startDepartmentConstructionDetailed(
 
     // ================= Start Construction =====================
 
-    credits -= cost;
+    // Identify the department construction expenditure.
+    const std::string source =
+        std::string("Department Construction | ID: ") +
+        std::to_string(department_type) +
+        " | " +
+        specification.departmentName;
+
+    // Deduct construction costs through centralized accounting.
+    adjustCredits(-cost, source);
 
     activeDepartmentProjects.push_back(
         std::make_unique<FacilityDepartmentProject>(
@@ -582,7 +598,7 @@ bool Facility::startDepartmentConstruction(int department_type)
 void Facility::processDepartmentConstruction()
 {
     // Clear previous day's construction report.
-    dailyDepartmentProgress.clear();
+    dailyOperationsRecord.departmentProgress.clear();
 
     for (auto project = activeDepartmentProjects.begin();
         project != activeDepartmentProjects.end();)
@@ -598,7 +614,7 @@ void Facility::processDepartmentConstruction()
         progress.daysRemaining = (*project)->getDaysRemaining();
         progress.completed = (*project)->getIsCompleted();
 
-        dailyDepartmentProgress.push_back(progress);
+        dailyOperationsRecord.departmentProgress.push_back(progress);
 
         if ((*project)->getIsCompleted())
         {
@@ -816,7 +832,7 @@ bool Facility::restoreFacilityDepartments(
     staffAssignedToDepartment = std::move(restoredAssignments);
 
     // Clear temporary daily construction reporting.
-    dailyDepartmentProgress.clear();
+    dailyOperationsRecord.departmentProgress.clear();
 
     return true;
 }

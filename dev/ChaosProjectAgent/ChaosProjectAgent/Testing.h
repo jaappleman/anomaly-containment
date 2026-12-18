@@ -41,6 +41,18 @@ namespace Testing
 
     void testDepartmentStartResults(TestResults& results);
 
+    void testDailyOperationsLifecycle(TestResults& results);
+
+    void testDailyResourceTransactions(TestResults& results);
+
+    void testDailyResourceAccountingBoundaries(TestResults& results);
+
+    void testDailyResourceSourceAttribution(TestResults& results);
+
+    void testDailyAnomalyAccounting(TestResults& results);
+
+    void testDailyGovernmentFunding(TestResults& results);
+
     // ============== Staff Specialization Tests ==============
 
     void testResearcher(TestResults& results);

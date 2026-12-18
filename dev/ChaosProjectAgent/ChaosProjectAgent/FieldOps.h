@@ -18,6 +18,8 @@ class Mission;
 class AnomalyDiscovery;
 class Anomaly;
 
+enum class MissionType;
+
 // ===================== Class Declaration ====================
 
 class FieldOperations
@@ -40,9 +42,9 @@ private:
 
     // ================= Mission Interface ====================
 
-    void displayMissionBoard();
+    void displayMissionBoard(MissionType mission_type);
     void displayActiveMissions() const;
-    void selectMission();
+    void selectMission(MissionType mission_type);
 
     // ================= Mission Staff Management =============
 

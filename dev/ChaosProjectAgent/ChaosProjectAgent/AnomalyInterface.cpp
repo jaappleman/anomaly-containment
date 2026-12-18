@@ -182,7 +182,7 @@ void AnomalyInterface::displayAnomalyArt(
 
     // Play the anomaly artwork background music.
     Sound::PlayMusic("Sounds/anxiety.wav", true);
-    Sound::SetMusicVolume(15);
+    Sound::SetMusicVolume(30);
 
     // Position the cursor at the beginning of the console.
     Helper::MoveCursor(0, 0);

@@ -25,6 +25,8 @@
 #include "TechDatabase.h"
 #include "TechInterface.h"
 #include "Technician.h"
+#include <algorithm>
+#include <cstddef>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
@@ -50,6 +52,8 @@ namespace
     constexpr int ASPHODEL_UNLOCK_CODE = -20002;
     constexpr int ARTWORK_DEBUG_CODE = -20003;
     constexpr int DEV_SAVE_CODE = -20004;
+    // Reserved return code for daily mission results navigation.
+    constexpr int MISSION_RESULTS_CODE = -20005;
 
     // Read and validate the main menu selection,
     // including restricted console activation commands.
@@ -88,6 +92,12 @@ namespace
             return DEV_SAVE_CODE;
         }
 
+        // Recognize the daily mission results navigation command.
+        if (input == "R" || input == "r")
+        {
+            return MISSION_RESULTS_CODE;
+        }
+
         // Store the player's numeric menu selection.
         int choice = -1;
 
@@ -97,11 +107,11 @@ namespace
             return -1;
         }
 
-        // Reject numeric attempts to activate restricted commands.
         if (choice == SECRET_CONSOLE_CODE ||
             choice == ASPHODEL_UNLOCK_CODE ||
             choice == ARTWORK_DEBUG_CODE ||
-            choice == DEV_SAVE_CODE)
+            choice == DEV_SAVE_CODE ||
+            choice == MISSION_RESULTS_CODE)
         {
             return -1;
         }
@@ -840,8 +850,8 @@ void Game::processMenuAction(
     COORD& menuInputPosition)
 {
     // Play confirmation audio for standard menu selections.
-// Technology Management, Field Operations, and shutdown
-// handle their own audio.
+    // Technology Management, Field Operations, and shutdown
+    // handle their own audio.
     if (choice >= 1 && choice <= 11 &&
         choice != 8 && choice != 9 && choice != 11)
     {
@@ -850,6 +860,16 @@ void Game::processMenuAction(
 
     switch (choice)
     {
+    case MISSION_RESULTS_CODE:
+
+        // Play confirmation audio for mission results navigation.
+        Sound::PlayAccept();
+
+        // Display the latest completed mission results.
+        displayDailyMissionResults();
+
+        break;
+
     case DEV_SAVE_CODE:
 
         // Remove the secret command from the input line.
@@ -1226,6 +1246,230 @@ void Game::displayMainMenu()
     std::cout << "Select an option: ";
 }
 
+
+// ================= Daily Mission Results ====================
+
+// Separate captured output into individual mission reports.
+void Game::cacheDailyMissionResults(
+    const std::string& report)
+{
+    // Remove results from the previous operational day.
+    dailyMissionResults.clear();
+
+    // Associate the results with the current operational day.
+    missionResultsDay = facility.getCurrentDay();
+
+    // Process the captured mission output.
+    std::istringstream reportStream(report);
+
+    std::string line;
+    std::string missionResult;
+
+    while (std::getline(reportStream, line))
+    {
+        // A blank line separates individual mission reports.
+        if (line.empty())
+        {
+            if (!missionResult.empty())
+            {
+                dailyMissionResults.push_back(missionResult);
+                missionResult.clear();
+            }
+
+            continue;
+        }
+
+        // Preserve the original mission output and formatting.
+        missionResult += line;
+        missionResult += '\n';
+    }
+
+    // Preserve the final report if no trailing separator exists.
+    if (!missionResult.empty())
+    {
+        dailyMissionResults.push_back(missionResult);
+    }
+}
+
+
+
+// Display the latest completed missions with pagination.
+void Game::displayDailyMissionResults()
+{
+    // Define the right-hand panel layout.
+    constexpr short panelStart = 60;
+    constexpr short panelTop = 12;
+
+    // Limit the number of mission reports displayed per page.
+    constexpr int missionsPerPage = 3;
+
+    // Handle campaigns without retained mission results.
+    if (dailyMissionResults.empty())
+    {
+        Helper::ClearRightPanel();
+
+        facility.displayStatus();
+
+        Helper::MoveCursor(panelStart, panelTop);
+
+        std::cout << Helper::CYAN
+            << "COMPLETED MISSION RESULTS"
+            << Helper::RESET;
+
+        Helper::MoveCursor(panelStart, panelTop + 2);
+
+        std::cout << "No completed mission results available.";
+
+        return;
+    }
+
+    // Track pagination and navigation feedback.
+    int currentPage = 0;
+    std::string navigationMessage;
+
+    // Keep the results viewer open until the player returns.
+    while (true)
+    {
+        // Calculate standardized pagination.
+        const Helper::PaginationInfo pagination =
+            Helper::CalculatePagination(
+                static_cast<int>(dailyMissionResults.size()),
+                missionsPerPage,
+                currentPage
+            );
+
+        // Keep the current page within valid boundaries.
+        currentPage = pagination.currentPage;
+
+        // Clear the previous page.
+        Helper::ClearRightPanel();
+
+        // Preserve the facility status display.
+        facility.displayStatus();
+
+        short displayRow = panelTop;
+
+        // Display the mission results heading.
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << Helper::CYAN
+            << "=============== COMPLETED MISSION RESULTS ==============="
+            << Helper::RESET;
+
+        // Display the operational day and completion count.
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout << "Facility Day: " << missionResultsDay
+            << " | Completed Missions: "
+            << dailyMissionResults.size();
+
+        // Leave space beneath the heading.
+        displayRow += 2;
+
+        // Render only the mission reports on the current page.
+        for (int i = pagination.startIndex;
+            i < pagination.endIndex; ++i)
+        {
+            displayRow =
+                Helper::RenderPositionedText(
+                    dailyMissionResults[i],
+                    panelStart,
+                    displayRow
+                );
+
+            // Separate individual mission reports.
+            displayRow++;
+        }
+
+        // Position navigation beneath the maximum report area.
+        displayRow = 33;
+
+        Helper::MoveCursor(panelStart, displayRow++);
+
+        std::cout
+            << "---------------------------------------------------------";
+
+        // Display standardized pagination navigation.
+        Helper::DisplayPaginationNavigation(
+            pagination,
+            panelStart,
+            displayRow
+        );
+
+        // Display navigation feedback when necessary.
+        if (!navigationMessage.empty())
+        {
+            Helper::MoveCursor(panelStart, displayRow++);
+
+            std::cout << Helper::SCARLET
+                << navigationMessage
+                << Helper::RESET;
+        }
+
+        // Display the navigation prompt.
+        Helper::MoveCursor(panelStart, 38);
+
+        std::cout << "Select an option: ";
+
+        std::string input;
+
+        // Retrieve input using standardized menu handling.
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            return;
+        }
+
+        // Reset previous navigation feedback.
+        navigationMessage.clear();
+
+        // Return to the main facility interface.
+        if (input == "0")
+        {
+            Sound::Play("Sounds/keypress.wav");
+
+            Helper::ClearRightPanel();
+
+            facility.displayStatus();
+
+            return;
+        }
+
+        // Process standardized pagination commands.
+        const Helper::PaginationResult navigationResult =
+            Helper::ProcessPaginationInput(
+                input,
+                currentPage,
+                pagination.totalPages
+            );
+
+        if (navigationResult ==
+            Helper::PaginationResult::PageChanged)
+        {
+            Sound::Play("Sounds/pageturn.wav");
+
+            continue;
+        }
+
+        if (navigationResult ==
+            Helper::PaginationResult::BoundaryReached)
+        {
+            Sound::PlayReject();
+
+            navigationMessage =
+                "No additional pages available in that direction.";
+
+            continue;
+        }
+
+        // Reject unrecognized navigation commands.
+        Sound::PlayReject();
+
+        navigationMessage = "Invalid navigation selection.";
+    }
+}
+
+
+
 // ================= Daily Advancement ========================
 
 // Advance the facility by one in-game day.
@@ -1255,8 +1499,13 @@ void Game::advanceDay()
     secretConsole.processDailyCommunications(
         facility.getCurrentDay());
 
-    // Process active mission progression.
-    fieldOperations.processMissionProgress();
+
+    // Process active mission progression without unrestricted output.
+    Helper::CaptureOutput([this]()
+        {
+            fieldOperations.processMissionProgress();
+        });
+
 
     // Record the number of anomalies before mission reward processing.
     const std::size_t previousAnomalyCount =
@@ -1268,6 +1517,9 @@ void Game::advanceDay()
             {
                 fieldOperations.processCompletedMissions();
             });
+
+    // Retain individual mission results for paginated viewing.
+    cacheDailyMissionResults(missionReport);
 
     // Retrieve the updated anomaly collection.
     const std::vector<Anomaly>& collectedAnomalies =
@@ -1301,6 +1553,9 @@ void Game::advanceDay()
     const bool randomEventOccurred =
         RandomEvent::processDailyEvent(facility);
 
+    // Capture the closing state of the operational day.
+    facility.captureDailyOperationsClosingState();
+
     // Restore the main menu after any full-screen presentation.
     if (collectedAnomalies.size() > previousAnomalyCount ||
         randomEventOccurred)
@@ -1328,55 +1583,34 @@ void Game::advanceDay()
             60,
             11);
 
-    // Leave a blank row beneath the daily summary.
-    summaryRow++;
 
-    // Display completed mission results beneath the daily summary.
+    // Display bounded mission activity totals.
     Helper::MoveCursor(60, summaryRow++);
 
-    std::cout << Helper::CYAN
-        << "MISSION ACTIVITY"
-        << Helper::RESET;
+    std::cout << "Missions Completed: "
+        << dailyMissionResults.size()
+        << " | Anomalies Discovered: "
+        << collectedAnomalies.size() - previousAnomalyCount;
 
-    // Render the captured mission completion reports.
-    std::istringstream missionInput(missionReport);
-    std::string missionLine;
+    // Leave a blank row before mission results navigation.
+    summaryRow++;
 
-    bool missionResultsFound = false;
-    bool missionSeparatorPending = false;
+    // Display the mission results viewer command.
+    Helper::MoveCursor(60, summaryRow++);
 
-    while (std::getline(missionInput, missionLine))
+    if (!dailyMissionResults.empty())
     {
-        // Preserve separation between individual mission reports.
-        if (missionLine.empty())
-        {
-            if (missionResultsFound)
-            {
-                missionSeparatorPending = true;
-            }
-
-            continue;
-        }
-
-        // Insert a blank row between completed missions.
-        if (missionSeparatorPending)
-        {
-            summaryRow++;
-            missionSeparatorPending = false;
-        }
-
-        missionResultsFound = true;
-
-        Helper::MoveCursor(60, summaryRow++);
-        std::cout << missionLine;
+        std::cout << Helper::CYAN
+            << "[R] View Completed Mission Results"
+            << Helper::RESET;
+    }
+    else
+    {
+        std::cout << Helper::GRAY
+            << "No missions completed today."
+            << Helper::RESET;
     }
 
-    // Display a message when no missions were completed.
-    if (!missionResultsFound)
-    {
-        Helper::MoveCursor(60, summaryRow++);
-        std::cout << "No missions completed today.";
-    }
 
     // Leave a blank row before the completion banner.
     summaryRow++;
@@ -1390,6 +1624,9 @@ void Game::advanceDay()
 
     // Automatically save the completed daily gameplay state.
     const bool saveSuccessful = saveGame();
+
+    // Record the continuity result and finalize the operational report.
+    facility.finalizeDailyOperationsRecord(saveSuccessful);
 
     // Leave a blank row beneath the mission activity report.
     summaryRow++;

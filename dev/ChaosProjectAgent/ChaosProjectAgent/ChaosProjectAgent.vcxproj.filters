@@ -314,5 +314,8 @@
     <ClInclude Include="TechInterface.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="DailyOperationsRecord.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

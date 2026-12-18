@@ -11,6 +11,7 @@
 #include "Facility.h"
 #include "TechDatabase.h"
 #include <algorithm>
+#include <string>
 
 // ================= Technology Initialization =================
 
@@ -316,41 +317,84 @@ int Facility::getTechEffectBonus(
 
 // ================= Daily Technology Benefits =================
 
-// Apply passive resource benefits from unlocked technologies.
+// Apply individually attributed passive resource benefits
+// from unlocked technologies.
 void Facility::processTechBenefits()
 {
-    // Generate additional facility power.
-    const int powerBonus =
-        getTechEffectBonus(TechEffect::POWER_GENERATION);
+    // Construct an identifiable technology transaction source.
+    const auto getTechnologySource = [](const Tech& tech)
+        {
+            return std::string("Technology | ID: ") +
+                std::to_string(tech.getTechID()) +
+                " | " +
+                tech.getTechName();
+        };
 
-    const int previousPower = getPower();
+    // ================= Power Generation =====================
 
-    adjustPower(powerBonus);
+    // Apply individual technology power contributions.
+    for (const Tech& tech : technologies)
+    {
+        if (!tech.getIsUnlocked() ||
+            tech.getEffectType() != TechEffect::POWER_GENERATION)
+        {
+            continue;
+        }
 
-    dailyResourceChanges.powerRestored +=
-        getPower() - previousPower;
+        const int previousPower = getPower();
 
-    // Restore facility stability.
-    const int stabilityBonus =
-        getTechEffectBonus(TechEffect::FACILITY_STABILITY);
+        adjustPower(
+            tech.getEffectAmount(),
+            getTechnologySource(tech)
+        );
 
-    const int previousStability = getFacilityStability();
+        dailyOperationsRecord.resourceChanges.powerRestored +=
+            getPower() - previousPower;
+    }
 
-    adjustFacilityStability(stabilityBonus);
+    // ================= Stability Restoration ===============
 
-    dailyResourceChanges.stabilityRestored +=
-        getFacilityStability() - previousStability;
+    // Apply individual technology stability contributions.
+    for (const Tech& tech : technologies)
+    {
+        if (!tech.getIsUnlocked() ||
+            tech.getEffectType() != TechEffect::FACILITY_STABILITY)
+        {
+            continue;
+        }
 
-    // Generate additional research points.
-    const int researchBonus =
-        getTechEffectBonus(TechEffect::RESEARCH_GENERATION);
+        const int previousStability = getFacilityStability();
 
-    const int previousResearch = getResearchPoints();
+        adjustFacilityStability(
+            tech.getEffectAmount(),
+            getTechnologySource(tech)
+        );
 
-    addResearchPoints(researchBonus);
+        dailyOperationsRecord.resourceChanges.stabilityRestored +=
+            getFacilityStability() - previousStability;
+    }
 
-    dailyResourceChanges.researchGenerated +=
-        getResearchPoints() - previousResearch;
+    // ================= Research Generation ==================
+
+    // Apply individual technology research contributions.
+    for (const Tech& tech : technologies)
+    {
+        if (!tech.getIsUnlocked() ||
+            tech.getEffectType() != TechEffect::RESEARCH_GENERATION)
+        {
+            continue;
+        }
+
+        const int previousResearch = getResearchPoints();
+
+        addResearchPoints(
+            tech.getEffectAmount(),
+            getTechnologySource(tech)
+        );
+
+        dailyOperationsRecord.resourceChanges.researchGenerated +=
+            getResearchPoints() - previousResearch;
+    }
 }
 
 // ================= Technology State Restoration ============

@@ -44,6 +44,16 @@ namespace TestingUtilities
             << Helper::RESET << "\n\n";
     }
 
+    // Displays a standardized individual test scenario heading.
+    void displayTestScenarioHeader(
+        const std::string& scenarioName)
+    {
+        std::cout << '\n'
+            << Helper::CYAN
+            << "--- " << scenarioName << " ---\n"
+            << Helper::RESET;
+    }
+
     // Displays the results of an individual test suite.
     void displayTestSuiteSummary(
         const Testing::TestResults& previousResults,

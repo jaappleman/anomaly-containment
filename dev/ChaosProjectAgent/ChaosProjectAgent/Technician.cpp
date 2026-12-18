@@ -1,7 +1,8 @@
 
+#include "Facility.h"
 #include "Technician.h"
 #include <iostream>
-#include "Facility.h"
+#include <string>
 
 // ============================================================
 // Technician.cpp
@@ -39,9 +40,21 @@ void Technician::performDuty()
 // Return the actual amount of power restored.
 int Technician::restorePower(Facility& facility)
 {
+    // Calculate the technician's power contribution.
     int power_restored = getSkillLevel();
 
-    facility.adjustPower(power_restored);
+    // Identify the individual personnel contribution.
+    const std::string source =
+        "Technician | ID: " +
+        std::to_string(getStaffId()) +
+        " | " +
+        getStaffName();
+
+    // Apply the technician's attributed contribution.
+    facility.adjustPower(
+        power_restored,
+        source
+    );
 
     return power_restored;
 }

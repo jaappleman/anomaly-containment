@@ -1,7 +1,8 @@
 
+#include "Facility.h"
 #include "SecurityOfficer.h"
 #include <iostream>
-#include "Facility.h"
+#include <string>
 
 // ============================================================
 // SecurityOfficer.cpp
@@ -42,8 +43,18 @@ int SecurityOfficer::respondToSecurityThreat(Facility& facility)
     // Record stability before the contribution.
     int previous_stability = facility.getFacilityStability();
 
-    // Apply the officer's contribution.
-    facility.adjustFacilityStability(getSkillLevel());
+    // Identify the individual personnel contribution.
+    const std::string source =
+        "Security Officer | ID: " +
+        std::to_string(getStaffId()) +
+        " | " +
+        getStaffName();
+
+    // Apply the officer's attributed contribution.
+    facility.adjustFacilityStability(
+        getSkillLevel(),
+        source
+    );
 
     // Calculate the actual stability restored.
     int stability_restored =

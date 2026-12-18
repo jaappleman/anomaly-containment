@@ -175,60 +175,148 @@ int Facility::getAnomalyPageCount() const
 
 // ================= Resource Management ======================
 
-// Adjust facility power, preventing negative values.
-void Facility::adjustPower(int change_amount)
+// Adjust facility power and record the actual resource transaction.
+void Facility::adjustPower(
+    int change_amount,
+    const std::string& source
+)
 {
+    // Capture the power balance before applying the adjustment.
+    const int previousPower = power;
+
+    // Apply the requested power adjustment.
     power += change_amount;
 
+    // Prevent power from falling below zero.
     if (power < 0)
     {
         power = 0;
     }
+
+    // Record the requested and actual power changes.
+    recordResourceTransaction(
+        source,
+        "Power",
+        previousPower,
+        change_amount,
+        power
+    );
 }
 
-// Adjust facility credits, preventing negative values.
-void Facility::adjustCredits(int change_amount)
+// Adjust facility credits and record the actual resource transaction.
+void Facility::adjustCredits(
+    int change_amount,
+    const std::string& source
+)
 {
+    // Capture the credit balance before applying the adjustment.
+    const int previousCredits = credits;
+
+    // Apply the requested credit adjustment.
     credits += change_amount;
 
+    // Prevent credits from falling below zero.
     if (credits < 0)
     {
         credits = 0;
     }
+
+    // Record the requested and actual credit changes.
+    recordResourceTransaction(
+        source,
+        "Credits",
+        previousCredits,
+        change_amount,
+        credits
+    );
 }
 
-// Adjust facility stability, keeping it between 0 and 100.
-void Facility::adjustFacilityStability(int change_amount)
+// Adjust facility stability and record the actual resource transaction.
+void Facility::adjustFacilityStability(
+    int change_amount,
+    const std::string& source
+)
 {
+    // Capture facility stability before applying the adjustment.
+    const int previousStability = facilityStability;
+
+    // Apply the adjustment while preserving stability limits.
     facilityStability = std::clamp(
-        facilityStability + change_amount, 0, 100);
+        facilityStability + change_amount,
+        0,
+        100
+    );
+
+    // Record the requested and actual stability changes.
+    recordResourceTransaction(
+        source,
+        "Facility Stability",
+        previousStability,
+        change_amount,
+        facilityStability
+    );
 }
 
-// Add research points, ignoring nonpositive amounts.
-void Facility::addResearchPoints(int research_amount)
+// Add research points and record the actual resource transaction.
+void Facility::addResearchPoints(
+    int research_amount,
+    const std::string& source
+)
 {
+    // Reject invalid research contributions.
     if (research_amount <= 0)
     {
         return;
     }
 
+    // Capture the research balance before applying the contribution.
+    const int previousResearch = researchPoints;
+
+    // Apply the requested research contribution.
     researchPoints += research_amount;
+
+    // Record the requested and actual research changes.
+    recordResourceTransaction(
+        source,
+        "Research Points",
+        previousResearch,
+        research_amount,
+        researchPoints
+    );
 }
 
-// Spend research points if sufficient points are available.
-bool Facility::spendResearchPoints(int research_cost)
+// Spend research points and record the actual resource transaction.
+bool Facility::spendResearchPoints(
+    int research_cost,
+    const std::string& source
+)
 {
+    // Reject invalid research costs.
     if (research_cost <= 0)
     {
         return false;
     }
 
+    // Reject purchases exceeding the available research balance.
     if (researchPoints < research_cost)
     {
         return false;
     }
 
+    // Capture the research balance before applying the deduction.
+    const int previousResearch = researchPoints;
+
+    // Deduct the approved research cost.
     researchPoints -= research_cost;
+
+    // Record the requested and actual research deduction.
+    recordResourceTransaction(
+        source,
+        "Research Points",
+        previousResearch,
+        -research_cost,
+        researchPoints
+    );
 
     return true;
 }

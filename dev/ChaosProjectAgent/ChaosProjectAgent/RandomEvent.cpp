@@ -49,6 +49,16 @@ bool RandomEvent::processDailyEvent(Facility& facility)
     std::string eventDescription;
     std::ostringstream consequences;
 
+    // Construct the resource transaction source using
+    // the selected event's unique ID and assigned name.
+    const auto getEventSource = [&eventID, &eventName]()
+    {
+        return std::string("Random Event | ID: ") +
+            std::to_string(eventID) +
+            " | " +
+            eventName;
+    };
+
     // Limit individual anomaly entries in emergency broadcasts.
     constexpr int maxDisplayedAnomalies = 10;
 
@@ -57,6 +67,12 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
     // Determine the classification of the event.
     const bool beneficialEvent = eventID <= 5;
+
+    // Initialize the structured daily random event record.
+    DailyRandomEvent eventRecord{};
+
+    eventRecord.eventId = eventID;
+    eventRecord.beneficial = beneficialEvent;
 
     // Apply the selected event's consequences.
     switch (eventID)
@@ -73,7 +89,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
         const int previousCredits = facility.getCredits();
 
-        facility.adjustCredits(250);
+        facility.adjustCredits(
+            250,
+            getEventSource()
+        );
 
         consequences << "Credits: "
             << facility.getCredits() - previousCredits;
@@ -93,7 +112,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
         const int previousPower = facility.getPower();
 
-        facility.adjustPower(20);
+        facility.adjustPower(
+            20,
+            getEventSource()
+        );
 
         consequences << "Power: "
             << facility.getPower() - previousPower;
@@ -114,7 +136,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         const int previousResearch =
             facility.getResearchPoints();
 
-        facility.addResearchPoints(30);
+        facility.addResearchPoints(
+            30,
+            getEventSource()
+        );
 
         consequences << "Research Points: "
             << facility.getResearchPoints() - previousResearch;
@@ -135,7 +160,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         const int previousStability =
             facility.getFacilityStability();
 
-        facility.adjustFacilityStability(15);
+        facility.adjustFacilityStability(
+            15,
+            getEventSource()
+        );
 
         consequences << "Facility Stability: "
             << facility.getFacilityStability() - previousStability
@@ -177,6 +205,19 @@ bool RandomEvent::processDailyEvent(Facility& facility)
             const int stabilityChange =
                 anomaly->getStability() - previousStability;
 
+            // Record the individual anomaly stability transaction.
+            DailyRandomEventAnomalyChange change{};
+
+            change.anomalyId = anomaly->getAnomalyId();
+            change.anomalyName = anomaly->getAnomalyName();
+
+            change.previousStability = previousStability;
+            change.requestedChange = 10;
+            change.actualChange = stabilityChange;
+            change.currentStability = anomaly->getStability();
+
+            eventRecord.anomalyChanges.push_back(change);
+
             // Skip anomalies whose stability did not change.
             if (stabilityChange == 0)
             {
@@ -185,7 +226,7 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
             affectedAnomalies++;
 
-            // Display only the first 15 affected anomalies.
+            // Limit displayed entries to maxDisplayedAnomalies.
             if (affectedAnomalies <= maxDisplayedAnomalies)
             {
                 consequences << std::noshowpos
@@ -233,7 +274,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
         const int previousCredits = facility.getCredits();
 
-        facility.adjustCredits(-150);
+        facility.adjustCredits(
+            -150,
+            getEventSource()
+        );
 
         consequences << "Credits: "
             << facility.getCredits() - previousCredits;
@@ -254,7 +298,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
         const int previousPower = facility.getPower();
 
-        facility.adjustPower(-20);
+        facility.adjustPower(
+            -20,
+            getEventSource()
+        );
 
         consequences << "Power: "
             << facility.getPower() - previousPower;
@@ -281,7 +328,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
         if (researchLost > 0)
         {
-            facility.spendResearchPoints(researchLost);
+            facility.spendResearchPoints(
+                researchLost,
+                getEventSource()
+            );
         }
 
         consequences << "Research Points: "
@@ -304,7 +354,10 @@ bool RandomEvent::processDailyEvent(Facility& facility)
         const int previousStability =
             facility.getFacilityStability();
 
-        facility.adjustFacilityStability(-15);
+        facility.adjustFacilityStability(
+            -15,
+            getEventSource()
+        );
 
         consequences << "Facility Stability: "
             << facility.getFacilityStability() - previousStability
@@ -346,6 +399,19 @@ bool RandomEvent::processDailyEvent(Facility& facility)
             const int stabilityChange =
                 anomaly->getStability() - previousStability;
 
+            // Record the individual anomaly stability transaction.
+            DailyRandomEventAnomalyChange change{};
+
+            change.anomalyId = anomaly->getAnomalyId();
+            change.anomalyName = anomaly->getAnomalyName();
+
+            change.previousStability = previousStability;
+            change.requestedChange = -10;
+            change.actualChange = stabilityChange;
+            change.currentStability = anomaly->getStability();
+
+            eventRecord.anomalyChanges.push_back(change);
+
             // Skip anomalies whose stability did not change.
             if (stabilityChange == 0)
             {
@@ -354,7 +420,7 @@ bool RandomEvent::processDailyEvent(Facility& facility)
 
             affectedAnomalies++;
 
-            // Display only the first 15 affected anomalies.
+            // Limit displayed entries to maxDisplayedAnomalies.
             if (affectedAnomalies <= maxDisplayedAnomalies)
             {
                 consequences << std::noshowpos
@@ -393,6 +459,14 @@ bool RandomEvent::processDailyEvent(Facility& facility)
     default:
         return false;
     }
+
+    // Capture the completed emergency broadcast information.
+    eventRecord.eventName = eventName;
+    eventRecord.eventDescription = eventDescription;
+    eventRecord.consequences = consequences.str();
+
+    // Preserve the event in the daily operations record.
+    facility.recordDailyRandomEvent(eventRecord);
 
     // ================= Emergency Broadcast ==================
 

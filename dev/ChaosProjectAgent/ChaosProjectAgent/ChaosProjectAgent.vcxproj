@@ -201,6 +201,7 @@
     <ClInclude Include="AX000Message.h" />
     <ClInclude Include="AX000MessageDatabase.h" />
     <ClInclude Include="ContainmentSpecialist.h" />
+    <ClInclude Include="DailyOperationsRecord.h" />
     <ClInclude Include="DiscoveryTypes.h" />
     <ClInclude Include="Engineer.h" />
     <ClInclude Include="Facility.h" />

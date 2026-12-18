@@ -1010,14 +1010,21 @@ void TechInterface::initiateTechnologyDevelopment()
         // Calculate the combined daily development contribution.
         int dailyDevelopment = 0;
 
+        // Determine the Advanced Development Division bonus.
+        const int developmentBonus =
+            facility.isDepartmentBuilt(8) ? 3 : 0;
+
         for (int staffID : selectedEngineerIDs)
         {
-            const Staff* staff =
-                facility.findStaffById(staffID);
+            const Engineer* engineer =
+                dynamic_cast<const Engineer*>(
+                    facility.findStaffById(staffID)
+                    );
 
-            if (staff != nullptr)
+            if (engineer != nullptr)
             {
-                dailyDevelopment += staff->getSkillLevel();
+                dailyDevelopment +=
+                    engineer->getSkillLevel() + developmentBonus;
             }
         }
 
@@ -1280,6 +1287,10 @@ void TechInterface::displayActiveDevelopmentProjects()
             // Calculate combined daily development.
             int dailyDevelopment = 0;
 
+            // Determine the Advanced Development Division bonus.
+            const int developmentBonus =
+                facility.isDepartmentBuilt(8) ? 3 : 0;
+
             for (int staffID : assignedStaffIDs)
             {
                 const Engineer* engineer =
@@ -1290,7 +1301,7 @@ void TechInterface::displayActiveDevelopmentProjects()
                 if (engineer != nullptr)
                 {
                     dailyDevelopment +=
-                        engineer->getSkillLevel();
+                        engineer->getSkillLevel() + developmentBonus;
                 }
             }
 

@@ -830,7 +830,7 @@ void Facility::processStaffFatigue()
         staff->adjustStaffCondition(-fatigue);
 
         // Record the actual condition lost.
-        dailyResourceChanges.staffConditionLost +=
+        dailyOperationsRecord.resourceChanges.staffConditionLost +=
             previousCondition - staff->getStaffCondition();
     }
 }
@@ -862,7 +862,7 @@ int Facility::applyStaffConditionPenalty(
         previousCondition - staff->getStaffCondition();
 
     // Record the loss in the daily operations report.
-    dailyResourceChanges.staffConditionLost += conditionLost;
+    dailyOperationsRecord.resourceChanges.staffConditionLost += conditionLost;
 
     return conditionLost;
 }
@@ -872,7 +872,7 @@ int Facility::applyStaffConditionPenalty(
 void Facility::processStaffContributions()
 {
     // Clear the previous day's contribution report.
-    dailyStaffContributions.clear();
+    dailyOperationsRecord.staffContributions.clear();
 
     for (const auto& staff : staffRoster)
     {
@@ -882,11 +882,16 @@ void Facility::processStaffContributions()
             continue;
         }
 
-        // Store the employee's contribution.
-        DailyStaffContribution contribution;
 
+        // Initialize the employee's contribution record.
+        DailyStaffContribution contribution{};
+
+        // Capture the employee's identity and operational condition.
         contribution.staffId = staff->getStaffId();
         contribution.staffName = staff->getStaffName();
+        contribution.skillLevel = staff->getSkillLevel();
+        contribution.staffCondition = staff->getStaffCondition();
+
 
         // Researchers generate research points.
         if (Researcher* researcher =
@@ -918,10 +923,19 @@ void Facility::processStaffContributions()
                 officer->respondToSecurityThreat(*this);
         }
 
+
         // Containment Specialists stabilize registered anomalies.
         else if (ContainmentSpecialist* specialist =
             dynamic_cast<ContainmentSpecialist*>(staff.get()))
         {
+            // Identify the employee's operational contribution.
+            contribution.specialization = "Containment Specialist";
+            contribution.contributionType = "Anomaly Stability";
+
+            // Record the specialist's potential restoration.
+            contribution.baseContribution =
+                specialist->getSkillLevel();
+
             // Track the anomaly requiring the most urgent maintenance.
             Anomaly* targetAnomaly = nullptr;
 
@@ -936,34 +950,77 @@ void Facility::processStaffContributions()
 
                 // Prioritize anomalies with lower stability.
                 if (targetAnomaly == nullptr ||
-                    anomaly.getStability() < targetAnomaly->getStability())
+                    anomaly.getStability() <
+                    targetAnomaly->getStability())
                 {
                     targetAnomaly = &anomaly;
                 }
             }
 
-            // Skip the contribution if no maintenance is required.
+            // Record unused personnel when no maintenance is required.
             if (targetAnomaly == nullptr)
             {
+                contribution.activityStatus =
+                    "No Maintenance Required";
+
+                dailyOperationsRecord.staffContributions.push_back(
+                    contribution
+                );
+
                 continue;
             }
 
-            // Record the stability before maintenance.
-            const int previousStability =
+            // Preserve the identity of the selected anomaly.
+            contribution.targetId =
+                targetAnomaly->getAnomalyId();
+
+            contribution.targetName =
+                targetAnomaly->getAnomalyName();
+
+            // Capture stability before maintenance.
+            contribution.previousTargetValue =
                 targetAnomaly->getStability();
 
             // Perform automatic anomaly stabilization.
             specialist->stabilizeAnomaly(
                 *this,
-                targetAnomaly->getAnomalyId()
+                contribution.targetId
             );
 
-            // Record the actual stability restored.
-            contribution.specialization = "Containment Specialist";
+            // Capture stability after maintenance.
+            contribution.currentTargetValue =
+                targetAnomaly->getStability();
 
+            // Calculate the actual stability restored.
+            contribution.actualContribution =
+                contribution.currentTargetValue -
+                contribution.previousTargetValue;
+
+            // Preserve compatibility with existing contribution reports.
             contribution.contributionAmount =
-                targetAnomaly->getStability() - previousStability;
+                contribution.actualContribution;
+
+            contribution.activityStatus = "Duty Completed";
+
+            // Attribute restoration to the individual monitored anomaly.
+            if (dailyResourceRecordingActive &&
+                dailyOperationsRecord.operationalDay == currentDay &&
+                !dailyOperationsRecord.reportFinalized)
+            {
+                for (DailyAnomalyStability& report :
+                    dailyOperationsRecord.anomalyStability)
+                {
+                    if (report.anomalyId == contribution.targetId)
+                    {
+                        report.stabilityRestored +=
+                            contribution.actualContribution;
+
+                        break;
+                    }
+                }
+            }
         }
+
 
         // Medical Officers restore personnel condition.
         else if (MedicalOfficer* medic =
@@ -1037,32 +1094,32 @@ void Facility::processStaffContributions()
         }
 
         // Store the completed contribution record.
-        dailyStaffContributions.push_back(contribution);
+        dailyOperationsRecord.staffContributions.push_back(contribution);
 
         // Record the resource generated by this staff member.
         if (contribution.specialization == "Researcher")
         {
-            dailyResourceChanges.researchGenerated +=
+            dailyOperationsRecord.resourceChanges.researchGenerated +=
                 contribution.contributionAmount;
         }
         else if (contribution.specialization == "Technician")
         {
-            dailyResourceChanges.powerRestored +=
+            dailyOperationsRecord.resourceChanges.powerRestored +=
                 contribution.contributionAmount;
         }
         else if (contribution.specialization == "Security Officer")
         {
-            dailyResourceChanges.stabilityRestored +=
+            dailyOperationsRecord.resourceChanges.stabilityRestored +=
                 contribution.contributionAmount;
         }
         else if (contribution.specialization == "Containment Specialist")
         {
-            dailyResourceChanges.anomalyStabilityRestored +=
+            dailyOperationsRecord.resourceChanges.anomalyStabilityRestored +=
                 contribution.contributionAmount;
         }
         else if (contribution.specialization == "Medical Officer")
         {
-            dailyResourceChanges.staffConditionRestored +=
+            dailyOperationsRecord.resourceChanges.staffConditionRestored +=
                 contribution.contributionAmount;
         }
     }

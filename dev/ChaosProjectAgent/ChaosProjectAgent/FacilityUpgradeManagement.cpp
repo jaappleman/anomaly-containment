@@ -377,7 +377,7 @@ UpgradeStartResult Facility::startFacilityUpgrade(
 void Facility::processFacilityUpgrades()
 {
     // Clear the previous day's upgrade report.
-    dailyUpgradeProgress.clear();
+    dailyOperationsRecord.upgradeProgress.clear();
 
     for (auto it = activeProjects.begin();
         it != activeProjects.end(); )
@@ -404,7 +404,7 @@ void Facility::processFacilityUpgrades()
         progress.daysRemaining = upgrade->getDaysRemaining();
         progress.completed = upgrade->getIsCompleted();
 
-        dailyUpgradeProgress.push_back(progress);
+        dailyOperationsRecord.upgradeProgress.push_back(progress);
 
         // Process completed upgrades.
         if (upgrade->getIsCompleted())
@@ -600,7 +600,7 @@ bool Facility::restoreFacilityUpgrades(
     staffAssignedToUpgrade = std::move(restoredAssignments);
 
     // Discard outdated daily upgrade reports.
-    dailyUpgradeProgress.clear();
+    dailyOperationsRecord.upgradeProgress.clear();
 
     return true;
 }

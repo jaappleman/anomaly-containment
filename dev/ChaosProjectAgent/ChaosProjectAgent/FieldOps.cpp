@@ -103,26 +103,39 @@ void FieldOperations::manageFieldOperations()
 
         // Display the available Field Operations options.
         Helper::MoveCursor(60, 2);
-        std::cout << "[1] Mission Board";
+        std::cout << "[1] Standard Mission Board";
 
         Helper::MoveCursor(60, 3);
-        std::cout << "[2] Active Missions";
+
+        // Display Intelligence Mission access status.
+        if (facility.isDepartmentBuilt(7))
+        {
+            std::cout << Helper::CYAN
+                << "[2] Intelligence Mission Board"
+                << Helper::RESET;
+        }
+        else
+        {
+            std::cout << Helper::SCARLET
+                << "[2] Intelligence Mission Board [LOCKED]"
+                << Helper::RESET;
+        }
 
         Helper::MoveCursor(60, 4);
+        std::cout << "[3] Active Missions";
+
+        Helper::MoveCursor(60, 5);
         std::cout << "[SPACE] Return";
 
         // Display the menu divider.
-        Helper::MoveCursor(60, 6);
-
-        // Display the menu divider.
-        Helper::MoveCursor(60, 6);
+        Helper::MoveCursor(60, 7);
 
         std::cout << Helper::STEEL_BLUE
             << "===================================================================="
             << Helper::RESET;
 
         // Position the selection prompt.
-        Helper::MoveCursor(60, 8);
+        Helper::MoveCursor(60, 9);
 
         std::cout << "Enter your choice: ";
 
@@ -132,19 +145,30 @@ void FieldOperations::manageFieldOperations()
         switch (choice)
         {
         case 1:
-            // Play confirmation audio for opening the Mission Board.
+            // Open the Standard Mission Board.
             Sound::PlayAccept();
 
-            displayMissionBoard();
+            displayMissionBoard(MissionType::Standard);
             break;
 
         case 2:
+            // Play confirmation audio only when access is authorized.
+            if (facility.isDepartmentBuilt(7))
+            {
+                Sound::PlayAccept();
+            }
+
+            // Open the Intelligence Mission Board.
+            // Authorization is enforced within displayMissionBoard().
+            displayMissionBoard(MissionType::Intelligence);
+            break;
+
+        case 3:
             // Play confirmation audio for viewing active missions.
             Sound::PlayAccept();
 
-            // Display active missions and handle return navigation.
+            // Display active missions from both classifications.
             displayActiveMissions();
-
             break;
 
         case 0:
@@ -164,13 +188,13 @@ void FieldOperations::manageFieldOperations()
             Sound::PlayReject();
 
             // Display invalid input feedback.
-            Helper::MoveCursor(60, 9);
+            Helper::MoveCursor(60, 10);
 
             std::cout << Helper::SCARLET
                 << "Invalid selection. Please try again."
                 << Helper::RESET;
 
-            Helper::MoveCursor(60, 11);
+            Helper::MoveCursor(60, 12);
             std::cout << "Press Enter to continue...";
 
             Helper::PauseConsoleWindow(true);
@@ -181,9 +205,37 @@ void FieldOperations::manageFieldOperations()
 
 // ================= Mission Board ============================
 
-// Display the paginated Mission Board.
-void FieldOperations::displayMissionBoard()
+// Display the paginated Mission Board for the requested classification.
+void FieldOperations::displayMissionBoard(MissionType mission_type)
 {
+    // Restrict Intelligence Missions until the Intelligence Division
+    // has been completed.
+    if (mission_type == MissionType::Intelligence &&
+        !facility.isDepartmentBuilt(7))
+    {
+        Sound::PlayReject();
+
+        Helper::ClearRightPanel();
+        Helper::MoveCursor(60, 0);
+
+        std::cout << Helper::SCARLET
+            << "ACCESS DENIED"
+            << Helper::RESET;
+
+        Helper::MoveCursor(60, 2);
+
+        std::cout << "The Intelligence Division must be completed "
+            << "to access Intelligence Missions.";
+
+        Helper::MoveCursor(60, 4);
+
+        std::cout << "Press Enter to continue...";
+
+        Helper::PauseConsoleWindow(true);
+
+        return;
+    }
+
     constexpr int missionsPerPage = 5;
 
     // Track pagination and contextual feedback.
@@ -196,11 +248,18 @@ void FieldOperations::displayMissionBoard()
         // Clear the previous display.
         Helper::ClearRightPanel();
 
-        // Collect missions that are available for deployment.
+        // Collect available missions matching the requested classification.
         std::vector<const Mission*> availableMissions;
 
         for (const Mission& mission : missionDatabase.getMissions())
         {
+            // Exclude missions belonging to another classification.
+            if (mission.getMissionType() != mission_type)
+            {
+                continue;
+            }
+
+            // Exclude active and completed missions.
             if (mission.getIsActive() || mission.getIsCompleted())
             {
                 continue;
@@ -222,14 +281,25 @@ void FieldOperations::displayMissionBoard()
 
         short displayRow = 0;
 
-        // Display the Mission Board heading.
+        // Display the heading for the requested mission classification.
         Helper::MoveCursor(60, displayRow++);
 
-        std::cout << "=================================================="
-            << Helper::STEEL_BLUE
-            << " MISSION BOARD "
-            << Helper::RESET
-            << "====";
+        if (mission_type == MissionType::Intelligence)
+        {
+            std::cout << "====================================="
+                << Helper::CYAN
+                << " INTELLIGENCE MISSION BOARD "
+                << Helper::RESET
+                << "====";
+        }
+        else
+        {
+            std::cout << "========================================="
+                << Helper::STEEL_BLUE
+                << " STANDARD MISSION BOARD "
+                << Helper::RESET
+                << "====";
+        }
 
         // Display the Foundation's field operations doctrine.
         Helper::MoveCursor(60, displayRow++);
@@ -412,12 +482,12 @@ void FieldOperations::displayMissionBoard()
             continue;
         }
 
-        // Open the mission selection interface.
+        // Open the mission selection interface for the current classification.
         if (input == "1" && !availableMissions.empty())
         {
             Sound::PlayAccept();
 
-            selectMission();
+            selectMission(mission_type);
 
             continue;
         }
@@ -431,119 +501,252 @@ void FieldOperations::displayMissionBoard()
 
 // ================= Active Missions ==========================
 
-// Display all currently active missions.
+// Display all currently active missions using pagination.
 void FieldOperations::displayActiveMissions() const
 {
-    // Clear the previous right-panel display.
-    Helper::ClearRightPanel();
+    constexpr int missionsPerPage = 5;
 
-    // Track the current output row.
-    short displayRow = 0;
+    // Track pagination and contextual feedback.
+    int currentPage = 0;
+    std::string navigationMessage;
 
-    // Display the Active Missions heading.
-    Helper::MoveCursor(60, displayRow++);
-
-    std::cout << "=============================================="
-        << Helper::STEEL_BLUE
-        << " ACTIVE MISSIONS "
-        << Helper::RESET << "====";
-
-    bool activeMissionsFound = false;
-
-    // Display each currently active mission.
-    for (const Mission& mission : missionDatabase.getMissions())
-    {
-        if (!mission.getIsActive())
-        {
-            continue;
-        }
-
-        activeMissionsFound = true;
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Mission ID: " << mission.getMissionID();
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Mission: " << mission.getMissionName();
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Location: " << mission.getMissionLocation();
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Days Remaining: " << mission.getDaysRemaining();
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "Assigned Staff: "
-            << facility.getMissionAssignedStaffCount(
-                mission.getMissionID());
-
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "---------------------------------------------------";
-
-        // Leave spacing between active missions.
-        displayRow++;
-    }
-
-    // Display a message if no missions are currently active.
-    if (!activeMissionsFound)
-    {
-        Helper::MoveCursor(60, displayRow++);
-        std::cout << "There are currently no active missions.";
-    }
-
-    Helper::MoveCursor(60, displayRow++);
-
-    std::cout << Helper::STEEL_BLUE
-        << Helper::ITALIC
-        << "Beyond the perimeter, certainty ends."
-        << Helper::RESET;
-
-    // Display the return navigation option.
-    Helper::MoveCursor(60, displayRow++);
-    std::cout << "[SPACE] Return";
-
-    // Display the navigation divider.
-    Helper::MoveCursor(60, displayRow++);
-
-    std::cout << Helper::STEEL_BLUE
-        << "===================================================================="
-        << Helper::RESET;
-
-    // Wait for the player to return to Field Operations.
+    // Continue displaying pages until the player returns.
     while (true)
     {
-        Helper::MoveCursor(60, displayRow);
+        // Clear the previous right-panel display.
+        Helper::ClearRightPanel();
+
+        // Collect active missions from both classifications.
+        std::vector<const Mission*> activeMissions;
+
+        for (const Mission& mission : missionDatabase.getMissions())
+        {
+            if (mission.getIsActive())
+            {
+                activeMissions.push_back(&mission);
+            }
+        }
+
+        // Calculate standardized pagination.
+        const Helper::PaginationInfo pagination =
+            Helper::CalculatePagination(
+                static_cast<int>(activeMissions.size()),
+                missionsPerPage,
+                currentPage
+            );
+
+        // Keep the current page within valid boundaries.
+        currentPage = pagination.currentPage;
+
+        short displayRow = 0;
+
+        // Display the Active Missions heading.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << "=============================================="
+            << Helper::STEEL_BLUE
+            << " ACTIVE MISSIONS "
+            << Helper::RESET
+            << "====";
+
+        // Display the Foundation's field operations doctrine.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::STEEL_BLUE
+            << Helper::ITALIC
+            << "Beyond the perimeter, certainty ends."
+            << Helper::RESET;
+
+        displayRow++;
+
+        // Display the total number of active missions.
+        Helper::MoveCursor(60, displayRow++);
+
+        std::cout << Helper::CYAN
+            << "ACTIVE MISSIONS"
+            << Helper::RESET
+            << " | Total: "
+            << activeMissions.size();
+
+        displayRow++;
+
+        // Handle an empty active mission registry.
+        if (activeMissions.empty())
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "There are currently no active missions.";
+
+            displayRow++;
+        }
+
+        // Display active missions for the current page.
+        for (int i = pagination.startIndex;
+            i < pagination.endIndex;
+            i++)
+        {
+            const Mission& mission = *activeMissions[i];
+
+            // Display mission ID and classification.
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "Mission ID: "
+                << mission.getMissionID()
+                << " | ";
+
+            if (mission.getMissionType() ==
+                MissionType::Intelligence)
+            {
+                std::cout << Helper::CYAN
+                    << "INTELLIGENCE"
+                    << Helper::RESET;
+            }
+            else
+            {
+                std::cout << Helper::STEEL_BLUE
+                    << "STANDARD"
+                    << Helper::RESET;
+            }
+
+            // Display the mission name.
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "Mission: "
+                << mission.getMissionName();
+
+            // Display the mission location.
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "Location: "
+                << mission.getMissionLocation();
+
+            // Display mission progression and assigned personnel.
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << "Days Remaining: "
+                << mission.getDaysRemaining()
+                << " | Assigned Staff: "
+                << facility.getMissionAssignedStaffCount(
+                    mission.getMissionID());
+
+            // Display the mission separator.
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout
+                << "---------------------------------------------------";
+
+            // Leave spacing between active missions.
+            displayRow++;
+        }
+
+        // Display standardized pagination navigation.
+        Helper::DisplayPaginationNavigation(
+            pagination,
+            60,
+            displayRow
+        );
+
+        // Display contextual navigation feedback.
+        if (!navigationMessage.empty())
+        {
+            Helper::MoveCursor(60, displayRow++);
+
+            std::cout << Helper::SCARLET
+                << navigationMessage
+                << Helper::RESET;
+        }
+
+        // Display the selection prompt.
+        Helper::MoveCursor(60, ++displayRow);
+
         std::cout << "Select an option: ";
 
-        const int choice = Helper::ReadMenuChoice(true);
+        std::string input;
 
-        if (choice == 0)
+        if (!Helper::ReadMenuInput(input, true))
+        {
+            return;
+        }
+
+        // Reset previous navigation feedback.
+        navigationMessage.clear();
+
+        // Return to Field Operations.
+        if (input == "0")
         {
             Sound::Play("Sounds/keypress.wav");
 
             return;
         }
 
+        // Process standardized pagination commands.
+        const Helper::PaginationResult navigationResult =
+            Helper::ProcessPaginationInput(
+                input,
+                currentPage,
+                pagination.totalPages
+            );
+
+        // Handle successful page navigation.
+        if (navigationResult ==
+            Helper::PaginationResult::PageChanged)
+        {
+            Sound::Play("Sounds/pageturn.wav");
+
+            continue;
+        }
+
+        // Reject navigation beyond available pages.
+        if (navigationResult ==
+            Helper::PaginationResult::BoundaryReached)
+        {
+            Sound::PlayReject();
+
+            navigationMessage =
+                "No additional pages available in that direction.";
+
+            continue;
+        }
+
         // Reject unsupported navigation commands.
         Sound::PlayReject();
 
-        Helper::MoveCursor(60, displayRow + 1);
-
-        std::cout << Helper::SCARLET
-            << "Invalid selection. Press SPACE to return."
-            << Helper::RESET;
-
-        // Clear the previous input before displaying the prompt again.
-        Helper::MoveCursor(60, displayRow);
-        std::cout << std::string(110, ' ');
+        navigationMessage = "Invalid selection.";
     }
 }
 
 // ================= Mission Selection ========================
 
-// Manage mission selection and deployment.
-void FieldOperations::selectMission()
+// Manage mission selection and deployment for the requested classification.
+void FieldOperations::selectMission(MissionType mission_type)
 {
+    // Verify authorization before allowing Intelligence Mission selection.
+    if (mission_type == MissionType::Intelligence &&
+        !facility.isDepartmentBuilt(7))
+    {
+        Sound::PlayReject();
+
+        Helper::MoveCursor(
+            60,
+            Helper::GetCursorPosition().Y + 1
+        );
+
+        std::cout << Helper::SCARLET
+            << "Intelligence Division authorization required."
+            << Helper::RESET;
+
+        Helper::MoveCursor(
+            60,
+            Helper::GetCursorPosition().Y + 2
+        );
+
+        std::cout << "Press Enter to continue...";
+
+        Helper::PauseConsoleWindow(true);
+
+        return;
+    }
+
     // Preserve the Mission Board while displaying the selection prompt.
     COORD currentPosition = Helper::GetCursorPosition();
 
@@ -577,6 +780,23 @@ void FieldOperations::selectMission()
 
         std::cout << Helper::SCARLET
             << "Invalid mission ID."
+            << Helper::RESET;
+
+        return;
+    }
+
+    // Verify that the mission belongs to the current Mission Board.
+    if (mission->getMissionType() != mission_type)
+    {
+        // Play failure audio for a classification mismatch.
+        Sound::PlayReject();
+
+        short resultRow = Helper::GetCursorPosition().Y + 1;
+
+        Helper::MoveCursor(60, resultRow);
+
+        std::cout << Helper::SCARLET
+            << "This mission is not available on the current Mission Board."
             << Helper::RESET;
 
         return;
@@ -1346,11 +1566,15 @@ const Anomaly* FieldOperations::processMissionDiscovery(
         return nullptr;
     }
 
-    // Select an eligible anomaly from the standard discovery pool.
+    // Select the discovery pool based on the mission classification.
+    const DiscoveryPool discoveryPool =
+        mission.getMissionType() == MissionType::Intelligence
+        ? DiscoveryPool::Intelligence
+        : DiscoveryPool::Standard;
+
+    // Select an eligible anomaly from the mission's discovery pool.
     const Anomaly* discoveredAnomaly =
-        anomalyDiscovery.selectRandomEligibleAnomaly(
-            DiscoveryPool::Standard
-        );
+        anomalyDiscovery.selectRandomEligibleAnomaly(discoveryPool);
 
     // Stop if no eligible anomaly remains.
     if (discoveredAnomaly == nullptr)
@@ -1526,9 +1750,30 @@ void FieldOperations::processCompletedMissions()
             break;
         }
 
-        // Distribute mission rewards.
-        facility.adjustCredits(creditsEarned);
-        facility.addResearchPoints(researchEarned);
+        // Identify the originating mission for resource accounting.
+        const std::string source =
+            "Mission | ID: " +
+            std::to_string(mission.getMissionID()) +
+            " | " +
+            mission.getMissionName();
+
+        // Distribute and attribute earned credit rewards.
+        if (creditsEarned > 0)
+        {
+            facility.adjustCredits(
+                creditsEarned,
+                source
+            );
+        }
+
+        // Distribute and attribute earned research rewards.
+        if (researchEarned > 0)
+        {
+            facility.addResearchPoints(
+                researchEarned,
+                source
+            );
+        }
 
         // Evaluate the completed mission for anomaly discovery.
         const Anomaly* discoveredAnomaly =
